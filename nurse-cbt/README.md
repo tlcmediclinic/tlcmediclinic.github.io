@@ -4,7 +4,7 @@
 
 - **앱 본체(Apps Script)**: https://script.google.com/macros/s/AKfycbzGXuRczIk3nOCbtB3By0Q3fzZlWJ4sze3ZBpkXSm4iR7hvznRoNm2CNEGM1eR4AUBTWg/exec
 - **런처 주소**: https://tlcmediclinic.github.io/nurse-cbt/
-- **제작자 표기**: `RN Hoya` (실명·병원명 노출 없음)
+- **제작자 표기**: `RN Hoya` (화면에 실명·국문 병원명 없음. 다만 호스팅 주소에 영문 계정명 `tlcmediclinic`이 들어갑니다.)
 
 ## 파일
 
