@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="요양보호사 CBT">
+<title>요양보호사 CBT</title>
+<defs>
+  <linearGradient id="bg" x1="0.08" y1="0" x2="0.92" y2="1">
+    <stop offset="0" stop-color="#4A86FF"/>
+    <stop offset="0.38" stop-color="#1E4ED8"/>
+    <stop offset="0.78" stop-color="#12308F"/>
+    <stop offset="1" stop-color="#08195C"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.42" cy="0.04" r="0.95">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+    <stop offset="0.55" stop-color="#ffffff" stop-opacity="0.05"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="vign" cx="0.5" cy="0.5" r="0.78">
+    <stop offset="0.6" stop-color="#020B2E" stop-opacity="0"/>
+    <stop offset="1" stop-color="#020B2E" stop-opacity="0.42"/>
+  </radialGradient>
+  <linearGradient id="warm" x1="0.18" y1="0.05" x2="0.82" y2="0.95">
+    <stop offset="0" stop-color="#FFDD83"/>
+    <stop offset="0.42" stop-color="#FFAE4C"/>
+    <stop offset="0.78" stop-color="#FF8552"/>
+    <stop offset="1" stop-color="#FF6A5B"/>
+  </linearGradient>
+  <linearGradient id="gloss" x1="0.5" y1="0" x2="0.5" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+    <stop offset="0.40" stop-color="#ffffff" stop-opacity="0.06"/>
+    <stop offset="0.62" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="hl" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+    <stop offset="0.6" stop-color="#ffffff" stop-opacity="0.10"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="drop" x="-35%" y="-35%" width="170%" height="180%">
+    <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#04113C" flood-opacity="0.45"/>
+  </filter>
+  <clipPath id="heartClip"><path d="M512 818 C512 818 190 616 190 412 C190 288 300 212 400 226 C464 236 498 284 512 318 C526 284 560 236 624 226 C724 212 834 288 834 412 C834 616 512 818 512 818 Z"/></clipPath>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<rect width="1024" height="1024" fill="url(#glow)"/>
+<circle cx="905" cy="110" r="340" fill="#ffffff" fill-opacity="0.06"/>
+<circle cx="105" cy="965" r="300" fill="#ffffff" fill-opacity="0.035"/>
+<rect width="1024" height="1024" fill="url(#vign)"/>
+<g transform="translate(512 500) scale(0.96) translate(-512 -524)">
+  <path d="M512 818 C512 818 190 616 190 412 C190 288 300 212 400 226 C464 236 498 284 512 318 C526 284 560 236 624 226 C724 212 834 288 834 412 C834 616 512 818 512 818 Z" fill="#ffffff" stroke="#ffffff" stroke-width="32" stroke-linejoin="round" filter="url(#drop)"/>
+  <path d="M512 818 C512 818 190 616 190 412 C190 288 300 212 400 226 C464 236 498 284 512 318 C526 284 560 236 624 226 C724 212 834 288 834 412 C834 616 512 818 512 818 Z" fill="url(#warm)"/>
+  <g clip-path="url(#heartClip)"><ellipse cx="420" cy="340" rx="330" ry="230" fill="url(#hl)"/></g>
+  <path d="M398 520 L482 604 L626 426" fill="none" stroke="#ffffff" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>
