@@ -6,11 +6,17 @@
 - **런처 주소**: https://tlcmediclinic.github.io/nurse-cbt/
 - **제작자 표기**: `RN Hoya` (화면에 실명·국문 병원명 없음. 다만 호스팅 주소에 영문 계정명 `tlcmediclinic`이 들어갑니다.)
 
+## 디자인
+
+- **네이비·실버 모던 럭셔리** (2026-11-29 교체) — 미드나잇 네이비(`#0B1528` → `#132342`) 풀블리드 배경 + 브러시드 실버 `RN` 모노그램 + `2027` 디테일.
+- 과한 3D·반짝이·형광색은 쓰지 않습니다. 런처 페이지도 같은 톤(네이비 배경 + 실버 헤어라인 + 실버 버튼)으로 맞춥니다.
+- 아이콘 원본·생성 스크립트: `work/icon_assets/` (`icongen.py`, `preview.py`). 미니멀 힙스터 시안은 `work/icon_assets/B/`.
+
 ## 파일
 
 | 파일 | 설명 |
 | --- | --- |
-| `index.html` | 아이콘 미리보기 + 아이폰 홈 화면 추가 안내 + [바로 모의고사 시작하기] |
+| `index.html` | 아이콘 미리보기 + 아이폰 홈 화면 추가 안내 + [바로 모의고사 시작하기] (네이비·실버 테마) |
 | `manifest.json` | PWA 매니페스트(`start_url: ./?go=1`, `display: standalone`) |
 | `icon-180.png` | `apple-touch-icon` (아이폰 홈 화면 아이콘) |
 | `icon-192.png` / `icon-512.png` / `icon-1024.png` | 안드로이드·PWA·고해상도용 |
