@@ -586,7 +586,8 @@ html.pinlock-on,html.pinlock-on body{overflow:hidden}
     };
   }
   document.getElementById('codeAdmin').addEventListener('click', function(e){ e.preventDefault(); openAdm(); });
-  try{ document.getElementById('footAdmin').addEventListener('click', function(e){ e.preventDefault(); openAdm(); }); }catch(e){}
+  /* v1.5 보완: 푸터 관리자 링크는 이 스크립트보다 뒤에 그려지므로, 문서 위임으로 연결(클릭 시 코드 관리 열림) */
+  document.addEventListener('click', function(e){ var t=(e.target&&e.target.closest)?e.target.closest('#footAdmin'):null; if(t){ e.preventDefault(); openAdm(); } });
   document.getElementById('admClose').addEventListener('click', closeAdm);
   window.NCP_GATE={openAdmin:openAdm, code:function(){ var g=store(); return g?g.code:''; }};
 })();
