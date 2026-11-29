@@ -1346,15 +1346,15 @@ body{padding-bottom:28px}
   <!-- 대분류는 이 2개뿐 — 소분류는 파트 화면에서 한 번씩만 보입니다 -->
   <div class="partgrid" id="homePartGrid">
     <button class="partcard recvp" type="button" data-nav="recvpart"
-            aria-label="접수 파트 메뉴 열기 — 일일마감 · 피부시술 스케줄러 · IVNT 수액 처방">
+            aria-label="접수 파트 메뉴 열기 — 일일마감 · 피부시술 스케줄러 · 일일 인수인계">
       <span class="pc-ic" aria-hidden="true">🖥️</span>
-      <span class="pc-tx"><b>접수 파트</b><small>일일마감 · 피부시술 스케줄러 · <span class="nw">IVNT 수액 처방</span></small></span>
+      <span class="pc-tx"><b>접수 파트</b><small>일일마감 · 피부시술 스케줄러 · <span class="nw">일일 인수인계</span></small></span>
       <span class="pc-go" aria-hidden="true">›</span>
     </button>
     <button class="partcard nurp" type="button" data-nav="nurpart"
-            aria-label="간호 파트 메뉴 열기 — 실시간 시술 현황 · 일일 인수인계 · 수액·타이머 · 오늘 인계 사항">
+            aria-label="간호 파트 메뉴 열기 — 실시간 시술 현황 · IVNT 수액 처방 · 수액·타이머">
       <span class="pc-ic" aria-hidden="true">👩‍⚕️</span>
-      <span class="pc-tx"><b>간호 파트</b><small>실시간 시술 현황 · 일일 인수인계 · <span class="nw">수액·타이머</span> · <span class="nw">오늘 인계</span></small></span>
+      <span class="pc-tx"><b>간호 파트</b><small>실시간 시술 현황 · <span class="nw">IVNT 수액 처방</span> · <span class="nw">수액·타이머</span></small></span>
       <span class="pc-go" aria-hidden="true">›</span>
     </button>
   </div>
@@ -1402,12 +1402,12 @@ body{padding-bottom:28px}
   </div>
 </section>
 
-<!-- ================= 접수 파트 (소분류 3) ================= -->
+<!-- ================= 접수 파트 (소분류 3 · v2.3) ================= -->
 <section class="wrap hide" id="screen-recvpart">
   <div class="sec">
     <div class="parthead recvp">
       <span class="ph-ic" aria-hidden="true">🖥️</span>
-      <span class="ph-tx"><b>접수 파트</b><small>예약 · 수납 · 서류 · 문의 · 마감 행정</small></span>
+      <span class="ph-tx"><b>접수 파트</b><small>예약 · 수납 · 서류 · 문의 · 마감 행정 · 인계</small></span>
       <span class="ph-n">3개 메뉴</span>
     </div>
     <div class="subgrid">
@@ -1423,24 +1423,24 @@ body{padding-bottom:28px}
         <span class="sc-tx"><b>피부시술 스케줄러</b><small>청담 피부 프로그램 · 월간 달력</small></span>
         <span class="sc-go">열기 ›</span>
       </a>
-      <a class="subcard" id="homeIvntFeat" href="https://script.google.com/macros/s/AKfycbzaIxw-dXDbsTiKYmoJjZdKc9KT-UWfbrlsIzuPtUN6PPjB-t2L9duCAz5Ka8FLuPb1/exec" target="_blank" rel="noopener"
-         aria-label="IVNT 수액 처방 화면 열기 — 원장님 수액 처방 · 실시간 확인">
-        <span class="sc-ic c-iv" aria-hidden="true">💉</span>
-        <span class="sc-tx"><b>IVNT 수액 처방</b><small>원장님 수액 처방 · 실시간 확인</small></span>
+      <button class="subcard" type="button" data-nav="iss"
+              aria-label="일일 인수인계 화면 열기 — 오늘 인계 요약 · 이슈 등록 · 인계문 복사 · 접수 서식">
+        <span class="sc-ic c-iss" aria-hidden="true">📌</span>
+        <span class="sc-tx"><b>일일 인수인계</b><small>오늘 인계 요약 · 이슈 등록 · 인계문 · 접수 서식</small></span>
         <span class="sc-go">열기 ›</span>
-      </a>
+      </button>
     </div>
     <div class="subnote">연결된 화면은 새 창에서 열립니다 · 일일마감은 허용된 담당자만 접속할 수 있습니다</div>
   </div>
 </section>
 
-<!-- ================= 간호 파트 (소분류 4) ================= -->
+<!-- ================= 간호 파트 (소분류 3 · v2.3) ================= -->
 <section class="wrap hide" id="screen-nurpart">
   <div class="sec">
     <div class="parthead nurp">
       <span class="ph-ic" aria-hidden="true">👩‍⚕️</span>
-      <span class="ph-tx"><b>간호 파트</b><small>수액 · 주사 · 시술 · 검사 · 백신 · 인계</small></span>
-      <span class="ph-n">4개 메뉴</span>
+      <span class="ph-tx"><b>간호 파트</b><small>수액 · 주사 · 처방 · 시술 · 검사 · 백신</small></span>
+      <span class="ph-n">3개 메뉴</span>
     </div>
     <div class="subgrid">
       <a class="subcard" id="homeLiveCard" href="https://tlcmediclinic.github.io/iv-timer/" target="_blank" rel="noopener"
@@ -1449,49 +1449,31 @@ body{padding-bottom:28px}
         <span class="sc-tx"><b>실시간 시술 현황</b><small>방 8곳 · 빈 방 · 진행 시술 · 상담순서 공유</small></span>
         <span class="sc-go">열기 ›</span>
       </a>
-      <button class="subcard" type="button" data-nav="iss"
-              aria-label="일일 인수인계 화면 열기 — 이슈 등록 · 인계문 복사 · 접수 서식">
-        <span class="sc-ic c-iss" aria-hidden="true">📌</span>
-        <span class="sc-tx"><b>일일 인수인계</b><small>이슈 등록 · 인계문 복사 · 접수 인수인계 서식</small></span>
+      <a class="subcard" id="homeIvntFeat" href="https://script.google.com/macros/s/AKfycbzaIxw-dXDbsTiKYmoJjZdKc9KT-UWfbrlsIzuPtUN6PPjB-t2L9duCAz5Ka8FLuPb1/exec" target="_blank" rel="noopener"
+         aria-label="IVNT 수액 처방 화면 열기 — 원장님 수액 처방 · 실시간 확인">
+        <span class="sc-ic c-iv" aria-hidden="true">💉</span>
+        <span class="sc-tx"><b>IVNT 수액 처방</b><small>원장님 수액 처방 · 실시간 확인</small></span>
         <span class="sc-go">열기 ›</span>
-      </button>
-      <button class="subcard" type="button" data-nav="fluid"
-              aria-label="수액·타이머 화면 열기 — gtt 계산 · 방울 · 시술실 타이머">
+      </a>
+      <button class="subcard" type="button" data-nav="fluid">
         <span class="sc-ic c-fluid" aria-hidden="true">💧</span>
         <span class="sc-tx"><b>수액 · 타이머</b><small>gtt 계산 · 방울 모니터 · 시술실 타이머</small></span>
         <span class="sc-go">열기 ›</span>
       </button>
-      <button class="subcard" type="button" data-nav="today"
-              aria-label="오늘 인계 사항 화면 열기 — 오늘 이슈 · 진행 중 수액 · 인계 필수 요약">
-        <span class="sc-ic c-today" aria-hidden="true">🔄</span>
-        <span class="sc-tx"><b>오늘 인계 사항</b><small>오늘 이슈 · 진행 중 수액 · 인계 필수 요약</small></span>
-        <span class="sc-go">보기 ›</span>
-      </button>
     </div>
-    <div class="subnote">실시간 시술 현황은 새 창에서 열립니다 · 1~6번방 · 두피 · 검사실 8곳</div>
+    <div class="subnote">실시간 시술 현황 · IVNT 수액 처방은 새 창에서 열립니다 · 1~6번방 · 두피 · 검사실 8곳</div>
   </div>
 </section>
 
-<!-- ================= 오늘 인계 사항 (간호 · 요약) ================= -->
-<section class="wrap hide" id="screen-today">
+<!-- ================= ISSUES (일일 인수인계 · v2.3 오늘 요약 통합) ================= -->
+<section class="wrap hide" id="screen-iss">
   <div class="sec">
-    <div class="sec-h"><h2>🔄 오늘 인계 사항</h2><span class="sub" id="todayDate">—</span></div>
+    <div class="sec-h"><h2>🔄 오늘 인계 요약</h2><span class="sub" id="todayDate">—</span></div>
     <div class="card" style="padding:14px">
       <div class="tstats" id="todayStats"></div>
-      <div class="muted" style="margin-top:10px;line-height:1.55">오늘 등록한 이슈와 진행 중 수액을 모아 보여 드립니다. 등록·수정·인계문 복사는 <b>간호 파트 › 일일 인수인계</b>에서 합니다.</div>
+      <div class="muted" style="margin-top:10px;line-height:1.55">오늘 등록한 이슈와 진행 중 수액을 한눈에 보여 드립니다. 등록·수정·인계문 복사는 바로 아래 <b>실시간 이슈</b>·<b>인계문</b>에서 이어서 하시면 됩니다.</div>
     </div>
   </div>
-  <div class="sec">
-    <div class="sec-h"><h2>오늘 이슈 요약</h2><span class="sub" id="todayCnt">0건</span></div>
-    <div class="card" style="padding:12px 14px">
-      <div class="empty" id="todayEmpty">오늘 등록된 이슈가 없습니다.<br>일일 인수인계에서 한 줄씩 남겨 보세요.</div>
-      <div id="todayList"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ISSUES ================= -->
-<section class="wrap hide" id="screen-iss">
   <div class="sec">
     <div class="sec-h"><h2>📌 근무 중 실시간 이슈</h2><span class="sub">한 줄씩 남겨 두면 교대 인계가 가벼워집니다</span></div>
     <div class="shiftnote hide" id="shiftNote"></div>
@@ -2250,7 +2232,7 @@ DATA.recvForm = [
    TLC 메디컬 그룹 스마트 데일리 케어 — 화면 로직 (티엘씨 청담·분당 실무 인수인계)
    아이디어·개발·제작·저작권: RN Hoya
    ========================================================================= */
-var VERSION = 'v2.2';
+var VERSION = 'v2.3';
 /* 기존 Apps Script 배포본(참고용 폴백) — GitHub Pages에서는 ./version.json 사용 */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyTf8lTMRCtbmnc3SCOcYH25O_ncRE0IUtm4K8h91-C5MG6ETQo9G4DiF57sgBsicE6/exec';
 var VER_POLL_MS = 180000;
@@ -2891,11 +2873,13 @@ function setBranch(id){
    탭 전환
    ========================================================================= */
 /* v2.2 — 홈 → 대분류(접수/간호) → 소분류. 하위 화면에는 브레드크럼으로만 돌아갑니다. */
-var TAB_SCREENS = ['home','recvpart','nurpart','today','iss','fluid'];
-var NAV_PARENT = { home:'home', recvpart:'home', nurpart:'home', today:'nurpart', iss:'nurpart', fluid:'nurpart' };
-var NAV_LABEL  = { home:'홈', recvpart:'접수 파트', nurpart:'간호 파트', today:'오늘 인계 사항', iss:'일일 인수인계', fluid:'수액 · 타이머' };
+/* v2.3 — 접수/간호 소분류 재배치 + ‘오늘 인계 사항’을 일일 인수인계 화면 맨 위 요약으로 통합 */
+var TAB_SCREENS = ['home','recvpart','nurpart','iss','fluid'];
+var NAV_PARENT = { home:'home', recvpart:'home', nurpart:'home', iss:'recvpart', fluid:'nurpart' };
+var NAV_LABEL  = { home:'홈', recvpart:'접수 파트', nurpart:'간호 파트', iss:'일일 인수인계', fluid:'수액 · 타이머' };
 var curScreen = 'home';
 function goTab(t){
+  if(t === 'today') t = 'iss';   /* v2.3 — 예전 링크·기억 호환(오늘 인계 사항은 일일 인수인계로 통합) */
   if(TAB_SCREENS.indexOf(t) < 0) t = 'home';
   curScreen = t;
   TAB_SCREENS.forEach(function(s){
@@ -2906,7 +2890,7 @@ function goTab(t){
   var bt = $('#snBackTx'); if(bt) bt.textContent = NAV_LABEL[NAV_PARENT[t] || 'home'];
   var cr = $('#snCrumb'); if(cr) cr.textContent = NAV_LABEL[t] || '';
   if(t === 'fluid') renderTimers();
-  if(t === 'today') renderToday();
+  if(t === 'iss') renderToday();
   try{ window.scrollTo({top:0, behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); }
 }
 function navBack(){ goTab(NAV_PARENT[curScreen] || 'home'); }
@@ -2956,7 +2940,7 @@ function renderHome(){
   updateSummary();
 }
 
-/* v2.2 — 간호 파트 › 오늘 인계 사항 (읽기 요약: 오늘 이슈 · 진행 수액 · 인계 필수) */
+/* v2.3 — 일일 인수인계 화면 맨 위 '오늘 인계 요약' 카드 (예전 오늘 인계 사항 화면은 요약만 남겨 통합) */
 function renderToday(){
   var st = $('#todayStats'); if(!st) return;
   var list = getIssues();
@@ -2964,31 +2948,12 @@ function renderToday(){
   var hf = list.filter(function(x){ return x.handoff && !x.done; });
   var carry = list.filter(function(x){ return x.carry && !x.done; });
   var timers = activeTimers();
-  var d = $('#todayDate'); if(d) d.textContent = todayKo() + ' · ' + branchInfo().name;
+  var d = $('#todayDate'); if(d) d.textContent = todayKo() + ' · ' + branchInfo().name + ' · 이슈 ' + list.length + '건';
   st.innerHTML =
     '<div class="tstat'+(timers.length?' blue':'')+'"><b>'+timers.length+'</b><span>진행 중 수액</span></div>'+
     '<div class="tstat'+(hf.length?' hot':'')+'"><b>'+hf.length+'</b><span>교차근무 인계 필수</span></div>'+
     '<div class="tstat"><b>'+carry.length+'</b><span>내일 이어갈 건</span></div>'+
     '<div class="tstat'+(open.length?' hot':'')+'"><b>'+open.length+'</b><span>미완료 이슈</span></div>';
-  var cnt = $('#todayCnt'); if(cnt) cnt.textContent = list.length + '건 · 오늘 등록';
-  var box = $('#todayList'), empty = $('#todayEmpty');
-  if(!box) return;
-  if(!list.length){ if(empty) empty.classList.remove('hide'); box.innerHTML = ''; return; }
-  if(empty) empty.classList.add('hide');
-  box.innerHTML = list.slice().reverse().map(function(it){
-    var tg = DATA.tagMap[it.tag] || DATA.tagMap.etc;
-    var gd = DATA.gradeMap[it.grade];
-    var bits = [tg.n, (it.part === 'recv' ? '🖥️ 접수' : '👩‍⚕️ 간호'), it.unit];
-    if(gd && gd.id !== 'none') bits.push(gd.e + ' ' + gd.n);
-    if(it.valet) bits.push('🚗 발렛');
-    if(it.car) bits.push('🚙 ' + it.car);
-    if(it.handoff && !it.done) bits.push('🔄 인계 필수');
-    if(it.carry && !it.done) bits.push('📅 내일');
-    if(it.done) bits.push('✓ 완료');
-    return '<div class="trow'+(it.done?' done':'')+'"><span class="te">'+tg.e+'</span><span class="tx">'+
-      '<div class="tt">'+esc(it.text)+'</div>'+
-      '<div class="tm">'+esc(bits.join(' · '))+'</div></span></div>';
-  }).join('');
 }
 function renderPartGuide(){
   var box = $('#partGuide'); if(!box) return;
@@ -3256,6 +3221,7 @@ function initIssRooms(){
 }
 function renderIssues(){
   refreshRecvAuto();
+  renderToday();   /* v2.3 — 이슈 등록·완료 토글 때마다 맨 위 요약도 같이 갱신 */
   var all = getIssues();
   var list = appState.part === 'all' ? all : all.filter(function(x){ return x.part === appState.part; });
   if(issState.filter === 'handoff') list = list.filter(function(x){ return x.handoff && !x.done; });
