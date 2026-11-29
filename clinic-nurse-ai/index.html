@@ -1171,6 +1171,7 @@ body{padding-bottom:28px}
 .pc-ic{flex:0 0 auto;width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.96);
   display:grid;place-items:center;font-size:30px;position:relative;box-shadow:0 4px 12px rgba(0,0,0,.10)}
 .pc-tx{flex:1;min-width:0;position:relative;display:block}
+.nw{white-space:nowrap}
 .pc-tx b{display:block;font-size:21px;font-weight:900;letter-spacing:-.04em;line-height:1.24;color:#fff}
 .pc-tx small{display:block;font-size:12.5px;font-weight:600;line-height:1.45;margin-top:4px;
   color:rgba(255,255,255,.92);word-break:keep-all;overflow-wrap:break-word}
@@ -1347,13 +1348,13 @@ body{padding-bottom:28px}
     <button class="partcard recvp" type="button" data-nav="recvpart"
             aria-label="접수 파트 메뉴 열기 — 일일마감 · 피부시술 스케줄러 · IVNT 수액 처방">
       <span class="pc-ic" aria-hidden="true">🖥️</span>
-      <span class="pc-tx"><b>접수 파트</b><small>일일마감 · 피부시술 스케줄러 · IVNT 수액 처방</small></span>
+      <span class="pc-tx"><b>접수 파트</b><small>일일마감 · 피부시술 스케줄러 · <span class="nw">IVNT 수액 처방</span></small></span>
       <span class="pc-go" aria-hidden="true">›</span>
     </button>
     <button class="partcard nurp" type="button" data-nav="nurpart"
             aria-label="간호 파트 메뉴 열기 — 실시간 시술 현황 · 일일 인수인계 · 수액·타이머 · 오늘 인계 사항">
       <span class="pc-ic" aria-hidden="true">👩‍⚕️</span>
-      <span class="pc-tx"><b>간호 파트</b><small>실시간 시술 현황 · 일일 인수인계 · 수액·타이머 · 오늘 인계</small></span>
+      <span class="pc-tx"><b>간호 파트</b><small>실시간 시술 현황 · 일일 인수인계 · <span class="nw">수액·타이머</span> · <span class="nw">오늘 인계</span></small></span>
       <span class="pc-go" aria-hidden="true">›</span>
     </button>
   </div>
