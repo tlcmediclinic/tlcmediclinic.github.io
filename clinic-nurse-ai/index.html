@@ -1211,13 +1211,45 @@ body{padding-bottom:28px}
   .pc-tx b{font-size:22px}
   .subgrid{grid-template-columns:1fr 1fr;gap:12px}
   .tstats{grid-template-columns:repeat(4,1fr)}
-}
-@media(max-width:360px){
+}@media(max-width:360px){
   .pc-ic{width:52px;height:52px;font-size:27px;border-radius:16px}
   .pc-tx b{font-size:19px}
   .pc-tx small{font-size:12px}
   .pc-n{display:none}
   .parthead .ph-tx b{font-size:16px}
+}
+
+/* ==========================================================================
+   v2.6 — 홈 재구성: 접수 파트 카드 1개 + 간호 파트 3개를 홈에 바로 펼침
+   · 접수 파트는 들어가서 소분류 3개를 보고, 간호 파트는 홈에서 1탭으로 엽니다.
+   ========================================================================== */
+.partgrid.solo{grid-template-columns:1fr}
+.homenur{margin-top:20px}
+.homenur .parthead{margin-bottom:10px}
+/* 간호 파트 3개 카드 — 모바일 1열, 데스크톱 3열 */
+.ngrid{grid-template-columns:1fr}
+.homenur .subcard{padding:13px 14px}
+.homenur .subnote{margin-top:9px;font-size:12.5px}
+/* 홈에 올라온 글씨는 12px 이상으로 (v1.5 큰 글씨 기준 유지) */
+.homenur .parthead .ph-tx small{font-size:12.5px;line-height:1.4}
+.homenur .parthead .ph-n{font-size:12px}
+.home-mini .bm-h .sub{font-size:12.5px}
+@media(min-width:760px){
+  .homenur{margin-top:24px}
+  /* 태블릿 폭에서는 제목이 잘리지 않도록 2열, 세 번째 카드는 한 줄 전체 */
+  .ngrid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .ngrid>.subcard:nth-child(3){grid-column:1 / -1}
+  .homenur .subcard{padding:15px 14px}
+  .homenur .sc-go{margin-left:2px}
+}
+@media(min-width:1084px){
+  .ngrid{grid-template-columns:repeat(3,1fr)}
+  .ngrid>.subcard:nth-child(3){grid-column:auto}
+}
+@media(max-width:360px){
+  .homenur .parthead .ph-n{display:none}
+  .homenur .subcard{padding:12px 12px;gap:10px}
+  .homenur .sc-ic{width:44px;height:44px;font-size:22px;border-radius:14px}
 }
 </style>
 </head>
@@ -1225,6 +1257,7 @@ body{padding-bottom:28px}
 
 <!-- ============================================================
      v2.5 — 진입 PIN 잠금 게이트 제거: 앱을 열면 바로 홈(접수 파트 / 간호 파트)
+     v2.6 — 홈 재구성: 접수 파트 카드 1개 + 간호 파트 3개는 홈에 바로 펼침(nurpart 화면은 홈으로 호환)
      ※ 내부·개인적 사용 전용 고지와 RN Hoya 표기는 아래 법적 고지·푸터에 그대로 남아 있습니다.
      ============================================================ -->
 
@@ -1233,7 +1266,7 @@ body{padding-bottom:28px}
     <div class="logo"><span class="tlcm" role="img" aria-label="티엘씨 메디컬 그룹 로고"><svg viewBox="0 0 120 92" role="img" aria-label="TLC 메디컬 그룹 로고" focusable="false"><g fill="#3E5E75"><circle cx="24" cy="23.6" r="15.6"/><circle cx="66.6" cy="23" r="14.8"/><circle cx="95.6" cy="23.6" r="15.6"/><path d="M36.8 14.65C39.7 21.5 51.6 21.5 54.5 14.5L57.1 34.34C52.5 27.5 38.6 27.5 34 35.55Z"/><path d="M74 10.18C76.6 15.5 85.2 15.5 87.8 10.09L87.8 37.11C85.2 32 76.6 32 74 35.82Z"/></g><g fill="#231815"><rect x="8.4" y="45.5" width="29.4" height="9.2"/><rect x="18.5" y="45.5" width="9.2" height="38.5"/><rect x="45.5" y="45.5" width="9.2" height="38.5"/><rect x="45.5" y="74.8" width="27.4" height="9.2"/></g><path d="M103.6 55.6A12.6 14.6 0 1 0 103.6 73.9" fill="none" stroke="#231815" stroke-width="9.2"/></svg></span></div>
     <div class="brand">TLC 메디컬 그룹<br>스마트 데일리 케어<small>티엘씨 청담·분당 실무 인수인계</small></div>
     <div class="vwrap">
-      <a class="vbadge" id="vbadgeBtn" href="#" rel="noopener" title="최신 버전으로 새로고침"><span class="dot"></span><span id="vbadgeText">v2.5</span></a>
+      <a class="vbadge" id="vbadgeBtn" href="#" rel="noopener" title="최신 버전으로 새로고침"><span class="dot"></span><span id="vbadgeText">v2.6</span></a>
       <a class="rbtn" id="btnRefresh" href="#" rel="noopener" title="최신 화면으로 새로 열기"><span aria-hidden="true">🔄</span><span class="rt"> 새로고침</span></a>
     </div>
   </div>
@@ -1241,7 +1274,7 @@ body{padding-bottom:28px}
 
 <div class="updbar" id="updBar" role="status" aria-live="polite">
   <div class="in">
-    <div class="tx">🆕 <b>새 버전 <span id="updVer">v2.5</span></b>이 준비되었습니다.</div>
+    <div class="tx">🆕 <b>새 버전 <span id="updVer">v2.6</span></b>이 준비되었습니다.</div>
     <a class="upd-a" id="updBtn" href="#" rel="noopener">지금 새로고침</a>
   </div>
 </div>
@@ -1270,20 +1303,44 @@ body{padding-bottom:28px}
     </div>
   </div>
 
-  <!-- 대분류는 이 2개뿐 — 소분류는 파트 화면에서 한 번씩만 보입니다 -->
-  <div class="partgrid" id="homePartGrid">
+  <!-- v2.6 — 접수 파트는 카드 1개(들어가서 소분류 3개) · 간호 파트 3개는 홈에 바로 펼쳐 놓습니다 -->
+  <div class="partgrid solo" id="homePartGrid">
     <button class="partcard recvp" type="button" data-nav="recvpart"
             aria-label="접수 파트 메뉴 열기 — 일일마감 · 피부시술 스케줄러 · 일일 인수인계">
       <span class="pc-ic" aria-hidden="true">🖥️</span>
       <span class="pc-tx"><b>접수 파트</b><small>일일마감 · 피부시술 스케줄러 · <span class="nw">일일 인수인계</span></small></span>
       <span class="pc-go" aria-hidden="true">›</span>
     </button>
-    <button class="partcard nurp" type="button" data-nav="nurpart"
-            aria-label="간호 파트 메뉴 열기 — 실시간 시술 현황 · IVNT 수액 처방 · 수액·타이머">
-      <span class="pc-ic" aria-hidden="true">👩‍⚕️</span>
-      <span class="pc-tx"><b>간호 파트</b><small>실시간 시술 현황 · <span class="nw">IVNT 수액 처방</span> · <span class="nw">수액·타이머</span></small></span>
-      <span class="pc-go" aria-hidden="true">›</span>
-    </button>
+  </div>
+
+  <!-- 👩‍⚕️ 간호 파트 — 중간 화면 없이 홈에서 바로 1탭으로 (v2.6) -->
+  <div class="sec homenur" id="homeNurSec">
+    <div class="parthead nurp" id="homeNurHead">
+      <span class="ph-ic" aria-hidden="true">👩‍⚕️</span>
+      <span class="ph-tx"><b>간호 파트</b><small>수액 · 주사 · 처방 · 시술</small></span>
+      <span class="ph-n">3개 메뉴</span>
+    </div>
+    <div class="subgrid ngrid" id="homeNurGrid">
+      <a class="subcard" id="homeLiveCard" href="https://tlcmediclinic.github.io/iv-timer/" target="_blank" rel="noopener"
+         aria-label="실시간 시술 현황 바로 열기 — 방 8곳 · 빈 방 · 진행 시술 · 상담순서 공유">
+        <span class="sc-ic c-live" aria-hidden="true">🏥</span>
+        <span class="sc-tx"><b>실시간 시술 현황</b><small>방 8곳 · 빈 방 · 진행 시술 · 상담순서 공유</small></span>
+        <span class="sc-go">열기 ›</span>
+      </a>
+      <a class="subcard" id="homeIvntFeat" href="https://script.google.com/macros/s/AKfycbzaIxw-dXDbsTiKYmoJjZdKc9KT-UWfbrlsIzuPtUN6PPjB-t2L9duCAz5Ka8FLuPb1/exec" target="_blank" rel="noopener"
+         aria-label="IVNT 수액 처방 화면 열기 — 원장님 수액 처방 · 실시간 확인">
+        <span class="sc-ic c-iv" aria-hidden="true">💉</span>
+        <span class="sc-tx"><b>IVNT 수액 처방</b><small>원장님 수액 처방 · 실시간 확인</small></span>
+        <span class="sc-go">열기 ›</span>
+      </a>
+      <button class="subcard" type="button" data-nav="fluid"
+              aria-label="수액 · 타이머 화면 열기 — gtt 계산 · 방울 모니터 · 시술실 타이머">
+        <span class="sc-ic c-fluid" aria-hidden="true">💧</span>
+        <span class="sc-tx"><b>수액 · 타이머</b><small>gtt 계산 · 방울 모니터 · 시술실 타이머</small></span>
+        <span class="sc-go">열기 ›</span>
+      </button>
+    </div>
+    <div class="subnote">실시간 시술 현황 · IVNT 수액 처방은 새 창에서 열립니다 · 1~6번방 · 두피 · 검사실 8곳</div>
   </div>
 
   <div class="sec home-mini">
@@ -1358,37 +1415,6 @@ body{padding-bottom:28px}
       </button>
     </div>
     <div class="subnote">연결된 화면은 새 창에서 열립니다 · 일일마감은 허용된 담당자만 접속할 수 있습니다</div>
-  </div>
-</section>
-
-<!-- ================= 간호 파트 (소분류 3 · v2.3) ================= -->
-<section class="wrap hide" id="screen-nurpart">
-  <div class="sec">
-    <div class="parthead nurp">
-      <span class="ph-ic" aria-hidden="true">👩‍⚕️</span>
-      <span class="ph-tx"><b>간호 파트</b><small>수액 · 주사 · 처방 · 시술 · 검사 · 백신</small></span>
-      <span class="ph-n">3개 메뉴</span>
-    </div>
-    <div class="subgrid">
-      <a class="subcard" id="homeLiveCard" href="https://tlcmediclinic.github.io/iv-timer/" target="_blank" rel="noopener"
-         aria-label="실시간 시술 현황 바로 열기 — 방 8곳 · 빈 방 · 진행 시술 · 상담순서 공유">
-        <span class="sc-ic c-live" aria-hidden="true">🏥</span>
-        <span class="sc-tx"><b>실시간 시술 현황</b><small>방 8곳 · 빈 방 · 진행 시술 · 상담순서 공유</small></span>
-        <span class="sc-go">열기 ›</span>
-      </a>
-      <a class="subcard" id="homeIvntFeat" href="https://script.google.com/macros/s/AKfycbzaIxw-dXDbsTiKYmoJjZdKc9KT-UWfbrlsIzuPtUN6PPjB-t2L9duCAz5Ka8FLuPb1/exec" target="_blank" rel="noopener"
-         aria-label="IVNT 수액 처방 화면 열기 — 원장님 수액 처방 · 실시간 확인">
-        <span class="sc-ic c-iv" aria-hidden="true">💉</span>
-        <span class="sc-tx"><b>IVNT 수액 처방</b><small>원장님 수액 처방 · 실시간 확인</small></span>
-        <span class="sc-go">열기 ›</span>
-      </a>
-      <button class="subcard" type="button" data-nav="fluid">
-        <span class="sc-ic c-fluid" aria-hidden="true">💧</span>
-        <span class="sc-tx"><b>수액 · 타이머</b><small>gtt 계산 · 방울 모니터 · 시술실 타이머</small></span>
-        <span class="sc-go">열기 ›</span>
-      </button>
-    </div>
-    <div class="subnote">실시간 시술 현황 · IVNT 수액 처방은 새 창에서 열립니다 · 1~6번방 · 두피 · 검사실 8곳</div>
   </div>
 </section>
 
@@ -1625,7 +1651,7 @@ body{padding-bottom:28px}
 <div class="footer wrap" id="globalFooter" style="margin-top:20px">
   <div class="cp">TLC 메디컬 그룹 스마트 데일리 케어</div>
   <div class="cp2">아이디어·개발·제작·저작권: <span>RN Hoya</span></div>
-  <div class="cp2">© 2026 RN Hoya · 무단 복제·배포 금지 · 원내 업무 보조 도구 <span id="footVer2">v2.5</span></div>
+  <div class="cp2">© 2026 RN Hoya · 무단 복제·배포 금지 · 원내 업무 보조 도구 <span id="footVer2">v2.6</span></div>
   <div class="cp-lic">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다. (아이디어·개발·제작: RN Hoya)</div>
   <div class="nt">의료기기(SaMD) 아님 · 업무 보조·참고용 · 실제 환자 개인정보 입력 금지(방 번호·가명만) · 기기 내 로컬 저장만 사용 · 알람은 기기·브라우저 설정에 따라 지연될 수 있음 · 공식기관 인증 프로그램 아님</div>
 </div>
@@ -2162,7 +2188,7 @@ DATA.recvForm = [
    TLC 메디컬 그룹 스마트 데일리 케어 — 화면 로직 (티엘씨 청담·분당 실무 인수인계)
    아이디어·개발·제작·저작권: RN Hoya
    ========================================================================= */
-var VERSION = 'v2.5';
+var VERSION = 'v2.6';
 /* 기존 Apps Script 배포본(참고용 폴백) — GitHub Pages에서는 ./version.json 사용 */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyTf8lTMRCtbmnc3SCOcYH25O_ncRE0IUtm4K8h91-C5MG6ETQo9G4DiF57sgBsicE6/exec';
 var VER_POLL_MS = 180000;
@@ -2804,12 +2830,14 @@ function setBranch(id){
    ========================================================================= */
 /* v2.2 — 홈 → 대분류(접수/간호) → 소분류. 하위 화면에는 브레드크럼으로만 돌아갑니다. */
 /* v2.3 — 접수/간호 소분류 재배치 + ‘오늘 인계 사항’을 일일 인수인계 화면 맨 위 요약으로 통합 */
-var TAB_SCREENS = ['home','recvpart','nurpart','iss','fluid'];
-var NAV_PARENT = { home:'home', recvpart:'home', nurpart:'home', iss:'recvpart', fluid:'nurpart' };
+/* v2.6 — 간호 파트 3개를 홈에 바로 펼침: nurpart 중간 화면 제거(기존 링크·기억은 홈으로) · 수액·타이머 브레드크럼 ← 홈 */
+var TAB_SCREENS = ['home','recvpart','iss','fluid'];
+var NAV_PARENT = { home:'home', recvpart:'home', iss:'recvpart', fluid:'home' };
 var NAV_LABEL  = { home:'홈', recvpart:'접수 파트', nurpart:'간호 파트', iss:'일일 인수인계', fluid:'수액 · 타이머' };
 var curScreen = 'home';
 function goTab(t){
   if(t === 'today') t = 'iss';   /* v2.3 — 예전 링크·기억 호환(오늘 인계 사항은 일일 인수인계로 통합) */
+  if(t === 'nurpart') t = 'home'; /* v2.6 — 간호 파트 중간 화면은 홈에 흡수(옛 북마크·기억은 홈으로) */
   if(TAB_SCREENS.indexOf(t) < 0) t = 'home';
   curScreen = t;
   TAB_SCREENS.forEach(function(s){
