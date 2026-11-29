@@ -492,6 +492,9 @@ a.feat{display:block;text-decoration:none;color:inherit}
 .rf-del{flex:0 0 auto;color:var(--ink3);font-size:12px;padding:4px 3px}
 .rf-add{width:100%;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--pp);background:var(--pp-l);border-radius:9px;padding:8px}
 .rf-add:active{background:#D7F0EA}
+/* v2.4 — 일일마감 연동 항목(④⑥): 버튼 없이 한 줄 안내만 */
+.rf-ref{font-size:12px;line-height:1.55;color:var(--ink2);background:#F4FAF8;border:1px dashed var(--line);border-radius:10px;padding:9px 10px}
+.rf-ref b{color:var(--pp);font-weight:800}
 
 /* ==========================================================================
    v1.5 — 아이폰에서 시원하게 읽히는 글씨 (390px 기준 전면 상향)
@@ -672,6 +675,7 @@ table.tbl th,table.tbl td{padding:10px 8px}
 .rf-chk{font-size:13px;padding:9px 9px}
 .rf-del{font-size:14px}
 .rf-add{font-size:13.5px;padding:10px;border-radius:10px}
+.rf-ref{font-size:14px;line-height:1.6;padding:11px 12px}
 
 /* 푸터·법적 고지 */
 .footer{padding:19px 17px}
@@ -1306,7 +1310,7 @@ body{padding-bottom:28px}
     <div class="logo"><span class="tlcm" role="img" aria-label="티엘씨 메디컬 그룹 로고"><svg viewBox="0 0 120 92" role="img" aria-label="TLC 메디컬 그룹 로고" focusable="false"><g fill="#3E5E75"><circle cx="24" cy="23.6" r="15.6"/><circle cx="66.6" cy="23" r="14.8"/><circle cx="95.6" cy="23.6" r="15.6"/><path d="M36.8 14.65C39.7 21.5 51.6 21.5 54.5 14.5L57.1 34.34C52.5 27.5 38.6 27.5 34 35.55Z"/><path d="M74 10.18C76.6 15.5 85.2 15.5 87.8 10.09L87.8 37.11C85.2 32 76.6 32 74 35.82Z"/></g><g fill="#231815"><rect x="8.4" y="45.5" width="29.4" height="9.2"/><rect x="18.5" y="45.5" width="9.2" height="38.5"/><rect x="45.5" y="45.5" width="9.2" height="38.5"/><rect x="45.5" y="74.8" width="27.4" height="9.2"/></g><path d="M103.6 55.6A12.6 14.6 0 1 0 103.6 73.9" fill="none" stroke="#231815" stroke-width="9.2"/></svg></span></div>
     <div class="brand">TLC 메디컬 그룹<br>스마트 데일리 케어<small>티엘씨 청담·분당 실무 인수인계</small></div>
     <div class="vwrap">
-      <a class="vbadge" id="vbadgeBtn" href="#" rel="noopener" title="최신 버전으로 새로고침"><span class="dot"></span><span id="vbadgeText">v2.2</span></a>
+      <a class="vbadge" id="vbadgeBtn" href="#" rel="noopener" title="최신 버전으로 새로고침"><span class="dot"></span><span id="vbadgeText">v2.4</span></a>
       <a class="rbtn" id="btnRefresh" href="#" rel="noopener" title="최신 화면으로 새로 열기"><span aria-hidden="true">🔄</span><span class="rt"> 새로고침</span></a>
     </div>
   </div>
@@ -1314,7 +1318,7 @@ body{padding-bottom:28px}
 
 <div class="updbar" id="updBar" role="status" aria-live="polite">
   <div class="in">
-    <div class="tx">🆕 <b>새 버전 <span id="updVer">v2.2</span></b>이 준비되었습니다.</div>
+    <div class="tx">🆕 <b>새 버전 <span id="updVer">v2.4</span></b>이 준비되었습니다.</div>
     <a class="upd-a" id="updBtn" href="#" rel="noopener">지금 새로고침</a>
   </div>
 </div>
@@ -1465,7 +1469,7 @@ body{padding-bottom:28px}
   </div>
 </section>
 
-<!-- ================= ISSUES (일일 인수인계 · v2.3 오늘 요약 통합) ================= -->
+<!-- ================= ISSUES (일일 인수인계 · v2.3 오늘 요약 통합 · v2.4 일일마감 중복 제거) ================= -->
 <section class="wrap hide" id="screen-iss">
   <div class="sec">
     <div class="sec-h"><h2>🔄 오늘 인계 요약</h2><span class="sub" id="todayDate">—</span></div>
@@ -1574,7 +1578,7 @@ body{padding-bottom:28px}
         <button class="btn gray sm" id="btnFormTxt">⬇️ .txt</button>
         <button class="btn gray sm" id="btnFormReset">비우기</button>
       </div>
-      <div class="muted" style="margin-bottom:10px">원내 종이 서식 10항목 그대로입니다. 직접 적는 항목은 <b>①③⑨⑩ 4개</b>뿐 — <b>②⑤⑦⑧은 이슈 등록에서 자동</b>으로 모이고, <b>④⑥ 입·출금·적립금은 📊 일일마감 앱</b>에서 처리합니다. 가명·차트순번만 적고, 적은 내용은 <b>이 기기에만</b> 저장됩니다.</div>
+      <div class="muted" style="margin-bottom:10px">원내 종이 서식 10항목 그대로입니다. 직접 적는 항목은 <b>①③⑨⑩ 4개</b>뿐 — <b>②⑤⑦⑧은 이슈 등록에서 자동</b>으로 모이고, <b>④⑥ 입·출금·적립금은 접수 파트 › 💰 티엘씨 일일마감</b>에서 확인합니다. 가명·차트순번만 적고, 적은 내용은 <b>이 기기에만</b> 저장됩니다.</div>
       <div id="recvForm"></div>
     </div>
   </div>
@@ -1582,7 +1586,7 @@ body{padding-bottom:28px}
 <!-- 접수 파트: 적립금 멤버십 · 차량 무료 발렛 (v1.7 단순화에서 인수인계 화면으로 이동) -->
   <div class="sec" id="memberSec">
     <div class="sec-h"><h2>🥇 적립금 멤버십 · 차량 무료 발렛</h2><span class="sub">접수 파트</span></div>
-    <div class="privacy">📌 <b>시행일 2026.10.01 부터 누적 적립금 기준</b> — 🥇골드 1,000만 원(10% 적립) · 💜퍼플 2,000만 원(15% 적립) · 🖤블랙 3,000만 원(20% 적립). <b>세 등급 모두 차량 무료 발렛</b>이 적용되며, 실명 대신 차트순번·가명과 차량번호로 기록합니다.</div>
+    <div class="privacy">📌 <b>시행일 2026.10.01 부터 누적 적립금 기준</b> · 실명 대신 차트순번·가명과 차량번호로 기록합니다. 등급·적립률·발렛은 바로 아래 표에서 확인하세요.</div>
     <div class="card mem-crit" id="memCriteria"></div>
     <div class="card" id="memberGuide"></div>
   </div>
@@ -1661,7 +1665,8 @@ body{padding-bottom:28px}
   </div>
 
   <div class="sec" id="fluidLegal">
-    <div class="sec-h"><h2>⚖️ 수액 계산·타이머 이용 고지</h2><span class="sub">쓰시기 전에 꼭 확인</span></div>
+    <details class="legalfold" id="fluidLegalFold">
+      <summary>⚖️ 이용 안내 · 법적 고지<span class="lf-sub">홈 이용 안내와 같습니다 · 업무 보조·참고용</span></summary>
     <div class="card legal">
       <div class="lg">
         <div class="lg-h"><span class="n">①</span><b>업무 보조·참고용이며 의료기기를 대체하지 않습니다</b></div>
@@ -1685,6 +1690,7 @@ body{padding-bottom:28px}
         <p class="lg-lic">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다. (아이디어·개발·제작: RN Hoya)</p>
       </div>
     </div>
+    </details>
   </div>
 
 </section>
@@ -1696,7 +1702,7 @@ body{padding-bottom:28px}
 <div class="footer wrap" id="globalFooter" style="margin-top:20px">
   <div class="cp">TLC 메디컬 그룹 스마트 데일리 케어</div>
   <div class="cp2">아이디어·개발·제작·저작권: <span>RN Hoya</span></div>
-  <div class="cp2">© 2026 RN Hoya · 무단 복제·배포 금지 · 원내 업무 보조 도구 <span id="footVer2">v2.2</span></div>
+  <div class="cp2">© 2026 RN Hoya · 무단 복제·배포 금지 · 원내 업무 보조 도구 <span id="footVer2">v2.4</span></div>
   <div class="cp-lic">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다. (아이디어·개발·제작: RN Hoya)</div>
   <div class="nt">의료기기(SaMD) 아님 · 업무 보조·참고용 · 실제 환자 개인정보 입력 금지(방 번호·가명만) · 기기 내 로컬 저장만 사용 · 알람은 기기·브라우저 설정에 따라 지연될 수 있음 · 공식기관 인증 프로그램 아님</div>
 </div>
@@ -2137,9 +2143,10 @@ DATA.memberGuide = DATA.membership.tiers.map(function(t){
       '특이 요청은 접수 인계문에 반드시 남기기'
     ]
   };
-  return { g:t.g, t:t.e + ' ' + t.n, s:'누적 적립금 ' + t.amtTxt + ' 이상 · ' + t.rate + '% 적립 · 🚗 차량 무료 발렛', b:rows[t.g] || [] };
+  /* v2.4 — 등급 금액·적립률은 바로 위 🥇 멤버십 표에만 적습니다 (같은 안내 반복 제거) */
+  return { g:t.g, t:t.e + ' ' + t.n, s:'', b:rows[t.g] || [] };
 });
-DATA.valetNote = '시행일 2026.10.01 부터 누적 적립금 기준입니다. 골드·퍼플·블랙 회원 방문 시 🚗 차량 무료 발렛을 확인하고, 차량번호와 함께 접수 인계문(서식 ②)에 남겨 주세요.';
+DATA.valetNote = '골드·퍼플·블랙 회원 방문 시 🚗 차량 무료 발렛을 확인하고, 차량번호와 함께 접수 인계문(서식 ②)에 남겨 주세요.';
 
 /* ---------- 신규직원 입사 인수인계 (지점 공통 · 파트별) ---------- */
 DATA.onboard = {
@@ -2206,14 +2213,14 @@ DATA.recvForm = [
   /* 원내 종이 서식 순서 그대로 — 직접 작성 / 이슈 자동 / 일일마감 연동 */
   { k:'schedule', n:'원장님 스케줄', e:'🗓️', kind:'text', ph:'예) 오후 휴진 / 14:00 이후 시술만 / 15:00 외출' },
   { k:'valet', n:'멤버십 발렛주차 명단', e:'🚗', kind:'auto', auto:{ grade:true }, goTag:'appt',
-    note:'이슈 등록에서 회원 등급(🥇골드 1,000만·💜퍼플 2,000만·🖤블랙 3,000만 · 시행일 2026.10.01 누적 적립금 기준)과 차량번호를 남기면 여기에 자동으로 모입니다' },
+    note:'이슈 등록에서 회원 등급과 차량번호를 남기면 여기에 자동으로 모입니다 (등급 기준은 아래 🥇 적립금 멤버십 표)' },
   { k:'memo', n:'전달 메모', e:'📋', kind:'text', ph:'교대·인계 때 꼭 전할 말' },
   { k:'cash', n:'오늘 입·출금내역', e:'💰', kind:'link', closeLine:'일일마감 앱 확인 (입·출금 마감)',
-    note:'일일마감 앱에서 입력·확인합니다 — 여기서 또 적지 않습니다' },
+    ref:'입·출금 마감은 접수 파트 › 💰 티엘씨 일일마감 앱에서 입력·확인합니다.', note:'' },
   { k:'watch', n:'주의·요청 고객', e:'💗', kind:'auto', auto:{ tags:['comp'] }, goTag:'comp',
     note:'분류 «고객 문의·컴플레인»으로 남기면 자동으로 모입니다' },
   { k:'point', n:'적립금내역', e:'🪙', kind:'link', closeLine:'일일마감 앱 확인 (적립금 마감)',
-    note:'적립·사용·잔액은 일일마감 앱 장부에서 확인합니다' },
+    ref:'적립·사용·잔액은 접수 파트 › 💰 티엘씨 일일마감 앱 장부에서 확인합니다.', note:'' },
   { k:'happy', n:'해피콜·콜백', e:'🎧', kind:'auto', auto:{ tags:['lab','appt'] }, goTag:'appt',
     note:'«검사 결과·콜백» · «예약·변경·노쇼»로 남기면 자동으로 모입니다' },
   { k:'supply', n:'부족한 비품·재고', e:'🩹', kind:'auto', auto:{ tags:['stock'] }, goTag:'stock',
@@ -2232,7 +2239,7 @@ DATA.recvForm = [
    TLC 메디컬 그룹 스마트 데일리 케어 — 화면 로직 (티엘씨 청담·분당 실무 인수인계)
    아이디어·개발·제작·저작권: RN Hoya
    ========================================================================= */
-var VERSION = 'v2.3';
+var VERSION = 'v2.4';
 /* 기존 Apps Script 배포본(참고용 폴백) — GitHub Pages에서는 ./version.json 사용 */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyTf8lTMRCtbmnc3SCOcYH25O_ncRE0IUtm4K8h91-C5MG6ETQo9G4DiF57sgBsicE6/exec';
 var VER_POLL_MS = 180000;
@@ -5736,12 +5743,18 @@ function recvAutoTotal(){
   return n;
 }
 function recvSubText(){
-  return '직접 작성 ' + recvFilledCount() + '/' + recvTotalCount() + ' · 이슈 자동 ' + recvAutoTotal() + '건 · 마감 앱 2';
+  return '직접 작성 ' + recvFilledCount() + '/' + recvTotalCount() + ' · 이슈 자동 ' + recvAutoTotal() + '건 · 일일마감 2항목';
+}
+/* v2.4 — ④⑥ 입·출금·적립금: 일일마감은 접수 파트 › 💰 티엘씨 일일마감 한 곳에만 있습니다.
+   여기서는 원내 종이 서식 10항목을 지키기 위해 한 줄 안내만 남기고 버튼·카드 중복을 두지 않습니다. */
+function recvLinkNote(sec){
+  return '<div class="rf-ref">📊 ' + esc(sec.ref || '접수 파트 › 💰 티엘씨 일일마감 앱에서 확인합니다.') + '</div>';
 }
 function recvAutoBody(sec){
   var rows = recvAutoIssues(sec);
   var html = '';
-  if(sec.auto && sec.auto.grade) html = '<div class="auto-basis">📌 ' + esc(memberBasisShort()) + '</div>';
+  /* v2.4 — 등급 금액·적립률은 아래 🥇 적립금 멤버십 표 한 곳에서만 보여 드립니다 (같은 숫자 반복 제거) */
+  if(sec.auto && sec.auto.grade) html = '<div class="auto-basis">📌 등급·차량번호를 남기면 자동 정리 — 등급 기준은 아래 <b>🥇 적립금 멤버십</b> 표 참고</div>';
   if(!rows.length){
     html += '<div class="auto-empty">아직 없습니다 — 이슈 등록에서 남기면 여기에 자동으로 모입니다.</div>';
   } else {
@@ -5787,7 +5800,7 @@ function renderRecvForm(){
     var n = sectionFilled(sec, d);
     var body = '';
     if(sec.kind === 'link'){
-      body = closeCardHtml();
+      body = recvLinkNote(sec);
     } else if(sec.kind === 'auto'){
       body = recvAutoBody(sec);
     } else if(sec.kind === 'text'){
@@ -5816,10 +5829,10 @@ function renderRecvForm(){
       }).join('') + '</div>' +
       '<button class="rf-add" data-add="' + sec.k + '">＋ 줄 추가</button>';
     }
-    var isOpen = (sec.kind === 'link') || (sec.kind === 'auto' && n > 0) || (idx < 2) || !box.innerHTML || opened[sec.k];
+    var isOpen = (sec.kind === 'auto' && n > 0) || (idx < 2) || !box.innerHTML || opened[sec.k];
     return '<details class="rf' + (sec.kind === 'link' ? ' rf-link' : (sec.kind === 'auto' ? ' rf-auto' : '')) + '" data-k="' + sec.k + '"' + (isOpen ? ' open' : '') + '>' +
       '<summary><span class="rf-e">' + sec.e + '</span><b>' + esc(sec.n) + '</b>' +
-      '<span class="rf-c" id="rfc-' + sec.k + '">' + (sec.kind === 'link' ? '📊 연동' : (sec.kind === 'auto' ? (n ? '자동 ' + n : '자동') : (n ? n : ''))) + '</span></summary>' +
+      '<span class="rf-c" id="rfc-' + sec.k + '">' + (sec.kind === 'link' ? '📊 앱' : (sec.kind === 'auto' ? (n ? '자동 ' + n : '자동') : (n ? n : ''))) + '</span></summary>' +
       '<div class="rf-b">' + (sec.note ? '<div class="muted" style="margin-bottom:6px">' + esc(sec.note) + '</div>' : '') + body + '</div></details>';
   }).join('');
 }
@@ -5827,7 +5840,7 @@ function updateRecvBadge(k){
   var sec = DATA.recvForm.filter(function(s){ return s.k === k; })[0];
   if(!sec) return;
   var el = document.getElementById('rfc-' + k);
-  if(el) el.textContent = (sec.kind === 'link') ? '📊 연동'
+  if(el) el.textContent = (sec.kind === 'link') ? '📊 앱'
     : (sec.kind === 'auto' ? (sectionFilled(sec, recvData()) ? '자동 ' + sectionFilled(sec, recvData()) : '자동') : (sectionFilled(sec, recvData()) || ''));
   var sub = $('#recvFormSub');
   if(sub) sub.textContent = recvSubText();
