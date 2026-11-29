@@ -30,13 +30,13 @@
 
 <script>
 /* ─────────────────────────────────────────────────────────────
-   런처 = 이 기기(1st-party)에 이용 코드를 기억해 두는 곳 (v1.8)
+   런처 = 이 기기(1st-party)에 이용 코드를 기억해 두는 곳 (v1.9)
    · 저장된 코드가 있으면 곧바로 앱 주소로 넘긴다(?c=코드). → 앱은 코드를 다시 묻지 않는다
    · 저장된 코드가 없으면 이 화면에서 한 번만 코드를 받아 서버(?api=check)에서 확인하고 저장한다
    · ?reset=1 로 열면 저장된 코드를 지우고 코드 입력 화면을 보여 준다(코드 변경용)
    ───────────────────────────────────────────────────────────── */
 var EXEC = "https://script.google.com/macros/s/AKfycbweZJI30ArGt8upx9W_jF9oMrmmSsRk65EhAPdI5reRZYKi8e0su6RiKyCOKGdC32dL/exec";
-var APP_VERSION = "1.8";
+var APP_VERSION = "1.9";
 var APP_NAME = "cbt";
 var CODE_KEY = "yycbt_launch_v1";
 
@@ -218,7 +218,7 @@ function saveCode(code, res){
     </div>
     <div class="app-label">홈 화면에 추가하면 이 아이콘으로 저장됩니다</div>
     <h1>요양보호사 CBT</h1>
-    <div class="pill">2027 개정판 · v1.8</div>
+    <div class="pill">2027 개정판 · v1.9</div>
 
     <section class="gate">
       <h2>🔑 이용 코드</h2>
@@ -247,7 +247,7 @@ function saveCode(code, res){
       </div>
     </section>
 
-    <a class="btn" id="directBtn" href="https://script.google.com/macros/s/AKfycbweZJI30ArGt8upx9W_jF9oMrmmSsRk65EhAPdI5reRZYKi8e0su6RiKyCOKGdC32dL/exec?v=1.8">바로 학습 시작하기</a>
+    <a class="btn" id="directBtn" href="https://script.google.com/macros/s/AKfycbweZJI30ArGt8upx9W_jF9oMrmmSsRk65EhAPdI5reRZYKi8e0su6RiKyCOKGdC32dL/exec?v=1.9">바로 학습 시작하기</a>
 
     <p class="note">이미 예전 아이콘을 저장해 두셨다면, 홈 화면에서 그 아이콘을 길게 눌러 삭제한 뒤 위 순서대로 <b>다시 추가</b>해 주세요. 코드를 한 번 넣은 뒤부터는 이 아이콘을 눌러 바로 들어갑니다.</p>
     <p class="foot">아이디어·개발·제작: RN Hoya · © RN Hoya. All rights reserved.<br>개인 학습용 · 무단 배포 금지</p>
