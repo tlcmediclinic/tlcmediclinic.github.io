@@ -6,7 +6,7 @@
 - **런처 주소**: https://tlcmediclinic.github.io/nurse-cbt/
 - **제작자 표기**: `RN Hoya` (화면에 실명·국문 병원명 없음. 다만 호스팅 주소에 영문 계정명 `tlcmediclinic`이 들어갑니다.)
 
-## 이용 코드 기억 (v1.2 앱 / 2026-11-30)
+## 이용 코드 기억 (v1.2 앱 / 2026-11-30) · 앱은 v1.3
 
 아이폰 Safari는 Apps Script 앱이 돌아가는 서드파티 iframe의 `localStorage`를 비우기 때문에, 코드를 앱 안에만 저장하면 매번 다시 물었습니다.
 그래서 코드를 **1st-party인 이 런처**에 저장합니다.
