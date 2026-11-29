@@ -971,38 +971,7 @@ a.btn{text-decoration:none}
 .legalfold .legal-warn{margin-top:6px}
 .legalfold .legal{padding:0;box-shadow:none}
 
-/* ============================================================
-   v1.8 — 🔒 내부·개인적 사용 전용 잠금 게이트(PIN) · 무단 배포 금지 고지
-   ============================================================ */
-html.pinlock-on,html.pinlock-on body{overflow:hidden}
-.pinlock{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
-  padding:22px;background:linear-gradient(158deg,#11917F 0%,#0A6F62 54%,#074E47 100%)}
-.pinlock.hide{display:none!important}
-.pinlock-card{width:100%;max-width:392px;background:#fff;border-radius:22px;padding:24px 20px 18px;
-  box-shadow:0 24px 60px rgba(3,40,36,.4);text-align:center}
-.pinlock-ic{font-size:34px;line-height:1;margin-bottom:9px}
-.pinlock-t{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.03em;word-break:keep-all}
-.pinlock-t span{display:block;font-size:14px;font-weight:800;color:#C62238;margin-top:4px}
-.pinlock-d{font-size:13.5px;color:var(--ink2);line-height:1.62;margin:10px 0 16px;word-break:keep-all}
-.pinlock-form{display:block;margin:0}
-.pinlock-lbl{display:block;text-align:left;font-size:13.5px;font-weight:800;color:var(--ink2);margin:0 2px 6px}
-.pinlock-inp{display:block;width:100%;height:54px;border:1.5px solid var(--line);border-radius:14px;background:#F7FBFA;
-  font-size:22px;font-weight:800;letter-spacing:.3em;text-align:center;color:var(--ink);outline:none}
-.pinlock-inp:focus{border-color:var(--pp);background:#fff;box-shadow:0 0 0 4px rgba(14,143,126,.14)}
-.pinlock-inp::placeholder{font-size:15px;font-weight:600;letter-spacing:0;color:var(--ink3)}
-.pinlock-btn{display:block;width:100%;height:54px;margin-top:11px;border-radius:14px;color:#fff;
-  background:linear-gradient(140deg,#13A794,#0A6F62);font-size:17px;font-weight:800;letter-spacing:-.01em;
-  box-shadow:0 8px 20px rgba(10,111,98,.3)}
-.pinlock-btn:active{transform:translateY(1px);box-shadow:0 4px 12px rgba(10,111,98,.24)}
-.pinlock-msg{min-height:20px;margin-top:9px;font-size:13.5px;font-weight:800;color:var(--ink3);line-height:1.45}
-.pinlock-msg.on{color:#C62238}
-.pinlock-msg.on:before{content:"⚠ "}
-.pinlock-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;
-  color:var(--ink3);line-height:1.55;word-break:keep-all}
-.pinlock.shake .pinlock-card{animation:pinshake .42s ease}
-@keyframes pinshake{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}38%{transform:translateX(6px)}
-  58%{transform:translateX(-4px)}78%{transform:translateX(3px)}}
-@media(max-width:360px){.pinlock{padding:16px}.pinlock-card{padding:20px 16px 14px}}
+/* v2.5 — 진입 PIN 잠금 게이트 제거(앱을 열면 바로 홈). 잠금 관련 CSS는 사용하지 않습니다. */
 /* 법적 고지·푸터 — 내부·개인적 사용 전용(무단 배포 금지) 강조 문구 */
 .legal p.lg-lic{margin-top:9px;padding:9px 11px;border-radius:11px;background:var(--red-l);
   border:1px solid #F6C9D1;color:#8E2B3C;font-weight:800;font-size:13.5px;line-height:1.62;word-break:keep-all}
@@ -1255,62 +1224,16 @@ body{padding-bottom:28px}
 <body data-part="all">
 
 <!-- ============================================================
-     v1.8 — 🔒 내부·개인적 사용 전용 잠금 게이트 (비밀번호 입력 후 본 화면)
-     한 번 인증하면 이 기기(localStorage)에 기억되어 다음부터는 바로 열립니다.
+     v2.5 — 진입 PIN 잠금 게이트 제거: 앱을 열면 바로 홈(접수 파트 / 간호 파트)
+     ※ 내부·개인적 사용 전용 고지와 RN Hoya 표기는 아래 법적 고지·푸터에 그대로 남아 있습니다.
      ============================================================ -->
-<div class="pinlock" id="pinLock" role="dialog" aria-modal="true" aria-labelledby="pinLockT">
-  <div class="pinlock-card">
-    <div class="pinlock-ic" aria-hidden="true">🔒</div>
-    <h2 class="pinlock-t" id="pinLockT">내부·개인적 사용 전용<span>(무단 배포 금지)</span></h2>
-    <p class="pinlock-d">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다.<br><b>(아이디어·개발·제작: RN Hoya)</b></p>
-    <form class="pinlock-form" id="pinForm" autocomplete="off" novalidate>
-      <label class="pinlock-lbl" for="pinInput">비밀번호</label>
-      <input class="pinlock-inp" id="pinInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="8"
-             autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="비밀번호 입력" aria-describedby="pinMsg">
-      <button class="pinlock-btn" id="pinGo" type="submit">열기</button>
-    </form>
-    <div class="pinlock-msg" id="pinMsg" role="alert" aria-live="assertive"></div>
-    <div class="pinlock-foot">아이디어·개발·제작: RN Hoya · © 2026 RN Hoya · 무단 복제·배포 금지</div>
-  </div>
-</div>
-<script>
-(function(){
-  var KEY='tlc_clinic_nurse_gate_v18', SIG='71ebccc8';
-  var S1='TLC-LOCK-', S2='-HANDOVER-2026', S3='SIG-', S4='-TLC';
-  function mix(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h; }
-  function sig(p){ p=String(p); var x=mix(S1+p+S2).toString(16);
-    return ('00000000'+mix(S3+x+'-'+p.length+S4).toString(16)).slice(-8); }
-  var box=document.getElementById('pinLock'), inp=document.getElementById('pinInput'),
-      msg=document.getElementById('pinMsg'), form=document.getElementById('pinForm');
-  function unlock(){ box.classList.add('hide'); box.classList.remove('shake');
-    document.documentElement.classList.remove('pinlock-on');
-    try{ box.setAttribute('aria-hidden','true'); }catch(e){} }
-  function lock(){ box.classList.remove('hide'); document.documentElement.classList.add('pinlock-on');
-    try{ box.setAttribute('aria-hidden','false'); }catch(e){}
-    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 80); }
-  function remembered(){ try{ return localStorage.getItem(KEY)===SIG; }catch(e){ return false; } }
-  function remember(){ try{ localStorage.setItem(KEY,SIG); }catch(e){} }
-  function clearMsg(){ msg.className='pinlock-msg'; msg.textContent=''; }
-  function warn(t){ msg.className='pinlock-msg on'; msg.textContent=t; }
-  function deny(){ warn('비밀번호가 맞지 않습니다. 다시 입력해 주세요.'); inp.value='';
-    box.classList.add('shake'); setTimeout(function(){ box.classList.remove('shake'); }, 460);
-    try{ inp.focus(); }catch(e){} }
-  form.addEventListener('submit', function(ev){ ev.preventDefault();
-    var v=(inp.value||'').replace(/[^0-9]/g,'');
-    if(!v){ warn('비밀번호를 입력해 주세요.'); try{ inp.focus(); }catch(e){} return; }
-    if(sig(v)===SIG){ clearMsg(); remember(); unlock(); } else { deny(); }
-  });
-  inp.addEventListener('input', function(){ if((' '+msg.className+' ').indexOf(' on ')>=0) clearMsg(); });
-  if(remembered()){ unlock(); } else { lock(); }
-})();
-</script>
 
 <div class="top">
   <div class="wrap">
     <div class="logo"><span class="tlcm" role="img" aria-label="티엘씨 메디컬 그룹 로고"><svg viewBox="0 0 120 92" role="img" aria-label="TLC 메디컬 그룹 로고" focusable="false"><g fill="#3E5E75"><circle cx="24" cy="23.6" r="15.6"/><circle cx="66.6" cy="23" r="14.8"/><circle cx="95.6" cy="23.6" r="15.6"/><path d="M36.8 14.65C39.7 21.5 51.6 21.5 54.5 14.5L57.1 34.34C52.5 27.5 38.6 27.5 34 35.55Z"/><path d="M74 10.18C76.6 15.5 85.2 15.5 87.8 10.09L87.8 37.11C85.2 32 76.6 32 74 35.82Z"/></g><g fill="#231815"><rect x="8.4" y="45.5" width="29.4" height="9.2"/><rect x="18.5" y="45.5" width="9.2" height="38.5"/><rect x="45.5" y="45.5" width="9.2" height="38.5"/><rect x="45.5" y="74.8" width="27.4" height="9.2"/></g><path d="M103.6 55.6A12.6 14.6 0 1 0 103.6 73.9" fill="none" stroke="#231815" stroke-width="9.2"/></svg></span></div>
     <div class="brand">TLC 메디컬 그룹<br>스마트 데일리 케어<small>티엘씨 청담·분당 실무 인수인계</small></div>
     <div class="vwrap">
-      <a class="vbadge" id="vbadgeBtn" href="#" rel="noopener" title="최신 버전으로 새로고침"><span class="dot"></span><span id="vbadgeText">v2.4</span></a>
+      <a class="vbadge" id="vbadgeBtn" href="#" rel="noopener" title="최신 버전으로 새로고침"><span class="dot"></span><span id="vbadgeText">v2.5</span></a>
       <a class="rbtn" id="btnRefresh" href="#" rel="noopener" title="최신 화면으로 새로 열기"><span aria-hidden="true">🔄</span><span class="rt"> 새로고침</span></a>
     </div>
   </div>
@@ -1318,7 +1241,7 @@ body{padding-bottom:28px}
 
 <div class="updbar" id="updBar" role="status" aria-live="polite">
   <div class="in">
-    <div class="tx">🆕 <b>새 버전 <span id="updVer">v2.4</span></b>이 준비되었습니다.</div>
+    <div class="tx">🆕 <b>새 버전 <span id="updVer">v2.5</span></b>이 준비되었습니다.</div>
     <a class="upd-a" id="updBtn" href="#" rel="noopener">지금 새로고침</a>
   </div>
 </div>
@@ -1702,7 +1625,7 @@ body{padding-bottom:28px}
 <div class="footer wrap" id="globalFooter" style="margin-top:20px">
   <div class="cp">TLC 메디컬 그룹 스마트 데일리 케어</div>
   <div class="cp2">아이디어·개발·제작·저작권: <span>RN Hoya</span></div>
-  <div class="cp2">© 2026 RN Hoya · 무단 복제·배포 금지 · 원내 업무 보조 도구 <span id="footVer2">v2.4</span></div>
+  <div class="cp2">© 2026 RN Hoya · 무단 복제·배포 금지 · 원내 업무 보조 도구 <span id="footVer2">v2.5</span></div>
   <div class="cp-lic">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다. (아이디어·개발·제작: RN Hoya)</div>
   <div class="nt">의료기기(SaMD) 아님 · 업무 보조·참고용 · 실제 환자 개인정보 입력 금지(방 번호·가명만) · 기기 내 로컬 저장만 사용 · 알람은 기기·브라우저 설정에 따라 지연될 수 있음 · 공식기관 인증 프로그램 아님</div>
 </div>
@@ -2239,7 +2162,7 @@ DATA.recvForm = [
    TLC 메디컬 그룹 스마트 데일리 케어 — 화면 로직 (티엘씨 청담·분당 실무 인수인계)
    아이디어·개발·제작·저작권: RN Hoya
    ========================================================================= */
-var VERSION = 'v2.4';
+var VERSION = 'v2.5';
 /* 기존 Apps Script 배포본(참고용 폴백) — GitHub Pages에서는 ./version.json 사용 */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbyTf8lTMRCtbmnc3SCOcYH25O_ncRE0IUtm4K8h91-C5MG6ETQo9G4DiF57sgBsicE6/exec';
 var VER_POLL_MS = 180000;
