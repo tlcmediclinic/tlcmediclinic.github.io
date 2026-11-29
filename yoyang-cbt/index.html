@@ -29,20 +29,42 @@
 <link rel="shortcut icon" href="icon-180.png">
 
 <script>
-  (function () {
-    var target = "https://script.google.com/macros/s/AKfycbweZJI30ArGt8upx9W_jF9oMrmmSsRk65EhAPdI5reRZYKi8e0su6RiKyCOKGdC32dL/exec?v=1.7";
-    var standalone = false;
-    try {
-      standalone = window.navigator.standalone === true ||
-        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-        (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches);
-    } catch (e) { standalone = false; }
-    var forceGo = /[?&]go=1\b/.test(window.location.search);
-    // 홈 화면에서 실행됐을 때만 자동 이동 (일반 브라우저에서는 아이콘 미리보기를 보여줌)
-    if (standalone || forceGo) {
-      window.location.replace(target);
-    }
-  })();
+/* ─────────────────────────────────────────────────────────────
+   런처 = 이 기기(1st-party)에 이용 코드를 기억해 두는 곳 (v1.8)
+   · 저장된 코드가 있으면 곧바로 앱 주소로 넘긴다(?c=코드). → 앱은 코드를 다시 묻지 않는다
+   · 저장된 코드가 없으면 이 화면에서 한 번만 코드를 받아 서버(?api=check)에서 확인하고 저장한다
+   · ?reset=1 로 열면 저장된 코드를 지우고 코드 입력 화면을 보여 준다(코드 변경용)
+   ───────────────────────────────────────────────────────────── */
+var EXEC = "https://script.google.com/macros/s/AKfycbweZJI30ArGt8upx9W_jF9oMrmmSsRk65EhAPdI5reRZYKi8e0su6RiKyCOKGdC32dL/exec";
+var APP_VERSION = "1.8";
+var APP_NAME = "cbt";
+var CODE_KEY = "yycbt_launch_v1";
+
+function appUrl(code){
+  return EXEC + "?v=" + APP_VERSION + (code ? "&code=" + encodeURIComponent(code) : "");
+}
+function savedCode(){
+  try{
+    var o = JSON.parse(localStorage.getItem(CODE_KEY) || "null");
+    var c = o && o.code ? String(o.code).replace(/[^0-9]/g, "") : "";
+    return (c.length >= 4 && c.length <= 6) ? c : "";
+  }catch(e){ return ""; }
+}
+function saveCode(code, res){
+  try{
+    localStorage.setItem(CODE_KEY, JSON.stringify({ code: code, name: (res && res.name) || "", master: !!(res && res.master), at: new Date().toISOString() }));
+  }catch(e){}
+}
+(function(){
+  var reset = /[?&]reset=1\b/.test(location.search);
+  if(reset){
+    try{ localStorage.removeItem(CODE_KEY); }catch(e){}
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    return;
+  }
+  var c = savedCode();
+  if(c){ location.replace(appUrl(c)); }
+})();
 </script>
 <style>
   :root {
@@ -103,6 +125,49 @@
     border-radius: 999px;
     margin-bottom: 14px;
   }
+  .gate {
+    text-align: left;
+    background: #EEF3FF;
+    border: 1px solid #D7E3FF;
+    border-radius: 18px;
+    padding: 14px 13px 12px;
+    margin: 0 0 14px;
+  }
+  .gate h2 { font-size: 13.5px; margin: 0 0 6px; color: #17307A; font-weight: 800; }
+  .gate p { margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: #44557D; }
+  .gate form { display: flex; gap: 7px; }
+  .gate input {
+    flex: 1 1 auto; min-width: 0;
+    border: 1.5px solid #C9D8FA;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-align: center;
+    color: #101828;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .gate input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30, 78, 216, .14); }
+  .gate button {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 15px;
+    background: linear-gradient(135deg, #3F7CF7 0%, #1E4ED8 55%, #1437A8 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    box-shadow: 0 8px 18px rgba(30, 78, 216, .30);
+  }
+  .gate button:active { transform: scale(.98); }
+  .gate button[disabled] { opacity: .6; }
+  .gate-msg { margin-top: 9px; font-size: 12px; line-height: 1.45; font-weight: 700; color: #B42318; min-height: 0; }
+  .gate-msg:empty { display: none; }
+  .gate-note { margin-top: 9px; font-size: 11px; line-height: 1.5; color: #5B6B91; }
   .steps {
     text-align: left;
     background: #F7F9FC;
@@ -153,7 +218,18 @@
     </div>
     <div class="app-label">홈 화면에 추가하면 이 아이콘으로 저장됩니다</div>
     <h1>요양보호사 CBT</h1>
-    <div class="pill">2027 개정판 · v1.7</div>
+    <div class="pill">2027 개정판 · v1.8</div>
+
+    <section class="gate">
+      <h2>🔑 이용 코드</h2>
+      <p>발급받은 <b>4~6자리 코드</b>를 넣으면 바로 시작됩니다.</p>
+      <form id="gateForm" autocomplete="off" novalidate>
+        <input id="gateInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="0000" aria-label="이용 코드">
+        <button id="gateGo" type="submit">들어가기</button>
+      </form>
+      <div class="gate-msg" id="gateMsg" role="alert" aria-live="assertive"></div>
+      <div class="gate-note">한 번 넣으면 <b>이 아이폰에 기억</b>해 두고, 다음부터는 코드를 묻지 않습니다. 코드를 바꾸려면 주소 끝에 <b>?reset=1</b>을 붙여 여세요.</div>
+    </section>
 
     <section class="steps">
       <h2>📱 아이폰 홈 화면에 저장하는 방법</h2>
@@ -167,14 +243,66 @@
       </div>
       <div class="step">
         <span class="num">3</span>
-        <p>홈 화면에 생긴 <b>요양보호사 CBT</b> 아이콘을 누르면 바로 시작됩니다.</p>
+        <p>홈 화면에 생긴 <b>요양보호사 CBT</b> 아이콘을 누르면 코드를 다시 넣지 않고 바로 시작됩니다.</p>
       </div>
     </section>
 
-    <a class="btn" href="https://script.google.com/macros/s/AKfycbweZJI30ArGt8upx9W_jF9oMrmmSsRk65EhAPdI5reRZYKi8e0su6RiKyCOKGdC32dL/exec?v=1.7">바로 학습 시작하기</a>
+    <a class="btn" id="directBtn" href="https://script.google.com/macros/s/AKfycbweZJI30ArGt8upx9W_jF9oMrmmSsRk65EhAPdI5reRZYKi8e0su6RiKyCOKGdC32dL/exec?v=1.8">바로 학습 시작하기</a>
 
-    <p class="note">이미 예전 아이콘을 저장해 두셨다면, 홈 화면에서 그 아이콘을 길게 눌러 삭제한 뒤 위 순서대로 <b>다시 추가</b>해 주세요. 새 아이콘이 적용됩니다.</p>
+    <p class="note">이미 예전 아이콘을 저장해 두셨다면, 홈 화면에서 그 아이콘을 길게 눌러 삭제한 뒤 위 순서대로 <b>다시 추가</b>해 주세요. 코드를 한 번 넣은 뒤부터는 이 아이콘을 눌러 바로 들어갑니다.</p>
     <p class="foot">아이디어·개발·제작: RN Hoya · © RN Hoya. All rights reserved.<br>개인 학습용 · 무단 배포 금지</p>
   </main>
+<script>
+(function(){
+  var form = document.getElementById('gateForm');
+  var input = document.getElementById('gateInput');
+  var go = document.getElementById('gateGo');
+  var msgEl = document.getElementById('gateMsg');
+  var done = false;
+
+  function msg(t){ msgEl.textContent = t || ''; }
+  function busy(on){ go.disabled = !!on; go.textContent = on ? '확인 중…' : '들어가기'; }
+
+  function check(code, cb){
+    var fin = false, ctl = null, tm = null;
+    function end(o){ if(fin) return; fin = true; if(tm) clearTimeout(tm); try{ ctl && ctl.abort(); }catch(e){} cb(o || {}); }
+    try{ ctl = new AbortController(); }catch(e){ ctl = null; }
+    tm = setTimeout(function(){ end({ ok:false, error:'timeout' }); }, 12000);
+    try{
+      fetch(EXEC + "?api=check&app=" + APP_NAME + "&code=" + encodeURIComponent(code) + "&t=" + Date.now(),
+            { cache:'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ end(j); })
+        .catch(function(){ end({ ok:false, error:'net' }); });
+    }catch(e){ end({ ok:false, error:'net' }); }
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(done) { location.replace(appUrl(savedCode())); return; }
+    var v = (input.value || '').replace(/[^0-9]/g, '');
+    if(v.length < 4){ msg('4~6자리 코드를 넣어 주세요.'); input.focus(); return; }
+    msg('');
+    busy(true);
+    check(v, function(res){
+      if(res && (res.ok === true || res.active === true)){
+        done = true;
+        saveCode(v, res);
+        busy(false);
+        msg('확인되었습니다 · 앱으로 들어갑니다');
+        location.replace(appUrl(v));
+        return;
+      }
+      busy(false);
+      if(res && res.error === 'blocked'){ msg('사용이 차단된 코드입니다. 관리자에게 문의해 주세요.'); return; }
+      if(res && (res.error === 'timeout' || res.error === 'net' || res.error === 'no_server')){ msg('서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
+      if(res && res.error === 'empty'){ msg('4~6자리 코드를 넣어 주세요.'); return; }
+      msg((res && res.reason) || '등록되지 않은 코드입니다. 코드를 확인해 주세요.');
+    });
+  });
+  input.addEventListener('input', function(){ if(msgEl.textContent) msg(''); });
+  setTimeout(function(){ try{ input.focus(); }catch(e){} }, 220);
+})();
+</script>
 </body>
 </html>

@@ -28,21 +28,42 @@
 <link rel="shortcut icon" href="icon-180.png">
 
 <script>
-  (function () {
-    var target = "https://script.google.com/macros/s/AKfycbzGXuRczIk3nOCbtB3By0Q3fzZlWJ4sze3ZBpkXSm4iR7hvznRoNm2CNEGM1eR4AUBTWg/exec";
-    var standalone = false;
-    try {
-      standalone = window.navigator.standalone === true ||
-        (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
-        (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches);
-    } catch (e) { standalone = false; }
-    var forceGo = /[?&]go=1\b/.test(window.location.search);
-    // 홈 화면 아이콘(standalone)으로 열렸거나 ?go=1 일 때만 앱으로 자동 이동.
-    // 일반 브라우저에서는 이 안내 화면에 머물러 홈 화면 추가가 되게 한다.
-    if (standalone || forceGo) {
-      window.location.replace(target);
-    }
-  })();
+/* ─────────────────────────────────────────────────────────────
+   런처 = 이 기기(1st-party)에 이용 코드를 기억해 두는 곳 (v1.2)
+   · 저장된 코드가 있으면 곧바로 앱 주소로 넘긴다(?c=코드). → 앱은 코드를 다시 묻지 않는다
+   · 저장된 코드가 없으면 이 화면에서 한 번만 코드를 받아 서버(?api=check)에서 확인하고 저장한다
+   · ?reset=1 로 열면 저장된 코드를 지우고 코드 입력 화면을 보여 준다(코드 변경용)
+   ───────────────────────────────────────────────────────────── */
+var EXEC = "https://script.google.com/macros/s/AKfycbzGXuRczIk3nOCbtB3By0Q3fzZlWJ4sze3ZBpkXSm4iR7hvznRoNm2CNEGM1eR4AUBTWg/exec";
+var APP_VERSION = "1.2";
+var APP_NAME = "nurse";
+var CODE_KEY = "ncbt_launch_v1";
+
+function appUrl(code){
+  return EXEC + "?v=" + APP_VERSION + (code ? "&code=" + encodeURIComponent(code) : "");
+}
+function savedCode(){
+  try{
+    var o = JSON.parse(localStorage.getItem(CODE_KEY) || "null");
+    var c = o && o.code ? String(o.code).replace(/[^0-9]/g, "") : "";
+    return (c.length >= 4 && c.length <= 6) ? c : "";
+  }catch(e){ return ""; }
+}
+function saveCode(code, res){
+  try{
+    localStorage.setItem(CODE_KEY, JSON.stringify({ code: code, name: (res && res.name) || "", master: !!(res && res.master), at: new Date().toISOString() }));
+  }catch(e){}
+}
+(function(){
+  var reset = /[?&]reset=1\b/.test(location.search);
+  if(reset){
+    try{ localStorage.removeItem(CODE_KEY); }catch(e){}
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
+    return;
+  }
+  var c = savedCode();
+  if(c){ location.replace(appUrl(c)); }
+})();
 </script>
 <style>
   :root {
@@ -130,6 +151,52 @@
     margin-bottom: 18px;
     letter-spacing: .04em;
   }
+  .gate {
+    text-align: left;
+    background: rgba(226, 232, 240, .06);
+    border: 1px solid rgba(226, 232, 240, .22);
+    border-radius: 18px;
+    padding: 15px 14px 13px;
+    margin-bottom: 16px;
+  }
+  .gate h2 { margin: 0 0 6px; font-size: 12.5px; font-weight: 700; color: var(--silver-1); letter-spacing: .04em; }
+  .gate p { margin: 0 0 11px; font-size: 12px; line-height: 1.55; color: #B9C6D8; }
+  .gate p b { color: #F1F5F9; }
+  .gate form { display: flex; gap: 7px; }
+  .gate input {
+    flex: 1 1 auto; min-width: 0;
+    border: 1px solid rgba(226, 232, 240, .30);
+    background: rgba(8, 16, 32, .72);
+    border-radius: 12px;
+    padding: 12px 10px;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: .22em;
+    text-align: center;
+    color: #F8FAFC;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  .gate input::placeholder { color: #55637A; }
+  .gate input:focus { border-color: rgba(226, 232, 240, .62); box-shadow: 0 0 0 3px rgba(226, 232, 240, .12); }
+  .gate button {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 15px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EDF1F6 38%, #C9D4E2 100%);
+    color: #0B1528;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    box-shadow: 0 10px 22px rgba(3, 8, 18, .42);
+  }
+  .gate button:active { transform: scale(.98); filter: brightness(.96); }
+  .gate button[disabled] { opacity: .62; }
+  .gate-msg { margin-top: 9px; font-size: 12px; line-height: 1.45; font-weight: 700; color: #FF9B9B; }
+  .gate-msg:empty { display: none; }
+  .gate-note { margin-top: 9px; font-size: 11px; line-height: 1.55; color: #8B9BB2; }
+  .gate-note b { color: var(--silver-2); }
   .steps {
     text-align: left;
     background: rgba(226, 232, 240, .045);
@@ -189,6 +256,17 @@
     <div class="rule"></div>
     <div class="pill">2027 제67회 · 8과목 295문항</div>
 
+    <section class="gate">
+      <h2>🔑 이용 코드</h2>
+      <p>발급받은 <b>4~6자리 코드</b>를 넣으면 바로 시작됩니다.</p>
+      <form id="gateForm" autocomplete="off" novalidate>
+        <input id="gateInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="0000" aria-label="이용 코드">
+        <button id="gateGo" type="submit">들어가기</button>
+      </form>
+      <div class="gate-msg" id="gateMsg" role="alert" aria-live="assertive"></div>
+      <div class="gate-note">한 번 넣으면 <b>이 기기에 기억</b>해 두고, 다음부터는 코드를 묻지 않습니다. 코드를 바꾸려면 주소 끝에 <b>?reset=1</b>을 붙여 여세요.</div>
+    </section>
+
     <section class="steps">
       <h2>아이폰 홈 화면에 추가하기</h2>
       <div class="step">
@@ -201,14 +279,66 @@
       </div>
       <div class="step">
         <span class="num">3</span>
-        <p>홈 화면에 생긴 <b>간호사 국시</b> 아이콘을 누르면 바로 시험 화면으로 들어갑니다.</p>
+        <p>홈 화면에 생긴 <b>간호사 국시</b> 아이콘을 누르면 코드를 다시 넣지 않고 바로 시험 화면으로 들어갑니다.</p>
       </div>
     </section>
 
-    <a class="btn" href="https://script.google.com/macros/s/AKfycbzGXuRczIk3nOCbtB3By0Q3fzZlWJ4sze3ZBpkXSm4iR7hvznRoNm2CNEGM1eR4AUBTWg/exec">바로 모의고사 시작하기</a>
+    <a class="btn" href="https://script.google.com/macros/s/AKfycbzGXuRczIk3nOCbtB3By0Q3fzZlWJ4sze3ZBpkXSm4iR7hvznRoNm2CNEGM1eR4AUBTWg/exec?v=1.2">바로 모의고사 시작하기</a>
 
     <p class="note">앱 첫 화면에서 <b>이용 코드</b>를 넣으면 시작됩니다. 이미 예전 아이콘을 저장해 두셨다면 홈 화면에서 길게 눌러 삭제한 뒤 위 순서대로 <b>다시 추가</b>해 주세요.</p>
     <p class="foot">개인 학습용 자체 제작 예상문제 · 국시원 공식 프로그램 아님<br>아이디어·개발·제작: RN Hoya · © RN Hoya. All rights reserved.</p>
   </main>
+<script>
+(function(){
+  var form = document.getElementById('gateForm');
+  var input = document.getElementById('gateInput');
+  var go = document.getElementById('gateGo');
+  var msgEl = document.getElementById('gateMsg');
+  var done = false;
+
+  function msg(t){ msgEl.textContent = t || ''; }
+  function busy(on){ go.disabled = !!on; go.textContent = on ? '확인 중…' : '들어가기'; }
+
+  function check(code, cb){
+    var fin = false, ctl = null, tm = null;
+    function end(o){ if(fin) return; fin = true; if(tm) clearTimeout(tm); try{ ctl && ctl.abort(); }catch(e){} cb(o || {}); }
+    try{ ctl = new AbortController(); }catch(e){ ctl = null; }
+    tm = setTimeout(function(){ end({ ok:false, error:'timeout' }); }, 12000);
+    try{
+      fetch(EXEC + "?api=check&app=" + APP_NAME + "&code=" + encodeURIComponent(code) + "&t=" + Date.now(),
+            { cache:'no-store', signal: ctl ? ctl.signal : undefined })
+        .then(function(r){ return r.json(); })
+        .then(function(j){ end(j); })
+        .catch(function(){ end({ ok:false, error:'net' }); });
+    }catch(e){ end({ ok:false, error:'net' }); }
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if(done) { location.replace(appUrl(savedCode())); return; }
+    var v = (input.value || '').replace(/[^0-9]/g, '');
+    if(v.length < 4){ msg('4~6자리 코드를 넣어 주세요.'); input.focus(); return; }
+    msg('');
+    busy(true);
+    check(v, function(res){
+      if(res && (res.ok === true || res.active === true)){
+        done = true;
+        saveCode(v, res);
+        busy(false);
+        msg('확인되었습니다 · 앱으로 들어갑니다');
+        location.replace(appUrl(v));
+        return;
+      }
+      busy(false);
+      if(res && res.error === 'blocked'){ msg('사용이 차단된 코드입니다. 관리자에게 문의해 주세요.'); return; }
+      if(res && (res.error === 'timeout' || res.error === 'net' || res.error === 'no_server')){ msg('서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
+      if(res && res.error === 'empty'){ msg('4~6자리 코드를 넣어 주세요.'); return; }
+      msg((res && res.reason) || '등록되지 않은 코드입니다. 코드를 확인해 주세요.');
+    });
+  });
+  input.addEventListener('input', function(){ if(msgEl.textContent) msg(''); });
+  setTimeout(function(){ try{ input.focus(); }catch(e){} }, 220);
+})();
+</script>
 </body>
 </html>
