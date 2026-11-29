@@ -388,53 +388,207 @@ html.pinlock-on,html.pinlock-on body{overflow:hidden}
 <body>
 
 <!-- ============================================================
-     v1.4 — 🔒 내부·개인적 사용 전용 잠금 게이트 (비밀번호 입력 후 본 화면)
-     한 번 인증하면 이 기기(localStorage)에 기억되어 다음부터는 바로 열립니다.
+     v1.5 — 🔒 발급 코드 잠금 (서버 확인형)
+     · 첫 진입: 관리자가 발급한 4~6자리 코드
+     · 한 번 넣은 기기는 기억하고, 접속·새로고침 때 서버에서 활성 여부를 다시 확인
+     · 차단된 코드는 다음 접속부터 즉시 잠김
      ============================================================ -->
-<div class="pinlock" id="pinLock" role="dialog" aria-modal="true" aria-labelledby="pinLockT">
+<div class="pinlock" id="codeLock" role="dialog" aria-modal="true" aria-labelledby="codeLockT">
   <div class="pinlock-card">
     <div class="pinlock-ic" aria-hidden="true">🔒</div>
-    <h2 class="pinlock-t" id="pinLockT">내부·개인적 사용 전용<span>(무단 배포 금지)</span></h2>
-    <p class="pinlock-d">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다.<br><b>(아이디어·개발·제작: 김효숙)</b></p>
-    <form class="pinlock-form" id="pinForm" autocomplete="off" novalidate>
-      <label class="pinlock-lbl" for="pinInput">비밀번호</label>
-      <input class="pinlock-inp" id="pinInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="8"
-             autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="비밀번호 입력" aria-describedby="pinMsg">
-      <button class="pinlock-btn" id="pinGo" type="submit">열기</button>
+    <h2 class="pinlock-t" id="codeLockT">이용 코드 입력<span>(무단 배포 금지)</span></h2>
+    <p class="pinlock-d">발급받은 <b>4~6자리 이용 코드</b>를 넣으면 시작됩니다. 코드는 관리자만 발급하며, 무단 복제·외부 유출·상업적 재배포를 금지합니다.<br><b>(아이디어·개발·제작: RN Hoya)</b></p>
+    <form class="pinlock-form" id="codeForm" autocomplete="off" novalidate>
+      <label class="pinlock-lbl" for="codeInput">이용 코드</label>
+      <input class="pinlock-inp" id="codeInput" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+             autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="이용 코드 4~6자리" aria-describedby="codeMsg">
+      <button class="pinlock-btn" id="codeGo" type="submit">열기</button>
     </form>
-    <div class="pinlock-msg" id="pinMsg" role="alert" aria-live="assertive"></div>
-    <div class="pinlock-foot">아이디어·개발·제작: 김효숙 · © 2026 김효숙 · 무단 복제·배포 금지</div>
+    <div class="pinlock-msg" id="codeMsg" role="alert" aria-live="assertive"></div>
+    <div class="pinlock-foot">
+      <a href="#" id="codeAdmin" style="color:var(--pp);font-weight:800;text-decoration:none">관리자 · 코드 발급/차단</a>
+      <div style="margin-top:4px">아이디어·개발·제작: RN Hoya · © 2026 RN Hoya · 무단 복제·배포 금지</div>
+    </div>
   </div>
 </div>
+
+<!-- 관리자 코드 관리 -->
+<div class="pinlock hide" id="admLock" role="dialog" aria-modal="true" aria-labelledby="admT">
+  <div class="pinlock-card" style="max-width:420px;max-height:88vh;overflow:auto;text-align:left">
+    <div class="between" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <h2 class="pinlock-t" id="admT" style="margin:0">🔐 코드 관리</h2>
+      <button class="btnx" id="admClose" style="border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;font-weight:800;font-size:13.5px">닫기</button>
+    </div>
+    <div id="admBody" style="margin-top:10px"></div>
+  </div>
+</div>
+
 <script>
 (function(){
-  var KEY='tlc_nurse_ai_gate_v14', SIG='71ebccc8';
-  var S1='TLC-LOCK-', S2='-HANDOVER-2026', S3='SIG-', S4='-TLC';
-  function mix(s){ var h=0x811c9dc5; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h; }
-  function sig(p){ p=String(p); var x=mix(S1+p+S2).toString(16);
-    return ('00000000'+mix(S3+x+'-'+p.length+S4).toString(16)).slice(-8); }
-  var box=document.getElementById('pinLock'), inp=document.getElementById('pinInput'),
-      msg=document.getElementById('pinMsg'), form=document.getElementById('pinForm');
+  var API='https://script.google.com/macros/s/AKfycbweZJI30ArGt8upx9W_jF9oMrmmSsRk65EhAPdI5reRZYKi8e0su6RiKyCOKGdC32dL/exec';
+  var APP='nurse';
+  var KEY='tlc_nurse_ai_code_v15';
+  var box=document.getElementById('codeLock'), inp=document.getElementById('codeInput'),
+      msg=document.getElementById('codeMsg'), form=document.getElementById('codeForm');
+  var admBox=document.getElementById('admLock'), admBody=document.getElementById('admBody');
+  var ADM={pin:'',rows:[],msg:''};
+
+  function store(){ try{ return JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ return null; } }
+  function save(o){ try{ localStorage.setItem(KEY,JSON.stringify(o)); }catch(e){} }
+  function clearStore(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  function call(p, cb){
+    var done=false, tm=null;
+    function fin(o){ if(done) return; done=true; if(tm) clearTimeout(tm); cb(o||{ok:false,error:'empty'}); }
+    var q=Object.keys(p).map(function(k){ return k+'='+encodeURIComponent(p[k]); }).join('&');
+    tm=setTimeout(function(){ fin({ok:false,error:'timeout',reason:'서버 응답이 없습니다'}); },15000);
+    try{
+      fetch(API+'?'+q+'&t='+Date.now(),{cache:'no-store'})
+        .then(function(r){ return r.json(); })
+        .then(function(j){ fin(j); })
+        .catch(function(){ fin({ok:false,error:'net',reason:'네트워크에 연결하지 못했습니다'}); });
+    }catch(e){ fin({ok:false,error:'net',reason:'네트워크 오류'}); }
+  }
+
   function unlock(){ box.classList.add('hide'); box.classList.remove('shake');
     document.documentElement.classList.remove('pinlock-on');
     try{ box.setAttribute('aria-hidden','true'); }catch(e){} }
   function lock(){ box.classList.remove('hide'); document.documentElement.classList.add('pinlock-on');
     try{ box.setAttribute('aria-hidden','false'); }catch(e){}
     setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 80); }
-  function remembered(){ try{ return localStorage.getItem(KEY)===SIG; }catch(e){ return false; } }
-  function remember(){ try{ localStorage.setItem(KEY,SIG); }catch(e){} }
   function clearMsg(){ msg.className='pinlock-msg'; msg.textContent=''; }
-  function warn(t){ msg.className='pinlock-msg on'; msg.textContent=t; }
-  function deny(){ warn('비밀번호가 맞지 않습니다. 다시 입력해 주세요.'); inp.value='';
-    box.classList.add('shake'); setTimeout(function(){ box.classList.remove('shake'); }, 460);
-    try{ inp.focus(); }catch(e){} }
-  form.addEventListener('submit', function(ev){ ev.preventDefault();
+  function warn(t,bad){ msg.className='pinlock-msg'+(bad===false?'':' on'); msg.textContent=t||''; }
+  function shake(){ box.classList.add('shake'); setTimeout(function(){ box.classList.remove('shake'); },460); }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
     var v=(inp.value||'').replace(/[^0-9]/g,'');
-    if(!v){ warn('비밀번호를 입력해 주세요.'); try{ inp.focus(); }catch(e){} return; }
-    if(sig(v)===SIG){ clearMsg(); remember(); unlock(); } else { deny(); }
+    if(v.length<4){ warn('4~6자리 코드를 입력해 주세요'); return; }
+    warn('확인 중…', false);
+    call({api:'enter',code:v,app:APP}, function(res){
+      if(res && res.ok){
+        clearMsg(); save({code:v,name:res.name||'',master:!!res.master}); unlock();
+        document.dispatchEvent(new CustomEvent('ncp:code',{detail:{code:v,name:res.name||''}}));
+      } else if(res && (res.error==='net'||res.error==='timeout')){
+        warn('서버에 연결하지 못했습니다 · 네트워크를 확인하고 다시 시도해 주세요'); shake();
+      } else {
+        warn((res && res.reason) || '이용 코드가 맞지 않습니다'); inp.value=''; shake();
+      }
+    });
   });
-  inp.addEventListener('input', function(){ if((' '+msg.className+' ').indexOf(' on ')>=0) clearMsg(); });
-  if(remembered()){ unlock(); } else { lock(); }
+  inp.addEventListener('input', function(){ if((' '+msg.className+' ').indexOf(' on ')<0) return; if(msg.textContent!=='확인 중…') clearMsg(); });
+
+  var g=store();
+  if(g && g.code){
+    call({api:'check',code:g.code,app:APP}, function(res){
+      if(res && (res.ok===true||res.active===true)){ clearMsg(); unlock(); return; }
+      if(res && res.error==='blocked'){ warn('사용이 차단된 코드입니다 · 관리자에게 문의해 주세요'); lock(); return; }
+      if(res && (res.error==='net'||res.error==='timeout'||res.error==='server')){
+        unlock();
+        setTimeout(function(){ try{ var b=document.getElementById('netNotice'); if(b){ b.style.display='block'; } }catch(e){} }, 600);
+        return;
+      }
+      clearStore(); clearMsg(); lock();
+    });
+  } else { lock(); }
+
+  /* ---------- 관리자: 발급·차단 ---------- */
+  function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function openAdm(){ admBox.classList.remove('hide'); ADM.pin=''; ADM.rows=[]; ADM.msg=''; renderAdm(); }
+  function closeAdm(){ admBox.classList.add('hide'); }
+  function reloadAdm(){
+    if(!ADM.pin) return;
+    call({api:'admin',pin:ADM.pin,op:'list'}, function(res){
+      if(res && res.ok && res.rows){ ADM.rows=res.rows; ADM.msg=''; } else { ADM.msg=(res&&(res.reason||res.error))||'목록을 불러오지 못했습니다'; }
+      renderAdm();
+    });
+  }
+  function renderAdm(){
+    var h='';
+    if(!ADM.pin){
+      h+='<div style="font-size:13.5px;color:var(--ink2);margin-bottom:8px">관리자 PIN을 넣으면 코드를 발급·차단할 수 있습니다.</div>';
+      h+='<input class="pinlock-inp" id="admPin" type="password" inputmode="numeric" maxlength="8" placeholder="관리자 PIN" style="text-align:center;letter-spacing:.2em;font-weight:800;height:50px">';
+      h+='<button class="pinlock-btn" id="admPinGo" style="margin-top:9px;height:48px">확인</button>';
+      h+='<div style="margin-top:8px;font-size:13px;font-weight:700;color:'+(ADM.msg?'#C62238':'var(--ink3)')+'">'+esc(ADM.msg||'')+'</div>';
+    } else {
+      h+='<div style="font-size:13px;color:var(--ink2);margin-bottom:8px">대상자 별명과 코드를 넣어 발급합니다. 코드를 비우면 6자리를 만들어 줍니다.</div>';
+      h+='<div style="display:flex;gap:6px;flex-wrap:wrap">'
+        +'<input class="pinlock-inp" id="admName" maxlength="12" placeholder="대상자 별명" style="flex:1 1 120px;height:48px;font-size:15px;padding:0 12px;text-align:left;letter-spacing:0">'
+        +'<input class="pinlock-inp" id="admCode" inputmode="numeric" maxlength="6" placeholder="코드(4~6)" style="flex:1 1 96px;height:48px;font-size:15px;padding:0 12px;text-align:left;letter-spacing:0">'
+        +'</div>';
+      h+='<div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;align-items:center">'
+        +'<select id="admApp" style="flex:1 1 120px;height:46px;border:1.5px solid var(--line);border-radius:12px;background:#F7FBFA;font-size:14.5px;font-weight:700;padding:0 10px">'
+        +'<option value="간호사">AI 인계 코파일럿</option><option value="CBT">요양보호사 CBT</option><option value="공통">공통(두 앱)</option></select>'
+        +'<label style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:5px"><input type="checkbox" id="admMaster"> 마스터</label>'
+        +'</div>';
+      h+='<button class="pinlock-btn" id="admIssue" style="margin-top:9px;height:48px">코드 발급</button>';
+      h+='<div style="margin-top:8px;font-size:13px;font-weight:700;color:'+(ADM.msg?'#C62238':'var(--ink3)')+'">'+esc(ADM.msg||'')+'</div>';
+      h+='<div style="margin:12px 0 4px;font-weight:800;font-size:14px">발급한 코드 <span style="color:var(--ink3);font-weight:700">'+ADM.rows.length+'개</span></div>';
+      h+='<div style="max-height:36vh;overflow:auto">';
+      if(!ADM.rows.length) h+='<div style="font-size:13px;color:var(--ink3);padding:6px 0">아직 발급한 코드가 없습니다.</div>';
+      ADM.rows.forEach(function(r){
+        var off=(r.status==='차단');
+        h+='<div style="display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap">'
+          +'<div style="flex:1 1 130px;min-width:0;word-break:keep-all"><b>'+esc(r.name||'(별명 없음)')+'</b> <span style="font-weight:800;letter-spacing:.05em">'+esc(r.code)+'</span>'
+          +(r.master?' <span style="white-space:nowrap;font-size:11px;font-weight:800;background:#EEF2F8;border-radius:999px;padding:1px 7px">마스터</span>':'')
+          +'<div style="font-size:11.5px;color:var(--ink3)">'+esc(r.app||'공통')+' · 발급 '+esc(r.at||'-')+(r.last?' · 최근 '+esc(r.last):'')+'</div></div>'
+          +'<span style="font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:'+(off?'#FDECEA':'#E7F7F0')+';color:'+(off?'#C62238':'#0E8A5F')+'">'+(off?'차단':'활성')+'</span>'
+          +'<button data-adm="'+(off?'unblock':'block')+'" data-code="'+esc(r.code)+'" style="border:0;border-radius:9px;padding:6px 10px;font-weight:800;font-size:12.5px;color:#fff;background:'+(off?'#0E8A5F':'#C62238')+'">'+(off?'해제':'차단')+'</button>'
+          +'<button data-adm="delete" data-code="'+esc(r.code)+'" style="border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 9px;font-weight:800;font-size:12.5px">삭제</button>'
+          +'</div>';
+      });
+      h+='</div>';
+      h+='<div style="margin-top:10px;font-size:11.5px;color:var(--ink3)">차단하면 그 코드로 들어온 기기도 다음 접속·새로고침 때 바로 잠깁니다.</div>';
+    }
+    admBody.innerHTML=h;
+    var pg=document.getElementById('admPinGo');
+    if(pg){
+      var go=function(){
+        var v=(document.getElementById('admPin').value||'').replace(/[^0-9]/g,'');
+        if(!v){ ADM.msg='관리자 PIN을 입력해 주세요.'; renderAdm(); return; }
+        call({api:'admin',pin:v,op:'list'}, function(res){
+          if(res && res.ok){ ADM.pin=v; ADM.rows=res.rows||[]; ADM.msg=''; }
+          else { ADM.msg = (res && res.reason==='관리자 PIN이 맞지 않습니다') ? '관리자 PIN이 맞지 않습니다.' : ((res&&(res.reason||res.error))||'확인하지 못했습니다'); }
+          renderAdm();
+        });
+      };
+      pg.onclick=go;
+      document.getElementById('admPin').onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); } };
+    }
+    var iss=document.getElementById('admIssue');
+    if(iss){
+      iss.onclick=function(){
+        var nm=(document.getElementById('admName').value||'').trim();
+        var cd=(document.getElementById('admCode').value||'').replace(/[^0-9]/g,'');
+        var ap=document.getElementById('admApp').value;
+        var ms=document.getElementById('admMaster').checked?'O':'';
+        if(!nm){ ADM.msg='대상자 별명을 입력해 주세요.'; renderAdm(); return; }
+        if(cd && cd.length<4){ ADM.msg='코드는 4자리 이상으로 정해 주세요.'; renderAdm(); return; }
+        call({api:'admin',pin:ADM.pin,op:'issue',name:nm,code:cd,app:ap,master:ms}, function(res){
+          if(res && res.ok){ ADM.msg=''; ADM.rows=[]; renderAdm(); alert('코드 '+res.code+'를 발급했습니다 ('+res.name+')'); reloadAdm(); }
+          else { ADM.msg=(res&&(res.reason||res.error))||'발급하지 못했습니다'; renderAdm(); }
+        });
+      };
+    }
+    admBody.onclick=function(e){
+      var t=e.target.closest?e.target.closest('[data-adm]'):null;
+      if(!t) return;
+      var act=t.getAttribute('data-adm'), code=t.getAttribute('data-code');
+      if(act==='block'){
+        if(!confirm('코드 '+code+'를 차단할까요?\n그 코드를 쓰는 기기는 다음 접속부터 잠깁니다.')) return;
+        call({api:'admin',pin:ADM.pin,op:'block',code:code}, function(res){ ADM.msg=(res&&res.ok)?'코드 '+code+'를 차단했습니다':((res&&res.reason)||'차단하지 못했습니다'); renderAdm(); });
+      } else if(act==='unblock'){
+        call({api:'admin',pin:ADM.pin,op:'unblock',code:code}, function(res){ ADM.msg=(res&&res.ok)?'코드 '+code+'를 다시 열었습니다':((res&&res.reason)||'해제하지 못했습니다'); renderAdm(); });
+      } else if(act==='delete'){
+        if(!confirm('코드 '+code+'를 목록에서 지울까요?')) return;
+        call({api:'admin',pin:ADM.pin,op:'delete',code:code}, function(res){ ADM.msg=(res&&res.ok)?'코드 '+code+'를 지웠습니다':((res&&res.reason)||'지우지 못했습니다'); renderAdm(); });
+      }
+    };
+  }
+  document.getElementById('codeAdmin').addEventListener('click', function(e){ e.preventDefault(); openAdm(); });
+  try{ document.getElementById('footAdmin').addEventListener('click', function(e){ e.preventDefault(); openAdm(); }); }catch(e){}
+  document.getElementById('admClose').addEventListener('click', closeAdm);
+  window.NCP_GATE={openAdmin:openAdm, code:function(){ var g=store(); return g?g.code:''; }};
 })();
 </script>
 
@@ -475,12 +629,17 @@ html.pinlock-on,html.pinlock-on body{overflow:hidden}
   </symbol>
 </svg>
 
+<!-- 발급 코드 서버 확인에 실패했을 때만 보이는 안내 (오프라인) -->
+<div id="netNotice" style="display:none;position:sticky;top:0;z-index:900;background:#FFF5E0;border-bottom:1px solid #FFD79A;color:#8A5A00;font-size:13px;font-weight:700;padding:9px 14px;text-align:center">
+  발급 코드 확인 실패(네트워크) · 잠시 후 새로고침하면 다시 확인합니다
+</div>
+
 <div class="top">
   <div class="wrap">
     <div class="logo"><svg class="emblem" viewBox="0 0 512 512" aria-hidden="true"><use href="#ncpEmblem"/></svg></div>
     <div class="brand">AI 인계 코파일럿<small>신규간호사 · 프리셉터</small></div>
     <div class="vwrap">
-      <a class="vbadge" id="vbadgeBtn" href="#" target="_top" rel="noopener" title="최신 버전으로 새로고침"><span class="dot"></span><span id="vbadgeText">v1.4</span></a>
+      <a class="vbadge" id="vbadgeBtn" href="#" target="_top" rel="noopener" title="최신 버전으로 새로고침"><span class="dot"></span><span id="vbadgeText">v1.5</span></a>
       <a class="rbtn" id="btnRefresh" href="#" target="_top" rel="noopener" title="최신 화면으로 새로 열기">새로고침</a>
     </div>
   </div>
@@ -488,7 +647,7 @@ html.pinlock-on,html.pinlock-on body{overflow:hidden}
 
 <div class="updbar" id="updBar" role="status" aria-live="polite">
   <div class="wrap in">
-    <div class="tx"><span class="pillnew">NEW</span> <b>새 버전 <span id="updVer">v1.4</span></b>이 준비되었습니다.</div>
+    <div class="tx"><span class="pillnew">NEW</span> <b>새 버전 <span id="updVer">v1.5</span></b>이 준비되었습니다.</div>
     <a class="upd-a" id="updBtn" href="#" target="_top" rel="noopener">지금 새로고침</a>
   </div>
 </div>
@@ -511,13 +670,13 @@ html.pinlock-on,html.pinlock-on body{overflow:hidden}
     <div class="hero">
       <div class="hero-top">
         <span class="emblem-tile"><svg class="emblem" viewBox="0 0 512 512" aria-label="AI 인계 코파일럿 엠블럼"><use href="#ncpEmblem"/></svg></span>
-        <div class="k">NURSE HANDOVER COPILOT · v1.4</div>
+        <div class="k">NURSE HANDOVER COPILOT · v1.5</div>
       </div>
       <h1>인계 시간이 두렵지 않은 병동</h1>
       <p>SBAR 뼈대로 말하는 연습, 환자에 맞는 간호계획, 투약 금기 1차 확인,
          그리고 프리셉터와 신규가 서로를 키우는 평가까지 — 한 화면에서.</p>
       <div class="pills"><span>🗣️ 음성·텍스트 인계</span><span>💊 금기 스크리닝</span><span>📈 레벨업</span></div>
-      <div class="hero-new">v1.4 새로워진 점 — 🔒 내부·개인적 사용 전용 잠금(비밀번호) · 무단 복제·외부 유출·상업적 재배포 금지 고지 추가</div>
+      <div class="hero-new">v1.5 새로워진 점 — 🔐 발급 코드 잠금(서버 확인·관리자 차단) · 제작자 표기 RN Hoya · 기존 인계·평가 기록은 이 기기에 그대로</div>
     </div>
   </div>
 
@@ -536,9 +695,9 @@ html.pinlock-on,html.pinlock-on body{overflow:hidden}
       </div>
       <div class="lg">
         <div class="lg-h"><span class="n">③</span><b>저작권·기관 미사칭</b></div>
-        <p>본 프로그램의 아이디어·설계·구성 저작권은 <b>김효숙</b>에게 있습니다.
+        <p>본 프로그램의 아이디어·설계·구성 저작권은 <b>RN Hoya</b>에게 있습니다.
           특정 병원의 공식 EMR이나 보건복지부·한국보건의료인국가시험원 등 공공기관의 <b>공식 인증 프로그램이 아닌</b>, 개인 연구·교육 목적의 자체 제작 프로토타입입니다.</p>
-        <p class="lg-lic">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다. (아이디어·개발·제작: 김효숙)</p>
+        <p class="lg-lic">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다. (아이디어·개발·제작: RN Hoya)</p>
       </div>
     </div>
   </div>
@@ -892,9 +1051,10 @@ html.pinlock-on,html.pinlock-on body{overflow:hidden}
 <!-- ============ 모든 화면 공통 푸터 (제작자·법적 고지) ============ -->
 <div class="wrap">
   <div class="footer global" id="appFooter">
-    <div class="cp">아이디어·개발·제작·저작권: <span>김효숙</span></div>
-    <div class="cp2">티엘씨메디켈그룹 총괄운영실장 · © 김효숙 2026 · 프로토타입&nbsp;v1.4</div>
-    <div class="cp-lic">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다. (아이디어·개발·제작: 김효숙)</div>
+    <div class="cp">아이디어·개발·제작·저작권: <span>RN Hoya</span></div>
+    <div class="cp2">© RN Hoya 2026 · 프로토타입&nbsp;v1.5</div>
+    <div class="cp-lic">본 프로그램은 내부·개인적 업무 보조 전용으로 제작되었으며, 무단 복제·외부 유출·상업적 재배포를 금지합니다. (아이디어·개발·제작: RN Hoya)</div>
+    <div style="margin-top:8px"><a href="#" id="footAdmin" style="color:var(--pp);font-weight:800;font-size:12.5px;text-decoration:none">🔐 관리자 · 코드 발급/차단</a></div>
     <div class="nt">교육·시연용 프로토타입이며 의료기기(SaMD)가 아닙니다. 의학적 진단·처방·최종 임상 결정을 대신하지 않으며, 모든 경고는 담당 의사·약사 확인을 위한 1차 스크리닝입니다.<br>환자 개인정보(실명·등록번호 등)는 입력하지 마세요 — 연습 기록은 이 기기에만 저장되고 서버로 전송되지 않습니다.</div>
   </div>
 </div>
@@ -907,7 +1067,7 @@ html.pinlock-on,html.pinlock-on body{overflow:hidden}
 
 <script>/* =========================================================
    신규간호사·프리셉터 AI 인계 코파일럿 — 데이터 레이어
-   아이디어·개발·제작: 티엘씨메디켈그룹 총괄운영실장 김효숙
+   아이디어·개발·제작: RN Hoya
    교육·프로토타입용 규칙 기반 예시 데이터 (실제 처방 판단을 대체하지 않음)
    ========================================================= */
 var DATA = {};
@@ -1487,11 +1647,11 @@ DATA.pool = [
 </script>
 <script>/* =========================================================
    AI 인계 코파일럿 — 앱 로직
-   아이디어·개발·제작: 티엘씨메디켈그룹 총괄운영실장 김효숙
+   아이디어·개발·제작: RN Hoya
    ========================================================= */
 var APP = (function(){
 'use strict';
-var VERSION = 'v1.4';
+var VERSION = 'v1.5';
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycby8wFW-cn9rIfNlS0GpM5BOo3NRWYk5MT52G0h8-nrfous5-cfUzig9dhcLDhODtDmr/exec';
 /* GitHub Pages·로컬처럼
    독립 실행(= 최상위 문서)이면 버전은 같은 폴더의 version.json 에서 읽는다.
@@ -2690,7 +2850,7 @@ function dayText(rec){
     rec.items.map(function(it){ return it.t+' ['+catOf(it.cat).label+'] '+it.text+(it.done?' (완료)':' (미완료)'); }).join('\n')+
     '\n\n[S] '+rec.sbar.S.join('\n')+'\n[B] '+(rec.bg||'—')+'\n[A] '+rec.sbar.A.join('\n')+'\n[R] '+rec.sbar.R.join('\n')+
     '\n\n[체크 포인트]\n'+rec.sbar.points.map(function(x){ return '· '+x; }).join('\n')+
-    '\n\n※ 환자 식별정보(실명·등록번호 등)가 없는지 확인하고 공유해 주세요. / AI 인계 코파일럿 · 김효숙';
+    '\n\n※ 환자 식별정보(실명·등록번호 등)가 없는지 확인하고 공유해 주세요. / AI 인계 코파일럿 · RN Hoya';
   return body;
 }
 function copyText(txt,msg){
