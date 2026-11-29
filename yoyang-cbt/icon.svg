@@ -45,7 +45,7 @@
 <g transform="translate(512 500) scale(0.96) translate(-512 -524)">
   <path d="M512 818 C512 818 190 616 190 412 C190 288 300 212 400 226 C464 236 498 284 512 318 C526 284 560 236 624 226 C724 212 834 288 834 412 C834 616 512 818 512 818 Z" fill="#ffffff" stroke="#ffffff" stroke-width="32" stroke-linejoin="round" filter="url(#drop)"/>
   <path d="M512 818 C512 818 190 616 190 412 C190 288 300 212 400 226 C464 236 498 284 512 318 C526 284 560 236 624 226 C724 212 834 288 834 412 C834 616 512 818 512 818 Z" fill="url(#warm)"/>
-  <g clip-path="url(#heartClip)"><ellipse cx="420" cy="340" rx="330" ry="230" fill="url(#hl)"/></g>
+  
   <path d="M398 520 L482 604 L626 426" fill="none" stroke="#ffffff" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 </svg>
