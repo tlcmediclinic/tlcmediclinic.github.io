@@ -2,7 +2,13 @@
 
 2027년 1월 요양보호사 CBT(Apps Script 앱, v1.9)의 **홈 화면 아이콘**과 **런처 페이지**입니다.
 Apps Script 샌드박스에서는 `apple-touch-icon`이 적용되지 않아, 이 GitHub Pages 페이지를 홈 화면에 추가하고
-홈 화면에서 실행(standalone)될 때만 CBT 앱으로 자동 이동하도록 만들었습니다.
+여기서 CBT 앱으로 이동하도록 만들었습니다.
+
+> **2026-12-01 런처 v2.0 — standalone 해제 (무한 로딩 수정)**
+> `apple-mobile-web-app-capable`·`mobile-web-app-capable` 메타와 `manifest.json`의 `display: standalone`을 **제거/`browser`로 변경**했습니다.
+> iOS 홈 화면 아이콘이 standalone 웹뷰로 뜰 때 `location.replace()`로 `script.google.com`(다른 도메인)으로 넘어가면 흰 화면·무한 로딩에 갇혔기 때문입니다.
+> 이제 아이콘을 눌러도 **Safari 탭**으로 열립니다. 아이콘·이름(`apple-mobile-web-app-title`)·`apple-touch-icon`·코드 기억(`localStorage`)은 그대로입니다.
+> 이미 홈 화면에 추가해 둔 아이콘은 iOS가 추가 당시의 웹클립 설정을 기억하므로 **삭제 후 다시 추가**해야 새 설정이 적용됩니다.
 
 ## 발급 코드 기억 (v1.8 · 2026-11-30) · 앱은 v1.9
 
@@ -22,7 +28,7 @@ Apps Script 샌드박스에서는 `apple-touch-icon`이 적용되지 않아, 이
 | 파일 | 용도 |
 | --- | --- |
 | `index.html` | 런처(코드 기억·코드 입력 + 아이콘 미리보기 + 홈 화면 추가 안내 + 바로 학습 시작하기) |
-| `manifest.json` | PWA 매니페스트(이름·아이콘·standalone) |
+| `manifest.json` | PWA 매니페스트(이름·아이콘·`display: browser`) |
 | `icon-180.png` | iOS `apple-touch-icon` 180×180 |
 | `icon-192.png` | Android 192×192 |
 | `icon-512.png` | 고해상도·OG 이미지·maskable 512×512 |
@@ -35,11 +41,11 @@ Apps Script 샌드박스에서는 `apple-touch-icon`이 적용되지 않아, 이
   따뜻한 앰버→코랄 하트 + 흰색 체크마크. 하트=케어, 체크=정답·합격.
 - 제작자 표기는 `RN Hoya`만 사용(실명·병원명 없음).
 
-## 동작 규칙 (11-24 아이폰 아이콘 규칙 · 11-30 코드 기억)
+## 동작 규칙 (11-24 아이폰 아이콘 규칙 · 11-30 코드 기억 · 12-01 standalone 해제)
 
 - 일반 브라우저: **저장된 코드가 없으면** 안내 카드(코드 입력 + 홈 화면 추가 안내)를 보여 줍니다 — 여기서 "공유 → 홈 화면에 추가"를 해야 iOS가 아이콘을 잡습니다.
   (0초 자동 리다이렉트를 넣으면 아이콘을 못 잡습니다.)
-- **저장된 코드가 있으면** 브라우저·홈 화면 앱 어느 쪽으로 열어도 저장된 코드를 붙여 앱 v1.9로 자동 이동합니다.
+- **저장된 코드가 있으면** 브라우저 탭(Safari)으로 열려 저장된 코드를 붙여 앱 v1.9로 자동 이동합니다. (standalone 웹뷰로는 열지 않습니다)
 - `?go=1`은 예전과 같이 바로 이동합니다(코드가 저장돼 있으면 코드도 함께 넘어갑니다).
 - `?reset=1`은 저장된 코드를 지우고 코드 입력 화면을 보여 줍니다.
 
