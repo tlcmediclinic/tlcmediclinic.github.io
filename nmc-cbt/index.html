@@ -19,7 +19,7 @@
 <link rel="shortcut icon" href="icon-180.png">
 <script>
 var EXEC = "https://script.google.com/macros/s/AKfycbyRYzoYnc77GjGowaanYta3jOOMabfkWa9A3Xgrio_L799BLD8lsl1Vx1kLv4qdRf-0XQ/exec";
-var APP_VERSION = "1.2";
+var APP_VERSION = "1.3";
 function appUrl(){ return EXEC + "?v=" + APP_VERSION + "&t=" + Date.now(); }
 var go = /[?&]stay=1\b/.test(location.search) ? false : true;
 if(go){ setTimeout(function(){ location.replace(appUrl()); }, 60); }
