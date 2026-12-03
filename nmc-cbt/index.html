@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
+<link rel="apple-touch-icon" href="icon-180.png?v=2">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="shortcut icon" href="icon-180.png">
@@ -21,8 +21,23 @@
 var EXEC = "https://script.google.com/macros/s/AKfycbyRYzoYnc77GjGowaanYta3jOOMabfkWa9A3Xgrio_L799BLD8lsl1Vx1kLv4qdRf-0XQ/exec";
 var APP_VERSION = "1.7";
 function appUrl(){ return EXEC + "?v=" + APP_VERSION + "&t=" + Date.now(); }
-var go = /[?&]stay=1\b/.test(location.search) ? false : true;
-if(go){ setTimeout(function(){ location.replace(appUrl()); }, 60); }
+/* 홈 화면 앱(standalone)으로 실행됐을 때만 자동 이동.
+   Safari 탭에서 열렸을 때는 이 런처 화면에 머물러, '홈 화면에 추가'가
+   tlcmediclinic.github.io/nmc-cbt 주소와 icon-180.png 아이콘으로 저장되게 한다. */
+function isStandalone(){
+  try{
+    if(window.navigator && window.navigator.standalone === true) return true;
+    if(window.matchMedia){
+      if(window.matchMedia('(display-mode: standalone)').matches) return true;
+      if(window.matchMedia('(display-mode: fullscreen)').matches) return true;
+      if(window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+    }
+  }catch(e){}
+  return false;
+}
+var Q = location.search || '';
+var AUTOGO = !/[?&]stay=1\b/.test(Q) && (/[?&]auto=1\b/.test(Q) || isStandalone());
+if(AUTOGO){ setTimeout(function(){ location.replace(appUrl()); }, 40); }
 </script>
 <style>
   :root{ --navy:#0E2A52; --navy2:#173E73; --gold:#C9A227; --line:rgba(226,232,240,.16); }
@@ -36,7 +51,7 @@ if(go){ setTimeout(function(){ location.replace(appUrl()); }, 60); }
   .card{width:100%; max-width:420px; background:linear-gradient(168deg,rgba(23,39,70,.94),rgba(12,26,50,.96));
     border:1px solid var(--line); border-radius:28px; padding:26px 20px 18px; text-align:center;
     box-shadow:0 30px 70px rgba(3,8,18,.6)}
-  .icon-tile{width:108px;height:108px;margin:0 auto 14px;border-radius:26px;overflow:hidden;
+  .icon-tile{width:112px;height:112px;margin:0 auto 14px;border-radius:26px;overflow:hidden;
     box-shadow:0 16px 32px rgba(3,8,18,.55), 0 0 0 1px rgba(201,162,39,.35) inset}
   .icon-tile img{display:block;width:100%;height:100%;object-fit:cover}
   h1{margin:6px 0 8px; font-size:22px; line-height:1.3; letter-spacing:-.03em; font-weight:800; color:#F8FAFC}
@@ -46,7 +61,7 @@ if(go){ setTimeout(function(){ location.replace(appUrl()); }, 60); }
     background:linear-gradient(180deg,#F7E9A8 0%,#E4C85C 45%,#C9A227 100%); color:#241C00; text-decoration:none;
     padding:16px; border-radius:15px; font-weight:900; font-size:16.5px; box-shadow:0 14px 30px rgba(3,8,18,.5)}
   a.btn:active{transform:scale(.985); filter:brightness(.96)}
-  .status{margin-top:10px; font-size:12px; color:#9FB0C6}
+  .status{margin-top:11px; font-size:12px; line-height:1.6; color:#9FB0C6}
   .steps{text-align:left; background:rgba(226,232,240,.05); border:1px solid rgba(226,232,240,.12);
     border-radius:16px; padding:15px 14px 8px; margin-top:16px}
   .steps h2{margin:0 0 10px; font-size:11.5px; font-weight:800; color:#C9A227; letter-spacing:.1em}
@@ -55,31 +70,32 @@ if(go){ setTimeout(function(){ location.replace(appUrl()); }, 60); }
     font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px;color:#E2E8F0}
   .step p{margin:0;font-size:12.5px;line-height:1.6;color:#B9C6D8}
   .step b{color:#F1F5F9}
+  .addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:#E8D48A; word-break:break-all}
+  .note{margin:2px 0 10px; font-size:11.5px; line-height:1.6; color:#8FA0B8}
   .foot{margin:15px 0 0;font-size:10.5px;color:#64748B;line-height:1.7}
 </style>
 </head>
 <body>
   <main class="card">
-    <div class="icon-tile"><img src="icon-180.png" alt="앱 아이콘" width="108" height="108"></div>
+    <div class="icon-tile"><img src="icon-180.png" alt="앱 아이콘" width="112" height="112"></div>
     <h1>국립중앙의료원<br>신규간호사 필기 CBT</h1>
     <div class="pill">2026-12-20 시험 · 전공 320 · 인성 200</div>
     <a class="btn" id="goBtn" href="#">바로 시작하기 →</a>
-    <div class="status" id="status">앱으로 이동 중…</div>
+    <div class="status" id="status">바로 앱을 쓰려면 위 “바로 시작하기”를,<br>홈 화면에 아이콘을 두려면 아래 순서대로 추가해 주세요.</div>
 
     <section class="steps">
       <h2>홈 화면에 추가 (아이폰·아이패드)</h2>
-      <div class="step"><span class="num">1</span><p>카카오톡·문자에서 열렸다면 <b>⋯ → Safari로 열기</b>를 먼저 눌러 주세요.</p></div>
-      <div class="step"><span class="num">2</span><p>Safari 위쪽(아이패드) 또는 아래쪽(아이폰) <b>공유(□↑) → 홈 화면에 추가</b>를 누릅니다.</p></div>
-      <div class="step"><span class="num">3</span><p>홈 화면 아이콘을 누르면 <b>코드 입력 없이</b> 바로 앱이 열립니다.</p></div>
+      <div class="step"><span class="num">1</span><p>카카오톡·문자에서 열렸다면 <b>⋯ → Safari로 열기</b>를 먼저 눌러 주세요. (이미 Safari면 넘어갑니다.)</p></div>
+      <div class="step"><span class="num">2</span><p>Safari 위쪽(아이패드) 또는 아래쪽(아이폰) <b>공유(□↑) → 홈 화면에 추가</b> → <b>추가</b>를 누릅니다.</p></div>
+      <div class="step"><span class="num">3</span><p>아이콘은 <b>이 화면 주소</b>로 저장됩니다.<br><span class="addr">tlcmediclinic.github.io/nmc-cbt</span><br>이 화면에서 추가하면 남색·금색 <b>CBT 아이콘</b>이 그대로 나옵니다.</p></div>
+      <div class="step"><span class="num">4</span><p>홈 화면 아이콘을 누르면 <b>코드 입력 없이</b> 앱이 바로 열립니다.</p></div>
+      <div class="note">이미 회색 화면·캡처 모양 아이콘으로 추가돼 있다면, 홈 화면에서 그 아이콘을 지우고 이 화면에서 다시 추가해 주세요.</div>
     </section>
     <div class="foot">아이디어·개발·제작: RN Hoya · © RN Hoya<br>내부·개인적 사용 전용 · 무단 복제 및 배포 금지</div>
   </main>
   <script>
     document.getElementById('goBtn').href = appUrl();
-    setTimeout(function(){
-      var s = document.getElementById('status');
-      if(!document.hidden) s.textContent = '자동 이동이 안 되면 위 버튼을 눌러 주세요.';
-    }, 2200);
+    if(AUTOGO){ document.getElementById('status').textContent = '앱으로 이동 중… (잠시 걸릴 수 있어요)'; }
   </script>
 </body>
 </html>
