@@ -580,8 +580,8 @@ function viewStaff1(){
     var st = tv ? badge('오늘 완료 ' + tv.at, 'done') : (df ? badge('작성 중 · 이어서', 'wait') : badge('미완료', 'wait'));
     h += '<button class="mode" data-act="pick-resident" data-rid="' + r.id + '">' +
       '<span class="mode-ico">' + (r.sex === '남' ? '👴' : '👵') + '</span>' +
-      '<span class="mode-txt"><b>' + esc(r.name) + ' 어르신 <span class="badge">' + esc(r.grade) + '</span></b>' +
-      '<small>' + esc(r.tags.join(' · ')) + '</small></span>' +
+      '<span class="mode-txt"><b>' + esc(r.name) + ' 어르신</b>' +
+      '<small>' + esc(r.grade) + ' · ' + esc(r.tags.join(' · ')) + '</small></span>' +
       '<span class="right">' + st + '</span>' +
     '</button>';
   });
@@ -609,17 +609,18 @@ function viewStaff2(){
        (last ? '<button class="mini" data-act="same-last">지난번과 같음</button>' : '') + '</div>' +
        '<div class="vitals">' +
          '<div class="field span2"><label>혈압 (수축기 / 이완기)</label><div class="bp">' +
-           '<input data-f="bpS" type="text" inputmode="numeric" maxlength="3" placeholder="120" value="' + esc(FORM.bpS) + '" aria-label="수축기 혈압">' +
+           '<input data-f="bpS" type="text" inputmode="numeric" maxlength="3" value="' + esc(FORM.bpS) + '" aria-label="수축기 혈압">' +
            '<span>/</span>' +
-           '<input data-f="bpD" type="text" inputmode="numeric" maxlength="3" placeholder="80" value="' + esc(FORM.bpD) + '" aria-label="이완기 혈압">' +
+           '<input data-f="bpD" type="text" inputmode="numeric" maxlength="3" value="' + esc(FORM.bpD) + '" aria-label="이완기 혈압">' +
            '<span class="unit">mmHg</span></div></div>' +
          '<div class="field"><label>혈당</label><div class="row-in">' +
-           '<input data-f="glucose" type="text" inputmode="numeric" maxlength="3" placeholder="110" value="' + esc(FORM.glucose) + '" aria-label="혈당">' +
+           '<input data-f="glucose" type="text" inputmode="numeric" maxlength="3" value="' + esc(FORM.glucose) + '" aria-label="혈당">' +
            '<span class="unit">mg/dL</span></div></div>' +
          '<div class="field"><label>맥박</label><div class="row-in">' +
-           '<input data-f="pulse" type="text" inputmode="numeric" maxlength="3" placeholder="76" value="' + esc(FORM.pulse) + '" aria-label="맥박">' +
+           '<input data-f="pulse" type="text" inputmode="numeric" maxlength="3" value="' + esc(FORM.pulse) + '" aria-label="맥박">' +
            '<span class="unit">회/분</span></div></div>' +
-       '</div></div>';
+       '</div>' +
+       '<div class="sub-t" style="margin:10px 0 0">측정한 숫자만 누르면 돼요 · 예) 120 / 80 · 혈당 110 · 맥박 76</div></div>';
 
   /* 식사·투약·배변 */
   h += '<div class="card"><div class="card-h">🍚 오늘 상태</div>' +
@@ -982,7 +983,7 @@ function viewDoctor(){
   h += '<table class="rtable"><tr>' +
     '<th style="width:22%">성명</th><td style="width:28%">' + esc(r.name) + '</td>' +
     '<th style="width:22%">성별 / 연령</th><td>' + esc(r.sex) + ' / ' + r.age + '세</td></tr>' +
-    '<tr><th>장기요양등급</th><td>' + esc(r.grade) + '</td><th>방문간호지시서</th><td>' + esc(r.dirStart.replace(/-/g,'.')) + ' ~ ' + esc(r.dirEnd.replace(/-/g,'.')) + ' (' + (dleft >= 0 ? 'D-' + dleft : 'D+' + Math.abs(dleft) + ' 만료') + ')</td></tr>' +
+    '<tr><th>장기요양등급</th><td>' + esc(r.grade) + '</td><th>방문간호지시서</th><td>' + esc(r.dirStart.replace(/-/g,'.')) + ' ~ <span style="white-space:nowrap">' + esc(r.dirEnd.replace(/-/g,'.')) + ' · ' + (dleft >= 0 ? 'D-' + dleft : '만료 ' + Math.abs(dleft) + '일') + '</span></td></tr>' +
     '<tr><th>주요 간호문제</th><td colspan="3">' + esc(r.tags.join(' · ')) + ' — ' + esc(r.memo) + '</td></tr>' +
     '</table>';
 
