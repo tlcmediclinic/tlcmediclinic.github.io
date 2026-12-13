@@ -424,7 +424,7 @@ function save(){
 function res(id){ for (var i = 0; i < DB.residents.length; i++) if (DB.residents[i].id === id) return DB.residents[i]; return null; }
 function visitsOf(rid){ return DB.visits.filter(function(v){ return v.rid === rid; }); }
 function sortedVisits(rid){ return visitsOf(rid).slice().sort(function(a,b){ return (a.date + a.at) < (b.date + b.at) ? -1 : 1; }); }
-function todayVisit(rid){ var t = shift(0); for (var i = 0; i < DB.visits.length; i++) if (DB.visits[i].rid === rid && DB.visits[i].date === t) return DB.visits[i]; return null; }
+function todayVisit(rid){ var t = shift(0); var found = null; for (var i = 0; i < DB.visits.length; i++) if (DB.visits[i].rid === rid && DB.visits[i].date === t) found = DB.visits[i]; return found; }
 function lastVisitBeforeToday(rid){ var list = sortedVisits(rid).filter(function(v){ return v.date < shift(0); }); return list.length ? list[list.length - 1] : null; }
 function lastFall(rid){ var l = DB.falls.filter(function(f){ return f.rid === rid; }); return l.length ? l[l.length - 1] : null; }
 function lastMed(rid){ var l = DB.medbags.filter(function(f){ return f.rid === rid; }); return l.length ? l[l.length - 1] : null; }
@@ -629,7 +629,7 @@ function viewStaff2(){
      '</div>';
 
   /* 처치 */
-  h += '<div class="card"><div class="card-h">🩹 오늘 한 처치 <span class="sub-t" style="margin:0">여러 개 눌러도 돼요</span></div><div class="chips">';
+  h += '<div class="card"><div class="card-h">🩹 오늘 한 처치 <span class="sub-t" style="margin:0">여러 개 눌러도 돼요</span></div><div class="chips" id="careChips">';
   CARE_ITEMS.forEach(function(c){
     var on = FORM.cares.indexOf(c) >= 0;
     h += '<button class="chip' + (on ? ' on' : '') + '" data-act="care" data-v="' + esc(c) + '">' +
@@ -652,7 +652,7 @@ function viewStaff2(){
 
   h += '<div class="actbar"><button class="btn ghost prev" data-act="go-staff1">이전</button>' +
        '<button class="btn pri" data-act="to-step3">다음 · 브리핑 →</button></div>';
-  h += '<p class="autosave">입력한 내용은 자동으로 임시저장되고 있어요.</p>';
+  h += '<p class="autosave">' + (todayVisit(r.id) ? '오늘 기록이 이미 있어요 · 새로 전송하면 추가 기록으로 저장됩니다.' : '입력한 내용은 자동으로 임시저장되고 있어요.') + '</p>';
   h += footer() + '</div>';
   h += staffNav('care');
   return h;
@@ -778,6 +778,26 @@ function viewStaff3(){
 function ckRow(k, v){
   var cls = v === '양호' ? 'good' : v === '보통' ? 'warn' : v === '주의' ? 'bad' : 'na';
   return '<div class="ck"><span class="dot2 ' + cls + '"></span>' + k + '<em>' + (v || '미선택') + '</em></div>';
+}
+function paintDots(n){
+  var ds = document.querySelectorAll('.dots .dot');
+  for (var i = 0; i < ds.length; i++) ds[i].className = 'dot' + (i < n ? ' on' : '');
+}
+function pickSeg(el, v){
+  var box = el.parentNode;
+  var kids = box.querySelectorAll('button');
+  for (var i = 0; i < kids.length; i++) kids[i].className = '';
+  el.className = 'on ' + (v === '양호' || v === '안전' ? 'good' : v === '보통' ? 'warn' : 'bad');
+}
+function paintCares(){
+  var box = document.getElementById('careChips');
+  if (!box || !FORM) return;
+  var out = '';
+  CARE_ITEMS.forEach(function(c){
+    var on = FORM.cares.indexOf(c) >= 0;
+    out += '<button class="chip' + (on ? ' on' : '') + '" data-act="care" data-v="' + esc(c) + '">' + (on ? '<span class="tick">✓</span>' : '') + esc(c) + '</button>';
+  });
+  box.innerHTML = out;
 }
 
 /* ===== 6. 전송 완료 ===== */
@@ -1252,7 +1272,9 @@ function handleAction(act, el){
   var rid = el.getAttribute('data-rid');
   var v = el.getAttribute('data-v');
   switch (act){
-    case 'go-home': SESS = { role: null, rid: null }; VIEW.prev = null; go('home'); break;
+    case 'go-home':
+      if (REC.mr && REC.mr.state === 'recording') stopRec();
+      SESS = { role: null, rid: null }; VIEW.prev = null; go('home'); break;
     case 'go-staff-login': PINBUF = ''; go('staffLogin'); break;
     case 'go-guardian-login': CODEBUF = ''; go('guardianLogin'); break;
     case 'go-admin-login': PINBUF = ''; go('adminLogin'); break;
@@ -1260,6 +1282,7 @@ function handleAction(act, el){
     case 'pin':
       if (LOCK.until > Date.now()){ toast('잠시 후 다시 시도해 주세요'); break; }
       PINBUF += el.getAttribute('data-k');
+      paintDots(PINBUF.length);
       if (PINBUF.length >= 4){
         var pin = PINBUF;
         if (VIEW.name === 'staffLogin' && pin === STAFF_PIN){
@@ -1271,14 +1294,15 @@ function handleAction(act, el){
           if (LOCK.fails >= 5){ LOCK.until = Date.now() + 30000; LOCK.fails = 0; }
           render(); toast('PIN이 맞지 않아요. 다시 눌러 주세요.');
         }
-      } else render();
+      }
       break;
-    case 'pin-del': PINBUF = PINBUF.slice(0, -1); render(); break;
-    case 'pin-clear': PINBUF = ''; render(); break;
+    case 'pin-del': PINBUF = PINBUF.slice(0, -1); paintDots(PINBUF.length); break;
+    case 'pin-clear': PINBUF = ''; paintDots(0); break;
 
     case 'code':
       if (LOCK.until > Date.now()){ toast('잠시 후 다시 시도해 주세요'); break; }
       CODEBUF += el.getAttribute('data-k');
+      paintDots(CODEBUF.length);
       if (CODEBUF.length >= 4){
         var code = CODEBUF;
         var found = null;
@@ -1288,10 +1312,10 @@ function handleAction(act, el){
         if (!found.codeOn){ render(); toast('이용이 중지된 코드입니다. 센터로 문의해 주세요.'); break; }
         SESS = { role: 'guardian', rid: found.id };
         go('guardian');
-      } else render();
+      }
       break;
-    case 'code-del': CODEBUF = CODEBUF.slice(0, -1); render(); break;
-    case 'code-clear': CODEBUF = ''; render(); break;
+    case 'code-del': CODEBUF = CODEBUF.slice(0, -1); paintDots(CODEBUF.length); break;
+    case 'code-clear': CODEBUF = ''; paintDots(0); break;
 
     case 'font': {
       var seq = [1, 1.12, 1.25];
@@ -1318,14 +1342,14 @@ function handleAction(act, el){
     case 'seg': {
       if (!FORM) break;
       var q = el.getAttribute('data-q');
-      FORM[q] = v; saveDraft(); render(true);
+      FORM[q] = v; pickSeg(el, v); saveDraft();
       break;
     }
     case 'care': {
       if (!FORM) break;
       var idx2 = FORM.cares.indexOf(v);
       if (idx2 >= 0) FORM.cares.splice(idx2, 1); else FORM.cares.push(v);
-      saveDraft(); render(true);
+      saveDraft(); paintCares();
       break;
     }
     case 'same-last': {
@@ -1335,7 +1359,11 @@ function handleAction(act, el){
       FORM.bpD = last.bpD ? String(last.bpD) : '';
       FORM.glucose = last.glucose ? String(last.glucose) : '';
       FORM.pulse = last.pulse ? String(last.pulse) : '';
-      saveDraft(); render(true);
+      ['bpS','bpD','glucose','pulse'].forEach(function(k){
+        var inp = document.querySelector('[data-f="' + k + '"]');
+        if (inp) inp.value = FORM[k];
+      });
+      saveDraft();
       toast('지난 방문 수치를 채웠어요');
       break;
     }
@@ -1364,7 +1392,9 @@ function handleAction(act, el){
       if (!FORM) break;
       var txt = (FORM.memo || '').trim();
       FORM.memo = txt ? txt + ' ' + v : v;
-      saveDraft(); render(true);
+      var ta = document.querySelector('[data-f="memo"]');
+      if (ta) ta.value = FORM.memo;
+      saveDraft();
       break;
     }
     case 'send': sendVisit(); break;
@@ -1394,7 +1424,8 @@ function handleAction(act, el){
     case 'med-chip': {
       var base = VIEW.medMemo != null ? VIEW.medMemo : ((lastMed(VIEW.rid) || {}).memo || '');
       VIEW.medMemo = (base ? base + ' ' : '') + v;
-      render(true);
+      var tm = document.querySelector('[data-f="medMemo"]');
+      if (tm) tm.value = VIEW.medMemo;
       break;
     }
     case 'fall': {
@@ -1404,7 +1435,7 @@ function handleAction(act, el){
         VIEW.fall = {};
         FALL_ITEMS.forEach(function(k){ VIEW.fall[k] = (lf && lf.items && lf.items[k]) || ''; });
       }
-      VIEW.fall[it] = v; render(true);
+      VIEW.fall[it] = v; pickSeg(el, v);
       break;
     }
     case 'med-save': {
