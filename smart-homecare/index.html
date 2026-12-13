@@ -760,6 +760,8 @@ function viewStaff3(){
       h += '<div class="warnline">녹음이 안 되면 아래 <b>한 줄 메모</b>로 남겨 주세요. 보호자에게 글로 전달됩니다.</div>';
     }
     h += '<div class="sub-t" style="margin:10px 0 0;font-weight:700">45초가 되면 자동으로 멈춰요.</div>';
+    h += '<div style="display:flex;justify-content:center;margin-top:10px"><button class="mini" data-act="audio-pick">🎵 녹음 대신 음성 파일 첨부</button></div>';
+    h += '<input type="file" accept="audio/*" id="audioFile" style="display:none">';
   }
   h += '</div>';
 
@@ -1134,6 +1136,8 @@ function render(keepScroll){
   if (pi) pi.addEventListener('change', function(){ onPhoto(pi, 'photo'); });
   var mi = document.getElementById('medPhotoInput');
   if (mi) mi.addEventListener('change', function(){ onPhoto(mi, 'med'); });
+  var ai = document.getElementById('audioFile');
+  if (ai) ai.addEventListener('change', function(){ onAudio(ai); });
 }
 
 /* ===== 동작 ===== */
@@ -1170,6 +1174,27 @@ function onPhoto(input, kind){
   };
   img.onerror = function(){ URL.revokeObjectURL(url); toast('사진을 읽지 못했어요. 다시 찍어 주세요.'); };
   img.src = url;
+}
+
+function onAudio(input){
+  var file = input.files && input.files[0];
+  if (!file || !FORM) return;
+  if (file.size > 1500000){ toast('1.5MB 이하 음성만 첨부할 수 있어요'); return; }
+  var fr = new FileReader();
+  fr.onload = function(){
+    FORM.audio = String(fr.result);
+    FORM.audioDur = 0;
+    try {
+      var a = new Audio(FORM.audio);
+      a.addEventListener('loadedmetadata', function(){
+        if (isFinite(a.duration) && a.duration > 0){ FORM.audioDur = Math.round(a.duration); render(true); }
+      });
+    } catch (e) {}
+    render(true);
+    toast('음성 파일을 첨부했어요');
+  };
+  fr.onerror = function(){ toast('음성 파일을 읽지 못했어요'); };
+  fr.readAsDataURL(file);
 }
 
 function sendVisit(){
@@ -1385,6 +1410,11 @@ function handleAction(act, el){
 
     case 'rec-toggle': startRec(); break;
     case 'rec-stop': stopRec(); break;
+    case 'audio-pick': {
+      var af = document.getElementById('audioFile');
+      if (af) af.click();
+      break;
+    }
     case 'rec-redo':
       FORM.audio = ''; FORM.audioDur = 0; REC.err = ''; render(true);
       break;
