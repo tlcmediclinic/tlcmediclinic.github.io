@@ -472,7 +472,7 @@ function segRow(label, field, value, note){
   var opts = [['양호','good'],['보통','warn'],['주의','bad']];
   var h = '<div class="qrow"><div class="q-l">' + label + (note ? '<span>' + note + '</span>' : '') + '</div><div class="seg">';
   opts.forEach(function(o){
-    h += '<button class="' + (value === o[0] ? 'on ' + o[1] : '') + '" data-act="seg" data-q="' + field + '" data-v="' + o[0] + '">' + o[0] + '</button>';
+    h += '<button class="' + (value === o[0] ? 'on ' + o[1] : '') + '" aria-pressed="' + (value === o[0]) + '" data-act="seg" data-q="' + field + '" data-v="' + o[0] + '">' + o[0] + '</button>';
   });
   return h + '</div></div>';
 }
@@ -521,7 +521,7 @@ function pinScreen(kind){
   h += '<p>' + sub + '</p>';
   if (PINBUF.length >= 4 && LOCK.until > Date.now()) h += '<div class="pin-err">잠시 후 다시 시도해 주세요.</div>';
   h += '<div class="dots">';
-  for (var i = 0; i < 4; i++) h += '<span class="dot' + (i < PINBUF.length ? ' on' : '') + '"></span>';
+  for (var i = 0; i < 4; i++) h += '<span class="dot' + (i < PINBUF.length ? ' on' : '') + '" aria-hidden="true"></span>';
   h += '</div>';
   h += '<div class="keypad">';
   [1,2,3,4,5,6,7,8,9].forEach(function(n){ h += '<button data-act="pin" data-k="' + n + '">' + n + '</button>'; });
@@ -540,7 +540,7 @@ function codeScreen(){
   h += '<h2>👨‍👩‍👧 보호자 리포트</h2>';
   h += '<p>보호자님께 받으신 4자리 코드를 눌러 주세요</p>';
   h += '<div class="dots">';
-  for (var i = 0; i < 4; i++) h += '<span class="dot' + (i < CODEBUF.length ? ' on' : '') + '"></span>';
+  for (var i = 0; i < 4; i++) h += '<span class="dot' + (i < CODEBUF.length ? ' on' : '') + '" aria-hidden="true"></span>';
   h += '</div>';
   h += '<div class="keypad">';
   [1,2,3,4,5,6,7,8,9].forEach(function(n){ h += '<button data-act="code" data-k="' + n + '">' + n + '</button>'; });
@@ -632,7 +632,7 @@ function viewStaff2(){
   h += '<div class="card"><div class="card-h">🩹 오늘 한 처치 <span class="sub-t" style="margin:0">여러 개 눌러도 돼요</span></div><div class="chips" id="careChips">';
   CARE_ITEMS.forEach(function(c){
     var on = FORM.cares.indexOf(c) >= 0;
-    h += '<button class="chip' + (on ? ' on' : '') + '" data-act="care" data-v="' + esc(c) + '">' +
+    h += '<button class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="care" data-v="' + esc(c) + '">' +
          (on ? '<span class="tick">✓</span>' : '') + esc(c) + '</button>';
   });
   h += '</div></div>';
@@ -788,8 +788,9 @@ function paintDots(n){
 function pickSeg(el, v){
   var box = el.parentNode;
   var kids = box.querySelectorAll('button');
-  for (var i = 0; i < kids.length; i++) kids[i].className = '';
+  for (var i = 0; i < kids.length; i++){ kids[i].className = ''; kids[i].setAttribute('aria-pressed', 'false'); }
   el.className = 'on ' + (v === '양호' || v === '안전' ? 'good' : v === '보통' ? 'warn' : 'bad');
+  el.setAttribute('aria-pressed', 'true');
 }
 function paintCares(){
   var box = document.getElementById('careChips');
@@ -797,7 +798,7 @@ function paintCares(){
   var out = '';
   CARE_ITEMS.forEach(function(c){
     var on = FORM.cares.indexOf(c) >= 0;
-    out += '<button class="chip' + (on ? ' on' : '') + '" data-act="care" data-v="' + esc(c) + '">' + (on ? '<span class="tick">✓</span>' : '') + esc(c) + '</button>';
+    out += '<button class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="care" data-v="' + esc(c) + '">' + (on ? '<span class="tick">✓</span>' : '') + esc(c) + '</button>';
   });
   box.innerHTML = out;
 }
@@ -856,8 +857,8 @@ function viewMed(){
   FALL_ITEMS.forEach(function(it){
     var cur = (VIEW.fall && VIEW.fall[it]) || (f && f.items ? f.items[it] : '') || '';
     h += '<div class="qrow"><div class="q-l">' + esc(it) + '</div><div class="seg seg2">' +
-      '<button class="' + (cur === '안전' ? 'on good' : '') + '" data-act="fall" data-v="안전" data-it="' + esc(it) + '">안전</button>' +
-      '<button class="' + (cur === '주의' ? 'on bad' : '') + '" data-act="fall" data-v="주의" data-it="' + esc(it) + '">주의</button>' +
+      '<button class="' + (cur === '안전' ? 'on good' : '') + '" aria-pressed="' + (cur === '안전') + '" data-act="fall" data-v="안전" data-it="' + esc(it) + '">안전</button>' +
+      '<button class="' + (cur === '주의' ? 'on bad' : '') + '" aria-pressed="' + (cur === '주의') + '" data-act="fall" data-v="주의" data-it="' + esc(it) + '">주의</button>' +
       '</div></div>';
   });
   h += '<textarea data-f="fallMemo" rows="2" style="width:100%;margin-top:12px;border:2px solid var(--line);border-radius:14px;padding:12px;font-size:.92rem;font-weight:600;line-height:1.55;outline:none;resize:vertical;background:#F8FBFA" placeholder="예) 욕실 매트 가장자리 말림, 밤 복도 조명 어두움">' + esc(VIEW.fallMemo != null ? VIEW.fallMemo : (f ? f.memo : '')) + '</textarea>';
@@ -1165,6 +1166,7 @@ function onPhoto(input, kind){
       if (kind === 'photo'){ FORM.photo = data; }
       else { VIEW.medPhoto = data; }
       URL.revokeObjectURL(url);
+      if (kind === 'photo') saveDraft();
       render(true);
       toast('사진을 첨부했어요');
     } catch (e) {
