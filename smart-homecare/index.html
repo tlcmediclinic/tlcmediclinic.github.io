@@ -482,7 +482,7 @@ a{color:var(--pri)}
 .itlangs button.on{background:#fff;color:var(--pri2)}
 .itlive{display:flex;align-items:center;gap:9px;width:100%;min-height:52px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);padding:7px 12px;color:#fff;font-weight:900;font-size:.86rem;margin-bottom:8px;text-align:left}
 .itlive i{width:11px;height:11px;border-radius:50%;background:#8FA3AA;flex:0 0 auto}
-.itlive.on{background:#A8322A;box-shadow:none}
+.itlive.on{background:#8E3B33;box-shadow:none}
 .itlive.on i{background:#fff;animation:itpulse 1s infinite}
 @keyframes itpulse{0%,100%{opacity:1}50%{opacity:.2}}
 .itlive .tx{flex:1;min-width:0}
@@ -2477,7 +2477,7 @@ function viewEscort(){
     h += '<button class="ckbig ' + (trip.arrived?'on':'') + '" data-act="trip" data-v="arrived" style="width:100%"><div class="box">' + (trip.arrived?'✓':'') + '</div><div class="tx"><b>병원 도착 기록</b><small>' + (trip.arrived||'도착 시각을 기록하세요') + '</small></div></button>';
     h += '<button class="ckbig ' + (f.escort.receipt?'on':'') + '" data-act="esc-receipt" style="width:100%"><div class="box">' + (f.escort.receipt?'✓':'') + '</div><div class="tx"><b>접수·수납 완료</b><small>대리 접수 · 수납 확인</small></div></button>';
     h += '</div>';
-    h += hxCardHtml(true);
+    try { h += hxCardHtml(true); } catch (eHx) {}
     h += '<div class="safebox">접수·수납은 위임 범위 안에서 대행합니다. 처방·검사 결정은 의료진 소관입니다.</div>';
   }
 
@@ -2497,7 +2497,7 @@ function viewEscort(){
     h += '<div class="card"><div class="card-h">진료실 브리핑 <span class="r">' + badge('자동 생성','navy') + '</span></div>';
     h += '<div class="tiny" style="line-height:1.7">' + esc(briefKo(cid)) + '</div>';
     h += '<div class="btnrow mt12"><button class="btn sm ghost" data-act="go-brief" data-rid="' + cid + '">크게 보기</button><button class="btn sm pri" data-act="go-trans" data-rid="' + cid + '">🎙️ 즉시 통역</button></div></div>';
-    h += hxCardHtml(true);
+    try { h += hxCardHtml(true); } catch (eHx2) {}
     if (isVIP){
       h += '<div class="card" style="background:var(--gold-soft)"><div class="card-h" style="color:var(--gold2)">👑 ' + c.nat + ' VIP 동시 브리핑 <span class="r">' + langLabel(c.lang) + '</span></div>';
       h += '<div class="duo"><div class="p ko"><div class="k">의사에게 (한국어)</div><div class="t">' + esc(briefShortKo(cid)) + '</div></div>';
