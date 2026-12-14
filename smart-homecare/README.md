@@ -8,7 +8,7 @@
 
 - 배포 주소: https://tlcmediclinic.github.io/smart-homecare/?v=2
 - 홈 화면에 추가: 사파리에서 링크를 연 뒤 **공유 → 홈 화면에 추가**
-- 이전 버전(v1.0 방문간호·통합재가케어) 보관: https://tlcmediclinic.github.io/smart-homecare/v1.html?v=1
+- 이전 버전(v1.0 방문간호·통합재가케어): https://tlcmediclinic.github.io/smart-homecare/?v=1 (이 저장소의 이전 커밋)
 
 ## 입장 코드 (v1.0 호환)
 
