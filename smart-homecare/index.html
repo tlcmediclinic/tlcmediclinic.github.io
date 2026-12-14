@@ -4276,11 +4276,12 @@ function viewAdminWork(){
   h += '<div class="card"><div class="card-h">💰 컨시어지별 보수 정산 <span class="r">등급 단가 × 인센티브</span></div>';
   for (var g=0;g<CONCIERGES.length;g++){
     var cg = CONCIERGES[g], m = cgMonthStats(cg), sat = cgSat(cg);
-    h += '<div class="row"><div class="av ' + (cgGrade(cg) === 'VVIP' ? 'gold' : '') + '">' + cg.name.slice(0,1) + '</div>' +
-      '<div class="who"><b>' + cg.name + ' <span class="grade ' + cgGrade(cg) + '">' + cgGrade(cg) + '</span></b>' +
-      '<small>역량 ' + evalTotal(cg) + '점 · 만족도 ' + sat.avg.toFixed(1) + ' (' + sat.n + '건) → 종합 ' + cgFinal(cg).toFixed(1) + '점</small>' +
-      '<small style="color:' + (m.pay.pct > 0 ? '#1D7A5C' : (m.pay.pct < 0 ? '#B3261E' : '#54607A')) + '">8시간 동행 <b>' + money(m.pay.amount) + '원</b> (' + (m.pay.pct ? (m.pay.pct > 0 ? '+' : '') + m.pay.pct + '%' : '조정 없음') + ' · 기본 ' + money(m.pay.base) + '원)</small></div>' +
-      '<div class="right"><b>' + money(m.amount) + '</b><br><span class="tiny">' + m.cnt + '건</span></div></div>';
+    h += '<div class="card tight" style="margin-bottom:8px;box-shadow:inset 0 0 0 1.5px var(--line)">' +
+      '<div class="card-h" style="margin-bottom:7px"><span>' + cg.name + ' <span class="grade ' + cgGrade(cg) + '">' + cgGrade(cg) + '</span></span><span class="r">' + money(m.amount) + '원</span></div>' +
+      '<div class="kv"><span class="k">역량 · 만족도</span><span class="v">' + evalTotal(cg) + '점 · ' + sat.avg.toFixed(1) + '/5 (' + sat.n + '건)</span></div>' +
+      '<div class="kv"><span class="k">최종 종합</span><span class="v">' + cgFinal(cg).toFixed(1) + '점</span></div>' +
+      '<div class="kv"><span class="k">8시간 동행 적용 단가</span><span class="v">' + money(m.pay.amount) + '원 <span class="tiny">(기본 ' + money(m.pay.base) + ' · ' + (m.pay.pct ? (m.pay.pct > 0 ? '+' : '') + m.pay.pct + '%' : '조정 없음') + ')</span></span></div>' +
+      '<div class="kv"><span class="k">이번 달 수행</span><span class="v">' + m.cnt + '건 · ' + money(m.amount) + '원</span></div></div>';
   }
   h += '<div class="safebox">계산 근거 — 최종 종합 = 역량 100점 × 80% + 고객 만족도 환산(별점/5×100) × 20%. 만족도 4.8 이상은 단가 +10%, 4.0 미만은 -5%가 적용되어 위 금액에 반영됩니다.</div></div>';
 
