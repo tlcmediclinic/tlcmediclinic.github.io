@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>미용사(피부) 필기 CBT · 고난도 함정 훈련</title>
+<meta name="description" content="2026년 제41회 미용사(피부) 필기 대비 고난도·함정 기출 CBT — 과목별 킬러 훈련, 60문항 모의고사, 오답노트, 암기 치트시트">
+<meta name="theme-color" content="#3B2A4A">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-title" content="피부 CBT">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#FBF7F9; --ink:#241A2E; --ink2:#5D5268; --line:#EADFE6;
+  --plum:#3B2A4A; --plum2:#553E68; --rose:#D0617D; --rose-soft:#FBE9EE;
+  --gold:#B98B3E; --green:#2E7D5B; --green-soft:#E7F4ED; --red:#C0455B; --red-soft:#FCEAEE;
+  --card:#FFFFFF; --shadow:0 4px 14px rgba(59,42,74,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body{min-height:100dvh}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit;color:inherit}
+.wrap{max-width:460px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  padding:0 16px calc(18px + env(safe-area-inset-bottom));background:var(--bg)}
+header.top{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 12px;position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 82%,rgba(251,247,249,0))}
+header.top .back,header.top .home{width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:var(--shadow);font-size:18px;line-height:1;display:grid;place-items:center;flex:0 0 auto}
+header.top .back:active,header.top .home:active{transform:scale(.94)}
+header.top .hd{flex:1;min-width:0}
+header.top .hd h1{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .hd p{margin:1px 0 0;font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{flex:1;padding-bottom:8px}
+footer{margin-top:22px;text-align:center;font-size:11px;color:#9A8DA6;line-height:1.7}
+footer .adm{color:#B9A9C6;text-decoration:underline;padding:6px 4px;font-size:11px}
+h2.sec{font-size:14px;margin:20px 2px 10px;color:var(--ink2);font-weight:700;letter-spacing:-.2px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+.big{display:block;width:100%;text-align:left;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 16px;margin-bottom:12px;transition:transform .08s;border:1px solid rgba(59,42,74,.04)}
+.big:active{transform:scale(.985);background:#FFF9FB}
+.big .row{display:flex;align-items:center;gap:12px}
+.big .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--rose-soft);flex:0 0 auto}
+.big .tx{flex:1;min-width:0}
+.big .tx b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+.big .tx small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
+.big .go{color:#B9A9C6;font-size:20px;flex:0 0 auto}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:var(--rose-soft);color:var(--rose)}
+.pill.gray{background:#F2EDF4;color:#6C5B79}
+.pill.green{background:var(--green-soft);color:var(--green)}
+.hero{background:linear-gradient(135deg,#3B2A4A,#5A3F6B 60%,#7B5478);color:#fff;border-radius:22px;padding:18px;margin:2px 0 14px;box-shadow:0 10px 24px rgba(59,42,74,.18);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero .dday{font-size:12px;opacity:.85}
+.hero h2{margin:4px 0 2px;font-size:21px;letter-spacing:-.6px}
+.hero p{margin:0;font-size:12.5px;opacity:.9;line-height:1.6}
+.hero .mini{display:flex;gap:8px;margin-top:12px}
+.hero .mini div{flex:1;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 6px;text-align:center}
+.hero .mini b{display:block;font-size:17px}
+.hero .mini span{font-size:10.5px;opacity:.85}
+.cta{display:block;width:100%;padding:16px;border-radius:16px;background:var(--plum);color:#fff;font-weight:800;font-size:16.5px;text-align:center;letter-spacing:-.2px;box-shadow:0 6px 16px rgba(59,42,74,.22)}
+.cta:active{transform:scale(.985);background:var(--plum2)}
+.cta.rose{background:var(--rose);box-shadow:0 6px 16px rgba(208,97,125,.25)}
+.cta.ghost{background:#fff;color:var(--plum);box-shadow:var(--shadow)}
+.cta.sm{padding:12px;font-size:14.5px;border-radius:13px}
+.cta[disabled]{opacity:.45;box-shadow:none}
+.two{display:flex;gap:10px}
+.two>*{flex:1}
+.note{font-size:12px;color:var(--ink2);background:#F6F0F4;border-radius:13px;padding:11px 13px;line-height:1.65}
+.note b{color:var(--ink)}
+/* lock */
+.lockwrap{min-height:calc(100dvh - 60px);display:flex;flex-direction:column;justify-content:center;padding:10px 4px 30px}
+.locklogo{width:76px;height:76px;border-radius:24px;background:linear-gradient(135deg,#3B2A4A,#8A5C7A);display:grid;place-items:center;font-size:38px;margin:0 auto 14px;box-shadow:0 10px 24px rgba(59,42,74,.22)}
+.lockwrap h1{text-align:center;font-size:21px;margin:0 0 4px;letter-spacing:-.6px}
+.lockwrap .sub{text-align:center;font-size:12.5px;color:var(--ink2);margin:0 0 22px}
+.codebox{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
+.codebox input{width:100%;max-width:250px;text-align:center;font-size:26px;letter-spacing:12px;font-weight:800;padding:14px 6px 14px 18px;border-radius:16px;border:1.5px solid var(--line);background:#fff;box-shadow:var(--shadow);outline:none}
+.codebox input:focus{border-color:var(--rose)}
+.err{text-align:center;color:var(--red);font-size:13px;min-height:20px;margin:0 0 8px}
+.shake{animation:sh .3s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:8px;margin:2px 0 8px}
+.qtop .lab{font-size:12px;font-weight:800;color:var(--rose)}
+.qtop .cnt{font-size:12px;color:var(--ink2)}
+.qtop .time{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;background:#fff;border-radius:10px;padding:4px 10px;box-shadow:var(--shadow)}
+.qtop .time.warn{color:var(--red)}
+.qtop .omrbtn{font-size:12px;font-weight:700;background:#fff;border-radius:10px;padding:6px 10px;box-shadow:var(--shadow);color:var(--plum)}
+.bar{height:6px;background:#EFE6EC;border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),#B27BA6);border-radius:99px;transition:width .2s}
+.qcard{background:#fff;border-radius:20px;padding:18px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.qcard .tag{font-size:11px;font-weight:800;color:#8B7598;letter-spacing:.2px}
+.qcard .qt{margin:6px 0 0;font-size:17px;font-weight:700;line-height:1.5;letter-spacing:-.3px;word-break:keep-all}
+.opts{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:13px 13px;border-radius:14px;background:#FCFAFB;border:1.5px solid #EFE6EC;font-size:15px;line-height:1.45;transition:transform .06s;word-break:keep-all}
+.opt:active{transform:scale(.99)}
+.opt .n{width:22px;height:22px;border-radius:50%;background:#F0E7ED;color:#6C5B79;font-size:11.5px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
+.opt.sel{border-color:var(--rose);background:var(--rose-soft)}
+.opt.sel .n{background:var(--rose);color:#fff}
+.opt.ok{border-color:#8FCBAE;background:var(--green-soft)}
+.opt.ok .n{background:var(--green);color:#fff}
+.opt.ng{border-color:#E7A6B3;background:var(--red-soft)}
+.opt.ng .n{background:var(--red);color:#fff}
+.opt[disabled]{opacity:1}
+.fb{margin-top:14px;border-radius:14px;padding:13px;font-size:13.5px;line-height:1.65;word-break:keep-all}
+.fb.ok{background:var(--green-soft);border:1px solid #BFE3D1}
+.fb.ng{background:var(--red-soft);border:1px solid #F2C6CF}
+.fb b{display:block;margin-bottom:3px;font-size:13.5px}
+.fb.ok b{color:var(--green)} .fb.ng b{color:var(--red)}
+.qnav{display:flex;gap:10px;margin-top:2px}
+.qnav .cta{flex:1}
+/* omr */
+.ov{position:fixed;inset:0;background:rgba(36,26,46,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheet{background:#fff;width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:82dvh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:16px}
+.sheet p{margin:0 0 12px;font-size:12px;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.grid button{aspect-ratio:1;border-radius:11px;background:#F6F1F4;font-size:13px;font-weight:700;color:#6C5B79;display:grid;place-items:center;border:1.5px solid transparent}
+.grid button.done{background:var(--rose-soft);color:var(--rose);border-color:#F0CDD7}
+.grid button.cur{background:var(--plum);color:#fff}
+/* result */
+.score{background:linear-gradient(135deg,#3B2A4A,#6B4A6E);color:#fff;border-radius:22px;padding:22px 18px;text-align:center;box-shadow:0 10px 24px rgba(59,42,74,.2);margin-bottom:14px}
+.score .num{font-size:46px;font-weight:900;line-height:1.05;letter-spacing:-2px}
+.score .num small{font-size:17px;font-weight:700;opacity:.8;letter-spacing:0}
+.score .verdict{display:inline-block;margin-top:8px;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:800;background:rgba(255,255,255,.18)}
+.score .verdict.pass{background:#2E7D5B}
+.score .verdict.fail{background:#B74157}
+.score p{margin:8px 0 0;font-size:12px;opacity:.85}
+.brk{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}
+.brk .nm{width:88px;color:var(--ink2);flex:0 0 auto;font-size:12.5px}
+.brk .tr{flex:1;height:8px;background:#F0E8EE;border-radius:9px;overflow:hidden}
+.brk .tr i{display:block;height:100%;background:var(--rose);border-radius:9px}
+.brk b{width:52px;text-align:right;font-variant-numeric:tabular-nums}
+.wq{border-top:1px solid var(--line);padding:12px 0;font-size:13.5px;line-height:1.6}
+.wq:first-child{border-top:0}
+.wq .qq{font-weight:700;margin-bottom:6px;word-break:keep-all}
+.wq .aa{font-size:12.5px;color:var(--ink2)}
+.wq .aa .bad b{color:var(--red)} .wq .aa .good b{color:var(--green)}
+.wq details{margin-top:6px}
+.wq summary{font-size:12px;color:var(--rose);font-weight:700;list-style:none}
+.wq details p{font-size:12.5px;background:#F8F3F6;border-radius:10px;padding:10px;margin:6px 0 0}
+.empty{text-align:center;padding:38px 12px;color:var(--ink2);font-size:13.5px}
+.empty .ic{font-size:38px;display:block;margin-bottom:8px}
+/* cheat */
+.cheat h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
+.cheat details{padding:0}
+.cheat summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 0}
+.cheat summary::-webkit-details-marker{display:none}
+.cheat summary .ar{margin-left:auto;color:#B9A9C6;font-size:13px;transition:transform .15s}
+.cheat details[open] summary .ar{transform:rotate(90deg)}
+.cheat .body{padding-top:12px;font-size:13px;line-height:1.7;color:var(--ink2);word-break:keep-all}
+.cheat table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0 2px}
+.cheat th,.cheat td{border-bottom:1px solid #F0E7ED;padding:7px 5px;text-align:left;vertical-align:top;line-height:1.45}
+.cheat th{background:#FAF5F8;font-size:11.5px;color:#6C5B79;font-weight:800}
+.cheat td b{color:var(--ink)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:6px 0}
+.kv div{background:#FAF5F8;border-radius:11px;padding:8px 10px;font-size:12px;line-height:1.5}
+.kv b{display:block;font-size:14.5px;color:var(--plum);letter-spacing:-.3px}
+.kv span{color:var(--ink2);font-size:11px}
+/* admin */
+.admcard{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.codeblk{display:flex;align-items:center;gap:10px;background:#FAF5F8;border-radius:13px;padding:11px 13px;margin:7px 0}
+.codeblk b{font-size:20px;letter-spacing:3px;font-variant-numeric:tabular-nums}
+.codeblk small{color:var(--ink2);font-size:11.5px}
+.codeblk button{margin-left:auto;font-size:12px;font-weight:800;color:var(--rose);padding:6px 8px}
+.hint{font-size:11.5px;color:#8B7B97;line-height:1.6}
+@media (max-width:360px){ .qcard .qt{font-size:16px} .opt{font-size:14px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="back" id="backBtn" aria-label="뒤로" hidden>‹</button>
+    <div class="hd"><h1 id="hTitle">미용사(피부) 필기 CBT</h1><p id="hSub">2026 제41회 · 고난도 함정 훈련</p></div>
+    <button class="home" id="homeBtn" aria-label="홈" hidden>⌂</button>
+  </header>
+  <main id="main" aria-live="polite"></main>
+  <footer>
+    RN Hoya · 개인 및 원내 학습 전용 (무단 재배포 금지) · v1.0<br>
+    <button class="adm" id="admBtn">관리자</button>
+  </footer>
+</div>
+<script src="questions.js"></script>
+<script>
+(function(){
+"use strict";
+var B = window.SKIN_BANK, Q = B.questions, SUBJ = B.subjects;
+var $ = function(id){ return document.getElementById(id); };
+var MAIN = $('main'), TITLE = $('hTitle'), SUB = $('hSub'), BACK = $('backBtn'), HOMEB = $('homeBtn');
+
+/* ── 저장소 ─────────────────────────────────────────── */
+var K_CODE='skincbt_code_v1', K_WRONG='skincbt_wrong_v1', K_STAT='skincbt_stat_v1', K_MOCK='skincbt_mock_v1';
+function rd(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function wr(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+var CODE = rd(K_CODE,'');
+var WRONG = rd(K_WRONG,{});
+var STAT = rd(K_STAT,{solved:0,correct:0});
+var MOCKS = rd(K_MOCK,[]);
+
+/* ── 입장 코드 ──────────────────────────────────────── */
+var MASTER='261241', ADMIN_PIN='1316';
+var CODES=[{c:'261241',n:'마스터 (효숙 님)'},{c:'261203',n:'기본 코드 A'},{c:'121200',n:'기본 코드 B'}];
+function chkDigits(p){ // 5자리 → 검증 1자리
+  var w=[1,3,7,9,11], s=8;
+  for(var i=0;i<5;i++){ s += (+p.charAt(i))*w[i]; }
+  return String(s%10);
+}
+function validCode(c){
+  c=String(c||'').replace(/\D/g,'');
+  if(c===MASTER) return true;
+  if(c.length!==6) return false;
+  return chkDigits(c.slice(0,5))===c.charAt(5);
+}
+function genCode(){
+  for(var t=0;t<50;t++){
+    var p=''; for(var i=0;i<5;i++){ p+=Math.floor(Math.random()*10); }
+    var c=p+chkDigits(p);
+    if(c!==MASTER) return c;
+  }
+  return '121200';
+}
+
+/* ── 상태 ───────────────────────────────────────────── */
+var S = {view:'lock', quiz:null, result:null, adminOpen:false, adminPinOK:false, err:'', omr:false, cheatOpen:{}};
+function todayKey(){ var d=new Date(), p=function(n){return (n<10?'0':'')+n;}; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function examDDay(){
+  var t=new Date(2026,11,21); // 제41회 필기 시작일
+  var n=new Date(), a=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  return Math.round((t-a)/86400000);
+}
+function byId(id){ for(var i=0;i<Q.length;i++){ if(Q[i].id===id) return Q[i]; } return null; }
+function subInfo(id){ for(var i=0;i<SUBJ.length;i++){ if(SUBJ[i].id===id) return SUBJ[i]; } return {tab:id,name:id,emoji:'·'}; }
+function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtTime(sec){ sec=Math.max(0,sec); var m=Math.floor(sec/60), s=sec%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+function acc(){ return STAT.solved ? Math.round(STAT.correct/STAT.solved*100) : 0; }
+function wrongCount(){ return Object.keys(WRONG).length; }
+function addWrong(id){ WRONG[id]={n:(WRONG[id]&&WRONG[id].n||0)+1,t:Date.now()}; wr(K_WRONG,WRONG); }
+function delWrong(id){ delete WRONG[id]; wr(K_WRONG,WRONG); }
+
+/* ── 헤더 ───────────────────────────────────────────── */
+var HEAD = {
+  lock:{t:'미용사(피부) 필기 CBT', s:'고난도·함정 훈련 v1.0', back:false, home:false},
+  home:{t:'미용사(피부) 필기 CBT', s:'2026 제41회 · 고난도 함정 훈련', back:false, home:false},
+  pick:{t:'과목별 킬러 훈련', s:'법규 · 화장품 · 기기·해부 · 실무', back:true, home:false},
+  quiz:{t:'문제 풀이', s:'', back:true, home:false},
+  result:{t:'결과', s:'', back:false, home:true},
+  wrong:{t:'오답노트', s:'틀린 문제만 모아 다시', back:true, home:false},
+  cheat:{t:'암기 치트시트', s:'숫자·색·극성 한눈에', back:true, home:false},
+  admin:{t:'관리자', s:'입장 코드 관리', back:true, home:false}
+};
+function setHead(){
+  var h=HEAD[S.view]||HEAD.home;
+  TITLE.textContent=h.t; SUB.textContent=h.s;
+  if(S.view==='quiz'&&S.quiz){
+    var nm=S.quiz.mode==='mock'?'실전 모의고사':(S.quiz.mode==='review'?'오답 다시 풀기':subInfo(S.quiz.subj).name);
+    SUB.textContent=nm;
+  }
+  BACK.hidden=!h.back; HOMEB.hidden=!h.home;
+}
+
+/* ── 렌더 ───────────────────────────────────────────── */
+function render(top){
+  setHead();
+  if(S.view==='lock') MAIN.innerHTML=viewLock();
+  else if(S.view==='home') MAIN.innerHTML=viewHome();
+  else if(S.view==='pick') MAIN.innerHTML=viewPick();
+  else if(S.view==='quiz') MAIN.innerHTML=viewQuiz();
+  else if(S.view==='result') MAIN.innerHTML=viewResult();
+  else if(S.view==='wrong') MAIN.innerHTML=viewWrong();
+  else if(S.view==='cheat') MAIN.innerHTML=viewCheat();
+  else if(S.view==='admin') MAIN.innerHTML=viewAdmin();
+  if(top!==false) window.scrollTo({top:0,behavior:'instant'});
+  var ci=$('codeInput'); if(ci){ ci.focus({preventScroll:true}); }
+}
+
+function viewLock(){
+  return '<div class="lockwrap">'
+   +'<div class="locklogo">💆‍♀️</div>'
+   +'<h1>미용사(피부) 필기 CBT</h1>'
+   +'<p class="sub">2026년 제41회 · 고난도 함정 훈련<br>입장 코드 6자리를 입력해 주세요</p>'
+   +'<div class="codebox"><input id="codeInput" type="tel" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off" aria-label="입장 코드"></div>'
+   +'<p class="err" id="errMsg">'+esc(S.err||'')+'</p>'
+   +'<button class="cta" data-act="enter">입장하기</button>'
+   +'<p class="note" style="margin-top:16px">코드를 모르시면 <b>총괄실장님</b>께 문의해 주세요. 한 번 입력하면 이 기기에서는 다시 묻지 않습니다.</p>'
+   +'<p style="text-align:center;margin-top:12px"><button class="adm" data-act="admin" style="color:#B09CB8">관리자 모드</button></p>'
+   +'</div>';
+}
+
+function viewHome(){
+  var dd=examDDay(), ddTxt = dd>0 ? ('제41회 필기시험 D-'+dd) : (dd===0?'오늘 시험!':'제41회 필기시험 종료');
+  var total=Q.length;
+  var recent = MOCKS.slice(-3).reverse();
+  var recentHtml='';
+  if(recent.length){
+    recentHtml='<h2 class="sec">최근 모의고사</h2><div class="card" style="padding:8px 14px">';
+    recent.forEach(function(m){
+      recentHtml+='<div class="brk"><span class="nm">'+esc(m.d)+'</span><span class="tr"><i style="width:'+Math.round(m.c/m.t*100)+'%"></i></span><b>'+m.c+'/'+m.t+'</b></div>';
+    });
+    recentHtml+='</div>';
+  }
+  return ''
+   +'<div class="hero"><div class="dday">'+esc(ddTxt)+'</div>'
+   +'<h2>고난도 함정만 골라 풀기</h2>'
+   +'<p>60문항 · 60분 · <b>36문항(60점) 이상 합격</b>, 과락 없음.<br>표피 5층 같은 기초는 빼고, 실제로 틀리는 숫자·극성·색만 담았습니다.</p>'
+   +'<div class="mini"><div><b>'+total+'</b><span>전체 문항</span></div><div><b>'+STAT.solved+'</b><span>푼 문제</span></div><div><b>'+acc()+'%</b><span>정답률</span></div></div></div>'
+   +'<button class="big" data-act="pick"><div class="row"><div class="ic">🎯</div><div class="tx"><b>과목별 킬러 훈련</b><small>법규 37 · 화장품 36 · 기기·해부 39 · 실무 37</small></div><div class="go">›</div></div></button>'
+   +'<button class="big" data-act="mock"><div class="row"><div class="ic" style="background:#EFEAF6">⏱️</div><div class="tx"><b>실전 모의고사</b><small>60문항 · 60분 타이머 · 과목별 15문항 랜덤</small></div><div class="go">›</div></div></button>'
+   +'<button class="big" data-act="wrong"><div class="row"><div class="ic" style="background:#FDF1E4">📕</div><div class="tx"><b>오답노트 &amp; 약점 다시 풀기</b><small>'+(wrongCount()?'저장된 오답 '+wrongCount()+'문항':'아직 저장된 오답이 없어요')+'</small></div><div class="go">›</div></div></button>'
+   +'<button class="big" data-act="cheat"><div class="row"><div class="ic" style="background:#E9F3EE">🧠</div><div class="tx"><b>암기 치트시트</b><small>법규 숫자 · 갈바닉 · 우드램프 한눈에</small></div><div class="go">›</div></div></button>'
+   +recentHtml
+   +'<p class="note" style="margin-top:6px">시험은 <b>2026년 12월 21일(월)~23일(수)</b> 제41회 필기. 2026년까지는 기존 출제기준(2022.7.1~2026.12.31)이 적용됩니다.</p>';
+}
+
+function viewPick(){
+  var h='<p class="note" style="margin:2px 0 14px">과목을 고르면 <b>전체 문항을 순서대로</b> 풉니다. 보기를 누르면 바로 채점되고 해설이 나옵니다.</p>';
+  SUBJ.forEach(function(s){
+    var n=Q.filter(function(q){return q.s===s.id;}).length;
+    h+='<button class="big" data-act="start" data-s="'+s.id+'"><div class="row"><div class="ic">'+s.emoji+'</div><div class="tx"><b>'+esc(s.name)+'</b><small>'+esc(s.desc)+' · '+n+'문항</small></div><div class="go">›</div></div></button>';
+  });
+  h+='<button class="cta ghost sm" data-act="mock" style="margin-top:4px">바로 실전 모의고사 (60문항·60분)</button>';
+  return h;
+}
+
+function quizQ(){ return byId(S.quiz.ids[S.quiz.i]); }
+function viewQuiz(){
+  var z=S.quiz, q=quizQ(), i=z.i, n=z.ids.length, picked=z.ans[q.id], revealed=(z.mode!=='mock') && picked!=null;
+  var sub=subInfo(q.s);
+  var top='<div class="qtop"><span class="lab">'+esc(sub.tab)+'</span><span class="cnt">'+(i+1)+' / '+n+'</span>';
+  if(z.mode==='mock'){ top+='<span class="time'+(z.remain<=300?' warn':'')+'" id="clock">'+fmtTime(z.remain)+'</span><button class="omrbtn" data-act="omr">답안</button>'; }
+  top+='</div>';
+  var bar='<div class="bar"><i style="width:'+Math.round((i+1)/n*100)+'%"></i></div>';
+  var opts='<div class="opts">';
+  q.o.forEach(function(o,k){
+    var cls='opt';
+    if(revealed){ if(k===q.a) cls+=' ok'; else if(k===picked) cls+=' ng'; }
+    else if(picked===k){ cls+=' sel'; }
+    opts+='<button class="'+cls+'" data-act="opt" data-i="'+k+'"'+(revealed?' disabled':'')+'><span class="n">'+'①②③④'.charAt(k)+'</span><span>'+esc(o)+'</span></button>';
+  });
+  opts+='</div>';
+  var fb='';
+  if(revealed){
+    var ok=picked===q.a;
+    fb='<div class="fb '+(ok?'ok':'ng')+'"><b>'+(ok?'정답입니다':'오답 — 정답은 '+'①②③④'.charAt(q.a)+'번')+'</b>'+esc(q.e)+'</div>';
+  }
+  var last = i===n-1;
+  var nav='<div class="qnav"><button class="cta ghost sm" data-act="prev"'+(i===0?' disabled':'')+'>이전</button>';
+  if(z.mode==='mock'){
+    nav+=(last?'<button class="cta rose sm" data-act="askSubmit">채점하기</button>':'<button class="cta sm" data-act="next">다음</button>');
+  }else{
+    nav+=(last?'<button class="cta sm" data-act="finish">결과 보기</button>':'<button class="cta sm" data-act="next"'+(picked==null?' disabled':'')+'>다음 문제</button>');
+  }
+  nav+='</div>';
+  var omr='';
+  if(S.omr && z.mode==='mock'){
+    var g='';
+    z.ids.forEach(function(id,k){
+      var done=z.ans[id]!=null;
+      g+='<button class="'+(done?'done':'')+(k===i?' cur':'')+'" data-act="jump" data-i="'+k+'">'+(k+1)+'</button>';
+    });
+    omr='<div class="ov" data-act="closeOmrBg"><div class="sheet"><h3>답안 한눈에</h3><p>번호를 누르면 바로 이동합니다 · 답한 문항 '+Object.keys(z.ans).length+' / '+n+'</p><div class="grid">'+g+'</div><button class="cta ghost sm" data-act="closeOmr" style="margin-top:14px">닫기</button></div></div>';
+  }
+  return top+bar+'<div class="qcard"><div class="tag">'+esc(q.t)+'</div><p class="qt">'+esc(q.q)+'</p>'+opts+fb+'</div>'+nav+omr;
+}
+
+function resultData(){
+  var z=S.quiz, per={}, total=0, correct=0;
+  z.ids.forEach(function(id){
+    var q=byId(id), a=z.ans[id];
+    per[q.s]=per[q.s]||{c:0,t:0}; per[q.s].t++;
+    if(a!=null){ total++; if(a===q.a){ correct++; per[q.s].c++; } }
+  });
+  return {total:z.ids.length, answered:total, correct:correct, per:per, mode:z.mode, subj:z.subj};
+}
+function viewResult(){
+  var r=S.result, pct=r.total?Math.round(r.correct/r.total*100):0;
+  var mock=r.mode==='mock';
+  var pass = mock ? r.correct>=36 : null;
+  var verdict = mock ? (pass?'합격권 (36문항 이상)':'아직 부족 (36문항 필요)') : '연습 결과';
+  var cls = mock ? (pass?'pass':'fail') : '';
+  var h='<div class="score"><div class="num">'+r.correct+'<small> / '+r.total+'</small></div>'
+   +'<div class="verdict '+cls+'">'+verdict+'</div>'
+   +'<p>'+(mock?'60문항 · 60분 실전 기준':'과목 연습 · 정답률 '+pct+'%')+'</p></div>';
+  h+='<div class="card"><h2 class="sec" style="margin:0 0 6px">과목별</h2>';
+  SUBJ.forEach(function(s){
+    var v=r.per[s.id]; if(!v) return;
+    h+='<div class="brk"><span class="nm">'+esc(s.tab)+'</span><span class="tr"><i style="width:'+Math.round(v.c/v.t*100)+'%"></i></span><b>'+v.c+'/'+v.t+'</b></div>';
+  });
+  h+='</div>';
+  var wrongIds=r.wrongIds||[];
+  if(wrongIds.length){
+    h+='<button class="cta rose" data-act="retrySession">틀린 '+wrongIds.length+'문항 다시 풀기</button>';
+    h+='<div style="height:10px"></div><button class="cta ghost sm" data-act="wrong">오답노트 보기</button>';
+  }else{
+    h+='<div class="note" style="margin-bottom:12px">틀린 문항이 없습니다. 다른 과목이나 모의고사로 넘어가세요.</div>';
+  }
+  h+='<div style="height:10px"></div><button class="cta ghost sm" data-act="home">홈으로</button>';
+  return h;
+}
+
+function viewWrong(){
+  var ids=Object.keys(WRONG);
+  if(!ids.length){
+    return '<div class="empty"><span class="ic">📕</span>저장된 오답이 없습니다.<br>훈련·모의고사에서 틀린 문제가 자동으로 쌓입니다.<br><br><button class="cta sm" data-act="pick" style="max-width:240px;margin:0 auto">과목별 훈련 시작</button></div>';
+  }
+  ids.sort(function(a,b){ return (WRONG[b].t||0)-(WRONG[a].t||0); });
+  var h='<div class="two" style="margin-bottom:12px"><button class="cta sm" data-act="retryAll">오답 '+ids.length+'문항 다시 풀기</button><button class="cta ghost sm" data-act="clearWrong">비우기</button></div>';
+  h+='<div class="card">';
+  ids.forEach(function(id){
+    var q=byId(id); if(!q) return;
+    h+='<div class="wq"><div class="qq">'+esc(q.q)+'</div>'
+      +'<div class="aa"><span class="good">정답 <b>'+esc(q.o[q.a])+'</b></span></div>'
+      +'<details><summary>해설 보기</summary><p>'+esc(q.e)+'</p></details></div>';
+  });
+  h+='</div>';
+  return h;
+}
+
+/* ── 치트시트 ───────────────────────────────────────── */
+function sec(key,title,emoji,body){
+  var open=S.cheatOpen[key]?' open':'';
+  return '<div class="card cheat"><details data-act="cheatT" data-k="'+key+'"'+open+'><summary><h3>'+emoji+' '+title+'</h3><span class="ar">›</span></summary><div class="body">'+body+'</div></details></div>';
+}
+function viewCheat(){
+  var law='<div class="kv">'
+   +'<div><b>20일</b><span>폐업신고 (영업정지 중 불가)</span></div>'
+   +'<div><b>1개월</b><span>지위승계신고</span></div>'
+   +'<div><b>3개월</b><span>상속인(면허 없음) 폐업신고</span></div>'
+   +'<div><b>변경 전</b><span>명칭·소재지·면적 1/3·대표자·업종 변경</span></div>'
+   +'<div><b>3시간</b><span>위생교육 (매년·집합+온라인)</span></div>'
+   +'<div><b>6개월</b><span>영업개시 후 위생교육 유예 / 계속 휴업 시 폐쇄</span></div>'
+   +'<div><b>75럭스</b><span>미용업 영업장 조명도</span></div>'
+   +'<div><b>66㎡·5개</b><span>외부 요금표(일부 5개 이상 항목)</span></div>'
+   +'<div><b>1개월</b><span>요금 내역서 사본 보관</span></div>'
+   +'<div><b>1억원</b><span>영업정지 갈음 과징금 상한</span></div>'
+   +'<div><b>30일</b><span>영업정지 1월</span></div>'
+   +'<div><b>1년</b><span>처분 차수 기준 / 면허취소 후 결격</span></div>'
+   +'<div><b>6월</b><span>면허정지 상한</span></div>'
+   +'<div><b>1년·1천만</b><span>무신고 영업 벌칙(숙박업 2년·2천만)</span></div>'
+   +'<div><b>200만</b><span>과태료: 위생교육 미이수·위생의무·영업소 외 업무</span></div>'
+   +'<div><b>300만</b><span>과태료: 보고·출입검사 거부, 개선명령 위반</span></div>'
+   +'</div>'
+   +'<table><tr><th>위반(미용업)</th><th>1차</th><th>2차</th><th>3차</th></tr>'
+   +'<tr><td>무신고 영업</td><td colspan="3"><b>영업장 폐쇄명령</b></td></tr>'
+   +'<tr><td>시설·설비기준 위반</td><td>개선명령</td><td>영업정지 15일</td><td>영업정지 1월</td></tr>'
+   +'<tr><td>소재지 무단 변경</td><td>영업정지 1월</td><td>영업정지 2월</td><td>영업장 폐쇄</td></tr>'
+   +'<tr><td>상호·면적 1/3·업종 변경</td><td>경고 또는 개선명령</td><td>영업정지 15일</td><td>영업정지 1월</td></tr>'
+   +'<tr><td>지위승계 미신고</td><td>경고</td><td>영업정지 10일</td><td>영업정지 1월</td></tr>'
+   +'<tr><td>의료행위(점·문신·박피)</td><td>영업정지 2월</td><td>영업정지 3월</td><td>영업장 폐쇄</td></tr>'
+   +'<tr><td>의약품·의료기기 사용</td><td>영업정지 2월</td><td>영업정지 3월</td><td>영업장 폐쇄</td></tr>'
+   +'<tr><td>면도날 2인 사용·기구 분리보관</td><td>경고</td><td>영업정지 5일</td><td>영업정지 10일</td></tr>'
+   +'<tr><td>신고증·면허증 미게시·조명도</td><td>경고 또는 개선명령</td><td>영업정지 5일</td><td>영업정지 10일</td></tr>'
+   +'<tr><td>출입·검사 거부</td><td>영업정지 10일</td><td>영업정지 20일</td><td>영업정지 1월</td></tr>'
+   +'<tr><td>개선명령 불이행</td><td>경고</td><td>영업정지 10일</td><td>영업정지 1월</td></tr>'
+   +'<tr><td>영업정지 중 영업</td><td colspan="3"><b>영업장 폐쇄명령</b></td></tr>'
+   +'<tr><td>면허증 대여</td><td>면허정지 3월</td><td>면허정지 6월</td><td>면허취소</td></tr>'
+   +'</table>'
+   +'<p style="margin-top:8px">위생등급: <b>최우수 녹색 · 우수 황색 · 일반관리 백색</b><br>폐쇄명령 후 같은 장소 영업 금지: 성매매 등 1년 / 그 밖 6개월</p>';
+
+  var cos='<div class="kv">'
+   +'<div><b>0~20</b><span>HLB (클수록 친수성)</span></div>'
+   +'<div><b>8~16</b><span>O/W 유화 HLB</span></div>'
+   +'<div><b>3~6</b><span>W/O 유화 HLB</span></div>'
+   +'<div><b>15 이상</b><span>가용화</span></div>'
+   +'<div><b>SPF</b><span>UVB 홍반 지연</span></div>'
+   +'<div><b>PA+~++++</b><span>UVA 차단</span></div>'
+   +'<div><b>UVA 320~400nm</b><span>진피·광노화·색소</span></div>'
+   +'<div><b>UVB 290~320nm</b><span>표피·홍반·화상</span></div>'
+   +'<div><b>5세 미만</b><span>안전용기·포장 기준</span></div>'
+   +'<div><b>pH 4.5~5.5</b><span>건강한 피부</span></div>'
+   +'<div><b>15~30분 전</b><span>자차 도포, 2~3시간마다 덧바름</span></div>'
+   +'<div><b>9월 7일</b><span>화장품의 날</span></div>'
+   +'</div>'
+   +'<p><b>무기자차</b> 이산화티타늄·산화아연(반사·산란) / <b>유기자차</b> 옥시벤존·메톡시신나메이트·아보벤존(흡수)<br>'
+   +'<b>양이온</b> 컨디셔너·정전기 방지 / <b>음이온</b> 비누·샴푸 / <b>비이온</b> 유화·세정<br>'
+   +'<b>습윤제</b> 글리세린·히알루론산 / <b>폐쇄제</b> 바셀린·라놀린·실리콘</p>'
+   +'<p>기재사항 10가지: 제품명·영업자 상호·주소·전성분·내용량·제조번호·사용기한(또는 개봉 후 사용기간+제조연월일)·가격·기능성 표시·사용 시 주의사항</p>';
+
+  var dev='<table><tr><th>갈바닉</th><th>반응</th><th>쓰임</th></tr>'
+   +'<tr><td><b>음극 (−)</b></td><td>알칼리·수소</td><td><b>디스인크러스테이션</b>(피지 비누화)·음이온 성분</td></tr>'
+   +'<tr><td><b>양극 (+)</b></td><td>산성·산소</td><td>수렴·진정·양이온 성분</td></tr></table>'
+   +'<p style="margin-top:8px"><b>이온토포레시스</b> = 같은 전하끼리 밀어내기. 성분 전하와 같은 극 사용(비타민C는 음극).</p>'
+   +'<table><tr><th>고주파</th><th>방법</th></tr>'
+   +'<tr><td>직접법</td><td>전극봉 직접 접촉 · 진피 심부 온열</td></tr>'
+   +'<tr><td>간접법</td><td>고객이 전극을 쥐고 시술자가 손으로 관리</td></tr>'
+   +'<tr><td>스파크법</td><td>피부에서 띄워 스파크 · 여드름 살균</td></tr></table>'
+   +'<table><tr><th>우드램프</th><th>색</th></tr>'
+   +'<tr><td>정상</td><td>청백색</td></tr>'
+   +'<tr><td>건성·수분 부족</td><td>연보라</td></tr>'
+   +'<tr><td>민감·모세혈관 확장</td><td>진보라</td></tr>'
+   +'<tr><td>피지·여드름(면포)</td><td>오렌지</td></tr>'
+   +'<tr><td>색소침착</td><td>암갈색</td></tr>'
+   +'<tr><td>각질·죽은 세포</td><td>흰색</td></tr></table>'
+   +'<p style="margin-top:8px"><b>금기</b> 심장박동기·임신·체내 금속·간질·혈전증·감피 손상·감각 저하<br><b>초음파</b> 캐비테이션, 매개는 수용성 젤</p>';
+
+  var ana='<div class="kv">'
+   +'<div><b>12쌍</b><span>뇌신경 (척수 31쌍)</span></div>'
+   +'<div><b>5번 삼차</b><span>얼굴 감각 + 저작근</span></div>'
+   +'<div><b>7번 안면</b><span>표정근 운동·미각</span></div>'
+   +'<div><b>11번 부신경</b><span>승모근·흉쇄유돌근</span></div>'
+   +'<div><b>28일</b><span>각화 주기</span></div>'
+   +'<div><b>기저층</b><span>멜라닌세포</span></div>'
+   +'<div><b>빗장밑정맥</b><span>림프 최종 유입</span></div>'
+   +'<div><b>없음</b><span>손바닥·발바닥 피지선</span></div>'
+   +'</div>'
+   +'<p><b>교근</b> 저작(입 다물기) · <b>측두근</b> 저작 · <b>전두근</b> 이마 가로주름 · <b>추미근</b> 미간 세로주름<br>'
+   +'<b>안륜근</b> 눈 감기 · <b>구륜근</b> 입 오므리기 · <b>대·소협골근</b> 웃을 때 볼 · <b>광경근</b> 목<br>'
+   +'림프절: 이하선·악하·이개후·후두·경부 / 진피 = 콜라겐(강도)+엘라스틴(탄력)</p>';
+
+  var pra='<div class="kv">'
+   +'<div><b>15~20분</b><span>팩 적용 시간</span></div>'
+   +'<div><b>3~5mm</b><span>왁싱 전 털 길이</span></div>'
+   +'<div><b>24시간</b><span>왁싱 후 사우나·자외선 금지</span></div>'
+   +'<div><b>28일</b><span>각화 주기(관리 주기 아님)</span></div>'
+   +'</div>'
+   +'<p><b>클렌징</b> 눈·입술 포인트 먼저 → 얼굴 전체 → 토너<br>'
+   +'<b>딥클렌징</b> 스팀·각질 연화 → 압출·흡입 → 냉습포·진정<br>'
+   +'<b>마무리</b> 토너 → 에센스·로션 → 크림 → <b>자외선차단제(마지막)</b></p>'
+   +'<table><tr><th>동작</th><th>효과</th></tr>'
+   +'<tr><td>에플로라주(스트로킹)</td><td>가볍게 쓸어 진정·림프 흐름</td></tr>'
+   +'<tr><td>페트리사주</td><td>주무르기 · 피지 유화·근육 이완</td></tr>'
+   +'<tr><td>타피노(타진·핵킹)</td><td>리듬 있게 두드려 혈행 촉진</td></tr>'
+   +'<tr><td>비브라시옹</td><td>미세 진동 · 신경 진정</td></tr>'
+   +'<tr><td>프릭션</td><td>마찰 · 각질·유분 제거</td></tr></table>'
+   +'<table><tr><th>팩</th><th>대상</th></tr>'
+   +'<tr><td>클레이·머드</td><td>지성·여드름 (피지 흡착)</td></tr>'
+   +'<tr><td>크림·오일</td><td>건성 (유수분 보충)</td></tr>'
+   +'<tr><td>모델링</td><td>건성·노화 (밀폐·온열)</td></tr>'
+   +'<tr><td>진정(아줄렌 등)</td><td>민감·홍조</td></tr></table>'
+   +'<p style="margin-top:8px"><b>금기</b> 급성 염증·발열·혈전증·심부전·악성종양 부위·임신 초기(림프) / 염증·상처·정맥류(제모) / 염증성 여드름 압출 금지</p>';
+
+  return '<p class="note" style="margin:2px 0 12px">시험 직전 10분, 여기만 읽어도 됩니다. 항목을 눌러 펼치세요.</p>'
+   + sec('law','공중위생 법규 숫자 + 행정처분','⚖️',law)
+   + sec('cos','화장품학 숫자·성분','🧴',cos)
+   + sec('dev','기기 극성·우드램프 색','⚡',dev)
+   + sec('ana','해부생리 (뇌신경·근육·림프)','🦴',ana)
+   + sec('pra','실무 마사지·팩·제모','💆‍♀️',pra);
+}
+
+/* ── 관리자 ─────────────────────────────────────────── */
+function viewAdmin(){
+  if(!S.adminPinOK){
+    return '<div class="card"><h2 class="sec" style="margin:0 0 8px">관리자 PIN</h2>'
+     +'<p class="hint" style="margin-bottom:10px">코드를 발급·확인하려면 관리자 PIN 4자리를 입력하세요.</p>'
+     +'<div class="codebox" style="margin-bottom:10px"><input id="pinInput" type="tel" inputmode="numeric" maxlength="4" placeholder="••••" style="letter-spacing:8px;font-size:22px;max-width:190px" aria-label="관리자 PIN"></div>'
+     +'<p class="err" id="errMsg">'+esc(S.err||'')+'</p>'
+     +'<button class="cta" data-act="pin">확인</button></div>';
+  }
+  var h='<div class="admcard"><h2 class="sec" style="margin:0 0 4px">기본 코드</h2><p class="hint">직원·지인에게 알려 줄 코드입니다. 어느 기기에서나 사용할 수 있습니다.</p>';
+  CODES.forEach(function(o){
+    h+='<div class="codeblk"><div><b>'+o.c+'</b><br><small>'+esc(o.n)+'</small></div><button data-act="copy" data-c="'+o.c+'">복사</button></div>';
+  });
+  h+='</div>';
+  h+='<div class="admcard"><h2 class="sec" style="margin:0 0 4px">새 코드 발급</h2><p class="hint" style="margin-bottom:10px">필요할 때 새 6자리 코드를 만들어 알려 주세요. 발급 규칙은 앱에 내장되어 있어 별도 서버 없이 어느 기기에서나 인식됩니다.</p>'
+   +'<div id="newCodeBox"></div><button class="cta sm" data-act="gen">새 코드 만들기</button>'
+   +'<p class="hint" style="margin-top:10px">※ 코드는 앱 규칙으로 검증되는 학습용 잠금입니다. 개인정보는 저장하지 않습니다.</p></div>';
+  h+='<div class="admcard"><h2 class="sec" style="margin:0 0 6px">이 기기 상태</h2><p class="hint">입장 코드: <b>'+(CODE||'없음')+'</b><br>푼 문제 '+STAT.solved+' · 정답 '+STAT.correct+' · 오답노트 '+wrongCount()+'문항<br>모의고사 기록 '+MOCKS.length+'회</p>'
+   +'<button class="cta ghost sm" data-act="logout" style="margin-top:12px">이 기기 코드 지우기</button></div>';
+  return h;
+}
+
+/* ── 흐름 ───────────────────────────────────────────── */
+function goHome(){ S.view='home'; S.err=''; render(); }
+function startQuiz(ids,mode,subj){
+  if(!ids.length){ S.view='wrong'; render(); return; }
+  S.quiz={ids:ids, i:0, ans:{}, mode:mode, subj:subj||null, start:Date.now(), remain:3600, timer:null};
+  S.view='quiz'; render();
+  if(mode==='mock') startTimer();
+}
+function startTimer(){
+  var z=S.quiz;
+  clearInterval(z.timer);
+  z.timer=setInterval(function(){
+    if(!S.quiz||S.quiz!==z){ clearInterval(z.timer); return; }
+    z.remain--;
+    var c=$('clock');
+    if(z.remain<=300 && c) c.classList.add('warn');
+    if(c) c.textContent=fmtTime(z.remain);
+    if(z.remain<=0){ clearInterval(z.timer); submitMock(true); }
+  },1000);
+}
+function mockIds(){
+  var out=[];
+  SUBJ.forEach(function(s){
+    var pool=Q.filter(function(q){return q.s===s.id;}).map(function(q){return q.id;});
+    out=out.concat(shuffle(pool).slice(0,15));
+  });
+  return shuffle(out);
+}
+function answer(k){
+  var z=S.quiz, q=quizQ();
+  if(z.mode==='mock'){ z.ans[q.id]=k; render(false); return; }
+  if(z.ans[q.id]!=null) return;
+  z.ans[q.id]=k;
+  STAT.solved++; var ok=(k===q.a);
+  if(ok){ STAT.correct++; if(z.mode==='review') delWrong(q.id); } else { addWrong(q.id); }
+  wr(K_STAT,STAT);
+  render();
+}
+function endQuiz(){
+  var z=S.quiz; clearInterval(z.timer);
+  var r=resultData();
+  r.wrongIds=z.ids.filter(function(id){ var q=byId(id); return z.ans[id]!=null && z.ans[id]!==q.a; });
+  if(z.mode==='mock'){
+    // 모의고사: 제출 시점에 통계·오답 반영 (아직 반영 안 된 문항만)
+    z.ids.forEach(function(id){
+      var q=byId(id), a=z.ans[id]; if(a==null) return;
+      STAT.solved++;
+      if(a===q.a) STAT.correct++; else if(!z._counted) addWrong(id);
+    });
+    wr(K_STAT,STAT);
+    MOCKS.push({d:todayKey(),c:r.correct,t:r.total}); if(MOCKS.length>10) MOCKS=MOCKS.slice(-10);
+    wr(K_MOCK,MOCKS);
+  }
+  S.result=r; S.view='result'; render();
+}
+function submitMock(auto){
+  var z=S.quiz;
+  if(!auto){
+    var un=z.ids.length-Object.keys(z.ans).length;
+    if(un>0){ if(!confirm('아직 '+un+'문항이 비어 있습니다. 그래도 채점할까요?')) return; }
+  }
+  endQuiz();
+}
+
+/* ── 이벤트 ─────────────────────────────────────────── */
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('[data-act]'); if(!t) return;
+  var act=t.getAttribute('data-act');
+  if(act==='enter'){
+    var v=($('codeInput')||{}).value||'';
+    v=v.replace(/\D/g,'');
+    if(!validCode(v)){ S.err='코드가 맞지 않습니다. 다시 확인해 주세요.'; render(); var ci=$('codeInput'); if(ci){ci.value=v;} var bx=document.querySelector('.codebox'); if(bx){ bx.classList.add('shake'); setTimeout(function(){bx.classList.remove('shake');},350);} return; }
+    CODE=v; wr(K_CODE,CODE); S.err=''; goHome(); return;
+  }
+  if(act==='pin'){
+    var p=(($('pinInput')||{}).value||'').replace(/\D/g,'');
+    if(p!==ADMIN_PIN){ S.err='PIN이 맞지 않습니다.'; render(); return; }
+    S.adminPinOK=true; S.err=''; S.view='admin'; render(); return;
+  }
+  if(act==='admin'){ S.view='admin'; S.err=''; S.adminPinOK=false; render(); return; }
+  if(act==='pick'){ S.view='pick'; render(); return; }
+  if(act==='start'){ var s=t.getAttribute('data-s'); startQuiz(Q.filter(function(q){return q.s===s;}).map(function(q){return q.id;}),'drill',s); return; }
+  if(act==='mock'){ startQuiz(mockIds(),'mock'); return; }
+  if(act==='wrong'){ S.view='wrong'; render(); return; }
+  if(act==='cheat'){ S.view='cheat'; render(); return; }
+  if(act==='home'){ goHome(); return; }
+  if(act==='opt'){ answer(+t.getAttribute('data-i')); return; }
+  if(act==='next'){ if(S.quiz.i<S.quiz.ids.length-1){ S.quiz.i++; render(); } return; }
+  if(act==='prev'){ if(S.quiz.i>0){ S.quiz.i--; render(); } return; }
+  if(act==='finish'){ endQuiz(); return; }
+  if(act==='askSubmit'){ submitMock(false); return; }
+  if(act==='omr'){ S.omr=true; render(false); return; }
+  if(act==='closeOmr'){ S.omr=false; render(false); return; }
+  if(act==='closeOmrBg'){ if(ev.target===t){ S.omr=false; render(false); } return; }
+  if(act==='jump'){ S.quiz.i=+t.getAttribute('data-i'); S.omr=false; render(); return; }
+  if(act==='retryAll'){ startQuiz(Object.keys(WRONG),'review'); return; }
+  if(act==='retrySession'){ startQuiz((S.result&&S.result.wrongIds)||[],'review'); return; }
+  if(act==='clearWrong'){
+    if(confirm('오답노트를 모두 비울까요?')){ WRONG={}; wr(K_WRONG,WRONG); render(); }
+    return;
+  }
+  if(act==='cheatT'){ var k=t.getAttribute('data-k'); if(t.tagName==='DETAILS'){ setTimeout(function(){ S.cheatOpen[k]=t.open; },0); } return; }
+  if(act==='gen'){
+    var c=genCode(), box=$('newCodeBox');
+    if(box) box.innerHTML='<div class="codeblk"><div><b>'+c+'</b><br><small>새로 발급한 코드</small></div><button data-act="copy" data-c="'+c+'">복사</button></div>';
+    return;
+  }
+  if(act==='copy'){
+    var cc=t.getAttribute('data-c');
+    function done(){ t.textContent='복사됨'; setTimeout(function(){ t.textContent='복사'; },1200); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(cc).then(done,function(){ fallbackCopy(cc); done(); }); }
+    else { fallbackCopy(cc); done(); }
+    return;
+  }
+  if(act==='logout'){
+    if(confirm('이 기기의 입장 코드를 지우고 코드 입력 화면으로 갈까요?')){ try{localStorage.removeItem(K_CODE);}catch(e){} CODE=''; S.adminPinOK=false; S.view='lock'; S.err=''; render(); }
+    return;
+  }
+});
+function fallbackCopy(text){
+  var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+BACK.addEventListener('click',function(){
+  if(S.view==='quiz'){ if(S.quiz&&S.quiz.mode==='mock'){ if(!confirm('모의고사를 나가면 답안이 사라집니다. 나갈까요?')) return; } clearInterval(S.quiz&&S.quiz.timer); S.view='home'; render(); return; }
+  if(S.view==='result'){ goHome(); return; }
+  if(S.view==='admin'){ if(!S.adminPinOK){ goHome(); } else { S.adminPinOK=false; goHome(); } return; }
+  goHome();
+});
+HOMEB.addEventListener('click',function(){ if(S.quiz) clearInterval(S.quiz.timer); goHome(); });
+$('admBtn').addEventListener('click',function(){ S.view='admin'; S.adminPinOK=false; S.err=''; render(); });
+
+/* 코드 입력 Enter */
+document.addEventListener('keydown',function(ev){
+  if(ev.key!=='Enter') return;
+  if(ev.target&&ev.target.id==='codeInput'){ ev.preventDefault(); var b=document.querySelector('[data-act="enter"]'); if(b) b.click(); }
+  if(ev.target&&ev.target.id==='pinInput'){ ev.preventDefault(); var p=document.querySelector('[data-act="pin"]'); if(p) p.click(); }
+});
+
+/* 시작 */
+(function boot(){
+  var q=new URLSearchParams(location.search);
+  if(q.get('reset')==='1'){ try{localStorage.removeItem(K_CODE);}catch(e){} CODE=''; }
+  if(q.get('code')&&validCode(q.get('code'))){ CODE=q.get('code').replace(/\D/g,''); wr(K_CODE,CODE); }
+  if(validCode(CODE)){ S.view='home'; } else { S.view='lock'; }
+  render();
+})();
+})();
+</script>
+</body>
+</html>

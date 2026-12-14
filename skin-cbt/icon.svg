@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="미용사(피부) 필기 CBT">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B2A4A"/>
+      <stop offset=".55" stop-color="#6B4A6E"/>
+      <stop offset="1" stop-color="#B7566F"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <circle cx="256" cy="256" r="180" fill="#FFFFFF" opacity=".96"/>
+  <circle cx="368" cy="120" r="15" fill="#D0617D"/>
+  <text x="256" y="272" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="122" fill="#3B2A4A">피부</text>
+  <text x="256" y="347" text-anchor="middle" font-family="-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="44" letter-spacing="6" fill="#D0617D">CBT</text>
+</svg>
