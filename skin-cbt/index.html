@@ -307,7 +307,7 @@ function viewHome(){
    +'<div class="hero"><div class="dday">'+esc(ddTxt)+'</div>'
    +'<h2>고난도 함정만 골라 풀기</h2>'
    +'<p>60문항 · 60분 · <b>36문항(60점) 이상 합격</b>, 과락 없음.<br>표피 5층 같은 기초는 빼고, 실제로 틀리는 숫자·극성·색만 담았습니다.</p>'
-   +'<div class="mini"><div><b>'+total+'</b><span>전체 문항</span></div><div><b>'+STAT.solved+'</b><span>푼 문제</span></div><div><b>'+acc()+'%</b><span>정답률</span></div></div></div>'
+   +'<div class="mini"><div><b>'+total+'</b><span>전체 문항</span></div><div><b>'+STAT.solved+'</b><span>푼 문제</span></div><div><b>'+ (STAT.solved?acc()+'%':'—') +'</b><span>정답률</span></div></div></div>'
    +'<button class="big" data-act="pick"><div class="row"><div class="ic">🎯</div><div class="tx"><b>과목별 킬러 훈련</b><small>법규 37 · 화장품 36 · 기기·해부 39 · 실무 37</small></div><div class="go">›</div></div></button>'
    +'<button class="big" data-act="mock"><div class="row"><div class="ic" style="background:#EFEAF6">⏱️</div><div class="tx"><b>실전 모의고사</b><small>60문항 · 60분 타이머 · 과목별 15문항 랜덤</small></div><div class="go">›</div></div></button>'
    +'<button class="big" data-act="wrong"><div class="row"><div class="ic" style="background:#FDF1E4">📕</div><div class="tx"><b>오답노트 &amp; 약점 다시 풀기</b><small>'+(wrongCount()?'저장된 오답 '+wrongCount()+'문항':'아직 저장된 오답이 없어요')+'</small></div><div class="go">›</div></div></button>'
@@ -495,7 +495,7 @@ function viewCheat(){
    +'<tr><td>피지·여드름(면포)</td><td>오렌지</td></tr>'
    +'<tr><td>색소침착</td><td>암갈색</td></tr>'
    +'<tr><td>각질·죽은 세포</td><td>흰색</td></tr></table>'
-   +'<p style="margin-top:8px"><b>금기</b> 심장박동기·임신·체내 금속·간질·혈전증·감피 손상·감각 저하<br><b>초음파</b> 캐비테이션, 매개는 수용성 젤</p>';
+   +'<p style="margin-top:8px"><b>금기</b> 심장박동기·임신·체내 금속·간질·혈전증·피부 손상·감각 저하<br><b>초음파</b> 캐비테이션, 매개는 수용성 젤</p>';
 
   var ana='<div class="kv">'
    +'<div><b>12쌍</b><span>뇌신경 (척수 31쌍)</span></div>'
