@@ -2993,8 +2993,8 @@ function viewAssign(){
   /* 고객 선택 */
   h += '<div class="card tight"><div class="card-h" style="margin-bottom:8px">배정할 고객 <span class="r">' + DB.clients.length + '명 · 통합</span></div><div class="chips">';
   for (var i=0;i<DB.clients.length;i++){
-    var cc = DB.clients[i];
-    h += '<button class="chip sm ' + (cc.id===cid?'on':'') + '" data-act="assign-pick" data-v="' + cc.id + '">' + (cc.tier.indexOf('VIP')===0?'👑 ':'') + dispName(cc) + ' <span class="tiny">' + cc.code + '</span></button>';
+    var cc = DB.clients[i], lb = dispName(cc);
+    h += '<button class="chip sm ' + (cc.id===cid?'on':'') + '" data-act="assign-pick" data-v="' + cc.id + '">' + (cc.tier.indexOf('VIP')===0?'👑 ':'') + lb + (lb.indexOf(cc.code)>=0 ? '' : ' <span class="tiny">' + cc.code + '</span>') + '</button>';
   }
   h += '</div></div>';
 
@@ -3020,7 +3020,7 @@ function viewAssign(){
   for (var tr1=0;tr1<TRACKS.length;tr1++){
     h += '<button class="chip ' + (ctr===TRACKS[tr1].k?'on':'') + '" data-act="assign-track" data-v="' + TRACKS[tr1].k + '">' + TRACKS[tr1].ico + ' ' + TRACKS[tr1].name + '</button>';
   }
-  h += '</div><div class="tiny" style="margin-top:8px">이 고객은 <b>' + esc(trackDef(clientTrack(c)).full) + '</b>으로 자동 분류됐습니다. 선택한 트랙을 보유한 컨시어지가 우선 추천됩니다.</div></div>';
+  h += '</div><div class="tiny" style="margin-top:8px">자동 분류된 트랙: <b>' + esc(trackDef(clientTrack(c)).full) + '</b> — 선택한 트랙을 보유한 컨시어지가 우선 추천됩니다.</div></div>';
 
   /* 배분 기준 */
   h += '<div class="card"><div class="card-h">배분 기준</div><div class="chips">';
