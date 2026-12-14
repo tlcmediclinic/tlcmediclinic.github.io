@@ -4130,6 +4130,7 @@ function tripTimeline(cid){
   var c = cl(cid), r = rtOf(cid), v = lastVisit(cid), a = assignOf(cid);
   var f = ensureForm(cid);
   var st = stageOf(cid);
+  var fbAt = v ? (v.at || '') : '';
   var rows = [
     { k:'pre',    t:'① 방문 전 체크', d:'일정·SBAR·처방 변경 확인', ok:allOn(r.pre, ['schedule','sbar','rx']), at:rtAt(cid,'pre'), memo:(r.pre.schedule?'일정 ':'')+(r.pre.sbar?'SBAR ':'')+(r.pre.rx?'처방 변경':'') },
     { k:'gps',    t:'② 도착 기록', d:'현장 도착 시각·위치', ok:!!r.on.gps, at:rtAt(cid,'gps'), memo:(f.escort && f.escort.gps && f.escort.gps.mode === 'real') ? 'GPS 실측' : '모의 기록' },
@@ -4144,7 +4145,7 @@ function tripTimeline(cid){
   for (var i=0;i<rows.length;i++){
     var x = rows[i], cur = (!x.ok && (i === 0 || rows[i-1].ok));
     h += '<div class="it ' + (x.ok ? 'done' : (cur ? 'cur' : '')) + '"><div class="c">' + (x.ok ? '✓' : (i+1)) + '</div>' +
-      '<div class="tx"><b>' + x.t + (x.at ? ' <span class="tiny">' + x.at + '</span>' : '') + '</b><small>' + (x.ok ? (x.memo || x.d) : (cur ? '진행 대기 · ' + x.d : '미완료 · ' + x.d)) + '</small></div></div>';
+      '<div class="tx"><b>' + x.t + ((x.at || (x.ok ? fbAt : '')) ? ' <span class="tiny">' + (x.at || fbAt) + '</span>' : '') + '</b><small>' + (x.ok ? (x.memo || x.d) : (cur ? '진행 대기 · ' + x.d : '미완료 · ' + x.d)) + '</small></div></div>';
   }
   h += '</div>';
   h += '<div class="safebox" style="margin-top:10px">현재 ' + (st === 5 ? '4단계 마감 완료' : st + '단계 진행 중') + ' · 현장(1111)에서 저장하면 이 타임라인에 그대로 반영됩니다.</div>';
