@@ -896,6 +896,7 @@ var VIEW = { name:'home', sub:1, cid:null, prev:null, ym:'', day:'', hosp:'', de
 var SESS = { role:null, cid:null };
 var FORM = null;
 var PINBUF = '', CODEBUF = '', BUSY = false, LOCK = { fails:0, until:0 };
+var RR_SEL = '';
 var SIGN = { drawing:false, has:false };
 var ER_AUTO = { sig:'', timer:null };
 var REC = { mr:null, chunks:[], t0:0, timer:null, err:null, data:null, dur:0 };
@@ -3887,6 +3888,34 @@ function handleAction(act, el){
       render(); break;
     }
     case 'open-client': VIEW.cid = el.getAttribute('data-rid'); var oc = cl(VIEW.cid); if (oc) autoVipMode(oc); jump('client'); render(); break;
+    case 'open-reassign-req': {
+      var rcid = el.getAttribute('data-rid') || VIEW.cid;
+      RR_SEL = '갑작스러운 건강 문제';
+      var reasons = ['갑작스러운 건강 문제', '일정 중복·이동 불가', '고객 요청', '응급 상황 대응', '기타'];
+      var rbody = '<div class="tiny" style="margin-bottom:8px">사유를 고르면 관제탑에 즉시 경보가 뜨고, 이 고객의 SBAR·서류함이 함께 이관됩니다.</div><div class="chips" id="rrChips">';
+      for (var rr=0;rr<reasons.length;rr++) rbody += '<button class="chip sm ' + (rr===0?'on':'') + '" data-act="rr-reason" data-v="' + reasons[rr] + '">' + reasons[rr] + '</button>';
+      rbody += '</div>';
+      modal('🚨 긴급 재배정 요청', rbody, [
+        { label:'요청 보내기', cls:'pri', fn:function(){
+            var dup = false;
+            for (var q=0;q<DB.requests.length;q++) if (DB.requests[q].cid===rcid && DB.requests[q].status==='요청') dup = true;
+            if (!dup){
+              var rcc = cl(rcid);
+              DB.requests.push({ id:'rq'+Date.now(), cid:rcid, from:ME.id, reason:RR_SEL, memo:(rcc?rcc.note:''), at:nowHM(), status:'요청' });
+            }
+            save(); closeModal(); render(true);
+            toast(dup ? '이미 요청이 접수되어 있습니다' : '관제탑에 긴급 재배정 요청을 보냈어요');
+          } },
+        { label:'취소', cls:'ghost' }
+      ]);
+      break;
+    }
+    case 'rr-reason': {
+      RR_SEL = v;
+      var rcs = document.querySelectorAll('#rrChips .chip');
+      for (var rc=0;rc<rcs.length;rc++) rcs[rc].className = 'chip sm' + (rcs[rc].getAttribute('data-v')===v ? ' on' : '');
+      break;
+    }
     case 'client-filter': VIEW.cfilter = v; render(true); break;
     case 'open-sbar': modal('SBAR 1분 인계팩', '<div class="quote" style="white-space:pre-wrap">' + esc(sbarPack(el.getAttribute('data-rid')).text) + '</div>', [{ label:'닫기', cls:'ghost' }]); break;
     case 'sched-open': VIEW.cid = v; jump('client'); render(); break;
