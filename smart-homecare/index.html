@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v2.4 · TLC Healthcare</title>
+<title>스마트 VIP 컨시어지 v2.5 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v2.4';</script>
+<script>window.APP_VERSION = 'v2.5';</script>
 <meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 관리자 재배분 · 전국 병원 예약 · 수익 시뮬레이터. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#0D1F4F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=24">
-<link rel="manifest" href="site.webmanifest?v=24">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=25">
+<link rel="manifest" href="site.webmanifest?v=25">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VIP 컨시어지">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=24">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=25">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1F4F'/%3E%3Cpath d='M32 13l4.6 10.2L47 28l-10.4 4.8L32 43l-4.6-10.2L17 28l10.4-4.8z' fill='%23CD9D86'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -37,6 +37,7 @@ body{
   margin:0;background:var(--bg);color:var(--ink);
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Apple SD Gothic Neo",system-ui,"Noto Sans KR","Malgun Gothic","맑은 고딕","Helvetica Neue",sans-serif;
   font-size:1rem;font-weight:400;line-height:1.45;letter-spacing:-.02em;
+  word-break:keep-all;overflow-wrap:break-word;
 }
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;text-align:left}
 input,textarea,select{font:inherit;color:inherit}
@@ -60,7 +61,7 @@ a{color:var(--pri)}
 .hero h1{margin:6px 0 1px;font-size:1.42rem;font-weight:700;letter-spacing:-.03em}
 .hero-sub{margin:0;color:var(--muted);font-size:0.86rem;font-weight:700}
 .hero-meta{margin-top:9px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:4px;background:#fff;color:var(--muted);font-size:0.765rem;font-weight:600;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.pill{display:inline-flex;align-items:center;gap:4px;background:#fff;color:var(--muted);font-size:0.765rem;font-weight:600;padding:5px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
 .pill.dark{background:var(--pri);color:#fff;box-shadow:none}
 .pill.gold{background:var(--gold-soft);color:var(--gold2);box-shadow:inset 0 0 0 1px #E8CDBF}
 .proto{display:flex;gap:8px;align-items:flex-start;background:#FFFDF7;border:1px solid #EFD9CC;border-radius:14px;padding:11px 13px;font-size:0.765rem;line-height:1.5;color:#6B4A34;font-weight:700;margin:8px 0 12px}
@@ -71,8 +72,8 @@ a{color:var(--pri)}
 /* ── cards ─────────────────────────────── */
 .card{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:11px;box-shadow:var(--shadow)}
 .card.tight{padding:13px 14px}
-.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:0.98rem;margin-bottom:10px}
-.card-h .r{font-size:0.765rem;font-weight:600;color:var(--muted)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:6px 8px;flex-wrap:wrap;font-weight:700;font-size:0.98rem;margin-bottom:10px}
+.card-h .r{font-size:0.765rem;font-weight:600;color:var(--muted);flex:0 0 auto;white-space:nowrap}
 .sub-t{font-size:0.78rem;color:var(--muted);font-weight:700;margin:-4px 0 10px;line-height:1.5}
 .divider{height:1px;background:var(--line2);margin:12px 0}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--line2);font-size:0.84rem}
@@ -84,13 +85,13 @@ a{color:var(--pri)}
 /* tiers / badges */
 .tier{display:inline-flex;align-items:center;gap:4px;font-size:0.765rem;font-weight:700;letter-spacing:.02em;padding:4px 9px;border-radius:999px;background:var(--gold-soft);color:var(--gold2);border:1px solid #E8CDBF}
 .tier.plain{background:#F1F3F9;color:#54607A;border-color:#E2E7F2}
-.badge{display:inline-block;font-size:0.765rem;font-weight:600;padding:4px 9px;border-radius:999px;background:#EEF1F8;color:#48546F}
+.badge{display:inline-block;font-size:0.765rem;font-weight:600;padding:2px 8px;border-radius:999px;background:#EEF1F8;color:#48546F;white-space:nowrap;line-height:1.5}
 .badge.good{background:var(--good-soft);color:var(--good)}
 .badge.warn{background:var(--warn-soft);color:var(--warn)}
 .badge.bad{background:var(--bad-soft);color:var(--bad)}
 .badge.gold{background:var(--gold-soft);color:var(--gold2)}
 .badge.navy{background:var(--pri-soft);color:var(--pri)}
-.badge.sm{font-size:0.765rem;padding:3px 7px}
+.badge.sm{font-size:0.765rem;padding:2px 7px}
 .dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--muted2);vertical-align:middle}
 .dot.good{background:var(--good)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
 
@@ -110,6 +111,8 @@ a{color:var(--pri)}
 .btnrow{display:flex;gap:8px}
 .btnrow .btn{flex:1}
 .btnrow .btn.f0{flex:0 0 38%}
+.btnrow.wr{flex-wrap:wrap}
+.btnrow.wr .btn{flex:1 1 40%}
 .stickybar{position:fixed;left:0;right:0;bottom:0;z-index:28;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(244,242,236,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
 .stickybar-in{max-width:520px;margin:0 auto;display:flex;gap:9px}
 .stickybar .btn{flex:1}
@@ -189,7 +192,7 @@ a{color:var(--pri)}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{min-height:46px;padding:0 13px;border-radius:13px;background:#F4F6FB;border:1.5px solid transparent;font-weight:600;font-size:0.86rem;display:inline-flex;align-items:center;gap:5px;color:#38445F}
+.chip{min-height:46px;padding:0 13px;border-radius:13px;background:#F4F6FB;border:1.5px solid transparent;font-weight:600;font-size:0.86rem;display:inline-flex;align-items:center;gap:5px;color:#38445F;white-space:nowrap}
 .chip.on{background:var(--pri-soft);border-color:var(--pri);color:var(--pri2)}
 .chip.gold.on{background:var(--gold-soft);border-color:var(--gold);color:var(--gold2)}
 .chip.sm{min-height:44px;font-size:0.765rem;padding:0 11px;border-radius:11px}
@@ -208,8 +211,18 @@ a{color:var(--pri)}
 
 /* lang tabs */
 .langtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:#fff;border-radius:15px;padding:5px;box-shadow:var(--shadow);margin-bottom:10px}
-.langtabs button{min-height:44px;border-radius:11px;font-size:0.8rem;font-weight:700;color:var(--muted);background:transparent}
+.langtabs button{min-height:44px;border-radius:11px;font-size:0.8rem;font-weight:700;color:var(--muted);background:transparent;white-space:nowrap;padding:0 4px}
 .langtabs button.on{background:var(--pri);color:#fff}
+
+/* v2.5 세그먼트 탭 — 아이콘 위·글자 아래, 단어 중간 줄바꿈 0건 */
+.segtabs{display:flex;gap:5px;background:#fff;border-radius:15px;padding:5px;box-shadow:var(--shadow);margin-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.segtabs::-webkit-scrollbar{display:none}
+.segtabs button{position:relative;flex:1 0 auto;min-width:60px;min-height:54px;border-radius:11px;padding:5px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:0.765rem;font-weight:700;line-height:1.15;color:var(--muted);background:transparent;white-space:nowrap}
+.segtabs button .ic{font-size:0.98rem;line-height:1.1;font-style:normal}
+.segtabs button .lb{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.segtabs button .cnt{font-size:0.765rem;font-weight:700;color:var(--gold2);background:var(--gold-soft);border-radius:99px;padding:0 5px;line-height:1.45}
+.segtabs button.on{background:var(--pri);color:#fff}
+.segtabs button.on .cnt{background:rgba(255,255,255,.22);color:#fff}
 
 /* ── lists ─────────────────────────────── */
 .row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line2)}
@@ -270,9 +283,10 @@ a{color:var(--pri)}
 
 /* booking */
 .hosp{border:1.5px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;background:#fff;width:100%}
-.hosp .top{display:flex;gap:8px;align-items:flex-start}
-.hosp .top b{flex:1;font-size:0.95rem;font-weight:700;min-width:0}
-.hosp .meta{font-size:0.765rem;color:var(--muted);font-weight:700;margin-top:4px;line-height:1.5}
+.hosp .top{display:block}
+.hosp .top b{display:block;font-size:0.98rem;font-weight:700;line-height:1.35;word-break:keep-all}
+.hosp .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.hosp .meta{font-size:0.765rem;color:var(--muted);font-weight:700;margin-top:6px;line-height:1.5}
 .hosp .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
 .statussteps{display:flex;align-items:center;gap:0;margin:10px 0 2px}
 .statussteps .s{flex:1;text-align:center;position:relative;font-size:0.765rem;font-weight:600;color:var(--muted2)}
@@ -365,7 +379,7 @@ a{color:var(--pri)}
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:30}
 .nav-in{max-width:520px;margin:0 auto;display:flex;gap:4px;padding:7px 9px calc(7px + env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-.nav button{flex:1;min-height:54px;border-radius:13px;font-size:0.765rem;font-weight:600;color:#5A6580;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent}
+.nav button{flex:1;min-width:0;min-height:54px;border-radius:13px;font-size:0.765rem;font-weight:600;color:#5A6580;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;white-space:nowrap;padding:0 2px}
 .nav button .ico{font-size:1.16rem;line-height:1.1}
 .nav button.on{background:var(--pri-soft);color:var(--pri2)}
 
@@ -440,8 +454,8 @@ a{color:var(--pri)}
 .navbox{background:#F7F9FD;border:1.5px solid var(--line);border-radius:15px;padding:11px 12px;margin-top:10px}
 .navbox-t b{display:block;font-size:0.86rem;font-weight:700}
 .navbox-t span{display:block;font-size:0.765rem;color:var(--muted);font-weight:700;margin-top:1px}
-.navgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px}
-.navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:none;color:#313D58;font-size:0.765rem;font-weight:700;text-align:center;line-height:1.15}
+.navgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+.navbtn{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 8px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);text-decoration:none;color:#313D58;font-size:0.8rem;font-weight:700;text-align:center;line-height:1.15;white-space:nowrap}
 .navbtn i{font-size:1.06rem;font-style:normal}
 .navbtn:active{background:var(--pri-soft)}
 .navweb{display:flex;gap:6px;margin-top:7px}
@@ -572,7 +586,7 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '2.4';
+var VERSION = '2.5';
 var BUILD_DATE = '2026-12-15';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
@@ -1471,7 +1485,12 @@ function remoteOf(cid){
     var idx = 0;
     for (var i=0;i<DB.clients.length;i++) if (DB.clients[i].id === cid) idx = i;
     var days = [46, 31, 12, 64, 21, 8];
-    DB.remote[cid] = { since:addDays(shift(0), -(days[idx % days.length] || 14)), stage:1, lastCheck:'', connects:0, contactAt:'' };
+    /* v2.5: 원격 케어 마지막 확인 시각 시드 — 대부분 오늘, 일부는 SLA(24h) 지연 상태로 시작 */
+    var hrsAgo = [26, 3, 5, 30, 2, 6, 28][idx % 7];
+    var dAgo = new Date(Date.now() - hrsAgo * 3600000);
+    var stamp = ymd(dAgo) + ' ' + pad2(dAgo.getHours()) + ':' + pad2(dAgo.getMinutes());
+    DB.remote[cid] = { since:addDays(shift(0), -(days[idx % days.length] || 14)), stage:1, lastCheck:stamp, connects:0, contactAt:'',
+      checks: (hrsAgo <= 12 ? { review:stamp } : {}) };
   }
   var r = DB.remote[cid];
   if (!r.since) r.since = shift(0);
@@ -1596,10 +1615,11 @@ function navUrls(name, addr, lat, lng){
     webKakao: has ? ('https://map.kakao.com/link/to/' + q + ',' + lat + ',' + lng) : ('https://map.kakao.com/?q=' + q)
   };
 }
-function navBtns(name, addr, lat, lng){
+function navBtns(name, addr, lat, lng, opt){
+  opt = opt || {};
   var u = navUrls(name, addr, lat, lng);
   var h = '<div class="navbox">';
-  h += '<div class="navbox-t"><b>🧭 ' + esc(name) + '</b>' + (addr ? '<span>' + esc(addr) + '</span>' : '') + (u.has ? '<span class="tiny">' + lat + ', ' + lng + ' · 좌표 전달</span>' : '<span class="tiny">좌표 없음 · 이름으로 검색</span>') + '</div>';
+  h += '<div class="navbox-t">' + (opt.hideName ? '' : '<b>🧭 ' + esc(name) + '</b>') + (addr ? '<span>' + (opt.hideName ? '📍 ' : '') + esc(addr) + '</span>' : '') + (u.has ? '<span class="tiny">' + lat + ', ' + lng + ' · 좌표 전달</span>' : '<span class="tiny">좌표 없음 · 이름으로 검색</span>') + '</div>';
   h += '<div class="navgrid">';
   h += '<a class="navbtn" href="' + u.apple + '" target="_blank" rel="noopener"><i>🍎</i><span>애플지도</span></a>';
   h += '<a class="navbtn" href="' + u.kakaoNavi + '"><i>🟡</i><span>카카오내비</span></a>';
@@ -2173,11 +2193,10 @@ function viewHome(){
 
   h += '<div class="safebox">🔒 기록은 이 기기의 브라우저 저장소에만 저장됩니다. 실제 운영 시 서버 암호화·접근 만료·감사로그가 필요합니다. (프로토타입)</div>';
 
-  h += '<div class="card"><div class="card-h">입장 · 모드 전환</div><div class="btnrow">' +
+  h += '<div class="card"><div class="card-h">입장 · 모드 전환</div><div class="btnrow wr">' +
     '<button class="btn sm ghost" data-act="go-staff-login">🩺 현장 1111</button>' +
     '<button class="btn sm ghost" data-act="go-admin-login">🎛 관제 1216</button>' +
-    '<button class="btn sm ghost" data-act="go-guardian-login">👨‍👩‍👧 보호자</button></div>' +
-    '<div class="tiny mt8">보호자 코드는 고객별 4자리(1004·2004·3004·4004·5004·6004)입니다.</div></div>';
+    '<button class="btn sm ghost" data-act="go-guardian-login">👨‍👩‍👧 보호자</button></div>' +    '<div class="tiny mt8">보호자 코드는 고객별 4자리(1004·2004·3004·4004·5004·6004)입니다.</div></div>';
   h += footer() + '</div>';
   h += nav('home');
   return h;
@@ -2959,7 +2978,7 @@ function itLivePaint(){
       '<small>' + (IT.live ? '말이 끝나면 자동 번역 → 자동 발음 → 다시 듣기' : '한 번만 켜 두면 계속 듣고 자동으로 번역·발음합니다') + '</small>';
   }
   var p = document.getElementById('itIn');
-  if (p) p.placeholder = IT.live ? '듣는 중… 또는 여기에 입력' : '여기에 말하거나 입력 (아이폰 키보드 🎤 받아쓰기)';
+  if (p) p.placeholder = IT.live ? '듣는 중… 또는 여기에 입력' : '여기에 말하거나 입력';
 }
 function itFocusIn(){
   var i = document.getElementById('itIn'); if (!i) return;
@@ -3103,7 +3122,7 @@ function itCardHtml(){
   h += '<button class="itbig pri' + (SR.want && SR.side==='ko' ? ' rec' : '') + '" data-act="it-nurse">👩‍⚕️ 간호사 말하기<small>한국어 → ' + langLabel(lang) + '</small></button>';
   h += '<button class="itbig gold' + (SR.want && SR.side==='fo' ? ' rec' : '') + '" data-act="it-cust">🧑 고객 말하기<small>' + langLabel(lang) + ' → 한국어</small></button>';
   h += '</div>';
-  h += '<input class="itin mt8" id="itIn" value="' + esc(VIEW.itText||'') + '" placeholder="' + (IT.live?'듣는 중… 또는 여기에 입력':'여기에 말하거나 입력 (아이폰 키보드 🎤 받아쓰기)' ) + '" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">';
+  h += '<input class="itin mt8" id="itIn" value="' + esc(VIEW.itText||'') + '" placeholder="' + (IT.live?'듣는 중… 또는 여기에 입력':'여기에 말하거나 입력' ) + '" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">';
   h += '<div class="itout" id="itOut">' + itOutInitHtml() + '</div>';
   h += '<div class="itstate" id="itState">○ 준비됨 · 병원 영어 기본 세팅</div>';
   h += '<div class="itstate" id="ttsNote">○ 음성 안내 대기</div>';
@@ -3690,12 +3709,12 @@ function viewVip(){
 function viewBooking(){
   var tab = VIEW.btab || 'search';
   var h = '<div class="wrap">' + topbar('병원 예약 · 찾기', '병원 · 증상 · 약국 · 내 예약', 'go-home');
-  h += '<div class="langtabs" style="grid-template-columns:repeat(5,minmax(0,1fr))"><button class="' + (tab==='search'?'on':'') + '" data-act="btab" data-v="search">🏥 병원</button><button class="' + (tab==='symptom'?'on':'') + '" data-act="btab" data-v="symptom">🩺 증상</button><button class="' + (tab==='pharmacy'?'on':'') + '" data-act="btab" data-v="pharmacy">💊 약국</button><button class="' + (tab==='emergency'?'on':'') + '" data-act="btab" data-v="emergency" style="' + (tab==='emergency'?'background:#B3261E;color:#fff':'color:#B3261E') + '">🚨 응급</button><button class="' + (tab==='mine'?'on':'') + '" data-act="btab" data-v="mine">📋 예약 ' + DB.bookings.length + '</button></div>';
+  h += '<div class="segtabs"><button class="' + (tab==='search'?'on':'') + '" data-act="btab" data-v="search"><span class="ic">🏥</span><span class="lb">병원</span></button><button class="' + (tab==='symptom'?'on':'') + '" data-act="btab" data-v="symptom"><span class="ic">🩺</span><span class="lb">증상</span></button><button class="' + (tab==='pharmacy'?'on':'') + '" data-act="btab" data-v="pharmacy"><span class="ic">💊</span><span class="lb">약국</span></button><button class="' + (tab==='emergency'?'on':'') + '" data-act="btab" data-v="emergency" style="' + (tab==='emergency'?'background:#B3261E;color:#fff':'color:#B3261E') + '"><span class="ic">🚨</span><span class="lb">응급</span></button><button class="' + (tab==='mine'?'on':'') + '" data-act="btab" data-v="mine"><span class="ic">📋</span><span class="lb">예약<span class="cnt">' + DB.bookings.length + '</span></span></button></div>';
   if (tab === 'emergency'){ h += emergencySection(); }
   else if (tab === 'symptom'){ h += symptomSection(); }
   else if (tab === 'pharmacy'){ h += pharmacySection(); }
   else if (tab === 'search'){
-    h += '<div class="searchbar"><span class="ic">🔎</span><input id="bookingQ" placeholder="병원·진료과·후기 키워드 (예: 주차, 외국어)" value="' + esc(VIEW.bq||'') + '"></div>';
+    h += '<div class="searchbar"><span class="ic">🔎</span><input id="bookingQ" placeholder="병원·진료과·후기 검색" value="' + esc(VIEW.bq||'') + '"></div>';
 
     /* 고객 댁 기준 */
     var cgeo = VIEW.bcust ? clientGeo(VIEW.bcust) : null;
@@ -3770,12 +3789,12 @@ function viewBooking(){
     for (var o=0;o<list.length;o++){
       var hs2 = list[o].hs, rv2 = list[o].rv, km2 = list[o].km;
       h += '<div class="hosp">';
-      h += '<div class="top"><b>' + esc(hs2.name) + '</b>' + (hs2.level==='clinic'?badge('의원급',''):badge('병원·종합','navy')) + (hs2.online?badge('온라인 즉시','good'):badge('전화 대행','gold')) + (hs2.night?badge('야간','warn'):'') + '</div>';
-      h += '<div class="meta">' + hs2.region + ' · ' + hs2.area + ' · ' + hs2.depts.slice(0,3).join('·') + (km2!=null?' <span class="dist">📍 ' + km2 + 'km</span>':'') + '</div>';
+      h += '<div class="top"><b>' + esc(hs2.name) + '</b><div class="badges">' + (hs2.level==='clinic'?badge('의원급',''):badge('병원·종합','navy')) + (hs2.online?badge('온라인 즉시','good'):badge('전화 대행','gold')) + (hs2.night?badge('야간','warn'):'') + (km2!=null?badge('📍 ' + km2 + 'km',''):'') + '</div></div>';
+      h += '<div class="meta">' + hs2.region + ' · ' + hs2.area + ' · ' + hs2.depts.slice(0,3).join('·') + '</div>';
       h += '<div class="tags">' + hs2.langs.map(function(x){ return '<span class="flag" style="background:#F1F4FA;color:#4A5672">' + x + ' 가능</span>'; }).join('') + '</div>';
       h += '<div class="rev"><div class="sc">★ ' + rv2.score.toFixed(1) + ' <span class="tiny">후기 ' + rv2.count + '건</span></div><div class="tx">' + esc(rv2.summary) + '</div><div class="tg">' + rv2.tags.map(function(x){ return '<span>#' + x + '</span>'; }).join('') + '</div></div>';
       h += '<div class="btnrow mt8"><button class="btn sm pri" data-act="pick-hosp" data-v="' + hs2.id + '">예약하기</button></div>';
-      h += navBtns(hs2.name, hs2.addr, hs2.lat, hs2.lng);
+      h += navBtns(hs2.name, hs2.addr, hs2.lat, hs2.lng, { hideName:true });
       h += '</div>';
     }
     h += '<div class="safebox">🏥 병원·후기는 대표 샘플 DB입니다. 실제 예약 가능 여부·진료과·후기는 병원에 확인해야 하며, 전화 대행은 담당자가 확인 후 확정합니다.</div>';
@@ -4077,6 +4096,88 @@ function cgLiveState(cg){
   if (w.total) return { t:'대기', cls:'', inAt:inAt, detail:'다음 ' + w.items[0].s.time + ' ' + dispName(w.items[0].c) };
   return { t:'대기', cls:'', inAt:inAt, detail:'배정 대기' };
 }
+/* ===== v2.5 재택 원격 담당(다중 허용) · 긴급 배정 제외 ===== */
+var REMOTE_CAP = 15;                    /* 컨시어지 1인 적정 원격 담당 상한(명) */
+var REMOTE_SLA_H = 24;                  /* 원격 케어 SLA(시간) */
+var FIELD_BUSY_RE = /이동 중|방문 중|현장 수행|동행 진행/;   /* 현장(대면) 중 = 긴급 배정 제외 */
+
+function ensureRassign(){
+  if (DB.rassign) return;
+  DB.rassign = {};
+  for (var i=0;i<DB.clients.length;i++){
+    var cid = DB.clients[i].id, who = '';
+    for (var j=0;j<DB.assign.length;j++) if (DB.assign[j].cid === cid && DB.assign[j].c){ who = DB.assign[j].c; break; }
+    if (!who){
+      var best = null, bestN = 1e9;
+      for (var k=0;k<CONCIERGES.length;k++){
+        var n = 0;
+        for (var id in DB.rassign) if (DB.rassign[id] === CONCIERGES[k].id) n++;
+        if (n < bestN){ bestN = n; best = CONCIERGES[k].id; }
+      }
+      who = best || CONCIERGES[0].id;
+    }
+    DB.rassign[cid] = who;
+  }
+  save();
+}
+function rassignOf(cid){ ensureRassign(); return DB.rassign[cid] || ''; }
+function stampHoursAgo(s){
+  if (!s) return null;
+  var m = String(s).match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if (!m) return null;
+  var d = new Date(+m[1], (+m[2])-1, +m[3], +m[4], +m[5]);
+  return Math.max(0, Math.round((Date.now() - d.getTime()) / 3600000));
+}
+function remoteCaseOf(cid){
+  var r = remoteOf(cid), t = shift(0);
+  var checkedToday = !!(r.checks && r.checks.review && String(r.checks.review).indexOf(t) === 0);
+  var hrs = stampHoursAgo(r.lastCheck);
+  return { cid:cid, r:r, checkedToday:checkedToday, hours:hrs, sla:(hrs === null || hrs >= REMOTE_SLA_H) };
+}
+function remoteStatsOf(cgId){
+  ensureRassign();
+  var n = 0, pend = 0, late = 0, ids = [];
+  for (var i=0;i<DB.clients.length;i++){
+    var c0 = DB.clients[i];
+    if (DB.rassign[c0.id] !== cgId) continue;
+    var rc = remoteCaseOf(c0.id);
+    n++; ids.push(c0.id);
+    if (!rc.checkedToday) pend++;
+    if (rc.sla) late++;
+  }
+  return { n:n, pend:pend, late:late, ids:ids, cap:REMOTE_CAP, over:(n > REMOTE_CAP) };
+}
+function remoteFlagHtml(cgId){
+  var st = remoteStatsOf(cgId), h = '';
+  h += '<span class="flag" style="background:#EEF1F8;color:#313D58">🫀 원격 ' + st.n + '명</span>';
+  if (st.pend) h += '<span class="flag" style="background:#FBF1DC;color:#B47716">미처리 ' + st.pend + '</span>';
+  if (st.late) h += '<span class="flag bad">SLA 지연 ' + st.late + '</span>';
+  if (st.over) h += '<span class="flag bad">상한 ' + st.cap + '명 초과</span>';
+  return h;
+}
+function cgFieldState(cg){
+  if (!cg) return { busy:false, why:'대기' };
+  var st = cgLiveState(cg), att = attOf(cg);
+  var tt = String(st.t || ''), aa = String((att && att.state) || '');
+  var shortOf = function(x){ return x.indexOf('이동') >= 0 ? '이동 중' : (x.indexOf('방문') >= 0 ? '방문 중' : (x.indexOf('현장 수행') >= 0 ? '현장 수행 중' : '동행 중')); };
+  if (FIELD_BUSY_RE.test(tt)) return { busy:true, why:tt, short:shortOf(tt) };
+  if (FIELD_BUSY_RE.test(aa)) return { busy:true, why:aa, short:shortOf(aa) };
+  if (aa === '휴무') return { busy:false, why:'휴무', off:true };
+  return { busy:false, why:(tt || '대기') };
+}
+function timeConflictsOf(cgId, time, excludeCid){
+  var out = [];
+  if (!time) return out;
+  for (var i=0;i<DB.assign.length;i++){
+    var x = DB.assign[i];
+    if (x.c !== cgId || x.cid === excludeCid) continue;
+    if (x.time !== time) continue;
+    if (x.type === 'remote') continue;
+    out.push(x);
+  }
+  return out;
+}
+
 /* 수행 상태 */
 function assignStatus(cid, dateStr){
   var st = stageOf(cid);
@@ -4155,6 +4256,10 @@ function adminAlerts(){
   var out = [], t = shift(0), now = nowHM();
   for (var i=0;i<CONCIERGES.length;i++){
     var cg = CONCIERGES[i], a = attOf(cg), w = cgTodayWork(cg);
+    var rst = remoteStatsOf(cg.id);
+    if (rst.over) out.push({ ico:'🫀', t:cg.name + ' 원격 담당 상한 초과', s:'원격 ' + rst.n + '명 / 적정 상한 ' + rst.cap + '명 · 고객 분배 필요', cls:'bad', act:'adm-cg', v:cg.id });
+    else if (rst.late) out.push({ ico:'🫀', t:cg.name + ' 원격 케어 SLA 지연', s:'원격 ' + rst.n + '명 중 ' + rst.late + '명 확인 지연 · 연락 필요', cls:'bad', act:'adm-cg', v:cg.id });
+    else if (rst.pend) out.push({ ico:'🫀', t:cg.name + ' 원격 미처리 ' + rst.pend + '건', s:'오늘 살피기(REVIEW) 미완료 · 원격 ' + rst.n + '명 담당', cls:'warn', act:'adm-cg', v:cg.id });
     if (a.state === '휴무') continue;
     if (w.total && !a.in && cg.id !== ME.id) out.push({ ico:'⏰', t:cg.name + ' 출근 미인증', s:'오늘 배정 ' + w.total + '건 · 출근 기록 없음', cls:'bad', act:'adm-att', v:cg.id });
     for (var j=0;j<w.items.length;j++){
@@ -4196,7 +4301,7 @@ function viewAdmin(){
   h += '<div class="tiles" style="grid-template-columns:1fr 1fr 1fr;gap:6px">' +
     '<button class="tile pri" data-act="go-admin" style="padding:9px 8px"><div class="k">① 관제·배정</div><div class="v" style="font-size:0.95rem">' + d.doing.length + ' 진행</div></button>' +
     '<button class="tile" data-act="go-adminwork" style="padding:9px 8px"><div class="k">② 수행·정산</div><div class="v" style="font-size:0.95rem">' + countPerfToday() + ' 건</div></button>' +
-    '<button class="tile gold" data-act="go-eval" style="padding:9px 8px"><div class="k">③ 컨시어지 관리</div><div class="v" style="font-size:0.95rem">' + CONCIERGES.length + ' 명</div></button></div>';
+    '<button class="tile gold" data-act="go-eval" style="padding:9px 8px"><div class="k">③ 역량·등급</div><div class="v" style="font-size:0.95rem">' + CONCIERGES.length + ' 명</div></button></div>';
 
   /* 근태·상태 보드 */
   h += '<div class="card"><div class="card-h">👩‍⚕️ 컨시어지 실시간 근태·상태 <span class="r">' + CONCIERGES.length + '명</span></div>';
@@ -4207,12 +4312,32 @@ function viewAdmin(){
       '<div class="who"><b>' + cg.name + ' <span class="grade ' + cgGrade(cg) + '">' + cgGrade(cg) + '</span></b>' +
       '<small>' + esc(st.detail || '') + '</small>' +
       '<div class="flags"><span class="flag ' + (st.cls === 'bad' ? 'bad' : '') + '" style="' + (st.cls === 'good' ? 'background:#E4F2EB;color:#1D7A5C' : (st.cls === 'navy' ? 'background:#E8EDF7;color:#0D1F4F' : '')) + '">' + st.t + '</span>' +
-      '<span class="flag" style="background:#F1F4FA;color:#4A5672">출근 ' + (st.inAt || '미인증') + '</span>' +
+      (st.t.indexOf('출근') >= 0 ? '' : '<span class="flag" style="background:#F1F4FA;color:#4A5672">출근 ' + (st.inAt || '미인증') + '</span>') + (remoteStatsOf(cg.id).n ? remoteFlagHtml(cg.id) : '') +
       (place ? '<span class="flag" style="background:#F1F4FA;color:#4A5672">' + esc(String(place).slice(0, 18)) + '</span>' : '') +
       '<span class="flag gold">수행 ' + w.done + '/' + w.total + '</span></div></div>' +
       '<div class="right"><b>' + w.done + '<span class="tiny">/' + w.total + '</span></b></div></button>';
   }
   h += '<div class="tiny" style="margin-top:7px">행을 누르면 그 컨시어지의 오늘 동행 타임라인과 배정을 확인할 수 있습니다.</div></div>';
+
+  /* v2.5 재택 원격 담당 보드 — 다중 동시 담당 허용 · 상한/SLA 관리 */
+  h += '<div class="card"><div class="card-h">🫀 재택 원격 담당 <span class="r">상한 ' + REMOTE_CAP + '명 · SLA ' + REMOTE_SLA_H + 'h</span></div>';
+  h += '<div class="sub-t" style="margin:0 0 8px">재택 원격관리는 <b>1명이 여러 고객을 동시에 담당</b>할 수 있습니다. 상한 초과·SLA 지연만 관리합니다.</div>';
+  var anyRemote = false;
+  for (var ri=0;ri<CONCIERGES.length;ri++){
+    var rcg = CONCIERGES[ri], rs = remoteStatsOf(rcg.id);
+    if (!rs.n) continue;
+    anyRemote = true;
+    var pct = Math.max(4, Math.min(100, Math.round(rs.n / rs.cap * 100)));
+    var barCol = rs.over ? '#B3261E' : (rs.late ? '#B47716' : '#0D1F4F');
+    h += '<button class="row" data-act="adm-cg" data-v="' + rcg.id + '" style="width:100%"><div class="av ' + (cgGrade(rcg)==='VVIP'?'gold':'') + '">' + rcg.name.slice(0,1) + '</div><div class="who">' +
+         '<b>' + rcg.name + ' <span class="grade ' + cgGrade(rcg) + '">' + cgGrade(rcg) + '</span></b>' +
+         '<small style="white-space:normal;overflow:visible;text-overflow:clip">원격 ' + rs.n + '명 / 상한 ' + rs.cap + '명' + (rs.pend?' · 미처리 ' + rs.pend + '건':'') + '</small>' +
+         '<div style="height:6px;border-radius:99px;background:#EEF1F8;margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:' + pct + '%;background:' + barCol + '"></i></div>' +
+         '</div><div class="right">' + (rs.over?badge('상한 초과','bad'):(rs.late?badge('SLA 지연','warn'):badge('정상','good'))) + '</div></button>';
+  }
+  if (!anyRemote) h += '<div class="empty">원격 담당 고객이 없습니다</div>';
+  h += '<div class="hintbox" style="margin-top:9px">🔒 현장(방문·동행) 배정은 <b>같은 시간대 중복 배정이 차단</b>되고, 긴급 재배정 후보에서는 <b>이동·방문·동행 중인 컨시어지가 자동 제외</b>됩니다.</div>';
+  h += '</div>';
 
   /* 오늘 예약 관제 (담당·상태·수행내용) */
   var today = schedOf(shift(0));
@@ -4291,7 +4416,7 @@ function viewAdminWork(){
     var x = rows[q], cc2 = cat(x.sv.cat), amt = (x.sv.units || 1) * (cc2 ? cc2.unit : 0);
     h += '<button class="row" data-act="adm-proof" data-v="' + x.sv.id + '" style="width:100%"><div class="av">' + (cc2 ? cc2.ico : '📋') + '</div>' +
       '<div class="who"><b>' + md(x.sv.date) + ' ' + (cc2 ? (cc2.short || cc2.name) : x.sv.cat) + ' · ' + esc(dispName(cl(x.sv.cid))) + '</b>' +
-      '<small>시행 ' + (x.cg ? x.cg.name + ' (' + cgGrade(x.cg) + ')' : '-') + ' · ' + (x.sv.units || 1) + '건 · ' + esc(perfSummary(x.sv.cid, 'nursing').slice(0, 34)) + '</small></div>' +
+      '<small style="white-space:normal;overflow:visible;text-overflow:clip">시행 ' + (x.cg ? x.cg.name + ' (' + cgGrade(x.cg) + ')' : '-') + ' · ' + (x.sv.units || 1) + '건 · ' + esc(perfSummary(x.sv.cid, 'nursing').slice(0, 34)) + '</small></div>' +
       '<div class="right"><b>' + money(amt) + '</b><br>' + badge('완료', 'good') + '</div></button>';
   }
   h += '<div class="tiny" style="margin-top:7px">증빙·기록은 읽기 전용입니다. 수정이 필요하면 해당 컨시어지에게 인계 요청을 보내세요.</div></div>';
@@ -4346,20 +4471,42 @@ function viewReassign(){
   for (var g1=0;g1<GRADE_FILTERS.length;g1++) h += '<button class="chip sm ' + ((VIEW.rgrade||'all')===GRADE_FILTERS[g1].k?'on':'') + '" data-act="r-grade" data-v="' + GRADE_FILTERS[g1].k + '">' + GRADE_FILTERS[g1].t + '</button>';
   h += '</div>' + (rm.special?'<div class="hintbox" style="margin-top:10px">⭐ VIP·고위험·다국어 고객 — 등급 가중치가 자동 상향됩니다.</div>':'') + '</div>';
 
-  h += '<div class="card"><div class="card-h">추천 컨시어지 <span class="r">' + rm.list.length + '명 · ' + ((ASSIGN_BASES.filter(function(x){ return x.k===(VIEW.rbasis||'smart'); })[0]||{}).t||'') + '</span></div>';
-  if (!rm.list.length) h += '<div class="empty">조건에 맞는 컨시어지가 없습니다. 최소 등급을 낮춰 보세요.</div>';
-  for (var k=0;k<rm.list.length;k++){
-    var o = rm.list[k], cg = o.cg, first = (o.rank===1);
-    if (req.from === cg.id) continue;
+  /* v2.5 긴급 배정 — 이동·방문·동행 중인 컨시어지는 후보에서 자동 제외 */
+  var reqTime = a ? a.time : '';
+  var elig = [], excl = [];
+  for (var k0=0;k0<rm.list.length;k0++){
+    var o0 = rm.list[k0], cg0 = o0.cg;
+    if (req.from === cg0.id) continue;
+    var fs0 = cgFieldState(cg0), cf0 = timeConflictsOf(cg0.id, reqTime, req.cid);
+    if (fs0.busy){ excl.push({ o:o0, why:(fs0.short || '현장 중') + ' · 긴급 배정 제외', live:fs0.why }); continue; }
+    if (cf0.length){ excl.push({ o:o0, why:'같은 시간 배정 · 재배정 불가', live:(reqTime + ' ' + ((typeInfo(cf0[0].type)||{}).name || '배정')) + ' 진행' }); continue; }
+    elig.push(o0);
+  }
+  h += '<div class="card"><div class="card-h">재배정 가능 <span class="r">가능 ' + elig.length + '명 · 현장 제외 ' + excl.length + '명</span></div>';
+  if (!elig.length) h += '<div class="empty">지금 배정할 수 있는 컨시어지가 없습니다. 이동·방문·동행이 끝난 뒤 다시 시도하세요.</div>';
+  for (var k=0;k<elig.length;k++){
+    var o = elig[k], cg = o.cg, first = (k === 0);
     var langOk = cg.langs.indexOf(c.nat==='KR'?'KO':(c.lang==='ja'?'JA':c.lang==='zh'?'ZH':'EN')) >= 0;
     h += '<div class="card tight ' + (first?'rank1':'') + '" style="box-shadow:inset 0 0 0 ' + (first?'0':'1.5px var(--line)') + ';margin:9px 0 0">';
-    h += '<div class="row" style="padding:0"><div class="av ' + (first?'gold':'') + '" style="font-size:0.9rem">' + (first?'👑':o.rank) + '</div><div class="who"><b>' + cg.name + ' <span class="grade ' + o.grade + '">' + o.grade + '</span> <span class="tiny">' + o.total + '점</span></b><small>' + cg.spec + ' · ' + cg.load + '</small></div><div class="right">' + (cg.avail?badge('가용','good'):badge('마감','')) + '</div></div>';
+    h += '<div class="row" style="padding:0"><div class="av ' + (first?'gold':'') + '" style="font-size:0.9rem">' + (first?'👑':o.rank) + '</div><div class="who"><b>' + cg.name + ' <span class="grade ' + o.grade + '">' + o.grade + '</span> <span class="tiny">' + o.total + '점</span></b><small>' + cg.spec + ' · ' + cg.load + '</small></div><div class="right">' + (first?badge('1순위','good'):badge('대기 중','good')) + '</div></div>';
     h += whyBadges(o);
+    h += '<div class="flags" style="margin-top:7px">' + remoteFlagHtml(cg.id) + '<span class="flag" style="background:#E4F2EB;color:#1D7A5C">현장 미출동 · 배정 가능</span></div>';
     h += traitSatLines(cg, rm.traits);
     h += '<div class="flags" style="margin-top:7px">' + cg.langs.map(function(x){ return '<span class="flag" style="background:' + (x==="KO"?'#F1F3F9':'#FBEFE8') + ';color:' + (x==="KO"?'#54607A':'#0D1F4F') + '">' + x + '</span>'; }).join('') + (langOk?'<span class="flag" style="background:#E4F2EB;color:#1D7A5C">고객 언어 가능</span>':'') + '</div>';
-    h += '<button class="btn sm ' + (first?'gold':(cg.avail?'pri':'ghost')) + ' mt8" data-act="do-reassign" data-v="' + cg.id + '" data-r="' + req.id + '" ' + (cg.avail?'':'disabled') + '>' + (cg.avail?(first?'1순위로 재배정':'이 컨시어지에게 재배정'):'현재 마감') + '</button></div>';
+    h += '<button class="btn sm ' + (first?'gold':'pri') + ' mt8" data-act="do-reassign" data-v="' + cg.id + '" data-r="' + req.id + '">' + (first?'1순위로 재배정':'이 컨시어지에게 재배정') + '</button></div>';
+  }
+  if (excl.length){
+    h += '<div class="lbl mt12">긴급 배정 제외</div>';
+    for (var x1=0;x1<excl.length;x1++){
+      var eo = excl[x1], ecg = eo.o.cg;
+      h += '<div class="card tight" style="margin:9px 0 0;background:#F7F8FB;box-shadow:none">';
+      h += '<div class="row" style="padding:0"><div class="av" style="background:#E6E9F1;color:#8A94AC">' + ecg.name.slice(0,1) + '</div><div class="who"><b>' + ecg.name + ' <span class="grade ' + eo.o.grade + '">' + eo.o.grade + '</span></b><small style="white-space:normal;overflow:visible;text-overflow:clip">' + esc(ecg.spec) + ' · ' + esc(eo.live) + '</small></div><div class="right">' + badge('제외','') + '</div></div>';
+      h += '<div class="flags" style="margin-top:6px"><span class="flag bad">' + eo.why + '</span>' + remoteFlagHtml(ecg.id) + '</div>';
+      h += '<button class="btn sm ghost mt8" disabled>' + eo.why + '</button></div>';
+    }
   }
   h += '</div>';
+
   h += '<div class="safebox">🔒 재배정 시 SBAR·서류함이 함께 이관되며, 이전 담당자의 접근은 동행 종료 후 만료되어야 합니다. (실제 운영 원칙)</div>';
   h += footer() + '</div>';
   return h;
@@ -4369,6 +4516,17 @@ function doReassign(reqId, toId){
   for (i=0;i<DB.requests.length;i++) if (DB.requests[i].id===reqId) req = DB.requests[i];
   if (!req) return;
   var c = cl(req.cid), to = concierge(toId);
+  /* v2.5 긴급 재배정 검증 — 이동·방문·동행 중이거나 같은 시간 배정이 있는 컨시어지 제외 */
+  var fsz = cgFieldState(to);
+  if (fsz.busy){
+    modal('배정할 수 없습니다', '<b>' + esc(to.name) + '</b> 컨시어지는 지금 <b>' + esc(fsz.why) + '</b> 상태입니다.<br><br>방문·동행이 끝난 뒤 재배정하거나, 대기 중인 컨시어지를 선택하세요.', [{ label:'확인', cls:'pri' }]);
+    return;
+  }
+  var areq = assignOf(req.cid), cfz = timeConflictsOf(toId, areq ? areq.time : '', req.cid);
+  if (cfz.length){
+    modal('같은 시간대 중복 배정', '<b>' + esc(to.name) + '</b> 컨시어지는 <b>' + (areq ? areq.time : '') + '</b>에 이미 현장 배정이 있습니다.<br><br>다른 컨시어지를 선택하세요.', [{ label:'확인', cls:'pri' }]);
+    return;
+  }
   for (var a=0;a<DB.assign.length;a++) if (DB.assign[a].cid===req.cid) DB.assign[a].c = toId;
   req.status = '완료'; req.to = toId; req.doneAt = nowHM();
   var pack = sbarPack(req.cid);
@@ -4477,11 +4635,13 @@ function viewAssign(){
     var o = m.list[k], cg = o.cg, first = (o.rank===1);
     h += '<div class="card tight ' + (first?'rank1':'') + '" style="box-shadow:inset 0 0 0 ' + (first?'0':'1.5px var(--line)') + ';margin:9px 0 0;">';
     h += '<div class="row" style="padding:0"><div class="av ' + (first?'gold':'') + '" style="font-size:0.9rem">' + (first?'👑':o.rank) + '</div><div class="who"><b>' + cg.name + ' <span class="grade ' + o.grade + '">' + o.grade + '</span> <span class="tiny">' + (cg.me?'내 담당':'') + '</span></b><small>' + cg.spec + ' · ' + cg.langs.join('/') + ' · ' + cg.tracks.join('/') + '트랙</small></div><div class="right">' + (cg.avail?badge('가용','good'):badge('마감','')) + '</div></div>';
+    var fst = cgFieldState(cg), cf = timeConflictsOf(cg.id, a ? a.time : '', cid);
+    h += '<div class="flags" style="margin-top:6px">' + remoteFlagHtml(cg.id) + (fst.busy?'<span class="flag" style="background:#EEF1F8;color:#313D58">' + fst.short + ' 중</span>':'') + (cf.length?'<span class="flag bad">같은 시간 배정 있음</span>':'') + '</div>';
     h += whyBadges(o, cur && cur.id===cg.id);
     h += traitSatLines(cg, m.traits);
     h += '<div class="tiny" style="margin-top:6px">종합 점수 <b>' + o.score.toFixed(2) + '</b> · 100점 평가 <b>' + o.total + '점</b>' + (m.special?' · VIP·고위험 가중 적용':'') + ' · 특성 일치 ' + o.hit + '/' + m.traits.length + '</div>';
     h += '<div class="tiny" style="margin-top:2px;color:#0D1F4F">8시간 병원 동행 ' + payRange(o.grade) + ' · 원격건강관리 월 ' + money(REMOTE_FEE) + '원/고객</div>';
-    h += '<button class="btn sm ' + (first?'gold':'ghost') + ' mt8" data-act="assign-run" data-v="' + cg.id + '" data-r="' + cid + '">' + (first?'1순위로 배정':'이 컨시어지로 배정') + '</button></div>';
+    h += '<button class="btn sm ' + (cf.length?'ghost':(first?'gold':'ghost')) + ' mt8" data-act="assign-run" data-v="' + cg.id + '" data-r="' + cid + '" ' + (cf.length?'disabled':'') + '>' + (cf.length?'같은 시간 배정 · 배정 불가':(first?'1순위로 배정':'이 컨시어지로 배정')) + '</button></div>';
   }
   h += '</div>';
   h += '<div class="safebox">🧮 배분 모델: 특성 만족도 ' + Math.round(m.weights.trait*100) + '% + 해당 특성 평가점수 ' + Math.round(m.weights.domain*100) + '% + 등급 ' + Math.round(m.weights.grade*100) + '% + 트랙 일치 ' + Math.round(m.weights.track*100) + '% + 전체 평점 ' + Math.round(m.weights.rating*100) + '% + 거리 ' + Math.round(m.weights.dist*100) + '%' + (m.special?' (VIP·고위험·다국어 고객은 등급·특성 가중 상향)':'') + '. 등급은 100점 평가로 자동 계산됩니다.</div>';
@@ -4492,11 +4652,20 @@ function doAssign(cid, cgId){
   var c = cl(cid), cg = concierge(cgId);
   if (!c || !cg) return;
   var t = shift(0), a = assignOf(cid), created = false;
+  var sch = null;
+  for (var i=0;i<DB.sched.length;i++) if (DB.sched[i].date===t && DB.sched[i].cid===cid) sch = DB.sched[i];
+  var atime = a ? a.time : (sch ? sch.time : '15:00');
+  /* v2.5 현장(방문·동행) 같은 시간대 중복 배정 차단 */
+  var conf = timeConflictsOf(cgId, atime, cid);
+  if (conf.length){
+    var cfNames = [];
+    for (var q=0;q<conf.length;q++) cfNames.push('· ' + conf[q].time + ' ' + esc(dispName(cl(conf[q].cid))) + ' ' + ((typeInfo(conf[q].type) || {}).name || '배정'));
+    modal('같은 시간대 중복 배정', '<b>' + esc(cg.name) + '</b> 컨시어지는 <b>' + atime + '</b>에 이미 현장 배정이 있습니다.<br><br>' + cfNames.join('<br>') + '<div class="tiny" style="margin-top:8px">현장(방문·동행)은 같은 시간대 중복 배정이 차단됩니다. 다른 컨시어지를 고르거나 시간을 옮겨 주세요.</div>', [{ label:'확인', cls:'pri' }]);
+    return;
+  }
   if (a){ a.c = cgId; }
   else {
-    var sch = null;
-    for (var i=0;i<DB.sched.length;i++) if (DB.sched[i].date===t && DB.sched[i].cid===cid) sch = DB.sched[i];
-    var item = { cid:cid, c:cgId, time:(sch?sch.time:'15:00'), type:(sch?sch.type:'nursing'), done:false };
+    var item = { cid:cid, c:cgId, time:atime, type:(sch?sch.type:'nursing'), done:false };
     if (sch && sch.hospital) item.hospital = sch.hospital;
     if (sch && sch.dept) item.dept = sch.dept;
     DB.assign.push(item); created = true;
@@ -4568,7 +4737,7 @@ function viewEval(){
   var gs = ['VVIP','Premium','Standard'];
   for (var q=0;q<gs.length;q++){
     var gg = gs[q], dd = GRADE_DEF[gg];
-    h += '<div class="row"><div class="av"><span class="grade ' + gg + '">' + gg + '</span></div><div class="who"><b>' + gg + ' (' + dd.min + '~' + dd.max + '점)</b><small style="white-space:normal">8시간 병원 동행 ' + payRange(gg) + ' · 원격건강관리 월 ' + money(REMOTE_FEE) + '원/고객</small></div></div>';
+    h += '<div class="row"><div><span class="grade ' + gg + '">' + gg + '</span></div><div class="who"><b>' + gg + ' (' + dd.min + '~' + dd.max + '점)</b><small style="white-space:normal">8시간 병원 동행 ' + payRange(gg) + ' · 원격건강관리 월 ' + money(REMOTE_FEE) + '원/고객</small></div></div>';
   }
   h += '<div class="tiny mt8">원격건강관리 수당은 등급과 상관없이 담당 고객당 월 ' + money(REMOTE_FEE) + '원으로 동일합니다.</div></div>';
 
