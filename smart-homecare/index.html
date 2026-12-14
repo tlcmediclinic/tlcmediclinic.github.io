@@ -4115,15 +4115,14 @@ function perfSummary(cid, type){
 }
 /* 예약 관제 행: 담당+등급 / 상태 / 수행 내용 */
 function adminResvRow(s){
-  var c = cl(s.cid), ti = typeInfo(s.type), cg = concierge(s.c);
-  var stt = assignStatus(s.cid, s.date);
-  return '<button class="row" data-act="adm-trip" data-v="' + s.cid + '" style="width:100%">' +
-    '<div class="av">' + ti.ico + '</div>' +
-    '<div class="who"><b>' + s.time + ' ' + esc(dispName(c)) + ' <span class="tiny">' + ti.name + '</span></b>' +
-    '<small>담당 <b>' + (cg ? cg.name : s.c) + '</b> <span class="grade ' + (cg ? cgGrade(cg) : 'Standard') + '">' + (cg ? cgGrade(cg) : '-') + '</span>' + (s.hospital ? ' · ' + esc(s.hospital) : '') + '</small>' +
-    '<div class="flags"><span class="flag ' + (stt.cls === 'bad' ? 'bad' : '') + '" style="' + (stt.cls === 'good' ? 'background:#E4F2EB;color:#1D7A5C' : (stt.cls === 'navy' ? 'background:#E8EDF7;color:#0D1F4F' : '')) + '">' + stt.t + '</span>' +
-    '<span class="flag" style="background:#F1F4FA;color:#4A5672">' + esc(perfSummary(s.cid, s.type)) + '</span></div></div>' +
-    '<div class="right">' + badge(stageShort(s.cid), stt.cls === 'good' ? 'good' : (stt.cls === 'navy' ? 'navy' : '')) + '</div></button>';
+  var c = cl(s.cid), ti = typeInfo(s.type), cg = concierge(s.c), stt = assignStatus(s.cid, s.date);
+  var stCls = stt.cls === 'good' ? 'background:#E4F2EB;color:#1D7A5C' : (stt.cls === 'navy' ? 'background:#E8EDF7;color:#0D1F4F' : (stt.cls === 'bad' ? 'background:#FBEAE8;color:#B3261E' : ''));
+  return '<button class="card tight" data-act="adm-trip" data-v="' + s.cid + '" style="width:100%;text-align:left;display:block;margin-bottom:8px;box-shadow:inset 0 0 0 1.5px var(--line)">' +
+    '<div class="card-h" style="margin-bottom:5px"><span>' + s.time + ' ' + esc(dispName(c)) + ' <span class="tiny">' + ti.name + '</span></span><span class="r">' + (stt.t) + '</span></div>' +
+    '<div class="kv"><span class="k">담당</span><span class="v">' + (cg ? esc(cg.name) : s.c) + ' <span class="grade ' + (cg ? cgGrade(cg) : 'Standard') + '">' + (cg ? cgGrade(cg) : '-') + '</span></span></div>' +
+    (s.hospital ? '<div class="kv"><span class="k">병원</span><span class="v" style="font-weight:600">' + esc(s.hospital) + '</span></div>' : '') +
+    '<div class="kv"><span class="k">단계</span><span class="v">' + stageShort(s.cid) + '</span></div>' +
+    '<div class="flags" style="margin-top:6px"><span class="flag" style="' + stCls + '">' + stt.t + '</span><span class="flag" style="background:#F1F4FA;color:#48546F">' + esc(perfSummary(s.cid, s.type)) + '</span></div></button>';
 }
 /* 동행 단계별 타임라인 */
 function tripTimeline(cid){
