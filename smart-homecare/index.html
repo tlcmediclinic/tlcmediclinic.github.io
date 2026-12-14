@@ -2523,8 +2523,8 @@ var DOC_CHECKS = [
 function viewDocs(){
   var cid = VIEW.cid, c = cl(cid), d = docsOf(cid), a = assignOf(cid);
   var h = '<div class="wrap">' + topbar('동행 서류함', dispName(c) + ' · ' + (a?md(shift(0)):''), 'go-back');
-  h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">🔐 개인정보·민감정보 전자동의서 <span class="r">' + (consentOf(cid) ? '서명 완료' : '미작성') + '</span></div>' +
-    '<button class="btn sm ' + (consentOf(cid) ? 'ghost' : 'pri') + '" data-act="consent-open" data-rid="' + cid + '">' + (consentOf(cid) ? '동의서 다시 보기 · 인쇄' : '🧾 전자동의서 작성·서명') + '</button></div>';
+  h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">🔐 개인정보·민감정보 전자동의서 <span class="r">' + ((consentOf(cid) || (d.consent && d.consent.state)) ? '동의 완료' : '미작성') + '</span></div>' +
+    '<button class="btn sm ' + ((consentOf(cid) || (d.consent && d.consent.state)) ? 'ghost' : 'pri') + '" data-act="consent-open" data-rid="' + cid + '">' + ((consentOf(cid) || (d.consent && d.consent.state)) ? '동의서 다시 보기 · 인쇄' : '🧾 전자동의서 작성·서명') + '</button></div>';
   h += '<div class="nowcard"><div class="k">프리패스 서류함</div><h2>' + docsSummary(cid) + '</h2><p>원무과 접수·수납·제증명·약 수령에서 막히지 않도록 4종을 한 화면에 모았습니다.</p>' +
     '<div class="btnrow"><button class="btn" data-act="docs-show" data-rid="' + cid + '">원무과 제시용 전체화면</button></div></div>';
 
@@ -3366,7 +3366,7 @@ function viewDocsPresent(){
   var cs = consentOf(cid), cg = myCg();
   var docs = [
     { ico:'📜', t:'진료동행·의무기록 사본발급·대리수령 위임장', ok:!!(d.power && d.power.state), memo:(d.power && d.power.by) || '위임인 전자서명', law:'의료법 시행규칙 제13조의3' },
-    { ico:'🔐', t:'개인·민감(의료)정보 수집·이용·제3자 제공 동의서', ok:!!cs, memo: cs ? (cs.name + ' · ' + cs.at) : '미작성', law:'개인정보보호법 제15·17·23조' },
+    { ico:'🔐', t:'개인·민감(의료)정보 수집·이용·제3자 제공 동의서', ok:!!(cs || (d.consent && d.consent.state)), memo: cs ? (cs.name + ' · ' + cs.at) : ((d.consent && d.consent.state) ? ('동의 확인 · ' + md(d.consent.at || shift(0))) : '미작성'), law:'개인정보보호법 제15·17·23조' },
     { ico:'🪪', t:'환자 신분증 · 여권 사본', ok:!!(d.idcopy && d.idcopy.state), memo:(d.idcopy && d.idcopy.masked ? '뒷자리 마스킹 ON' : '원본 표시'), law:'본인확인' },
     { ico:'👩‍⚕️', t:'담당 컨시어지 신분 · 간호사 면허 확인증', ok:!!(d.license && d.license.state), memo: ME.name + ' · 간호사 면허 확인', law:'TLC 컨시어지 간호사' }
   ];
