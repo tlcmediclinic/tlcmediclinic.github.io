@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v2.2 (RN Hoya)</title>
+<title>스마트 VIP 컨시어지 v2.3 (RN Hoya)</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v2.2';</script>
+<script>window.APP_VERSION = 'v2.3';</script>
 <meta name="description" content="1인 기업 간호사 컨시어지의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 관리자 재배분 · 전국 병원 예약 · 수익 시뮬레이터. RN Hoya 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#123C4C">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -471,6 +471,63 @@ a{color:var(--pri)}
   .tile .v{font-size:1.12rem}
   .catbar .lb{width:88px}
 }
+/* ── v2.3 즉시 통역 · 병원 영어 세팅 ─────── */
+.itcard{background:linear-gradient(160deg,#123C4C 0%,#0B2A36 80%);color:#fff;border-radius:22px;padding:15px 14px 14px;box-shadow:0 12px 28px rgba(11,42,54,.3);margin-bottom:11px}
+.itcard .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px}
+.itcard .hd b{font-size:1.02rem;font-weight:900;letter-spacing:-.02em}
+.itcard .hd .tag{font-size:.64rem;font-weight:900;color:#E3C87F;background:rgba(227,200,127,.15);padding:4px 8px;border-radius:99px;white-space:nowrap;flex:0 0 auto}
+.itcard .sub{font-size:.7rem;font-weight:700;color:#B9CED5;margin:0 0 10px;line-height:1.45}
+.itlangs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:rgba(255,255,255,.1);border-radius:12px;padding:4px;margin-bottom:8px}
+.itlangs button{min-height:40px;border-radius:9px;font-size:.78rem;font-weight:900;color:#CFE0E5;text-align:center}
+.itlangs button.on{background:#fff;color:var(--pri2)}
+.itlive{display:flex;align-items:center;gap:9px;width:100%;min-height:52px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);padding:7px 12px;color:#fff;font-weight:900;font-size:.86rem;margin-bottom:8px;text-align:left}
+.itlive i{width:11px;height:11px;border-radius:50%;background:#8FA3AA;flex:0 0 auto}
+.itlive.on{background:#A8322A;box-shadow:none}
+.itlive.on i{background:#fff;animation:itpulse 1s infinite}
+@keyframes itpulse{0%,100%{opacity:1}50%{opacity:.2}}
+.itlive .tx{flex:1;min-width:0}
+.itlive small{display:block;font-size:.66rem;font-weight:700;color:#CFDEE3;margin-top:1px;line-height:1.35}
+.itbig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:78px;border-radius:16px;font-size:.9rem;font-weight:900;line-height:1.25;text-align:center;padding:8px 5px}
+.itbig.pri{background:#fff;color:var(--pri2)}
+.itbig.gold{background:linear-gradient(135deg,#C6A04A,#A8812F);color:#fff}
+.itbig small{font-size:.63rem;font-weight:800;opacity:.75;letter-spacing:.01em}
+.itbig.rec{box-shadow:0 0 0 3px #E3C87F,0 0 0 8px rgba(227,200,127,.2)}
+.itin{width:100%;border-radius:13px;border:0;padding:12px 13px;font-size:1rem;font-weight:800;outline:none;background:#fff;color:var(--ink);min-height:50px;-webkit-appearance:none}
+.itout{background:#fff;border-radius:16px;padding:12px 13px;margin-top:8px;min-height:70px}
+.itout .k{font-size:.64rem;font-weight:900;color:var(--muted);letter-spacing:.02em}
+.itout .a{font-size:.82rem;font-weight:800;color:#4A5C63;margin:3px 0 6px;line-height:1.4;word-break:break-word}
+.itout .b{font-size:1.4rem;font-weight:900;line-height:1.3;letter-spacing:-.02em;color:var(--pri2);word-break:break-word}
+.itout .b .hl{background:var(--gold-soft);border-radius:5px;padding:0 3px}
+.itout .none{font-size:.8rem;font-weight:700;color:var(--muted2);line-height:1.5}
+.itstate{display:flex;align-items:flex-start;gap:6px;font-size:.7rem;font-weight:800;color:#B9CED5;margin-top:9px;min-height:17px;line-height:1.45}
+.itstate.good{color:#9FE3C6}.itstate.warn{color:#F3D08A}.itstate.bad{color:#F5A9A2}
+.itsec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 7px;font-size:.7rem;font-weight:900;color:#B9CED5;letter-spacing:.02em}
+.itsec .r{font-size:.62rem;font-weight:700;color:#8FA8B0}
+.itq{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.itq button{background:rgba(255,255,255,.11);border-radius:12px;min-height:62px;padding:8px 9px;color:#fff;font-size:.76rem;font-weight:800;line-height:1.3;text-align:left;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+.itq button:active{background:rgba(255,255,255,.22)}
+.itq button span{display:block;font-size:.62rem;font-weight:700;color:#A9C1C8;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubbles{max-height:330px;overflow-y:auto;-webkit-overflow-scrolling:touch;margin-top:9px;padding-right:2px}
+.bubbles:empty{display:none}
+.bub{background:#fff;border-radius:15px;padding:10px 12px;margin-bottom:7px;box-shadow:0 3px 10px rgba(20,38,44,.07)}
+.bub.fo{background:#FBF6E9;box-shadow:inset 0 0 0 1.5px #EEDFBA}
+.bub .who{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:.62rem;font-weight:900;color:var(--muted);letter-spacing:.02em;margin-bottom:2px}
+.bub .who b{color:var(--pri2);font-size:.66rem}
+.bub.fo .who b{color:var(--gold2)}
+.bub .a{font-size:.76rem;font-weight:700;color:#5C6B71;line-height:1.4;word-break:break-word}
+.bub .b{font-size:1.05rem;font-weight:900;color:var(--pri2);line-height:1.35;margin-top:3px;word-break:break-word}
+.bub .sp{font-size:.7rem;font-weight:900;color:var(--pri);background:var(--pri-soft);border-radius:9px;padding:4px 8px;flex:0 0 auto}
+.hxrow{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border-radius:14px;padding:11px 12px;margin-bottom:7px;box-shadow:inset 0 0 0 1.5px var(--line);text-align:left;min-height:56px}
+.hxrow .tx{flex:1;min-width:0}
+.hxrow .tx small{display:block;font-size:.7rem;color:var(--muted);font-weight:700;line-height:1.35}
+.hxrow .tx b{display:block;font-size:.86rem;font-weight:900;color:var(--pri2);line-height:1.35;margin-top:2px;word-break:break-word}
+.hxrow .sp{font-size:1rem;flex:0 0 auto;color:var(--pri)}
+.hxsay{width:100%;background:#fff;border-radius:14px;padding:11px 12px;margin-bottom:7px;box-shadow:inset 0 0 0 1.5px var(--line);text-align:left}
+.hxsay small{display:block;font-size:.7rem;color:var(--muted);font-weight:700;line-height:1.35}
+.hxsay b{display:block;font-size:.88rem;font-weight:900;line-height:1.35;margin-top:2px;word-break:break-word}
+.whiteit{background:#fff;border-radius:16px;padding:13px;box-shadow:var(--shadow);margin-bottom:11px}
+.whiteit .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:900;font-size:.96rem;margin-bottom:8px}
+.whiteit .hd .r{font-size:.68rem;font-weight:800;color:var(--muted)}
 @media print{
   body{background:#fff}
   .no-print,.nav,.footer,.topbar,.stickybar{display:none!important}
@@ -504,7 +561,7 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '2.2';
+var VERSION = '2.3';
 var BUILD_DATE = '2026-12-15';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
@@ -630,6 +687,173 @@ function termCatList(){ var o={}, a=['전체']; for (var i=0;i<TERMS.length;i++)
 function langLabel(l){ return l==='en'?'English':l==='zh'?'中文':l==='ja'?'日本語':'한국어'; }
 function langVoice(l){ return l==='en'?'en-US':l==='zh'?'zh-CN':l==='ja'?'ja-JP':'ko-KR'; }
 
+/* ===== v2.3 즉시 통역 · 병원 환경 영어 세팅(Hospital English Preset) =====
+   기본 대상 언어는 영어(EN). 일본어·중국어는 선택 전환. */
+var HOS_EN = [
+  { k:'접수·신분확인', ico:'🪪', items:[
+    { ko:'안녕하세요. 티엘씨 청담의원입니다. 성함을 말씀해 주세요.', en:'Hello, this is TLC Cheongdam Clinic. May I have your name, please?' },
+    { ko:'여권이나 신분증을 보여 주시겠어요?', en:'May I see your passport or ID, please?' },
+    { ko:'생년월일을 말씀해 주세요.', en:'What is your date of birth?' },
+    { ko:'오늘 예약은 10시 30분입니다. 접수는 제가 도와드리겠습니다.', en:'Your appointment is at 10:30 today. I will help you with the registration.' },
+    { ko:'여행자 보험이 있으신가요?', en:'Do you have travel insurance?' },
+    { ko:'대기실에서 잠시만 기다려 주세요. 10분 정도 걸립니다.', en:'Please wait in the waiting room. It will take about ten minutes.' }
+  ]},
+  { k:'진료실 문진·통증', ico:'🩺', items:[
+    { ko:'어디가 가장 불편하세요?', en:'Where do you feel the most discomfort?' },
+    { ko:'언제부터 아프셨나요?', en:'When did the pain start?' },
+    { ko:'통증은 1점에서 10점까지 몇 점인가요?', en:'On a scale of 1 to 10, how severe is the pain?' },
+    { ko:'열이 나거나 기침은 있으신가요?', en:'Do you have a fever or a cough?' },
+    { ko:'약 알레르기가 있으신가요?', en:'Do you have any drug allergies?' },
+    { ko:'지금 복용 중인 약이 있으신가요?', en:'Are you taking any medications now?' },
+    { ko:'과거에 수술을 받으신 적이 있나요?', en:'Have you had any surgery before?' }
+  ]},
+  { k:'검사·수액', ico:'💉', items:[
+    { ko:'혈액 검사를 위해 피를 조금 뽑겠습니다. 살짝 따끔할 수 있습니다.', en:'I will draw a small amount of blood for testing. You may feel a slight pinch.' },
+    { ko:'검사 전에 4시간 금식이 필요합니다. 물도 드시면 안 됩니다.', en:'You need to fast for four hours before the test. Please do not drink water either.' },
+    { ko:'조영제 검사 전에 알레르기 반응을 확인하겠습니다.', en:'Before the contrast study, I will check for any allergic reaction.' },
+    { ko:'수액을 맞으실 거예요. 팔이 시리거나 아프면 바로 말씀해 주세요.', en:'You will receive IV fluid. Please tell me right away if your arm feels cold or sore.' },
+    { ko:'검사 결과는 보통 2~3시간 후에 나옵니다.', en:'The test results usually come out in two to three hours.' },
+    { ko:'누우실 때 어지러우시면 바로 말씀해 주세요.', en:'If you feel dizzy when lying down, please tell me right away.' }
+  ]},
+  { k:'수납·처방전', ico:'🧾', items:[
+    { ko:'오늘 진료비는 12만 원입니다. 카드로 결제하시겠어요?', en:'The medical fee today is 120,000 won. Would you like to pay by card?' },
+    { ko:'여기서 수납하시면 됩니다.', en:'You can pay here, please.' },
+    { ko:'처방전과 영수증을 드립니다. 잃어버리지 않게 보관해 주세요.', en:'Here are your prescription and receipt. Please keep them safe.' },
+    { ko:'약국은 1층 왼쪽에 있습니다.', en:'The pharmacy is on the first floor, to the left.' },
+    { ko:'영문 진단서나 소견서가 필요하시면 말씀해 주세요.', en:'Please let me know if you need a medical certificate or a doctor\'s note in English.' },
+    { ko:'영수증은 보험 청구에 필요하니 꼭 챙기세요.', en:'You will need the receipt for your insurance claim, so please take it with you.' }
+  ]},
+  { k:'약국 복약지도', ico:'💊', items:[
+    { ko:'이 약은 식후 30분에 하루 세 번 드세요.', en:'Take this medicine three times a day, 30 minutes after meals.' },
+    { ko:'이 약은 자기 전에 한 번 드세요.', en:'Take this medicine once before bedtime.' },
+    { ko:'약은 물 한 컵과 함께 드시고, 술은 피해 주세요.', en:'Take the medicine with a full glass of water, and please avoid alcohol.' },
+    { ko:'어지럼이나 속쓰림이 있으면 복용을 멈추고 연락 주세요.', en:'If you feel dizzy or have stomach pain, stop taking it and contact me.' },
+    { ko:'약은 서늘하고 햇빛이 들지 않는 곳에 보관하세요.', en:'Store the medicine in a cool place away from direct sunlight.' },
+    { ko:'남은 약은 다음 진료 때 가져와 주세요.', en:'Please bring any remaining medicine to your next visit.' }
+  ]}
+];
+var HOS_EN_CATS = [];
+for (var _hx=0;_hx<HOS_EN.length;_hx++) HOS_EN_CATS.push(HOS_EN[_hx].k);
+function hosGroup(k){ for (var i=0;i<HOS_EN.length;i++) if (HOS_EN[i].k===k) return HOS_EN[i]; return HOS_EN[0]; }
+function hosItem(gi, ii){ var g = HOS_EN[gi] || HOS_EN[0]; return (g.items[ii] || g.items[0]); }
+
+/* 원터치 즉시 통역 8종 (진료실·병원 동행 최빈도) */
+var QUICK8 = [
+  '어디가 아프신가요?',
+  '약 알레르기가 있나요?',
+  '잠깐만 기다려 주세요.',
+  '여기서 수납하시면 됩니다.',
+  '처방약은 식후 30분에 드세요.',
+  '어지럽거나 숨이 차면 바로 말씀해 주세요.',
+  '동의서에 서명이 필요합니다.',
+  '통역을 연결하고 있습니다.'
+];
+
+/* 문장 패턴·의학용어 4개 언어 사전 (즉시 통역 문장 우선) */
+var INTERP_PAIRS = [
+  { ko:'어디가 아프신가요?', en:'Where does it hurt?', zh:'您哪里不舒服？', ja:'どこが痛いですか？' },
+  { ko:'약 알레르기가 있나요?', en:'Do you have any drug allergies?', zh:'您有药物过敏吗？', ja:'薬のアレルギーはありますか？' },
+  { ko:'잠깐만 기다려 주세요.', en:'Please wait a moment.', zh:'请稍等一下。', ja:'少々お待ちください。' },
+  { ko:'여기서 수납하시면 됩니다.', en:'You can pay here, please.', zh:'请在这里缴费。', ja:'こちらでお会計できます。' },
+  { ko:'처방약은 식후 30분에 드세요.', en:'Take your prescription 30 minutes after meals.', zh:'处方药请在饭后30分钟服用。', ja:'処方薬は食後30分に服用してください。' },
+  { ko:'어지럽거나 숨이 차면 바로 말씀해 주세요.', en:'If you feel dizzy or short of breath, please tell me right away.', zh:'如果头晕或呼吸困难，请马上告诉我。', ja:'めまいや息苦しさがあれば、すぐにお知らせください。' },
+  { ko:'동의서에 서명이 필요합니다.', en:'We need your signature on the consent form.', zh:'需要您在同意书上签字。', ja:'同意書に署名が必要です。' },
+  { ko:'통역을 연결하고 있습니다.', en:'I am connecting an interpreter.', zh:'正在为您接通翻译。', ja:'通訳をつないでいます。' },
+  { ko:'안녕하세요. 담당 간호사입니다.', en:'Hello, I am your nurse.', zh:'您好，我是负责您的护士。', ja:'こんにちは、担当の看護師です。' },
+  { ko:'성함이 어떻게 되세요?', en:'May I have your name, please?', zh:'请问您叫什么名字？', ja:'お名前を伺ってもよろしいですか？' },
+  { ko:'오늘 아침에 약 드셨어요?', en:'Did you take your medicine this morning?', zh:'今天早上吃药了吗？', ja:'今朝、お薬は飲みましたか？' },
+  { ko:'혈압을 재겠습니다. 팔을 편하게 해 주세요.', en:'I will check your blood pressure. Please relax your arm.', zh:'我来量血压，请放松手臂。', ja:'血圧を測ります。腕を楽にしてください。' },
+  { ko:'피를 뽑겠습니다. 살짝 따끔할 수 있습니다.', en:'I will draw some blood. You may feel a small pinch.', zh:'我要抽血，可能有点痛。', ja:'採血します。少し痛みがあるかもしれません。' },
+  { ko:'검사 결과는 언제 나오나요?', en:'When will the test results be available?', zh:'检查结果什么时候出来？', ja:'検査結果はいつ出ますか？' },
+  { ko:'다음 진료 예약을 도와드리겠습니다.', en:'I will help you with your next appointment.', zh:'我来帮您预约下次就诊。', ja:'次回の診察予約をお手伝いします。' },
+  { ko:'보호자분께 연락드려도 될까요?', en:'May I contact your family?', zh:'可以联系您的家人吗？', ja:'ご家族に連絡してもよろしいですか？' },
+  { ko:'지금 바로 병원으로 모시겠습니다.', en:'I will take you to the hospital right now.', zh:'我现在带您去医院。', ja:'今すぐ病院へご案内します。' },
+  { ko:'물을 많이 드시고 푹 쉬세요.', en:'Drink plenty of water and get some rest.', zh:'请多喝水，好好休息。', ja:'水をたくさん飲んで、ゆっくり休んでください。' },
+  { ko:'보험 카드를 보여 주시겠어요?', en:'Could you show me your insurance card?', zh:'请出示您的保险卡。', ja:'保険証を見せていただけますか？' },
+  { ko:'여기 앉으세요.', en:'Please sit here.', zh:'请坐这里。', ja:'こちらにお座りください。' },
+  { ko:'괜찮으세요?', en:'Are you okay?', zh:'您还好吗？', ja:'大丈夫ですか？' },
+  { ko:'지금은 금식 중이라 물도 드시면 안 됩니다.', en:'You are NPO now, so please do not drink water either.', zh:'现在需要禁食，连水也不能喝。', ja:'今は絶食中ですので、お水も飲まないでください。' },
+  { ko:'제가 끝까지 함께하겠습니다.', en:'I will stay with you the whole time.', zh:'我会一直陪着您。', ja:'最後まで一緒にいます。' },
+  { ko:'화장실은 복도 끝 오른쪽에 있습니다.', en:'The restroom is at the end of the hall on the right.', zh:'洗手间在走廊尽头的右侧。', ja:'お手洗いは廊下の突き当たり右側です。' },
+  { ko:'진료실로 안내해 드리겠습니다. 따라와 주세요.', en:'I will take you to the exam room. Please follow me.', zh:'我带您去诊室，请跟我来。', ja:'診察室へご案内します。ついてきてください。' },
+  { ko:'오늘 수납 금액은 12만 원입니다.', en:'The payment today is 120,000 won.', zh:'今天的费用是12万韩元。', ja:'本日のお会計は12万ウォンです。' },
+  { ko:'감사합니다. 다음에 또 뵙겠습니다.', en:'Thank you. See you next time.', zh:'谢谢您，下次再见。', ja:'ありがとうございました。またお会いしましょう。' },
+  { ko:'지금 누우시면 됩니다.', en:'You can lie down now.', zh:'现在可以躺下了。', ja:'今、横になってください。' }
+];
+
+function normKey(s){ return String(s==null?'':s).toLowerCase().replace(/[\s.,!?。？！、'"’“”()\[\]~\-·:;]/g,''); }
+var IT_IDX = null;
+function interpIndex(){
+  if (IT_IDX) return IT_IDX;
+  IT_IDX = [];
+  var i, j, src = [INTERP_PAIRS];
+  for (i=0;i<HOS_EN.length;i++) src.push(HOS_EN[i].items);
+  for (i=0;i<src.length;i++){
+    for (j=0;j<src[i].length;j++){
+      var p = src[i][j];
+      IT_IDX.push({ p:p, keys:{ ko:normKey(p.ko), en:normKey(p.en), zh:normKey(p.zh||''), ja:normKey(p.ja||'') } });
+    }
+  }
+  return IT_IDX;
+}
+/* 내장 사전 문장 매칭 → 없으면 용어 치환 */
+function interpLookup(text, src, dst){
+  var k = normKey(text); if (!k) return null;
+  var idx = interpIndex(), i, l, e;
+  for (i=0;i<idx.length;i++){ e = idx[i]; if (e.keys[src] && e.keys[src] === k && e.p[dst]) return e.p; }
+  for (i=0;i<idx.length;i++){ e = idx[i]; for (l in e.keys){ if (e.keys[l] && e.keys[l] === k && e.p[dst]) return e.p; } }
+  for (i=0;i<idx.length;i++){ e = idx[i]; if (e.keys[src] && e.keys[src].length >= 8 && k.indexOf(e.keys[src]) >= 0 && e.p[dst]) return e.p; }
+  return null;
+}
+function glossBack(text, src){
+  var out = String(text||''), used = [], all = TERMS.concat(PHRASES);
+  for (var i=0;i<all.length;i++){
+    var t = all[i], rep = t[src]; if (!rep) continue;
+    if (src === 'en'){
+      var pat = rep.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var test = new RegExp('\\b' + pat + '\\b', 'i');
+      if (test.test(out)){ out = out.replace(new RegExp('\\b' + pat + '\\b', 'gi'), '\u0001' + t.ko + '\u0002'); used.push(t.ko); }
+    } else if (out.indexOf(rep) >= 0){
+      out = out.split(rep).join('\u0001' + t.ko + '\u0002'); used.push(t.ko);
+    }
+  }
+  return { text: out, used: used };
+}
+function itMarkHtml(s){ return esc(s).replace(/\u0001/g,'<span class="hl">').replace(/\u0002/g,'</span>'); }
+/* 번역 실행: { a:원문, b:번역문, html, hit, used, src, dst } */
+function interpChunks(s, src, dst){
+  var parts = String(s).match(/[^.!?。？！\n]+[.!?。？！\n]*/g) || [];
+  if (parts.length < 2) return null;
+  var out = [];
+  for (var i=0;i<parts.length;i++){
+    var p = interpLookup(parts[i].trim(), src, dst);
+    if (!p) return null;
+    out.push(p[dst] || p.en);
+  }
+  return out.join(' ');
+}
+function interpTranslate(text, src, dst){
+  var s = String(text||'').trim();
+  if (!s) return { a:'', b:'', html:'', hit:false, used:[], src:src, dst:dst };
+  var p = interpLookup(s, src, dst);
+  if (p) return { a:s, b:p[dst] || p.en, html:esc(p[dst] || p.en), hit:true, used:[], src:src, dst:dst };
+  var multi = interpChunks(s, src, dst);
+  if (multi) return { a:s, b:multi, html:esc(multi), hit:true, used:[], src:src, dst:dst };
+  var r = (src === 'ko') ? freeTranslate(s, dst) : glossBack(s, src);
+  var raw = String(r.text);
+  if (src === 'ko') raw = raw.replace(/\[([^\]]+)\]/g, '\u0001$1\u0002');
+  var plain = raw.replace(/[\u0001\u0002]/g, '');
+  return { a:s, b:plain, html: itMarkHtml(raw), hit:false, used:r.used || [], src:src, dst:dst };
+}
+function detectScript(t){
+  var s = String(t||'');
+  if (/[\uAC00-\uD7A3\u1100-\u11FF\u3130-\u318F]/.test(s)) return 'ko';
+  if (/[\u3040-\u309F\u30A0-\u30FF]/.test(s)) return 'ja';
+  if (/[\u4E00-\u9FFF]/.test(s)) return 'zh';
+  if (/[A-Za-z]/.test(s)) return 'en';
+  return 'ko';
+}
+
 /* ===== UI 문구 사전 (고객·의사용 화면) ===== */
 var I18N = {
   ko:{ app:'스마트 VIP 컨시어지', fieldNote:'현장 화면은 한국어로 표시됩니다. 고객·의사용 화면만 선택 언어로 바뀝니다.',
@@ -717,7 +941,7 @@ function seedClients(){
 function blankDB(){
   var today = shift(0);
   return {
-    v:2, settings:{ lang:'ko', mask:true, fontScale:1, seal:false },
+    v:2, settings:{ lang:'en', mask:true, fontScale:1, seal:false },
     clients: seedClients(),
     rt:{}, assign:[], visits:[], services:[], bookings:[], requests:[], handoffs:[], sched:[],
     docs:{}, goals:{ satisfaction:88, renewal:81 },
@@ -1338,20 +1562,85 @@ function findTerm(q){
   }
   return null;
 }
+/* ── v2.3 음성 읽기(TTS) — iOS Safari 대응 ───────────────────
+   · 버튼 클릭의 동기 흐름에서 바로 speak() (비동기 경유 최소화)
+   · getVoices() 가 비어 있어도 utterance.lang 만으로 재생
+   · 재생 중일 때만 cancel() → iOS 에서 cancel 직후 speak 가 씹히는 현상 회피 */
 var TTS_OK = (typeof window !== 'undefined' && 'speechSynthesis' in window);
-function speak(text, lang){
-  if (!TTS_OK){ toast('이 브라우저는 음성 읽기를 지원하지 않아요'); return; }
-  try {
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(String(text));
-    u.lang = langVoice(lang || DB.settings.lang);
-    u.rate = 0.95;
-    var vs = window.speechSynthesis.getVoices();
-    for (var i=0;i<vs.length;i++){ if (vs[i].lang && vs[i].lang.toLowerCase().indexOf(u.lang.slice(0,2))===0){ u.voice = vs[i]; break; } }
-    window.speechSynthesis.speak(u);
-    toast('🔊 ' + langLabel(lang||DB.settings.lang) + '로 읽어드려요');
-  } catch (e) { toast('음성 읽기를 시작하지 못했어요'); }
+var TTS = { voices: [], last: null, seq: 0 };
+function ttsVoices(){
+  if (!TTS_OK) return [];
+  try { var v = window.speechSynthesis.getVoices() || []; if (v && v.length) TTS.voices = v; } catch (e) {}
+  return TTS.voices || [];
 }
+if (TTS_OK){
+  try { window.speechSynthesis.onvoiceschanged = function(){ ttsVoices(); }; } catch (e) {}
+  try { ttsVoices(); } catch (e) {}
+  setTimeout(function(){ ttsVoices(); }, 150);
+  setTimeout(function(){ ttsVoices(); }, 1400);
+}
+function ttsVoiceFor(bcp){
+  var vs = ttsVoices(); if (!vs.length) return null;
+  var want = String(bcp||'').replace('_','-').toLowerCase(), pre = want.slice(0,2), pref = null;
+  for (var i=0;i<vs.length;i++){
+    var l = String(vs[i].lang||'').replace('_','-').toLowerCase();
+    if (l === want) return vs[i];
+    if (!pref && l.indexOf(pre) === 0) pref = vs[i];
+  }
+  return pref;
+}
+function ttsNote(msg, cls){
+  var e = document.getElementById('ttsNote');
+  if (e){ e.textContent = (cls==='good'?'● ':cls==='bad'?'⚠ ':'○ ') + msg; e.className = 'itstate ' + (cls||''); }
+}
+function speak(text, lang, opts){
+  opts = opts || {};
+  var t = String(text == null ? '' : text).trim();
+  if (!t) return false;
+  lang = lang || DB.settings.lang || 'en';
+  var bcp = langVoice(lang);
+  if (!TTS_OK){
+    ttsNote('이 기기는 브라우저 음성읽기(TTS)를 지원하지 않습니다 · 화면의 큰 글씨를 그대로 보여 주세요', 'bad');
+    if (!opts.quiet) toast('음성 읽기 미지원 · 큰 글씨로 보여 주세요');
+    return false;
+  }
+  var synth = window.speechSynthesis;
+  try {
+    var u = new SpeechSynthesisUtterance(t);
+    u.lang = bcp; u.rate = opts.rate || 0.95; u.pitch = 1; u.volume = 1;   /* 목소리 없어도 lang 만으로 재생 */
+    var v = ttsVoiceFor(bcp);
+    if (v) u.voice = v;
+    u.onstart = function(){ ttsNote('🔊 ' + langLabel(lang) + ' 재생 중…', 'good'); };
+    u.onend = function(){
+      ttsNote('재생 끝 · 다시 말씀하시면 됩니다', '');
+      if (opts.onend){ try { opts.onend(); } catch (e) {} }
+    };
+    u.onerror = function(e){
+      var err = (e && e.error) || 'error';
+      ttsNote('읽기 실패(' + err + ') · 아이폰 무음(빨간 벨소리) 스위치를 확인해 주세요', 'bad');
+      if (!opts.quiet) toast('음성 읽기 오류 · 무음 스위치를 확인해 주세요');
+      if (opts.onend){ try { opts.onend(); } catch (e2) {} }
+    };
+    var run = function(){
+      try { if (synth.paused && synth.resume) synth.resume(); synth.speak(u); }
+      catch (e) { ttsNote('음성 읽기를 시작하지 못했어요', 'bad'); if (opts.onend){ try { opts.onend(); } catch (e3) {} } }
+    };
+    TTS.seq++;
+    if (synth.speaking || synth.pending){
+      try { synth.cancel(); } catch (e) {}
+      setTimeout(run, 90);            /* iOS: cancel 직후 바로 speak 하면 씹힘 */
+    } else {
+      run();                          /* 이미 idle → 동기 재생 */
+    }
+    TTS.last = { text: t, lang: lang };
+    ttsNote('🔊 ' + langLabel(lang) + ' 준비 중…', '');
+    return true;
+  } catch (e) {
+    ttsNote('음성 읽기를 시작하지 못했어요', 'bad');
+    return false;
+  }
+}
+function speakLast(){ if (TTS.last) speak(TTS.last.text, TTS.last.lang); else toast('먼저 문장을 말하거나 입력해 주세요'); }
 function trOf(t, lang){ return t[lang] || t.en || t.ko; }
 function freeTranslate(text, lang){
   var out = String(text||''), used = [], all = TERMS.concat(PHRASES);
@@ -1599,7 +1888,7 @@ function viewHome(){
   /* 바로가기 */
   h += '<div class="card"><div class="card-h">바로가기</div><div class="tiles">';
   h += '<button class="tile" data-act="go-vip"><div class="k">🌐 외국인 VIP</div><div class="v" style="font-size:.94rem;font-weight:900">다국어·영문서류</div></button>';
-  h += '<button class="tile" data-act="go-trans"><div class="k">🗣 실시간 번역</div><div class="v" style="font-size:.94rem;font-weight:900">의학용어·TTS</div></button>';
+  h += '<button class="tile" data-act="go-trans"><div class="k">🎙️ 즉시 통역</div><div class="v" style="font-size:.94rem;font-weight:900">양방향·영어기본</div></button>';
   h += '<button class="tile" data-act="go-booking"><div class="k">🏥 병원 예약</div><div class="v" style="font-size:.94rem;font-weight:900">전국·AI 전화대행</div></button>';
   h += '<button class="tile" data-act="go-board"><div class="k">📊 현황판</div><div class="v" style="font-size:.94rem;font-weight:900">실시간 상태</div></button>';
   h += '<button class="tile" data-act="er-manual" data-rid="' + (next?next.cid:(DB.clients[0]?DB.clients[0].id:'')) + '" style="background:#FDECEC"><div class="k" style="color:#8E211A">🚨 119 연계 매뉴얼</div><div class="v" style="font-size:.94rem;font-weight:900;color:#8E211A">자동 브리핑·신고</div></button>';
@@ -2102,6 +2391,7 @@ function viewEscort(){
     h += '<button class="ckbig ' + (trip.arrived?'on':'') + '" data-act="trip" data-v="arrived" style="width:100%"><div class="box">' + (trip.arrived?'✓':'') + '</div><div class="tx"><b>병원 도착 기록</b><small>' + (trip.arrived||'도착 시각을 기록하세요') + '</small></div></button>';
     h += '<button class="ckbig ' + (f.escort.receipt?'on':'') + '" data-act="esc-receipt" style="width:100%"><div class="box">' + (f.escort.receipt?'✓':'') + '</div><div class="tx"><b>접수·수납 완료</b><small>대리 접수 · 수납 확인</small></div></button>';
     h += '</div>';
+    h += hxCardHtml(true);
     h += '<div class="safebox">접수·수납은 위임 범위 안에서 대행합니다. 처방·검사 결정은 의료진 소관입니다.</div>';
   }
 
@@ -2120,7 +2410,8 @@ function viewEscort(){
     h += '<div class="nowcard"><div class="k">STEP 4</div><h2>진료 중 — 브리핑과 기록</h2><p>의사에게는 한국어 요약, VIP 고객에게는 자국어로 동시에</p></div>';
     h += '<div class="card"><div class="card-h">진료실 브리핑 <span class="r">' + badge('자동 생성','navy') + '</span></div>';
     h += '<div class="tiny" style="line-height:1.7">' + esc(briefKo(cid)) + '</div>';
-    h += '<div class="btnrow mt12"><button class="btn sm ghost" data-act="go-brief" data-rid="' + cid + '">크게 보기</button><button class="btn sm pri" data-act="go-trans" data-rid="' + cid + '">🗣 실시간 번역</button></div></div>';
+    h += '<div class="btnrow mt12"><button class="btn sm ghost" data-act="go-brief" data-rid="' + cid + '">크게 보기</button><button class="btn sm pri" data-act="go-trans" data-rid="' + cid + '">🎙️ 즉시 통역</button></div></div>';
+    h += hxCardHtml(true);
     if (isVIP){
       h += '<div class="card" style="background:var(--gold-soft)"><div class="card-h" style="color:var(--gold2)">👑 ' + c.nat + ' VIP 동시 브리핑 <span class="r">' + langLabel(c.lang) + '</span></div>';
       h += '<div class="duo"><div class="p ko"><div class="k">의사에게 (한국어)</div><div class="t">' + esc(briefShortKo(cid)) + '</div></div>';
@@ -2334,6 +2625,237 @@ function viewPharmPrint(){
   return h;
 }
 
+/* ===== v2.3 실시간 양방향 즉시 통역 ===== */
+var IT = { log: [], live: false, dt: null, last: null };
+var SR = { rec: null, want: false, once: false, denied: false, side: 'ko' };
+function itTarget(){
+  var l = VIEW.tlang;
+  if (!l || l === 'ko') l = (DB.settings && DB.settings.lang && DB.settings.lang !== 'ko') ? DB.settings.lang : 'en';
+  return (l === 'zh' || l === 'ja') ? l : 'en';
+}
+function itStatus(msg, cls){
+  var e = document.getElementById('itState');
+  if (e){ e.textContent = (cls==='good'?'● ':cls==='bad'?'⚠ ':cls==='warn'?'▸ ':'○ ') + msg; e.className = 'itstate ' + (cls||''); }
+}
+function itOutHtml(r){
+  return '<div class="k">' + (r.src==='ko' ? '👩‍⚕️ 한국어 → ' + langLabel(r.dst) : '🧑 고객 ' + langLabel(r.src) + ' → 한국어') + ' · ' + r.at + '</div>' +
+    '<div class="a">' + esc(r.a) + '</div>' +
+    '<div class="b">' + r.html + '</div>' +
+    '<div class="btnrow mt8"><button class="btn sm pri" data-act="it-tts">🔊 ' + langLabel(r.dst) + ' 다시 읽기</button><button class="btn sm ghost" data-act="it-big">👁 크게 보여주기</button></div>';
+}
+function itOutInitHtml(){
+  if (IT.log.length) return itOutHtml(IT.log[IT.log.length-1]);
+  return '<div class="none">👩‍⚕️ 큰 버튼을 누르고 말하거나, 아래 원터치 문장을 눌러 주세요.<br>말한 언어를 자동 판별해 상대 언어로 즉시 바꾸고 바로 읽어 줍니다.</div>';
+}
+function itBubblesHtml(){
+  var h = '', list = IT.log.slice(-12), base = IT.log.length - list.length;
+  for (var i=0;i<list.length;i++){
+    var r = list[i];
+    h += '<div class="bub ' + (r.src==='ko'?'':'fo') + '"><div class="who"><b>' +
+      (r.src==='ko' ? '👩‍⚕️ 간호사 → ' + langLabel(r.dst) : '🧑 고객(' + langLabel(r.src) + ') → 한국어') +
+      '</b><button class="sp" data-act="it-re" data-i="' + (base+i) + '">🔊</button></div>' +
+      '<div class="a">' + esc(r.a) + '</div><div class="b">' + r.html + '</div></div>';
+  }
+  return h;
+}
+function itPaintOut(r){
+  var e = document.getElementById('itOut'); if (e) e.innerHTML = r ? itOutHtml(r) : itOutInitHtml();
+}
+function itPaintBubbles(){
+  var e = document.getElementById('itBubbles'); if (!e) return;
+  e.innerHTML = itBubblesHtml();
+  try { e.scrollTop = e.scrollHeight; } catch (err) {}
+}
+function itMicMark(side){
+  var b1 = document.querySelector('[data-act="it-nurse"]'), b2 = document.querySelector('[data-act="it-cust"]');
+  if (b1) b1.className = 'itbig pri' + (side==='ko' ? ' rec' : '');
+  if (b2) b2.className = 'itbig gold' + (side==='fo' ? ' rec' : '');
+}
+function itLivePaint(){
+  var b = document.querySelector('[data-act="it-live"]');
+  if (b){
+    b.className = 'itlive' + (IT.live ? ' on' : '');
+    var tx = b.querySelector('.tx');
+    if (tx) tx.innerHTML = (IT.live ? '🔄 실시간 연속 자동통역 켜짐 · 끄기' : '🔄 실시간 연속 자동통역 켜기') +
+      '<small>' + (IT.live ? '말이 끝나면 자동 번역 → 자동 발음 → 다시 듣기' : '한 번만 켜 두면 계속 듣고 자동으로 번역·발음합니다') + '</small>';
+  }
+  var p = document.getElementById('itIn');
+  if (p) p.placeholder = IT.live ? '듣는 중… 또는 여기에 입력' : '여기에 말하거나 입력 (아이폰 키보드 🎤 받아쓰기)';
+}
+function itFocusIn(){
+  var i = document.getElementById('itIn'); if (!i) return;
+  try { i.focus(); } catch (e) {}
+}
+/* 번역 실행 + 타임라인 + 자동 발음 */
+function itRun(text, src, opts){
+  opts = opts || {};
+  var s = String(text||'').trim();
+  if (!s){ itStatus('먼저 말하거나 문장을 입력해 주세요', 'warn'); return null; }
+  src = src || detectScript(s);
+  var dst = (src === 'ko') ? itTarget() : 'ko';
+  var r = interpTranslate(s, src, dst);
+  r.at = nowHM();
+  IT.log.push(r); while (IT.log.length > 30) IT.log.shift();
+  IT.last = r;
+  if (src === 'ko') VIEW.itText = s;
+  itPaintOut(r); itPaintBubbles();
+  var say = (opts.speak === undefined) ? true : !!opts.speak;
+  var started = false;
+  if (say) started = speak(r.b, dst, { onend: opts.onend, quiet: true });
+  if (!started && opts.onend){ try { opts.onend(); } catch (e) {} }
+  if (r.hit) itStatus('즉시 번역 · ' + langLabel(dst) + ' 자동 발음', 'good');
+  else itStatus('내장 의학사전·패턴 치환 번역입니다 · 자유 문장 고도화는 추후 API 연동 시 확장', 'warn');
+  return r;
+}
+/* 웹 음성인식 (iOS Safari 대응) */
+function srSupported(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+function srBuild(){
+  if (SR.rec) return SR.rec;
+  var C = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!C) return null;
+  var r = new C();
+  try { r.continuous = true; r.interimResults = true; r.maxAlternatives = 1; r.lang = 'ko-KR'; } catch (e) {}
+  r.onstart = function(){ itStatus('🎙 듣는 중 (' + (SR.side==='ko' ? '한국어' : langLabel(itTarget())) + ') · 말씀하세요', 'good'); itMicMark(SR.side); };
+  r.onresult = function(ev){
+    var finalTx = '', interim = '', i;
+    for (i = ev.resultIndex; i < ev.results.length; i++){
+      var res = ev.results[i], tx = res[0] ? res[0].transcript : '';
+      if (res.isFinal) finalTx += tx; else interim += tx;
+    }
+    if (interim){ itStatus('🎙 ' + interim.slice(-28), 'good'); }
+    if (finalTx.replace(/\s/g,'')){ srFinal(finalTx.trim()); }
+  };
+  r.onerror = function(e){
+    var err = (e && e.error) || '';
+    if (err === 'not-allowed' || err === 'service-not-allowed'){
+      SR.denied = true; SR.want = false; itMicMark('');
+      itStatus('음성인식 권한이 막혀 있어요 · 입력창에 말해 주세요 (입력 멈춤 감지로 자동 번역·읽기)', 'warn');
+      itFocusIn();
+    } else if (err === 'no-speech'){ itStatus('소리가 들리지 않았어요 · 다시 말씀해 주세요', 'warn'); }
+    else if (err !== 'aborted'){ itStatus('음성인식 오류(' + err + ') · 입력창으로 이어서 진행합니다', 'warn'); itFocusIn(); }
+  };
+  r.onend = function(){
+    itMicMark('');
+    if (SR.want && !SR.once){
+      setTimeout(function(){ try { if (SR.want) r.start(); } catch (e) {} }, 300);
+    }
+  };
+  SR.rec = r; return r;
+}
+function srListen(side, once){
+  if (!IT.live && !once) return false;
+  var r = srBuild(); if (!r) return false;
+  SR.side = side || 'ko';
+  SR.once = !!once;
+  try { r.lang = (SR.side === 'ko') ? 'ko-KR' : langVoice(itTarget()); } catch (e) {}
+  SR.want = true;
+  try { r.start(); }
+  catch (e1){
+    try { r.stop(); } catch (e2) {}
+    setTimeout(function(){ try { if (SR.want) r.start(); } catch (e3) { itStatus('마이크를 다시 열지 못했어요 · 입력창에 말해 주세요 (자동 번역·읽기)', 'warn'); itFocusIn(); } }, 280);
+  }
+  itMicMark(SR.side);
+  return true;
+}
+function srStop(){ SR.want = false; try { if (SR.rec) SR.rec.stop(); } catch (e) {} itMicMark(''); }
+function srFinal(text){
+  SR.want = false;
+  try { if (SR.rec) SR.rec.stop(); } catch (e) {}
+  itMicMark('');
+  var s = String(text||'').trim(); if (!s) return;
+  var src = detectScript(s);
+  itRun(s, src, { speak: true, onend: function(){
+    if (!IT.live) return;
+    setTimeout(function(){ srListen(src === 'ko' ? 'fo' : 'ko'); }, 280);
+  }});
+}
+/* 입력창: 입력 멈춤 감지(디바운스) → 자동 번역 */
+function bindInterp(){
+  var inp = document.getElementById('itIn');
+  if (!inp || inp.__itb) return;
+  inp.__itb = 1;
+  inp.addEventListener('input', function(){
+    VIEW.itText = inp.value;
+    clearTimeout(IT.dt);
+    var v = String(inp.value||'').trim();
+    IT.dt = setTimeout(function(){
+      if (!v){ itPaintOut(null); return; }
+      itRun(v, detectScript(v), { speak: !!IT.live });
+    }, IT.live ? 620 : 460);
+  });
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      var v = String(inp.value||'').trim();
+      if (v) itRun(v, detectScript(v), { speak: true });
+    }
+  });
+}
+/* 즉시 통역 카드 */
+function itCardHtml(){
+  var lang = itTarget(), q, h = '';
+  h += '<div class="itcard">';
+  h += '<div class="hd"><b>🎙️ 실시간 양방향 즉시 통역</b><span class="tag">기본 EN</span></div>';
+  h += '<div class="sub">말하면 언어를 자동 판별해 상대 언어로 바로 바꾸고 읽어 줍니다. 병원 환경은 영어 기본 세팅입니다.</div>';
+  h += '<div class="itlangs">';
+  var ls = [{k:'en',t:'English'},{k:'zh',t:'中文'},{k:'ja',t:'日本語'}];
+  for (var i=0;i<ls.length;i++) h += '<button class="' + (lang===ls[i].k?'on':'') + '" data-act="it-lang" data-v="' + ls[i].k + '">' + ls[i].t + '</button>';
+  h += '</div>';
+  h += '<button class="itlive ' + (IT.live?'on':'') + '" data-act="it-live"><i></i><div class="tx">' +
+    (IT.live ? '🔄 실시간 연속 자동통역 켜짐 · 끄기' : '🔄 실시간 연속 자동통역 켜기') +
+    '<small>' + (IT.live ? '말이 끝나면 자동 번역 → 자동 발음 → 다시 듣기' : '한 번만 켜 두면 계속 듣고 자동으로 번역·발음합니다') + '</small></div></button>';
+  h += '<div class="btnrow">';
+  h += '<button class="itbig pri' + (SR.want && SR.side==='ko' ? ' rec' : '') + '" data-act="it-nurse">👩‍⚕️ 간호사 말하기<small>한국어 → ' + langLabel(lang) + '</small></button>';
+  h += '<button class="itbig gold' + (SR.want && SR.side==='fo' ? ' rec' : '') + '" data-act="it-cust">🧑 고객 말하기<small>' + langLabel(lang) + ' → 한국어</small></button>';
+  h += '</div>';
+  h += '<input class="itin mt8" id="itIn" value="' + esc(VIEW.itText||'') + '" placeholder="' + (IT.live?'듣는 중… 또는 여기에 입력':'여기에 말하거나 입력 (아이폰 키보드 🎤 받아쓰기)' ) + '" autocomplete="off" autocapitalize="sentences" enterkeyhint="done">';
+  h += '<div class="itout" id="itOut">' + itOutInitHtml() + '</div>';
+  h += '<div class="itstate" id="itState">○ 준비됨 · 병원 영어 기본 세팅</div>';
+  h += '<div class="itstate" id="ttsNote">○ 음성 안내 대기</div>';
+  h += '<div class="itsec"><span>⚡ 원터치 즉시 통역 8종</span><span class="r">누르면 번역·발음</span></div>';
+  h += '<div class="itq">';
+  for (q=0;q<QUICK8.length;q++){
+    var tr = interpLookup(QUICK8[q], 'ko', lang) || {};
+    h += '<button data-act="it-q" data-i="' + q + '">' + esc(QUICK8[q]) + '<span>' + esc(tr[lang] || '') + '</span></button>';
+  }
+  h += '</div>';
+  h += '<div class="itsec"><span>💬 오늘 대화 타임라인</span><span class="r">' + (IT.log.length ? IT.log.length + '건' : '아직 없음') + '</span></div>';
+  h += '<div class="bubbles" id="itBubbles">' + itBubblesHtml() + '</div>';
+  if (IT.log.length) h += '<button class="btn xs mt8" data-act="it-clear" style="color:#CFDEE3;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)">🗑 대화 지우기</button>';
+  h += '<div class="itstate" style="margin-top:10px;color:#9FB6BE">⚠️ 아이폰은 옆면 <b>무음(벨소리) 스위치</b>가 켜져 있으면 소리가 나지 않습니다.<br>· 웹 음성인식이 막혀 있으면 입력창에 말한 뒤 멈추면 자동 번역·발음됩니다 (키보드 🎤).<br>· 자유 문장 고도화 번역은 추후 번역 API 연동 시 확장합니다.</div>';
+  h += '</div>';
+  return h;
+}
+/* 병원 환경 영어 세팅 카드 */
+function hxCardHtml(compact){
+  var cat = VIEW.hxCat || HOS_EN_CATS[0];
+  var gi = Math.max(0, HOS_EN_CATS.indexOf(cat));
+  var g = HOS_EN[gi];
+  var h = '<div class="whiteit"><div class="hd">🏥 병원 환경 영어 세팅 <span class="r">Hospital English</span></div>';
+  h += '<div class="sub-t" style="margin:-3px 0 10px">상황을 고르면 필수 문장이 바로 뜹니다. 문장을 누르면 <b>영문 발음 + 크게 보여주기</b>가 함께 실행됩니다.</div>';
+  h += '<div class="chips" style="margin-bottom:10px">';
+  for (var i=0;i<HOS_EN.length;i++) h += '<button class="chip sm ' + (cat===HOS_EN[i].k?'on':'') + '" data-act="hx-cat" data-v="' + HOS_EN[i].k + '">' + HOS_EN[i].ico + ' ' + HOS_EN[i].k + '</button>';
+  h += '</div>';
+  var n = compact ? Math.min(3, g.items.length) : g.items.length;
+  for (var j=0;j<n;j++){
+    var it = g.items[j];
+    h += '<button class="hxrow" data-act="hx-say" data-g="' + gi + '" data-i="' + j + '"><div class="tx"><small>' + esc(it.ko) + '</small><b>' + esc(it.en) + '</b></div><span class="sp">🔊</span></button>';
+  }
+  if (compact) h += '<button class="btn sm ghost mt8" data-act="hx-open">병원 영어 문장 전체 보기 →</button>';
+  else h += '<div class="tiny mt8">아이폰 무음(벨소리) 스위치를 꺼 주세요. 소리가 나지 않으면 화면의 큰 영문을 그대로 보여 주세요.</div>';
+  h += '</div>';
+  return h;
+}
+function hxSay(gi, ii){
+  var it = hosItem(gi, ii);
+  speak(it.en, 'en');
+  modal('고객에게 크게 보여주기',
+    '<div style="font-size:1.5rem;font-weight:900;line-height:1.35;text-align:center;padding:6px 0">' + esc(it.en) + '</div>' +
+    '<div style="text-align:center;color:#6C7B81;font-weight:700;font-size:.85rem;margin-top:6px">' + esc(it.ko) + '</div>',
+    [{ label:'🔊 다시 듣기', cls:'pri', fn:function(){ speak(it.en, 'en'); } }, { label:'닫기', cls:'ghost' }]);
+  itRun(it.ko, 'ko', { speak: false });
+}
+
 /* ===== 실시간 번역 패널 ===== */
 function filteredTerms(){
   var q = (VIEW.q||'').toLowerCase(), catg = VIEW.termCat || '전체';
@@ -2351,10 +2873,15 @@ function filteredTerms(){
 function viewTrans(){
   var lang = VIEW.tlang || DB.settings.lang || 'en';
   if (lang === 'ko') lang = 'en';
+  VIEW.tlang = lang;
   var list = filteredTerms();
   window.__TL = list;
   var sel = VIEW.sel != null && list[VIEW.sel] ? list[VIEW.sel] : null;
-  var h = '<div class="wrap">' + topbar('실시간 번역 · 의학용어', '한국어 ↔ ' + langLabel(lang) + ' · 의사·고객 동시 표시', 'go-back');
+  var h = '<div class="wrap">' + topbar('실시간 번역 · 즉시 통역', '한국어 ↔ ' + langLabel(lang) + ' · 병원 영어 기본', 'go-back');
+  /* v2.3: 최상단 양방향 즉시 통역 → 병원 영어 세팅 → 의학용어 사전 순서 */
+  h += itCardHtml();
+  h += hxCardHtml(false);
+  h += '<div class="card-h" style="margin:16px 2px 8px">📚 의학용어·안내문 사전 <span class="r">한국어 ↔ ' + langLabel(lang) + '</span></div>';
   h += '<div class="langtabs">';
   var ls = [{k:'ko',t:'한국어'},{k:'en',t:'English'},{k:'zh',t:'中文'},{k:'ja',t:'日本語'}];
   for (var i=0;i<ls.length;i++) h += '<button class="' + (lang===ls[i].k?'on':'') + '" data-act="trans-lang" data-v="' + ls[i].k + '">' + ls[i].t + '</button>';
@@ -2393,7 +2920,7 @@ function viewTrans(){
   h += '<div class="outbox" id="freeOut">' + freeOutHtml(VIEW.free||'', lang) + '</div>';
   h += '<div class="btnrow mt8"><button class="btn sm ghost" data-act="free-speak">🔊 읽어주기</button><button class="btn sm gold" data-act="free-show">의사·고객 동시 보기</button></div>';
   h += '<div class="tiny mt8">프로토타입: 내장 의학용어 사전으로 핵심 용어를 치환합니다. 문장 전체 자연어 번역은 정식 번역 API(클라우드) 연동 단계입니다.</div></div>';
-  h += '<div class="safebox">🗣 진료실에서 의사에게 한국어, 고객에게 자국어를 동시에 보여주세요. 🔊 버튼은 브라우저 음성읽기(TTS)를 사용합니다.</div>';
+  h += '<div class="safebox">🗣 진료실에서 의사에게 한국어, 고객에게 자국어를 동시에 보여주세요. 🔊 버튼은 브라우저 음성읽기(TTS)를 사용하며, 아이폰은 무음(벨소리) 스위치를 꺼야 소리가 납니다.</div>';
   h += footer() + '</div>';
   return h;
 }
@@ -2618,7 +3145,7 @@ function viewVip(){
 
   h += '<div class="card"><div class="card-h">VIP 전용 도구</div>';
   h += '<div class="tiles">';
-  h += '<button class="tile gold" data-act="go-trans"><div class="k">🗣 실시간 번역</div><div class="v" style="font-size:.86rem">EN · 中文 · 日本語</div></button>';
+  h += '<button class="tile gold" data-act="go-trans"><div class="k">🎙️ 즉시 통역</div><div class="v" style="font-size:.86rem">영어 기본 · 中 · 日</div></button>';
   h += '<button class="tile" data-act="vip-brief"><div class="k">📋 동시 브리핑</div><div class="v" style="font-size:.86rem">의사 + 고객</div></button>';
   h += '<button class="tile" data-act="vip-receipt"><div class="k">🧾 영문 수행확인서</div><div class="v" style="font-size:.86rem">인쇄·PDF</div></button>';
   h += '<button class="tile" data-act="vip-docs"><div class="k">📁 여권·서류함</div><div class="v" style="font-size:.86rem">마스킹 제시</div></button>';
@@ -3620,6 +4147,7 @@ function render(keepScroll){
   if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
   bindInputs();
   bindCanvas();
+  if (name === 'trans'){ try { bindInterp(); } catch (e) {} }
 }
 
 function bindInputs(){
@@ -3834,6 +4362,9 @@ function jump(name){
   if (!VIEW.stack) VIEW.stack = [];
   if (VIEW.name && VIEW.name !== name) VIEW.stack.push(VIEW.name);
   if (VIEW.stack.length > 24) VIEW.stack.shift();
+  if (VIEW.name === 'trans' && name !== 'trans'){
+    try { IT.live = false; srStop(); } catch (e) {}
+  }
   VIEW.name = name;
 }
 function go(name){ jump(name); render(); }
@@ -4164,6 +4695,56 @@ function handleAction(act, el){
     case 'doc-mask': { var d4 = docsOf(el.getAttribute('data-rid')); d4.idcopy.masked = !d4.idcopy.masked; save(); render(true); break; }
 
     case 'trans-lang': VIEW.tlang = v; VIEW.sel = null; DB.settings.lang = v; save(); render(true); break;
+    /* ── v2.3 즉시 통역 ── */
+    case 'it-lang': VIEW.tlang = (v==='zh'||v==='ja') ? v : 'en'; DB.settings.lang = VIEW.tlang; save(); render(true); break;
+    case 'it-live': {
+      if (IT.live){
+        IT.live = false; srStop(); itLivePaint();
+        itStatus('실시간 연속 자동통역을 껐어요', '');
+        break;
+      }
+      IT.live = true; itLivePaint();
+      if (srSupported() && !SR.denied){
+        srListen('ko');
+        itStatus('🔄 실시간 연속 자동통역 켜짐 · 말하면 자동 번역·발음 후 다시 듣기', 'good');
+      } else {
+        itStatus('이 기기에서는 웹 음성인식이 막혀 있어요 · 입력창에 말하면 입력 멈춤 감지로 자동 번역·발음', 'warn');
+        itFocusIn();
+      }
+      break;
+    }
+    case 'it-nurse': case 'it-cust': {
+      var itSide = (act === 'it-nurse') ? 'ko' : 'fo';
+      if (!srSupported() || SR.denied){
+        itStatus('웹 음성인식이 막혀 있어요 · 입력창에 말해 주세요 (입력 멈춤 감지로 자동 번역·발음 · 아이폰 키보드 🎤)', 'warn');
+        itFocusIn(); break;
+      }
+      srListen(itSide, !IT.live);
+      itStatus('🎙 ' + (itSide==='ko' ? '한국어' : langLabel(itTarget())) + ' 듣는 중 · 말씀하세요', 'good');
+      break;
+    }
+    case 'it-q': itRun(QUICK8[parseInt(el.getAttribute('data-i'),10) || 0], 'ko', { speak: true }); break;
+    case 'it-tts':
+      if (IT.last) speak(IT.last.b, IT.last.dst); else toast('먼저 말하거나 문장을 입력해 주세요');
+      break;
+    case 'it-big': {
+      if (!IT.last){ toast('먼저 말하거나 문장을 입력해 주세요'); break; }
+      var lr = IT.last;
+      modal('고객에게 크게 보여주기',
+        '<div style="font-size:1.5rem;font-weight:900;line-height:1.35;text-align:center;padding:6px 0">' + esc(lr.b) + '</div>' +
+        '<div style="text-align:center;color:#6C7B81;font-weight:700;font-size:.85rem;margin-top:6px">' + esc(lr.a) + '</div>',
+        [{ label:'🔊 다시 듣기', cls:'pri', fn:function(){ speak(lr.b, lr.dst); } }, { label:'닫기', cls:'ghost' }]);
+      break;
+    }
+    case 'it-re': {
+      var rie = IT.log[parseInt(el.getAttribute('data-i'),10)];
+      if (rie) speak(rie.b, rie.dst);
+      break;
+    }
+    case 'it-clear': IT.log = []; IT.last = null; VIEW.itText = ''; render(true); break;
+    case 'hx-cat': VIEW.hxCat = v; render(true); break;
+    case 'hx-say': hxSay(parseInt(el.getAttribute('data-g'),10) || 0, parseInt(el.getAttribute('data-i'),10) || 0); break;
+    case 'hx-open': go('trans'); break;
     case 'vip-lang': VIEW.vlang = v; DB.settings.lang = v; save(); render(true); break;
     case 'trans-cat': VIEW.termCat = v; VIEW.more = false; VIEW.sel = null; render(true); break;
     case 'trans-more': VIEW.more = true; render(true); break;
@@ -4703,6 +5284,9 @@ document.addEventListener('keydown', function(e){
 });
 
 DB = load();
+/* v2.3: 외국어·즉시 통역 기본값을 영어(EN)로 고정 (한 번만 마이그레이션, 이후 선택 유지) */
+if (!DB.settings) DB.settings = { lang:'en', mask:true, fontScale:1, seal:false };
+if (!DB.settings.langFw){ DB.settings.lang = 'en'; DB.settings.langFw = 'en'; }
 if (!DB.sim) DB.sim = {};
 if (!DB.evals){ DB.evals = {}; }
 for (var _ei2=0;_ei2<CONCIERGES.length;_ei2++){
