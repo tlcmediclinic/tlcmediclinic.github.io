@@ -668,7 +668,21 @@ var TERMS = [
   { ko:'전인간호', en:'Holistic Nursing Care', zh:'全人护理', ja:'全人的看護', cat:'제도' },
   { ko:'보호자', en:'Guardian (Family)', zh:'监护人', ja:'ご家族', cat:'제도' },
   { ko:'병원 동행', en:'Hospital Escort', zh:'医院陪诊', ja:'病院付き添い', cat:'제도' },
-  { ko:'응급', en:'Emergency', zh:'急救', ja:'救急', cat:'제도' }
+  { ko:'응급', en:'Emergency', zh:'急救', ja:'救急', cat:'제도' },
+  { ko:'두통', en:'Headache', zh:'头痛', ja:'頭痛', cat:'증상' },
+  { ko:'복통', en:'Abdominal Pain', zh:'腹痛', ja:'腹痛', cat:'증상' },
+  { ko:'요통', en:'Back Pain', zh:'腰痛', ja:'腰痛', cat:'증상' },
+  { ko:'기침', en:'Cough', zh:'咳嗽', ja:'咳', cat:'증상' },
+  { ko:'콧물', en:'Runny Nose', zh:'流鼻涕', ja:'鼻水', cat:'증상' },
+  { ko:'인후통', en:'Sore Throat', zh:'咽喉痛', ja:'喉の痛み', cat:'증상' },
+  { ko:'메스꺼움', en:'Nausea', zh:'恶心', ja:'吐き気', cat:'증상' },
+  { ko:'구토', en:'Vomiting', zh:'呕吐', ja:'嘔吐', cat:'증상' },
+  { ko:'변비', en:'Constipation', zh:'便秘', ja:'便秘', cat:'증상' },
+  { ko:'설사', en:'Diarrhea', zh:'腹泻', ja:'下痢', cat:'증상' },
+  { ko:'불면', en:'Insomnia', zh:'失眠', ja:'不眠', cat:'증상' },
+  { ko:'저림', en:'Numbness', zh:'麻木', ja:'しびれ', cat:'증상' },
+  { ko:'화장실', en:'Restroom', zh:'洗手间', ja:'お手洗い', cat:'제도' },
+  { ko:'보험카드', en:'Insurance Card', zh:'保险卡', ja:'保険証', cat:'제도' }
 ];
 var PHRASES = [
   { ko:'안녕하세요. 오늘 진료를 함께 안내드릴 담당 컨시어지입니다.', en:'Hello. I am your concierge and will accompany you through today’s appointment.', zh:'您好。我是今天陪同您就诊的专属陪诊员。', ja:'こんにちは。本日の診察に付き添うコンシェルジュです。', cat:'안내문' },
@@ -778,7 +792,17 @@ var INTERP_PAIRS = [
   { ko:'진료실로 안내해 드리겠습니다. 따라와 주세요.', en:'I will take you to the exam room. Please follow me.', zh:'我带您去诊室，请跟我来。', ja:'診察室へご案内します。ついてきてください。' },
   { ko:'오늘 수납 금액은 12만 원입니다.', en:'The payment today is 120,000 won.', zh:'今天的费用是12万韩元。', ja:'本日のお会計は12万ウォンです。' },
   { ko:'감사합니다. 다음에 또 뵙겠습니다.', en:'Thank you. See you next time.', zh:'谢谢您，下次再见。', ja:'ありがとうございました。またお会いしましょう。' },
-  { ko:'지금 누우시면 됩니다.', en:'You can lie down now.', zh:'现在可以躺下了。', ja:'今、横になってください。' }
+  { ko:'지금 누우시면 됩니다.', en:'You can lie down now.', zh:'现在可以躺下了。', ja:'今、横になってください。' },
+  { ko:'머리가 아파요.', en:'I have a headache.', zh:'我头疼。', ja:'頭が痛いです。' },
+  { ko:'어지러워요.', en:'I feel dizzy.', zh:'我头晕。', ja:'めまいがします。' },
+  { ko:'여기가 아파요.', en:'It hurts here.', zh:'这里疼。', ja:'ここが痛いです。' },
+  { ko:'화장실이 어디예요?', en:'Where is the restroom?', zh:'洗手间在哪里？', ja:'お手洗いはどこですか？' },
+  { ko:'의사 선생님을 만나고 싶어요.', en:'I would like to see a doctor.', zh:'我想看医生。', ja:'医師に診てもらいたいです。' },
+  { ko:'얼마예요?', en:'How much is it?', zh:'多少钱？', ja:'いくらですか？' },
+  { ko:'한국어 할 수 있는 분이 필요해요.', en:'I need someone who speaks Korean.', zh:'我需要会说韩语的人。', ja:'韓国語が話せる人が必要です。' },
+  { ko:'약을 먹어도 될까요?', en:'May I take medicine?', zh:'我可以吃药吗？', ja:'薬を飲んでもいいですか？' },
+  { ko:'집에 가고 싶어요.', en:'I want to go home.', zh:'我想回家。', ja:'家に帰りたいです。' },
+  { ko:'전화 좀 빌려 주시겠어요?', en:'Could I borrow your phone?', zh:'可以借我电话吗？', ja:' телефонを借りてもいいですか？' }
 ];
 
 function normKey(s){ return String(s==null?'':s).toLowerCase().replace(/[\s.,!?。？！、'"’“”()\[\]~\-·:;]/g,''); }
@@ -826,8 +850,37 @@ function termToEn(x){
   if (!t) for (i=0;i<all.length;i++){ if (s.indexOf(all[i].ko) >= 0 && all[i].ko.length >= 2){ t = all[i]; break; } }
   if (!t) return s;
   var en = String(t.en||s);
-  if (/^[A-Z]{2,}/.test(en)) return en;
-  return en.charAt(0).toLowerCase() + en.slice(1);
+  if (/^[A-Z]{2,}/.test(en)) return en;            /* NPO 등 약어는 그대로 */
+  return en.toLowerCase();
+}
+function koOf(x){
+  var s = String(x||'').trim(), all = TERMS.concat(PHRASES), i;
+  for (i=0;i<all.length;i++){ if (String(all[i].en||'').toLowerCase() === s.toLowerCase()) return all[i].ko; }
+  for (i=0;i<all.length;i++){ if (s.toLowerCase().indexOf(String(all[i].en||'').toLowerCase()) >= 0) return all[i].ko; }
+  return s;
+}
+function koParticle(w, withB, withoutB){
+  var s = String(w||'').trim(); if (!s) return s;
+  var c = s.charCodeAt(s.length-1), has = false;
+  if (c >= 0xAC00 && c <= 0xD7A3) has = ((c - 0xAC00) % 28) !== 0;
+  return s + (has ? withB : withoutB);
+}
+/* 고객(영어) → 한국어 문장 패턴 */
+var EN_KO_RULES = [
+  { re:/^(?:i have|i've got|i am having|i feel|i am feeling)\s+(?:a |an )?(.+?)[.!]?$/i, fn:function(x){ return koParticle(koOf(x), '이', '가') + ' 있습니다.'; } },
+  { re:/^where (?:is|'s)\s+(?:the )?(.+?)[?]?$/i, fn:function(x){ return koParticle(koOf(x), '은', '는') + ' 어디에 있나요?'; } },
+  { re:/^i need\s+(?:a |an )?(.+?)[.!]?$/i, fn:function(x){ return koParticle(koOf(x), '이', '가') + ' 필요합니다.'; } },
+  { re:/^(?:can|could) you\s+(.+?)[?]?$/i, fn:function(x){ return '혹시 ' + x + ' 주실 수 있나요?'; } },
+  { re:/^i want to\s+(.+?)[.!]?$/i, fn:function(x){ return x + '하고 싶습니다.'; } }
+];
+function enToKoLite(s){
+  var t = String(s||'').trim();
+  if (!t) return null;
+  for (var i=0;i<EN_KO_RULES.length;i++){
+    var m = t.match(EN_KO_RULES[i].re);
+    if (m) return EN_KO_RULES[i].fn(m[1]);
+  }
+  return null;
 }
 var KO_EN_TAILS = [
   { re:/^(.+?)(?:이|가)\s*(?:높습니다|높아요|높음)$/, fn:function(x){ return 'Your ' + x + ' is high.'; } },
@@ -854,6 +907,7 @@ function clauseTranslate(c, src, dst){
   var p = interpLookup(c, src, dst);
   if (p) return { t: p[dst] || p.en, ok: true };
   if (src === 'ko' && dst === 'en'){ var lite = koToEnLite(c); if (lite) return { t: lite, ok: true }; }
+  if (src !== 'ko' && dst === 'ko'){ var lite2 = enToKoLite(c); if (lite2) return { t: lite2, ok: true }; }
   var r = (src === 'ko') ? freeTranslate(c, dst) : glossBack(c, src);
   var raw = String(r.text);
   if (src === 'ko') raw = raw.replace(/\[([^\]]+)\]/g, '\u0001$1\u0002');
