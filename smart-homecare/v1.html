@@ -1,0 +1,1597 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스마트 방문간호 · 통합재가케어 (RN Hoya)</title>
+<meta name="description" content="방문간호·방문요양 현장 기록, 보호자 리포트, 주치의 요약, 센터 관제를 한 화면에. RN Hoya 시범 운영용.">
+<meta name="theme-color" content="#0E7C66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="스마트 방문간호">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E7C66'/%3E%3Cpath d='M32 16l14 11v21H18V27z' fill='%23fff'/%3E%3Cpath d='M28 34h8v14h-8z' fill='%230E7C66'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#F1F6F5; --card:#FFFFFF; --ink:#15231F; --muted:#63766F; --line:#E0EBE8;
+  --pri:#0E7C66; --pri2:#0A5F4F; --good:#12844B; --warn:#C97A00; --bad:#C62828;
+  --sos:#D32F2F; --r:20px; --shadow:0 4px 18px rgba(16,40,34,.07); --tscale:1;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  font-size:calc(17px * var(--tscale));line-height:1.45;
+}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input,textarea{font:inherit;color:inherit}
+a{color:var(--pri2)}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 140px}
+.report-wrap{max-width:820px;margin:0 auto;padding:16px 14px 60px}
+
+/* top bar */
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 2px 10px;position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 78%,rgba(241,246,245,.86));backdrop-filter:blur(6px)}
+.topbar-t{flex:1;min-width:0}
+.topbar-t b{display:block;font-size:1.06rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-t small{display:block;color:var(--muted);font-size:.78rem;font-weight:600}
+.iconbtn{width:44px;height:44px;border-radius:14px;background:#fff;box-shadow:var(--shadow);font-size:1.3rem;font-weight:800;color:var(--pri2);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.iconbtn.ghosted{background:transparent;box-shadow:none;pointer-events:none}
+
+/* hero */
+.hero{text-align:center;padding:26px 0 8px}
+.hero-ico{font-size:2.4rem;line-height:1}
+.hero h1{margin:8px 0 2px;font-size:1.5rem;font-weight:900;letter-spacing:-.02em}
+.hero-sub{margin:0;color:var(--muted);font-size:.92rem;font-weight:600}
+.hero-meta{margin-top:10px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
+.ver{background:#E4F1EE;color:var(--pri2);font-size:.76rem;font-weight:800;padding:5px 11px;border-radius:999px}
+.ver.soft{background:#fff;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.mini{font-size:.78rem;font-weight:800;color:var(--pri2);background:#fff;border-radius:999px;padding:6px 11px;box-shadow:inset 0 0 0 1px var(--line)}
+.hello{text-align:center;color:var(--muted);font-size:.86rem;margin:14px 0 16px}
+
+/* mode cards */
+.mode{width:100%;display:flex;align-items:center;gap:14px;background:#fff;border-radius:var(--r);padding:18px 16px;margin-bottom:12px;box-shadow:var(--shadow);text-align:left}
+.mode:active{transform:scale(.985)}
+.mode-ico{width:54px;height:54px;border-radius:16px;background:#EEF6F4;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex:0 0 auto}
+.mode-txt{flex:1;min-width:0}
+.mode-txt b{display:block;font-size:1.08rem;font-weight:800}
+.mode-txt small{display:block;color:var(--muted);font-size:.82rem;font-weight:600;margin-top:2px}
+.chev{color:#B8C8C3;font-size:1.5rem;font-weight:800}
+
+.notice{background:#fff;border-radius:16px;padding:14px 16px;font-size:.82rem;color:#42544E;line-height:1.55;margin-top:6px;box-shadow:inset 0 0 0 1px var(--line)}
+.hintbox{background:#FFF8EA;border-radius:16px;padding:13px 16px;font-size:.82rem;color:#7A5715;margin-top:12px;box-shadow:inset 0 0 0 1px #F3E3C2}
+
+/* generic cards */
+.card{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;font-size:1rem;margin-bottom:12px}
+.card-h .mini{flex:0 0 auto}
+.sub-t{font-size:.8rem;color:var(--muted);font-weight:700;margin:-6px 0 10px}
+
+/* steps */
+.steps{display:flex;align-items:center;gap:6px;margin:0 2px 12px}
+.step{width:26px;height:26px;border-radius:50%;background:#DCE8E4;color:#7D918A;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step.on{background:var(--pri);color:#fff}
+.steps-t{margin-left:6px;font-size:.78rem;color:var(--muted);font-weight:700}
+
+/* vitals */
+.vitals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{background:#F6FAF9;border:2px solid var(--line);border-radius:16px;padding:9px 12px}
+.field.span2{grid-column:span 2}
+.field label{display:block;font-size:.78rem;color:var(--muted);font-weight:800;margin-bottom:1px}
+.field input{width:100%;border:0;background:transparent;font-size:1.5rem;font-weight:800;outline:none;padding:1px 0;letter-spacing:.01em}
+.field input::placeholder{color:#C3D2CD;font-weight:700}
+.bp{display:flex;align-items:center;gap:6px}
+.bp input{width:auto;flex:1;min-width:0;text-align:center}
+.bp span{font-size:1.3rem;color:#9EB2AB;font-weight:800}
+.unit{font-size:.72rem;color:var(--muted);font-weight:700;flex:0 0 auto}
+.row-in{display:flex;align-items:baseline;gap:5px}
+.row-in input{flex:1;min-width:0}
+
+/* segmented */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{min-height:56px;border-radius:14px;background:#F2F7F5;color:#43564F;font-weight:800;border:2px solid transparent;font-size:.98rem}
+.seg button.on{color:#fff}
+.seg button.on.good{background:var(--good);border-color:var(--good)}
+.seg button.on.warn{background:var(--warn);border-color:var(--warn)}
+.seg button.on.bad{background:var(--bad);border-color:var(--bad)}
+.seg2{grid-template-columns:1fr 1fr}
+.qrow{margin-bottom:14px}
+.qrow:last-child{margin-bottom:0}
+.qrow .q-l{font-size:.82rem;font-weight:800;color:#3F544D;margin-bottom:7px}
+.qrow .q-l span{color:var(--muted);font-weight:600;font-size:.75rem;margin-left:4px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:52px;padding:0 14px;border-radius:14px;background:#F2F7F5;border:2px solid transparent;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:#E3F2EE;border-color:var(--pri);color:var(--pri2)}
+.chip.sm{min-height:42px;font-size:.82rem;padding:0 12px;font-weight:700}
+.chip .tick{font-size:.8rem;color:var(--pri)}
+
+/* photo */
+.photo-box{display:flex;align-items:center;gap:12px}
+.photo-thumb{width:78px;height:78px;border-radius:14px;object-fit:cover;background:#EEF4F2;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#9EB2AB;font-size:1.6rem}
+.photo-meta{flex:1;font-size:.8rem;color:var(--muted);font-weight:600}
+.consent{display:flex;align-items:center;gap:10px;margin-top:12px;width:100%;background:#F6FAF9;border:2px solid var(--line);border-radius:14px;padding:11px 12px;font-size:.88rem;font-weight:800;text-align:left}
+.consent.on{background:#E3F2EE;border-color:var(--pri);color:var(--pri2)}
+.consent .box{width:24px;height:24px;border-radius:7px;border:2px solid #B7C9C3;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff;flex:0 0 auto}
+.consent.on .box{background:var(--pri);border-color:var(--pri)}
+.warnline{margin-top:9px;font-size:.79rem;color:#A8541A;font-weight:700;background:#FFF5EA;border-radius:10px;padding:9px 11px}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;border-radius:17px;font-size:1.06rem;font-weight:900;letter-spacing:-.01em;padding:0 16px}
+.btn.pri{background:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(14,124,102,.25)}
+.btn.pri:active{background:var(--pri2)}
+.btn.ghost{background:#fff;color:#3F544D;box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sos{background:var(--sos);color:#fff}
+.btn:disabled{opacity:.62}
+.btn .sp{display:inline-block;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.actbar{display:flex;gap:10px;margin-top:4px}
+.actbar .btn{flex:1}
+.actbar .btn.prev{flex:0 0 34%}
+.autosave{text-align:center;font-size:.74rem;color:#8A9C96;margin:10px 0 0;font-weight:700}
+
+/* bottom nav */
+.navbar{position:fixed;left:0;right:0;bottom:0;z-index:30}
+.navbar-in{max-width:520px;margin:0 auto;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.navbar button{flex:1;min-height:56px;border-radius:14px;font-size:.82rem;font-weight:800;color:#5B6F68;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#F4F8F7}
+.navbar button .ico{font-size:1.15rem;line-height:1}
+.navbar button.on{background:#E3F2EE;color:var(--pri2)}
+.navbar button.sos{flex:0 0 92px;background:var(--sos);color:#fff;font-size:.86rem}
+.navbar button.sos .ico{font-size:1.25rem}
+
+/* pin / code */
+.pinbox{text-align:center;padding-top:10px}
+.pinbox h2{font-size:1.28rem;margin:14px 0 4px;font-weight:900}
+.pinbox p{color:var(--muted);font-size:.86rem;margin:0 0 18px;font-weight:600}
+.dots{display:flex;justify-content:center;gap:14px;margin:8px 0 22px;height:26px}
+.dot{width:16px;height:16px;border-radius:50%;background:#D7E4DF;transition:transform .12s}
+.dot.on{background:var(--pri);transform:scale(1.12)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:330px;margin:0 auto}
+.keypad button{min-height:66px;border-radius:18px;background:#fff;font-size:1.4rem;font-weight:800;box-shadow:var(--shadow)}
+.keypad button:active{background:#E9F3F0}
+.keypad button.fn{font-size:.9rem;font-weight:800;color:#5B6F68;background:#EDF4F2;box-shadow:none}
+.pin-hint{background:#FFF8EA;border-radius:14px;padding:12px 14px;font-size:.82rem;color:#7A5715;font-weight:700;margin:18px auto 0;max-width:330px}
+.pin-err{color:var(--bad);font-weight:800;font-size:.86rem;margin:0 0 10px}
+
+/* footer */
+.footer{margin:26px 0 0;padding:18px 0 8px;text-align:center;color:#93A5A0;font-size:.73rem;line-height:1.7;font-weight:600}
+.footer b{color:#7C8F89}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:rgba(21,35,31,.94);color:#fff;font-size:.86rem;font-weight:700;padding:12px 18px;border-radius:14px;z-index:60;max-width:88vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+
+/* list rows */
+.row{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .av{width:46px;height:46px;border-radius:14px;background:#EEF6F4;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:900;color:var(--pri2);flex:0 0 auto}
+.row .who{flex:1;min-width:0}
+.row .who b{display:block;font-size:1rem;font-weight:800}
+.row .who small{display:block;color:var(--muted);font-size:.76rem;font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .right{flex:0 0 auto;text-align:right}
+.badge{display:inline-block;font-size:.72rem;font-weight:800;padding:5px 9px;border-radius:999px;background:#EDF4F2;color:#4A5F58}
+.badge.done{background:#E3F2EE;color:var(--pri2)}
+.badge.wait{background:#FFF4E2;color:#8A5200}
+.badge.risk{background:#FDECEC;color:#961F1F}
+.badge.warn{background:#FFF4E2;color:#8A5200}
+.badge.off{background:#EEF0EF;color:#7A8580}
+.flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.flag{font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#FFF4E2;color:#8A5200}
+.flag.risk{background:#FDECEC;color:#961F1F}
+
+/* sos banner */
+.sos-card{background:#FDECEC;border:2px solid #F2B6B6;border-radius:var(--r);padding:15px;margin-bottom:12px}
+.sos-card .t{font-weight:900;color:#961F1F;font-size:1rem;display:flex;align-items:center;gap:7px}
+.sos-card .m{font-size:.84rem;color:#7C2B2B;font-weight:700;margin:6px 0 10px}
+.sos-card .btn{min-height:48px;font-size:.92rem}
+
+/* guardian report */
+.g-hero{background:linear-gradient(140deg,#0E7C66,#0A5F4F);color:#fff;border-radius:22px;padding:20px;box-shadow:0 8px 22px rgba(10,95,79,.24);margin-bottom:12px}
+.g-hero .nm{font-size:1.35rem;font-weight:900;letter-spacing:-.01em}
+.g-hero .meta{font-size:.82rem;opacity:.86;font-weight:700;margin-top:3px}
+.g-hero .st{margin-top:12px;display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.18);padding:8px 12px;border-radius:999px;font-size:.82rem;font-weight:800}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#F6FAF9;border-radius:16px;padding:12px 14px}
+.tile .k{font-size:.76rem;color:var(--muted);font-weight:800}
+.tile .v{font-size:1.35rem;font-weight:900;margin-top:1px;letter-spacing:-.01em}
+.tile .v small{font-size:.7rem;font-weight:700;color:var(--muted);margin-left:2px}
+.tile.hot{background:#FFF4E2}
+.tile.hot .v{color:#8A5200}
+.quote{background:#F6FAF9;border-left:4px solid var(--pri);border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:600;color:#2C403A;line-height:1.55}
+audio{width:100%;margin-top:8px}
+.checklist{display:grid;gap:8px}
+.ck{display:flex;align-items:center;gap:9px;font-size:.9rem;font-weight:700}
+.ck .dot2{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.ck .dot2.good{background:var(--good)}
+.ck .dot2.warn{background:var(--warn)}
+.ck .dot2.bad{background:var(--bad)}
+.ck .dot2.na{background:#C6D3CF}
+.ck em{margin-left:auto;font-style:normal;color:var(--muted);font-size:.8rem;font-weight:700}
+
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:6px;height:132px;padding-top:6px}
+.bcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.bval{font-size:.66rem;font-weight:800;color:#54675F;margin-bottom:3px;white-space:nowrap}
+.btrack{width:100%;flex:1;display:flex;align-items:flex-end;background:#F1F6F5;border-radius:8px;overflow:hidden}
+.bfill{width:100%;background:linear-gradient(180deg,#2AA98F,#0E7C66);border-radius:8px 8px 0 0;transition:height .3s}
+.bfill.hot{background:linear-gradient(180deg,#E0A03C,#C97A00)}
+.bfill.bad{background:linear-gradient(180deg,#E06060,#C62828)}
+.blab{font-size:.64rem;color:#8A9C96;font-weight:700;margin-top:4px}
+.chart-unit{font-size:.7rem;color:#8A9C96;font-weight:700;text-align:right;margin-top:2px}
+
+/* doctor report */
+.report{background:#fff;border-radius:14px;padding:22px 20px;box-shadow:var(--shadow);color:#111}
+.report h1{font-size:1.18rem;margin:0 0 2px;letter-spacing:-.01em}
+.report .r-sub{font-size:.78rem;color:#5c6b70;font-weight:700;margin-bottom:14px}
+.rtable{width:100%;border-collapse:collapse;font-size:.82rem;margin:6px 0 16px}
+.rtable th,.rtable td{border:1px solid #D8E2E0;padding:7px 8px;text-align:left;vertical-align:top}
+.rtable th{background:#F2F7F6;font-weight:800;font-size:.78rem;color:#33473F}
+.rtable td.num{text-align:right;font-variant-numeric:tabular-nums}
+.rsec{margin-bottom:14px}
+.rsec h2{font-size:.86rem;margin:0 0 6px;padding-bottom:4px;border-bottom:2px solid #0E7C66;color:#0A5F4F}
+.rsec p,.rsec li{font-size:.82rem;line-height:1.6;margin:0 0 4px}
+.rsec ul{margin:0;padding-left:18px}
+.rfoot{border-top:1px solid #D8E2E0;margin-top:8px;padding-top:8px;font-size:.72rem;color:#6b7a78;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.printbar{display:flex;gap:10px;margin-bottom:12px}
+
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(12,24,21,.45);z-index:80;display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.sheet{width:100%;max-width:500px;background:#fff;border-radius:22px;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet h3{margin:0 0 8px;font-size:1.1rem;font-weight:900}
+.sheet-body{font-size:.88rem;color:#3E514A;line-height:1.6;margin-bottom:16px}
+.sheet-actions{display:flex;flex-direction:column;gap:9px}
+.sheet-actions .btn{min-height:56px}
+.sheet input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:1.2rem;font-weight:800;text-align:center;outline:none;margin-top:6px}
+.sheet input:focus{border-color:var(--pri)}
+.sheet .a-tel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;font-weight:900;text-decoration:none}
+.sheet .a-tel.red{background:var(--sos);color:#fff}
+.sheet .a-tel.ghost{background:#F2F7F5;color:#3F544D;box-shadow:inset 0 0 0 2px var(--line)}
+.sheet .a-tel.off{background:#F4F6F5;color:#8A9C96;box-shadow:none;pointer-events:none}
+
+/* done */
+.done-hero{text-align:center;padding:30px 0 10px}
+.done-mark{width:92px;height:92px;border-radius:50%;background:#E3F2EE;color:var(--pri);font-size:2.6rem;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.done-hero h2{margin:0 0 6px;font-size:1.4rem;font-weight:900}
+.done-hero p{margin:0;color:var(--muted);font-size:.9rem;font-weight:600}
+
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .22s ease-out}
+
+@media (max-width:360px){
+  .keypad button{min-height:58px;font-size:1.25rem}
+  .navbar button.sos{flex:0 0 84px}
+}
+@media print{
+  body{background:#fff}
+  .no-print,.navbar,.footer,.topbar{display:none!important}
+  .report-wrap{max-width:none;padding:0}
+  .report{box-shadow:none;border-radius:0;padding:0}
+  .rtable{font-size:9.5pt}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" hidden></div>
+<script>
+(function(){
+'use strict';
+
+/* ===== 진단용 (콘솔 오류 수집) ===== */
+window.__errs = [];
+window.addEventListener('error', function(e){ window.__errs.push(String(e.message || 'error')); });
+window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
+
+var KEY = 'rnhoya.smart-homecare.v1';
+var STAFF_PIN = '1111';
+var ADMIN_PIN = '1216';
+var VERSION = '1.0';
+var CARE_ITEMS = ['소변줄 관리','욕창 드레싱','투약 지도','관절·낙상 운동','체위 변경','구강 위생'];
+var FALL_ITEMS = ['욕실·화장실 미끄럼','밤길·조명','바닥 전선·문턱','침대 높이·난간','신발·보행기'];
+var MEMO_CHIPS = ['혈압 안정적이에요','식사 잘 하셨어요','투약 확인했어요','욕창 발적 줄었어요','어지럼 호소하세요','보호자님께 전달 부탁드려요'];
+
+/* ===== 날짜 도구 ===== */
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function ymd(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function shift(days){ var d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate() + days); return ymd(d); }
+function addDays(s, days){ var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2], 12); d.setDate(d.getDate() + days); return ymd(d); }
+function daysUntil(s){ var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2], 0, 0, 0, 0); var n = new Date(); n.setHours(0,0,0,0); return Math.round((d - n) / 86400000); }
+function md(s){ var p = String(s).split('-'); return (+p[1]) + '/' + (+p[2]); }
+function nowHM(){ var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function esc(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ===== 데이터 ===== */
+var DB = null;
+var SESS = { role: null, rid: null };
+var VIEW = { name: 'home', rid: null, prev: null };
+var FORM = null;
+var PINBUF = '';
+var CODEBUF = '';
+var BUSY = false;
+var LOCK = { fails: 0, until: 0 };
+
+function blankDB(){
+  return { v: 1, residents: [], visits: [], falls: [], medbags: [], sos: [],
+           settings: { staff: '담당 직원', centerPhone: '', fontScale: 1 } };
+}
+
+function seedDB(){
+  var db = blankDB();
+  var r1e = shift(11), r2e = shift(75), r3e = shift(5);
+  db.residents = [
+    { id:'r1', name:'김순자', sex:'여', age:82, grade:'2등급', tags:['소변줄','욕창 관리'],
+      code:'1004', codeOn:true, dirEnd:r1e, dirStart:addDays(r1e,-179),
+      memo:'발뒤꿈치 욕창 2단계 · 소변줄 유지' },
+    { id:'r2', name:'박영수', sex:'남', age:78, grade:'3등급', tags:['당뇨','낙상주의'],
+      code:'2004', codeOn:true, dirEnd:r2e, dirStart:addDays(r2e,-179),
+      memo:'제2형 당뇨 · 야간 어지럼증' },
+    { id:'r3', name:'이말순', sex:'여', age:85, grade:'1등급', tags:['와상','치매'],
+      code:'3004', codeOn:true, dirEnd:r3e, dirStart:addDays(r3e,-179),
+      memo:'와상 상태 · 인지저하, 보호자 상주' }
+  ];
+
+  var seedSpec = {
+    r1: { bs:[128,133,130,137,126,131], bd:[80,82,78,84,78,80], pu:[76,78,74,80,72,76],
+          gu:[108,112,105,118,102,110], ml:['양호','양호','보통','양호','양호','양호'],
+          md2:['양호','양호','양호','보통','양호','양호'],
+          bw:['보통','양호','보통','주의','보통','양호'],
+          cr:[['소변줄 관리','욕창 드레싱'],['소변줄 관리','욕창 드레싱','투약 지도'],['소변줄 관리','욕창 드레싱'],['소변줄 관리','욕창 드레싱','관절·낙상 운동'],['소변줄 관리','욕창 드레싱'],['소변줄 관리','욕창 드레싱']],
+          memo:['욕창 발적 조금 줄었습니다.','소변색 맑고 식사 양호합니다.','배변 후 피부 깨끗이 정리했습니다.','오후에 배변 주의, 피부 발적 확인했습니다.','욕창 드레싱 후 발적 안정적입니다.','혈압 안정적, 저녁 약 복용 확인했습니다.'] },
+    r2: { bs:[142,148,138,152,144,146], bd:[88,90,84,92,86,88], pu:[80,82,78,84,80,82],
+          gu:[158,166,148,178,152,160], ml:['양호','보통','양호','양호','보통','양호'],
+          md2:['양호','양호','보통','양호','양호','양호'],
+          bw:['양호','보통','양호','양호','보통','양호'],
+          cr:[['투약 지도','관절·낙상 운동'],['투약 지도'],['투약 지도','관절·낙상 운동'],['투약 지도','관절·낙상 운동'],['투약 지도'],['투약 지도','관절·낙상 운동']],
+          memo:['혈당 조금 높아 식사 조절 안내했습니다.','야간 어지럼 호소, 낙상 주의 안내했습니다.','저녁 식사량 늘었습니다.','혈당 높아 수분 섭취 안내했습니다.','식후 어지럼 있어 앉아서 쉬도록 안내했습니다.','투약 확인, 발 저림 호소하십니다.'] },
+    r3: { bs:[112,118,116,124,114,120], bd:[70,74,72,78,72,74], pu:[70,72,68,74,70,72],
+          gu:[96,102,98,104,100,98], ml:['보통','보통','양호','보통','보통','양호'],
+          md2:['양호','양호','양호','양호','양호','양호'],
+          bw:['보통','보통','양호','보통','보통','보통'],
+          cr:[['체위 변경','구강 위생'],['체위 변경','구강 위생','투약 지도'],['체위 변경','구강 위생'],['체위 변경'],['체위 변경','구강 위생'],['체위 변경','구강 위생']],
+          memo:['체위 변경하고 등 발적 확인했습니다.','식사 도움 후 구강 위생 했습니다.','오늘 표정 밝으셨습니다.','체위 변경 시 불편감 호소 없었습니다.','수분 섭취 도왔습니다.','구강 위생 후 잠드셨습니다.'] }
+  };
+
+  var idn = 0;
+  db.residents.forEach(function(r){
+    var sp = seedSpec[r.id];
+    for (var i = 0; i < 6; i++){
+      var d = shift(-6 + i);
+      db.visits.push({
+        id: 'v' + (++idn), rid: r.id, date: d, at: '09:' + pad2(10 + i * 3),
+        staff: '담당 직원', bpS: sp.bs[i], bpD: sp.bd[i], pulse: sp.pu[i], temp: 36.5,
+        glucose: sp.gu[i], meal: sp.ml[i], med: sp.md2[i], bowel: sp.bw[i],
+        cares: sp.cr[i].slice(), photo: '', photoConsent: false, audio: '', audioDur: 0,
+        memo: sp.memo[i], sentAt: d + ' 09:' + pad2(10 + i * 3)
+      });
+    }
+  });
+
+  /* 오늘 김순자 어르신 방문 (시연용) */
+  db.visits.push({
+    id: 'vToday1', rid: 'r1', date: shift(0), at: '09:20', staff: '담당 직원',
+    bpS: 118, bpD: 76, pulse: 74, temp: 36.6, glucose: 104,
+    meal: '양호', med: '양호', bowel: '보통',
+    cares: ['소변줄 관리','욕창 드레싱','투약 지도'], photo: '', photoConsent: false,
+    audio: '', audioDur: 0,
+    memo: '오늘 혈압 안정적이고 발뒤꿈치 발적이 많이 가라앉았어요. 소변색 맑고 아침 약 복용 확인했습니다.',
+    sentAt: shift(0) + ' 09:26'
+  });
+
+  db.falls.push({ id: 'f1', rid: 'r1', at: shift(0) + ' 09:35', staff: '담당 직원',
+    items: { '욕실·화장실 미끄럼':'주의', '밤길·조명':'주의', '바닥 전선·문턱':'안전', '침대 높이·난간':'안전', '신발·보행기':'안전' },
+    memo: '욕실 매트 가장자리가 말려 있고, 밤 복도 조명이 어둡습니다.' });
+  db.falls.push({ id: 'f2', rid: 'r2', at: shift(-2) + ' 10:40', staff: '담당 직원',
+    items: { '욕실·화장실 미끄럼':'안전', '밤길·조명':'주의', '바닥 전선·문턱':'주의', '침대 높이·난간':'안전', '신발·보행기':'주의' },
+    memo: '거실 전선이 바닥에 길게 놓여 있고, 슬리퍼가 헐렁합니다.' });
+
+  db.medbags.push({ id: 'm1', rid: 'r1', at: shift(0) + ' 09:30', staff: '담당 직원', photo: '',
+    memo: '혈압약(암로디핀) 아침 1정 · 당뇨약(메트포르민) 아침·저녁 각 1정 · 철분제 저녁 1정. 공복 복용 금지, 어지럼 시 앉아서 쉬기.' });
+  db.medbags.push({ id: 'm2', rid: 'r2', at: shift(-2) + ' 10:38', staff: '담당 직원', photo: '',
+    memo: '인슐린 저녁 식전 8단위 · 혈압약 아침 1정. 저혈당 주의(어지럼·식은땀 시 사탕 섭취).' });
+
+  return db;
+}
+
+function load(){
+  var db = null;
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) db = JSON.parse(raw);
+  } catch (e) { db = null; }
+  if (!db || !db.residents || !db.residents.length) db = seedDB();
+  if (!db.settings) db.settings = { staff: '담당 직원', centerPhone: '', fontScale: 1 };
+  return db;
+}
+function save(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify(DB));
+    return true;
+  } catch (e) {
+    /* 저장 공간 부족 → 오래된 사진부터 정리 후 1회 재시도 */
+    try {
+      for (var i = 0; i < DB.visits.length - 3; i++){ DB.visits[i].photo = ''; }
+      localStorage.setItem(KEY, JSON.stringify(DB));
+      toast('저장 공간이 부족해 오래된 사진을 정리했어요');
+      return true;
+    } catch (e2) {
+      toast('이 기기에 저장하지 못했어요. 화면을 닫지 마세요.');
+      return false;
+    }
+  }
+}
+
+/* ===== 조회 도구 ===== */
+function res(id){ for (var i = 0; i < DB.residents.length; i++) if (DB.residents[i].id === id) return DB.residents[i]; return null; }
+function visitsOf(rid){ return DB.visits.filter(function(v){ return v.rid === rid; }); }
+function sortedVisits(rid){ return visitsOf(rid).slice().sort(function(a,b){ return (a.date + a.at) < (b.date + b.at) ? -1 : 1; }); }
+function todayVisit(rid){ var t = shift(0); var found = null; for (var i = 0; i < DB.visits.length; i++) if (DB.visits[i].rid === rid && DB.visits[i].date === t) found = DB.visits[i]; return found; }
+function lastVisitBeforeToday(rid){ var list = sortedVisits(rid).filter(function(v){ return v.date < shift(0); }); return list.length ? list[list.length - 1] : null; }
+function lastFall(rid){ var l = DB.falls.filter(function(f){ return f.rid === rid; }); return l.length ? l[l.length - 1] : null; }
+function lastMed(rid){ var l = DB.medbags.filter(function(f){ return f.rid === rid; }); return l.length ? l[l.length - 1] : null; }
+function openSOS(){ return DB.sos.filter(function(s){ return !s.ack; }); }
+
+function flagsOf(v){
+  var f = [];
+  if (!v) return f;
+  if (v.bpS >= 180 || (v.glucose && v.glucose < 54)) f.push({ t: '위험 수치', k: 'risk' });
+  if (v.bpS >= 140 || v.bpD >= 90) f.push({ t: '혈압 높음', k: 'warn' });
+  if (v.bpS && v.bpS < 90) f.push({ t: '혈압 낮음', k: 'warn' });
+  if (v.glucose && v.glucose < 70) f.push({ t: '저혈당', k: 'risk' });
+  if (v.glucose && v.glucose >= 250) f.push({ t: '고혈당', k: 'warn' });
+  if (v.meal === '주의' || v.med === '주의' || v.bowel === '주의') f.push({ t: '돌봄 주의', k: 'warn' });
+  return f;
+}
+function fallWarnCount(rid){
+  var f = lastFall(rid);
+  if (!f) return 0;
+  var n = 0;
+  FALL_ITEMS.forEach(function(it){ if (f.items && f.items[it] === '주의') n++; });
+  return n;
+}
+
+/* ===== 화면 공통 조각 ===== */
+function footer(){
+  return '<div class="footer">© RN Hoya · 내부·시범 운영 전용<br>' +
+         '<b>스마트 방문간호 v' + VERSION + '</b> · 데모용 가상 데이터 · 실제 환자 정보 입력 금지</div>';
+}
+function topbar(title, sub, backAct, right){
+  return '<div class="topbar no-print">' +
+    (backAct ? '<button class="iconbtn" data-act="' + backAct + '" aria-label="뒤로">‹</button>' : '<span class="iconbtn ghosted"></span>') +
+    '<div class="topbar-t"><b>' + title + '</b>' + (sub ? '<small>' + sub + '</small>' : '') + '</div>' +
+    (right || '<span class="iconbtn ghosted"></span>') +
+  '</div>';
+}
+function staffNav(active){
+  return '<div class="navbar no-print"><div class="navbar-in">' +
+    '<button class="' + (active === 'care' ? 'on' : '') + '" data-act="go-staff1"><span class="ico">🩺</span>돌봄 기록</button>' +
+    '<button class="' + (active === 'med' ? 'on' : '') + '" data-act="go-med"><span class="ico">💊</span>약봉투·낙상</button>' +
+    '<button class="sos" data-act="sos"><span class="ico">🚨</span>SOS</button>' +
+  '</div></div>';
+}
+function segRow(label, field, value, note){
+  var opts = [['양호','good'],['보통','warn'],['주의','bad']];
+  var h = '<div class="qrow"><div class="q-l">' + label + (note ? '<span>' + note + '</span>' : '') + '</div><div class="seg">';
+  opts.forEach(function(o){
+    h += '<button class="' + (value === o[0] ? 'on ' + o[1] : '') + '" aria-pressed="' + (value === o[0]) + '" data-act="seg" data-q="' + field + '" data-v="' + o[0] + '">' + o[0] + '</button>';
+  });
+  return h + '</div></div>';
+}
+function badge(text, cls){ return '<span class="badge ' + (cls || '') + '">' + text + '</span>'; }
+function flagHTML(f){
+  if (!f || !f.length) return '';
+  return '<div class="flags">' + f.map(function(x){ return '<span class="flag ' + x.k + '">' + x.t + '</span>'; }).join('') + '</div>';
+}
+function avatar(name){ return '<div class="av">' + esc(String(name).charAt(0)) + '</div>'; }
+
+/* ===== 1. 홈 ===== */
+function modeCard(act, ico, title, sub){
+  return '<button class="mode" data-act="' + act + '">' +
+    '<span class="mode-ico">' + ico + '</span>' +
+    '<span class="mode-txt"><b>' + title + '</b><small>' + sub + '</small></span>' +
+    '<span class="chev">›</span>' +
+  '</button>';
+}
+function viewHome(){
+  return '<div class="wrap">' +
+    '<div class="hero">' +
+      '<div class="hero-ico">🏠</div>' +
+      '<h1>스마트 방문간호</h1>' +
+      '<p class="hero-sub">방문간호 · 방문요양 통합재가케어</p>' +
+      '<div class="hero-meta"><span class="ver">v' + VERSION + '</span><span class="ver soft">시범 운영</span>' +
+      '<button class="mini" data-act="font">가<sup>+</sup> 글씨 크기</button></div>' +
+    '</div>' +
+    '<p class="hello">오늘도 어르신 댁 방문, 안전하게 다녀오세요.</p>' +
+    modeCard('go-staff-login', '🩺', '현장 기록', '간호사·요양보호사 · 오늘 돌봄 기록') +
+    modeCard('go-guardian-login', '👨‍👩‍👧', '보호자 리포트', '어르신별 전용 코드로 열람') +
+    modeCard('go-admin-login', '📊', '센터장 관제', '방문 현황 · 긴급 SOS · 지시서 관리') +
+    '<div class="notice"><b>🔒 개인정보 보호</b><br>보호자 리포트는 어르신마다 다른 코드로 열리며, 다른 어르신 기록은 보이지 않습니다. 혈압·사진은 민감정보라 보호자 동의 범위에서만 전송됩니다.</div>' +
+    '<div class="hintbox">처음이신가요? <b>현장 기록</b>을 누르고 직원 PIN <b>' + STAFF_PIN + '</b>을 입력하세요.</div>' +
+    footer() +
+  '</div>';
+}
+
+/* ===== 2. PIN / 코드 입력 ===== */
+function pinScreen(kind){
+  var isStaff = kind === 'staff';
+  var title = isStaff ? '현장 기록' : '센터장 관제';
+  var sub = isStaff ? '직원 PIN 4자리를 눌러 주세요' : '센터장 PIN 4자리를 눌러 주세요';
+  var h = '<div class="wrap">' + topbar(title, isStaff ? '간호사·요양보호사' : '센터장 전용', 'go-home');
+  h += '<div class="pinbox">';
+  h += '<h2>' + (isStaff ? '🩺 현장 기록' : '📊 센터장 관제') + '</h2>';
+  h += '<p>' + sub + '</p>';
+  if (PINBUF.length >= 4 && LOCK.until > Date.now()) h += '<div class="pin-err">잠시 후 다시 시도해 주세요.</div>';
+  h += '<div class="dots">';
+  for (var i = 0; i < 4; i++) h += '<span class="dot' + (i < PINBUF.length ? ' on' : '') + '" aria-hidden="true"></span>';
+  h += '</div>';
+  h += '<div class="keypad">';
+  [1,2,3,4,5,6,7,8,9].forEach(function(n){ h += '<button data-act="pin" data-k="' + n + '">' + n + '</button>'; });
+  h += '<button class="fn" data-act="pin-clear">지움</button>';
+  h += '<button data-act="pin" data-k="0">0</button>';
+  h += '<button class="fn" data-act="pin-del" aria-label="한 자리 지우기">⌫</button>';
+  h += '</div>';
+  if (isStaff) h += '<div class="pin-hint">시범 운영 중에는 <b>' + STAFF_PIN + '</b>으로 들어가실 수 있어요.</div>';
+  else h += '<div class="pin-hint">센터장 PIN은 실장님만 보관해 주세요. 시범용 기본 PIN은 따로 안내드렸어요.</div>';
+  h += '</div>' + footer() + '</div>';
+  return h;
+}
+function codeScreen(){
+  var h = '<div class="wrap">' + topbar('보호자 리포트', '어르신별 전용 코드', 'go-home');
+  h += '<div class="pinbox">';
+  h += '<h2>👨‍👩‍👧 보호자 리포트</h2>';
+  h += '<p>보호자님께 받으신 4자리 코드를 눌러 주세요</p>';
+  h += '<div class="dots">';
+  for (var i = 0; i < 4; i++) h += '<span class="dot' + (i < CODEBUF.length ? ' on' : '') + '" aria-hidden="true"></span>';
+  h += '</div>';
+  h += '<div class="keypad">';
+  [1,2,3,4,5,6,7,8,9].forEach(function(n){ h += '<button data-act="code" data-k="' + n + '">' + n + '</button>'; });
+  h += '<button class="fn" data-act="code-clear">지움</button>';
+  h += '<button data-act="code" data-k="0">0</button>';
+  h += '<button class="fn" data-act="code-del" aria-label="한 자리 지우기">⌫</button>';
+  h += '</div>';
+  h += '<div class="pin-hint">코드는 어르신 한 분의 기록만 열립니다. 코드를 잊으셨으면 센터로 연락해 주세요.</div>';
+  h += '</div>' + footer() + '</div>';
+  return h;
+}
+
+/* ===== 3. 현장 1단계: 어르신 선택 ===== */
+function draftOf(rid){
+  try {
+    var raw = localStorage.getItem('rnhoya.draft.' + rid);
+    if (!raw) return null;
+    var d = JSON.parse(raw);
+    if (!d || d.date !== shift(0)) return null;
+    return d;
+  } catch (e) { return null; }
+}
+function viewStaff1(){
+  var h = '<div class="wrap">' + topbar('현장 기록', shift(0).replace(/-/g, '.') + ' · ' + (DB.settings.staff || '담당 직원'), 'go-home');
+  h += '<div class="card" style="padding:14px 16px">' +
+       '<div class="card-h" style="margin-bottom:8px">🙋 오늘 담당 <span class="mini">' + esc(DB.settings.staff || '담당 직원') + '</span></div>' +
+       '<div class="sub-t" style="margin-bottom:10px">어르신을 누르면 오늘 기록이 시작됩니다.</div>' +
+       '<div class="chips">' +
+         ['담당 직원','이정은','박미영','김효숙'].map(function(n){
+           return '<button class="chip sm' + ((DB.settings.staff || '담당 직원') === n ? ' on' : '') + '" data-act="pick-staff" data-v="' + esc(n) + '">' + esc(n) + '</button>';
+         }).join('') +
+       '</div>' +
+     '</div>';
+  DB.residents.forEach(function(r){
+    var tv = todayVisit(r.id);
+    var df = draftOf(r.id);
+    var st = tv ? badge('오늘 완료 ' + tv.at, 'done') : (df ? badge('작성 중 · 이어서', 'wait') : badge('미완료', 'wait'));
+    h += '<button class="mode" data-act="pick-resident" data-rid="' + r.id + '">' +
+      '<span class="mode-ico">' + (r.sex === '남' ? '👴' : '👵') + '</span>' +
+      '<span class="mode-txt"><b>' + esc(r.name) + ' 어르신</b>' +
+      '<small>' + esc(r.grade) + ' · ' + esc(r.tags.join(' · ')) + '</small></span>' +
+      '<span class="right">' + st + '</span>' +
+    '</button>';
+  });
+  h += '<div class="notice">📶 신호가 약해도 입력한 내용은 이 기기에 자동 임시저장됩니다. 전송 전에 화면을 닫지 마세요.</div>';
+  h += footer() + '</div>';
+  h += staffNav('care');
+  return h;
+}
+
+/* ===== 4. 현장 2단계: 오늘 돌봄 체크 ===== */
+function newForm(rid){
+  return { rid: rid, date: shift(0), bpS:'', bpD:'', pulse:'', glucose:'',
+           meal:'', med:'', bowel:'', cares:[], photo:'', photoConsent:false,
+           memo:'', audio:'', audioDur:0, staff: DB.settings.staff || '담당 직원' };
+}
+function viewStaff2(){
+  var r = res(FORM.rid);
+  if (!r) return viewHome();
+  var last = lastVisitBeforeToday(r.id);
+  var h = '<div class="wrap">' + topbar(esc(r.name) + ' 어르신', esc(r.grade) + ' · ' + esc(r.tags.join(' · ')), 'go-staff1');
+  h += '<div class="steps no-print"><span class="step on">1</span><span class="step on">2</span><span class="step">3</span><span class="steps-t">2 / 3 · 오늘 돌봄 체크</span></div>';
+
+  /* 활력징후 */
+  h += '<div class="card"><div class="card-h">💓 활력징후' +
+       (last ? '<button class="mini" data-act="same-last">지난번과 같음</button>' : '') + '</div>' +
+       '<div class="vitals">' +
+         '<div class="field span2"><label>혈압 (수축기 / 이완기)</label><div class="bp">' +
+           '<input data-f="bpS" type="text" inputmode="numeric" maxlength="3" value="' + esc(FORM.bpS) + '" aria-label="수축기 혈압">' +
+           '<span>/</span>' +
+           '<input data-f="bpD" type="text" inputmode="numeric" maxlength="3" value="' + esc(FORM.bpD) + '" aria-label="이완기 혈압">' +
+           '<span class="unit">mmHg</span></div></div>' +
+         '<div class="field"><label>혈당</label><div class="row-in">' +
+           '<input data-f="glucose" type="text" inputmode="numeric" maxlength="3" value="' + esc(FORM.glucose) + '" aria-label="혈당">' +
+           '<span class="unit">mg/dL</span></div></div>' +
+         '<div class="field"><label>맥박</label><div class="row-in">' +
+           '<input data-f="pulse" type="text" inputmode="numeric" maxlength="3" value="' + esc(FORM.pulse) + '" aria-label="맥박">' +
+           '<span class="unit">회/분</span></div></div>' +
+       '</div>' +
+       '<div class="sub-t" style="margin:10px 0 0">측정한 숫자만 누르면 돼요 · 예) 120 / 80 · 혈당 110 · 맥박 76</div></div>';
+
+  /* 식사·투약·배변 */
+  h += '<div class="card"><div class="card-h">🍚 오늘 상태</div>' +
+       segRow('식사', 'meal', FORM.meal, '드신 양') +
+       segRow('투약', 'med', FORM.med, '복용 여부') +
+       segRow('배변', 'bowel', FORM.bowel, '대소변 상태') +
+     '</div>';
+
+  /* 처치 */
+  h += '<div class="card"><div class="card-h">🩹 오늘 한 처치 <span class="sub-t" style="margin:0">여러 개 눌러도 돼요</span></div><div class="chips" id="careChips">';
+  CARE_ITEMS.forEach(function(c){
+    var on = FORM.cares.indexOf(c) >= 0;
+    h += '<button class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="care" data-v="' + esc(c) + '">' +
+         (on ? '<span class="tick">✓</span>' : '') + esc(c) + '</button>';
+  });
+  h += '</div></div>';
+
+  /* 사진 */
+  h += '<div class="card"><div class="card-h">📷 처치 사진 <span class="sub-t" style="margin:0">선택</span></div>';
+  h += '<div class="photo-box">';
+  if (FORM.photo) h += '<img class="photo-thumb" src="' + FORM.photo + '" alt="첨부한 처치 사진">';
+  else h += '<div class="photo-thumb">📷</div>';
+  h += '<div class="photo-meta">' + (FORM.photo ? '사진 1장 첨부됨' : '상처·욕창 등 확인이 필요할 때만 찍어 주세요.') + '</div>';
+  h += '<button class="btn ghost" style="width:auto;min-height:52px;padding:0 16px;font-size:.9rem" data-act="photo-pick">' + (FORM.photo ? '다시' : '촬영') + '</button>';
+  h += '</div>';
+  h += '<input type="file" accept="image/*" capture="environment" id="photoInput" style="display:none">';
+  h += '<button class="consent' + (FORM.photoConsent ? ' on' : '') + '" data-act="consent"><span class="box">' + (FORM.photoConsent ? '✓' : '') + '</span>보호자 촬영·공유 동의 확인</button>';
+  if (FORM.photo && !FORM.photoConsent) h += '<div class="warnline">동의 확인을 눌러야 사진이 보호자에게 전달됩니다. (사진 없이도 전송할 수 있어요)</div>';
+  h += '</div>';
+
+  h += '<div class="actbar"><button class="btn ghost prev" data-act="go-staff1">이전</button>' +
+       '<button class="btn pri" data-act="to-step3">다음 · 브리핑 →</button></div>';
+  h += '<p class="autosave">' + (todayVisit(r.id) ? '오늘 기록이 이미 있어요 · 새로 전송하면 추가 기록으로 저장됩니다.' : '입력한 내용은 자동으로 임시저장되고 있어요.') + '</p>';
+  h += footer() + '</div>';
+  h += staffNav('care');
+  return h;
+}
+
+/* ===== 5. 현장 3단계: 음성 브리핑 & 전송 ===== */
+var REC = { mr:null, stream:null, chunks:[], startedAt:0, tick:null, err:'', has:false };
+
+function micOK(){ return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+function pickMime(){
+  if (!window.MediaRecorder) return '';
+  var list = ['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'];
+  for (var i = 0; i < list.length; i++){
+    try { if (MediaRecorder.isTypeSupported(list[i])) return list[i]; } catch (e) {}
+  }
+  return '';
+}
+function startRec(){
+  if (!micOK()){ REC.err = 'unsupported'; render(true); toast('이 브라우저는 녹음을 지원하지 않아요. 메모로 남겨 주세요.'); return; }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+    REC.stream = stream; REC.chunks = []; REC.err = '';
+    var mr;
+    try {
+      var mime = pickMime();
+      mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    } catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { REC.err = 'start-fail'; stopTracks(); render(true); return; } }
+    REC.mr = mr;
+    mr.ondataavailable = function(e){ if (e.data && e.data.size) REC.chunks.push(e.data); };
+    mr.onstop = function(){ finishRec(); };
+    try { mr.start(); } catch (e) { REC.err = 'start-fail'; stopTracks(); render(true); return; }
+    REC.has = true; REC.startedAt = Date.now();
+    render(true);
+    REC.tick = setInterval(function(){
+      var el = document.getElementById('recTime');
+      if (!el) return;
+      var s = Math.floor((Date.now() - REC.startedAt) / 1000);
+      el.textContent = pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+      if (s >= 45) stopRec();
+    }, 250);
+  }).catch(function(){
+    REC.err = 'denied'; REC.has = false; render(true);
+    toast('마이크를 쓸 수 없어요. 아래 메모로 남겨 주세요.');
+  });
+}
+function stopTracks(){
+  if (REC.stream){ try { REC.stream.getTracks().forEach(function(t){ t.stop(); }); } catch (e) {} REC.stream = null; }
+  if (REC.tick){ clearInterval(REC.tick); REC.tick = null; }
+}
+function stopRec(){ if (REC.mr && REC.mr.state !== 'inactive'){ try { REC.mr.stop(); } catch (e) {} } stopTracks(); }
+function finishRec(){
+  if (!FORM){ stopTracks(); return; }
+  var dur = Math.max(1, Math.round((Date.now() - REC.startedAt) / 1000));
+  var type = (REC.mr && REC.mr.mimeType) || 'audio/webm';
+  var blob;
+  try { blob = new Blob(REC.chunks, { type: type }); } catch (e) { REC.err = 'read-fail'; render(true); return; }
+  var fr = new FileReader();
+  fr.onload = function(){
+    FORM.audio = String(fr.result);
+    FORM.audioDur = dur;
+    REC.has = true;
+    render(true);
+    toast('녹음 완료 · ' + dur + '초');
+  };
+  fr.onerror = function(){ REC.err = 'read-fail'; render(true); toast('녹음을 저장하지 못했어요. 메모로 남겨 주세요.'); };
+  fr.readAsDataURL(blob);
+}
+
+function viewStaff3(){
+  var r = res(FORM.rid);
+  if (!r) return viewHome();
+  var vit = [];
+  if (FORM.bpS) vit.push('혈압 ' + FORM.bpS + '/' + (FORM.bpD || '-'));
+  if (FORM.glucose) vit.push('혈당 ' + FORM.glucose);
+  if (FORM.pulse) vit.push('맥박 ' + FORM.pulse);
+
+  var h = '<div class="wrap">' + topbar(esc(r.name) + ' 어르신', '마지막 단계 · 브리핑', 'go-staff2');
+  h += '<div class="steps no-print"><span class="step on">1</span><span class="step on">2</span><span class="step on">3</span><span class="steps-t">3 / 3 · 보호자에게 전달</span></div>';
+
+  /* 요약 */
+  h += '<div class="card"><div class="card-h">📋 오늘 기록 확인</div>';
+  if (vit.length) h += '<div class="quote" style="margin-bottom:10px">' + esc(vit.join(' · ')) + '</div>';
+  h += '<div class="checklist">' +
+       ckRow('식사', FORM.meal) + ckRow('투약', FORM.med) + ckRow('배변', FORM.bowel) +
+       '</div>';
+  if (FORM.cares.length) h += '<div class="chips" style="margin-top:12px">' + FORM.cares.map(function(c){ return '<span class="chip sm on">' + esc(c) + '</span>'; }).join('') + '</div>';
+  if (FORM.photo) h += '<div class="warnline" style="background:#EFF7F4;color:#2C564B">' + (FORM.photoConsent ? '📷 사진 1장도 함께 전달됩니다.' : '📷 사진은 동의 확인이 없어 전달되지 않습니다.') + '</div>';
+  h += '</div>';
+
+  /* 음성 */
+  var recording = REC.mr && REC.mr.state === 'recording';
+  h += '<div class="card"><div class="card-h">🎙️ 15~30초 음성 브리핑</div>';
+  if (recording){
+    h += '<div class="quote" style="margin-bottom:12px;text-align:center;font-size:1.5rem;font-weight:900">🎙️ <span id="recTime">00:00</span></div>';
+    h += '<div class="sub-t" style="text-align:center;margin:0 0 12px">녹음 중이에요. 다 말씀하신 뒤 아래 버튼을 눌러 주세요.</div>';
+    h += '<button class="btn sos" data-act="rec-stop">⏹ 녹음 끝내기</button>';
+  } else if (FORM.audio){
+    h += '<div class="quote" style="margin-bottom:8px">녹음 ' + FORM.audioDur + '초 · 보호자 리포트에서 그대로 재생됩니다.</div>';
+    h += '<audio controls src="' + FORM.audio + '"></audio>';
+    h += '<div class="actbar" style="margin-top:10px"><button class="btn ghost" data-act="rec-redo">다시 녹음</button></div>';
+  } else {
+    h += '<div class="sub-t" style="margin:0 0 12px">"오늘 혈압 안정적이고 발뒤꿈치 발적이 줄었어요"처럼 편하게 말해 주세요.</div>';
+    h += '<button class="btn ' + (REC.err === 'denied' ? 'ghost' : 'pri') + '" data-act="rec-toggle" id="recBtn">' +
+         (REC.err === 'denied' ? '🎙️ 마이크 사용이 막혀 있어요 (다시 시도)' : '🎙️ 녹음 시작') + '</button>';
+    if (REC.err === 'denied' || REC.err === 'unsupported' || REC.err === 'start-fail') {
+      h += '<div class="warnline">녹음이 안 되면 아래 <b>한 줄 메모</b>로 남겨 주세요. 보호자에게 글로 전달됩니다.</div>';
+    }
+    h += '<div class="sub-t" style="margin:10px 0 0;font-weight:700">45초가 되면 자동으로 멈춰요.</div>';
+    h += '<div style="display:flex;justify-content:center;margin-top:10px"><button class="mini" data-act="audio-pick">🎵 녹음 대신 음성 파일 첨부</button></div>';
+    h += '<input type="file" accept="audio/*" id="audioFile" style="display:none">';
+  }
+  h += '</div>';
+
+  /* 메모 */
+  h += '<div class="card"><div class="card-h">✏️ 한 줄 메모 <span class="sub-t" style="margin:0">' + (FORM.audio ? '선택' : '음성 대신') + '</span></div>';
+  h += '<textarea data-f="memo" rows="3" style="width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;font-size:.95rem;font-weight:600;line-height:1.55;outline:none;resize:vertical;background:#F8FBFA" placeholder="예) 오늘 혈압 안정적이고 식사 잘 하셨어요.">' + esc(FORM.memo) + '</textarea>';
+  h += '<div class="chips" style="margin-top:10px">' + MEMO_CHIPS.map(function(c){ return '<button class="chip sm" data-act="memo-chip" data-v="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>';
+  h += '</div>';
+
+  h += '<button class="btn pri" data-act="send" ' + (BUSY ? 'disabled' : '') + '>' + (BUSY ? '<span class="sp">⏳</span> 처리 중…' : '✅ 전송 완료') + '</button>';
+  h += '<p class="autosave">전송하면 보호자 리포트에 바로 반영됩니다.</p>';
+  h += footer() + '</div>';
+  h += staffNav('care');
+  return h;
+}
+function ckRow(k, v){
+  var cls = v === '양호' ? 'good' : v === '보통' ? 'warn' : v === '주의' ? 'bad' : 'na';
+  return '<div class="ck"><span class="dot2 ' + cls + '"></span>' + k + '<em>' + (v || '미선택') + '</em></div>';
+}
+function paintDots(n){
+  var ds = document.querySelectorAll('.dots .dot');
+  for (var i = 0; i < ds.length; i++) ds[i].className = 'dot' + (i < n ? ' on' : '');
+}
+function pickSeg(el, v){
+  var box = el.parentNode;
+  var kids = box.querySelectorAll('button');
+  for (var i = 0; i < kids.length; i++){ kids[i].className = ''; kids[i].setAttribute('aria-pressed', 'false'); }
+  el.className = 'on ' + (v === '양호' || v === '안전' ? 'good' : v === '보통' ? 'warn' : 'bad');
+  el.setAttribute('aria-pressed', 'true');
+}
+function paintCares(){
+  var box = document.getElementById('careChips');
+  if (!box || !FORM) return;
+  var out = '';
+  CARE_ITEMS.forEach(function(c){
+    var on = FORM.cares.indexOf(c) >= 0;
+    out += '<button class="chip' + (on ? ' on' : '') + '" aria-pressed="' + on + '" data-act="care" data-v="' + esc(c) + '">' + (on ? '<span class="tick">✓</span>' : '') + esc(c) + '</button>';
+  });
+  box.innerHTML = out;
+}
+
+/* ===== 6. 전송 완료 ===== */
+function viewDone(){
+  var r = res(VIEW.rid);
+  var v = todayVisit(VIEW.rid);
+  var h = '<div class="wrap"><div class="done-hero pop"><div class="done-mark">✓</div>' +
+    '<h2>보호자에게 전달됐어요</h2>' +
+    '<p>' + (r ? esc(r.name) + ' 어르신 댁 오늘 기록이 보호자 리포트에 반영됐습니다.' : '기록이 저장됐습니다.') + '</p></div>' +
+    '<div class="card" style="margin-top:14px"><div class="card-h">오늘 기록</div>' +
+      (v ? '<div class="checklist">' +
+        '<div class="ck"><span class="dot2 good"></span>방문 시각<em>' + esc(v.at) + '</em></div>' +
+        '<div class="ck"><span class="dot2 na"></span>혈압<em>' + (v.bpS ? v.bpS + '/' + (v.bpD || '-') : '미측정') + '</em></div>' +
+        '<div class="ck"><span class="dot2 na"></span>혈당<em>' + (v.glucose || '미측정') + '</em></div>' +
+        '<div class="ck"><span class="dot2 na"></span>처치<em>' + (v.cares.length ? v.cares.length + '개' : '없음') + '</em></div>' +
+      '</div>' : '') +
+    '</div>' +
+    '<div class="actbar" style="margin-top:12px"><button class="btn ghost" data-act="go-staff1">다른 어르신</button>' +
+    '<button class="btn pri" data-act="go-home">처음으로</button></div>' + footer() + '</div>';
+  return h;
+}
+
+/* ===== 7. 약봉투·낙상 체크 ===== */
+function viewMed(){
+  var rid = VIEW.rid || (FORM && FORM.rid) || DB.residents[0].id;
+  var r = res(rid) || DB.residents[0];
+  VIEW.rid = r.id;
+  var f = lastFall(r.id);
+  var m = lastMed(r.id);
+  var h = '<div class="wrap">' + topbar('약봉투 · 낙상 체크', '담당 어르신을 고른 뒤 눌러 주세요', 'go-staff1');
+  h += '<div class="card" style="padding:12px"><div class="chips">';
+  DB.residents.forEach(function(x){
+    h += '<button class="chip sm' + (x.id === r.id ? ' on' : '') + '" data-act="med-res" data-rid="' + x.id + '">' + esc(x.name) + '</button>';
+  });
+  h += '</div></div>';
+
+  h += '<div class="card"><div class="card-h">💊 약봉투 메모</div>';
+  h += '<div class="photo-box" style="margin-bottom:10px">';
+  var mPhoto = VIEW.medPhoto || (m && m.photo) || '';
+  if (mPhoto) h += '<img class="photo-thumb" src="' + mPhoto + '" alt="약봉투 사진">';
+  else h += '<div class="photo-thumb">💊</div>';
+  h += '<div class="photo-meta">' + (m ? '최근 확인 ' + esc(m.at) : '약봉투 사진은 센터 확인용으로 보관됩니다.') + '</div>';
+  h += '<button class="btn ghost" style="width:auto;min-height:52px;padding:0 16px;font-size:.9rem" data-act="med-photo">사진</button>';
+  h += '</div>';
+  h += '<input type="file" accept="image/*" capture="environment" id="medPhotoInput" style="display:none">';
+  h += '<textarea data-f="medMemo" rows="3" style="width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;font-size:.92rem;font-weight:600;line-height:1.55;outline:none;resize:vertical;background:#F8FBFA" placeholder="예) 혈압약 아침 1정 · 당뇨약 식후 1정, 공복 복용 금지">' + esc(VIEW.medMemo != null ? VIEW.medMemo : (m ? m.memo : '')) + '</textarea>';
+  h += '<div class="chips" style="margin-top:10px">' +
+       ['아침약 확인','점심약 확인','저녁약 확인','중복 약 주의','어지럼 주의'].map(function(c){
+         return '<button class="chip sm" data-act="med-chip" data-v="' + esc(c) + '">' + c + '</button>';
+       }).join('') + '</div>';
+  h += '</div>';
+
+  h += '<div class="card"><div class="card-h">🏠 집 안 낙상 위험 5항목</div><div class="sub-t" style="margin:-6px 0 12px">' + (f ? '최근 확인 ' + esc(f.at) : '아직 확인한 기록이 없어요.') + '</div>';
+  FALL_ITEMS.forEach(function(it){
+    var cur = (VIEW.fall && VIEW.fall[it]) || (f && f.items ? f.items[it] : '') || '';
+    h += '<div class="qrow"><div class="q-l">' + esc(it) + '</div><div class="seg seg2">' +
+      '<button class="' + (cur === '안전' ? 'on good' : '') + '" aria-pressed="' + (cur === '안전') + '" data-act="fall" data-v="안전" data-it="' + esc(it) + '">안전</button>' +
+      '<button class="' + (cur === '주의' ? 'on bad' : '') + '" aria-pressed="' + (cur === '주의') + '" data-act="fall" data-v="주의" data-it="' + esc(it) + '">주의</button>' +
+      '</div></div>';
+  });
+  h += '<textarea data-f="fallMemo" rows="2" style="width:100%;margin-top:12px;border:2px solid var(--line);border-radius:14px;padding:12px;font-size:.92rem;font-weight:600;line-height:1.55;outline:none;resize:vertical;background:#F8FBFA" placeholder="예) 욕실 매트 가장자리 말림, 밤 복도 조명 어두움">' + esc(VIEW.fallMemo != null ? VIEW.fallMemo : (f ? f.memo : '')) + '</textarea>';
+  h += '<button class="btn pri" style="margin-top:12px" data-act="med-save">💾 저장하기</button>';
+  h += '</div>';
+  h += footer() + '</div>';
+  h += staffNav('med');
+  return h;
+}
+
+/* ===== 8. 보호자 리포트 ===== */
+function bpSeries(rid){
+  return sortedVisits(rid).slice(-7).map(function(v){
+    return { l: md(v.date), v: v.bpS || 0, hot: (v.bpS >= 140 || v.bpD >= 90), bad: v.bpS >= 180 };
+  });
+}
+function glucSeries(rid){
+  return sortedVisits(rid).slice(-7).map(function(v){
+    return { l: md(v.date), v: v.glucose || 0, hot: (v.glucose >= 250), bad: v.glucose > 0 && v.glucose < 70 };
+  });
+}
+function barChart(series, max, unit){
+  if (!series.length) return '<div class="sub-t">기록이 아직 없어요.</div>';
+  return '<div class="chart">' + series.map(function(p){
+    var hv = p.v ? Math.max(6, Math.min(100, Math.round((p.v / max) * 100))) : 2;
+    return '<div class="bcol"><div class="bval">' + (p.v || '-') + '</div>' +
+      '<div class="btrack"><div class="bfill' + (p.bad ? ' bad' : p.hot ? ' hot' : '') + '" style="height:' + hv + '%"></div></div>' +
+      '<div class="blab">' + p.l + '</div></div>';
+  }).join('') + '</div><div class="chart-unit">' + unit + '</div>';
+}
+function viewGuardian(){
+  var r = res(SESS.rid);
+  if (!r) return viewHome();
+  var isPreview = SESS.role === 'admin';
+  var v = todayVisit(r.id);
+  var h = '<div class="wrap">' + topbar('보호자 리포트', '내일도 안심하고 맡기세요',
+    isPreview ? 'back-admin' : 'logout',
+    isPreview ? '<span class="mini">센터장 미리보기</span>' : '<span class="iconbtn ghosted"></span>');
+
+  h += '<div class="g-hero"><div class="nm">' + esc(r.name) + ' 어르신</div>' +
+    '<div class="meta">' + esc(r.sex) + ' · ' + r.age + '세 · 장기요양 ' + esc(r.grade) + '</div>' +
+    '<div class="st">' + (v ? '✅ 오늘 방문 완료 · ' + esc(v.at) : '⏳ 오늘 방문 전') + '</div></div>';
+
+  if (!v){
+    h += '<div class="card"><div class="card-h">오늘의 브리핑</div><div class="sub-t" style="margin:0">오늘 방문 기록이 아직 없어요. 방문 후 담당자가 기록을 남기면 바로 보실 수 있습니다.</div></div>';
+  } else {
+    h += '<div class="card"><div class="card-h">📋 오늘의 돌봄 브리핑 <span class="sub-t" style="margin:0">' + esc(v.staff) + ' · ' + esc(v.at) + '</span></div>';
+    h += '<div class="tiles">' +
+      '<div class="tile' + (v.bpS >= 140 ? ' hot' : '') + '"><div class="k">혈압</div><div class="v">' + (v.bpS ? v.bpS + '/' + (v.bpD || '-') : '-') + ' <small>mmHg</small></div></div>' +
+      '<div class="tile' + (v.glucose && v.glucose < 70 ? ' hot' : '') + '"><div class="k">혈당</div><div class="v">' + (v.glucose || '-') + ' <small>mg/dL</small></div></div>' +
+      '<div class="tile"><div class="k">맥박</div><div class="v">' + (v.pulse || '-') + ' <small>회/분</small></div></div>' +
+      '<div class="tile"><div class="k">체온</div><div class="v">' + (v.temp || '-') + ' <small>℃</small></div></div>' +
+      '</div>';
+    h += '<div class="checklist" style="margin-top:14px">' +
+      ckRow('식사', v.meal) + ckRow('투약', v.med) + ckRow('배변', v.bowel) + '</div>';
+    if (v.cares && v.cares.length) h += '<div class="chips" style="margin-top:12px">' + v.cares.map(function(c){ return '<span class="chip sm on">' + esc(c) + '</span>'; }).join('') + '</div>';
+    h += '</div>';
+
+    h += '<div class="card"><div class="card-h">🎙️ 담당자 음성 브리핑</div>';
+    if (v.audio) h += '<audio controls src="' + v.audio + '"></audio>';
+    else if (v.memo) h += '<div class="quote">“' + esc(v.memo) + '”</div>';
+    else h += '<div class="sub-t" style="margin:0">오늘은 남긴 브리핑이 없습니다.</div>';
+    if (v.audio && v.memo) h += '<div class="quote" style="margin-top:10px">“' + esc(v.memo) + '”</div>';
+    h += '</div>';
+
+    if (v.photo && v.photoConsent){
+      h += '<div class="card"><div class="card-h">📷 처치 사진 <span class="sub-t" style="margin:0">촬영·공유 동의 완료</span></div>' +
+           '<img src="' + v.photo + '" alt="처치 사진" style="width:100%;border-radius:14px"></div>';
+    }
+  }
+
+  h += '<div class="card"><div class="card-h">📈 최근 7일 추이</div>' +
+    '<div class="sub-t" style="margin:-4px 0 4px">혈압 (수축기)</div>' + barChart(bpSeries(r.id), 180, 'mmHg · 점선 없이 날짜순') +
+    '<div class="sub-t" style="margin:12px 0 4px">혈당</div>' + barChart(glucSeries(r.id), 250, 'mg/dL · 식전 기준') +
+    '</div>';
+
+  var m = lastMed(r.id), f = lastFall(r.id);
+  h += '<div class="card"><div class="card-h">💊 복약 주의</div>' +
+    (m ? '<div class="quote">' + esc(m.memo) + '</div><div class="sub-t" style="margin:8px 0 0">확인 ' + esc(m.at) + '</div>'
+       : '<div class="sub-t" style="margin:0">등록된 복약 메모가 없습니다.</div>') + '</div>';
+
+  h += '<div class="card"><div class="card-h">🏠 집 안 낙상 예방 포인트</div>';
+  if (f){
+    var warns = FALL_ITEMS.filter(function(it){ return f.items && f.items[it] === '주의'; });
+    if (warns.length) h += '<div class="chips" style="margin-bottom:10px">' + warns.map(function(w){ return '<span class="chip sm" style="background:#FFF4E2;color:#8A5200">⚠️ ' + esc(w) + '</span>'; }).join('') + '</div>';
+    if (f.memo) h += '<div class="quote">' + esc(f.memo) + '</div>';
+    h += '<div class="sub-t" style="margin:8px 0 0">확인 ' + esc(f.at) + '</div>';
+  } else {
+    h += '<div class="sub-t" style="margin:0">첫 방문 낙상 위험 점검 후 안내드립니다.</div>';
+  }
+  h += '</div>';
+
+  h += '<div class="card"><div class="card-h">🏥 주치의용 1페이지 리포트</div>' +
+    '<div class="sub-t" style="margin:-6px 0 12px">병원 외래에 보여 주거나 인쇄·PDF로 저장할 수 있어요.</div>' +
+    '<button class="btn ghost" data-act="doctor">📄 리포트 열기</button></div>';
+
+  h += footer() + '</div>';
+  return h;
+}
+
+/* ===== 9. 주치의용 1페이지 리포트 ===== */
+function viewDoctor(){
+  var r = res(VIEW.rid || SESS.rid);
+  if (!r) return viewHome();
+  var list = sortedVisits(r.id).slice(-7);
+  var v = todayVisit(r.id);
+  var m = lastMed(r.id), f = lastFall(r.id);
+  var dleft = daysUntil(r.dirEnd);
+  var allFlags = [];
+  list.forEach(function(x){ flagsOf(x).forEach(function(fl){ if (allFlags.indexOf(fl.t) < 0) allFlags.push(fl.t); }); });
+  if (fallWarnCount(r.id)) allFlags.push('낙상 위험 ' + fallWarnCount(r.id) + '항목');
+
+  var h = '<div class="report-wrap">';
+  h += '<div class="printbar no-print">' +
+    '<button class="btn ghost" data-act="' + (VIEW.prev === 'admin' ? 'back-admin' : 'back-guardian') + '">← 돌아가기</button>' +
+    '<button class="btn pri" data-act="print">🖨️ 인쇄 / PDF</button></div>';
+  h += '<div class="report">';
+  h += '<h1>방문간호 대상자 상태 요약 리포트</h1>';
+  h += '<div class="r-sub">최근 7일 방문 기록 · ' + shift(0).replace(/-/g, '.') + ' 발행 · 1페이지 요약</div>';
+
+  h += '<table class="rtable"><tr>' +
+    '<th style="width:22%">성명</th><td style="width:28%">' + esc(r.name) + '</td>' +
+    '<th style="width:22%">성별 / 연령</th><td>' + esc(r.sex) + ' / ' + r.age + '세</td></tr>' +
+    '<tr><th>장기요양등급</th><td>' + esc(r.grade) + '</td><th>방문간호지시서</th><td>' + esc(r.dirStart.replace(/-/g,'.')) + ' ~ <span style="white-space:nowrap">' + esc(r.dirEnd.replace(/-/g,'.')) + ' · ' + (dleft >= 0 ? 'D-' + dleft : '만료 ' + Math.abs(dleft) + '일') + '</span></td></tr>' +
+    '<tr><th>주요 간호문제</th><td colspan="3">' + esc(r.tags.join(' · ')) + ' — ' + esc(r.memo) + '</td></tr>' +
+    '</table>';
+
+  h += '<div class="rsec"><h2>최근 활력징후</h2><table class="rtable"><tr>' +
+    '<th>방문일</th><th>혈압(mmHg)</th><th>맥박</th><th>체온</th><th>혈당(mg/dL)</th><th>식사</th><th>투약</th><th>배변</th></tr>';
+  list.forEach(function(x){
+    h += '<tr><td>' + md(x.date) + '</td><td class="num">' + (x.bpS ? x.bpS + '/' + (x.bpD || '-') : '-') + '</td>' +
+      '<td class="num">' + (x.pulse || '-') + '</td><td class="num">' + (x.temp || '-') + '</td>' +
+      '<td class="num">' + (x.glucose || '-') + '</td><td>' + (x.meal || '-') + '</td>' +
+      '<td>' + (x.med || '-') + '</td><td>' + (x.bowel || '-') + '</td></tr>';
+  });
+  if (!list.length) h += '<tr><td colspan="8">기록 없음</td></tr>';
+  h += '</table></div>';
+
+  h += '<div class="rsec"><h2>처치 경과</h2>';
+  if (list.length){
+    h += '<ul>' + list.slice(-4).reverse().map(function(x){
+      return '<li>' + md(x.date) + ' — ' + (x.cares.length ? esc(x.cares.join(', ')) : '처치 없음') +
+             (x.memo ? ' / ' + esc(x.memo) : '') + '</li>';
+    }).join('') + '</ul>';
+  } else h += '<p>기록 없음</p>';
+  h += '</div>';
+
+  h += '<div class="rsec"><h2>복약 현황</h2><p>' + (m ? esc(m.memo) : '등록된 복약 정보 없음') + '</p></div>';
+
+  h += '<div class="rsec"><h2>특이사항 · 낙상 위험</h2><ul>' +
+    (allFlags.length ? allFlags.map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('') : '<li>특이 소견 없음</li>') +
+    (f && f.memo ? '<li>주거환경: ' + esc(f.memo) + '</li>' : '') +
+    (v ? '<li>금일 방문 ' + esc(v.at) + ' · 담당 ' + esc(v.staff) + '</li>' : '<li>금일 방문 기록 없음</li>') +
+    '</ul></div>';
+
+  h += '<div class="rfoot"><span>© RN Hoya · 내부·시범 운영 전용 · 데모 데이터</span><span>발행 ' + shift(0).replace(/-/g,'.') + '</span></div>';
+  h += '</div></div>';
+  return h;
+}
+
+/* ===== 10. 센터장 관제 ===== */
+function viewAdmin(){
+  var sos = openSOS();
+  var todayList = DB.residents.map(function(r){ return { r: r, v: todayVisit(r.id) }; });
+  var doneN = todayList.filter(function(x){ return x.v; }).length;
+
+  var h = '<div class="wrap">' + topbar('센터장 관제', shift(0).replace(/-/g, '.') + ' · 방문 ' + doneN + '/' + DB.residents.length + ' 완료', 'logout',
+    '<button class="mini" data-act="font">가<sup>+</sup></button>');
+
+  /* SOS 최상단 */
+  if (sos.length){
+    sos.forEach(function(s){
+      var r = s.rid ? res(s.rid) : null;
+      h += '<div class="sos-card"><div class="t">🚨 긴급 SOS</div>' +
+        '<div class="m">' + (r ? esc(r.name) + ' 어르신 댁' : '어르신 미선택') + ' · ' + esc(s.at) + ' · ' + esc(s.staff || '담당 직원') + '</div>' +
+        '<button class="btn sos" data-act="ack" data-id="' + s.id + '">확인 처리</button></div>';
+    });
+  } else {
+    h += '<div class="card" style="padding:14px 16px"><div class="ck"><span class="dot2 good"></span>긴급 SOS 알림 없음<em>' + nowHM() + ' 기준</em></div></div>';
+  }
+
+  /* 오늘 방문 현황 */
+  h += '<div class="card"><div class="card-h">🩺 오늘 방문 현황</div>';
+  todayList.forEach(function(x){
+    var vis = x.v || lastVisitBeforeToday(x.r.id);
+    var fl = vis ? flagsOf(vis) : [];
+    if (fallWarnCount(x.r.id) && vis) fl.push({ t: '낙상주의', k: 'warn' });
+    h += '<div class="row">' + avatar(x.r.name) +
+      '<div class="who"><b>' + esc(x.r.name) + ' <span class="badge">' + esc(x.r.grade) + '</span></b>' +
+      '<small>' + (x.v ? '완료 ' + esc(x.v.at) + ' · ' + esc(x.v.cares.join(', ') || '처치 없음') : '미완료 · 방문 예정 · 최근 ' + (vis ? md(vis.date) : '-')) + '</small>' +
+      flagHTML(fl) + '</div>' +
+      '<div class="right">' + (x.v ? badge('완료', 'done') : badge('대기', 'wait')) + '</div>' +
+    '</div>';
+    h += '<div class="actbar" style="margin:0 0 10px"><button class="btn ghost" style="min-height:46px;font-size:.86rem" data-act="admin-guardian" data-rid="' + x.r.id + '">보호자 화면</button>' +
+         '<button class="btn ghost" style="min-height:46px;font-size:.86rem" data-act="admin-doctor" data-rid="' + x.r.id + '">주치의 리포트</button></div>';
+  });
+  h += '</div>';
+
+  /* 지시서 만료 */
+  h += '<div class="card"><div class="card-h">📄 방문간호지시서 180일</div>';
+  var soon = DB.residents.filter(function(r){ return daysUntil(r.dirEnd) <= 14; })
+    .sort(function(a,b){ return daysUntil(a.dirEnd) - daysUntil(b.dirEnd); });
+  if (soon.length){
+    soon.forEach(function(r){
+      var d = daysUntil(r.dirEnd);
+      h += '<div class="row"><div class="av" style="background:#FFF4E2;color:#8A5200">📄</div>' +
+        '<div class="who"><b>' + esc(r.name) + '</b><small>' + esc(r.dirEnd.replace(/-/g,'.')) + ' 만료</small></div>' +
+        '<div class="right">' + badge(d >= 0 ? 'D-' + d : '만료 ' + Math.abs(d) + '일', d <= 3 || d < 0 ? 'risk' : 'warn') + '</div></div>';
+    });
+    h += '<div class="warnline">만료 전에 의뢰 의원에 지시서 재발급을 요청해 주세요.</div>';
+  } else {
+    h += '<div class="ck"><span class="dot2 good"></span>14일 내 만료되는 지시서 없음<em></em></div>';
+  }
+  h += '</div>';
+
+  /* 보호자 코드 관리 */
+  h += '<div class="card"><div class="card-h">🔑 보호자 입장 코드</div>' +
+    '<div class="sub-t" style="margin:-6px 0 12px">코드는 어르신 1명의 기록만 열립니다. 차단하면 즉시 접속이 막힙니다.</div>';
+  DB.residents.forEach(function(r){
+    h += '<div class="row">' + avatar(r.name) +
+      '<div class="who"><b>' + esc(r.name) + '</b><small>코드 ' + esc(r.code) + ' · ' + (r.codeOn ? '사용 중' : '차단됨') + '</small></div>' +
+      '<div class="right" style="display:flex;gap:6px">' +
+        '<button class="mini" data-act="code-change" data-rid="' + r.id + '">변경</button>' +
+        '<button class="mini' + (r.codeOn ? '' : '') + '" data-act="code-toggle" data-rid="' + r.id + '">' + (r.codeOn ? '차단' : '해제') + '</button>' +
+      '</div></div>';
+  });
+  h += '</div>';
+
+  /* 설정 */
+  h += '<div class="card"><div class="card-h">⚙️ 센터 설정</div>' +
+    '<div class="row"><div class="who"><b>센터장 연락처</b><small>' + (DB.settings.centerPhone ? esc(DB.settings.centerPhone) : '등록 전 — SOS 화면의 전화 버튼에 쓰입니다') + '</small></div>' +
+    '<div class="right"><button class="mini" data-act="phone-set">등록</button></div></div>' +
+    '<div class="row"><div class="who"><b>글씨 크기</b><small>현장에서 크게 보기</small></div>' +
+    '<div class="right"><button class="mini" data-act="font">' + Math.round((DB.settings.fontScale || 1) * 100) + '%</button></div></div>' +
+    '<div class="row"><div class="who"><b>시연 데이터 초기화</b><small>가상 어르신 3명·최근 기록을 다시 만듭니다</small></div>' +
+    '<div class="right"><button class="mini" data-act="reset-demo">초기화</button></div></div>' +
+  '</div>';
+
+  h += footer() + '</div>';
+  return h;
+}
+
+/* ===== 렌더 ===== */
+var toastT = null;
+function toast(msg){
+  var t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toastT);
+  toastT = setTimeout(function(){ t.hidden = true; }, 2400);
+}
+function render(keepScroll){
+  var app = document.getElementById('app');
+  var html = '';
+  switch (VIEW.name){
+    case 'home': html = viewHome(); break;
+    case 'staffLogin': html = pinScreen('staff'); break;
+    case 'adminLogin': html = pinScreen('admin'); break;
+    case 'guardianLogin': html = codeScreen(); break;
+    case 'staff1': html = viewStaff1(); break;
+    case 'staff2': html = viewStaff2(); break;
+    case 'staff3': html = viewStaff3(); break;
+    case 'done': html = viewDone(); break;
+    case 'med': html = viewMed(); break;
+    case 'guardian': html = viewGuardian(); break;
+    case 'doctor': html = viewDoctor(); break;
+    case 'admin': html = viewAdmin(); break;
+    default: html = viewHome();
+  }
+  var y = window.pageYOffset || 0;
+  app.innerHTML = html;
+  document.documentElement.style.setProperty('--tscale', String(DB.settings.fontScale || 1));
+  if (keepScroll) window.scrollTo(0, y); else window.scrollTo(0, 0);
+  /* file input 연결 */
+  var pi = document.getElementById('photoInput');
+  if (pi) pi.addEventListener('change', function(){ onPhoto(pi, 'photo'); });
+  var mi = document.getElementById('medPhotoInput');
+  if (mi) mi.addEventListener('change', function(){ onPhoto(mi, 'med'); });
+  var ai = document.getElementById('audioFile');
+  if (ai) ai.addEventListener('change', function(){ onAudio(ai); });
+}
+
+/* ===== 동작 ===== */
+function go(name){ VIEW.name = name; PINBUF = ''; CODEBUF = ''; render(); }
+function saveDraft(){
+  if (!FORM) return;
+  try { localStorage.setItem('rnhoya.draft.' + FORM.rid, JSON.stringify(FORM)); } catch (e) {}
+}
+function clearDraft(rid){ try { localStorage.removeItem('rnhoya.draft.' + rid); } catch (e) {} }
+
+function onPhoto(input, kind){
+  var file = input.files && input.files[0];
+  if (!file) return;
+  var url = URL.createObjectURL(file);
+  var img = new Image();
+  img.onload = function(){
+    try {
+      var max = 760;
+      var s = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.width * s));
+      c.height = Math.max(1, Math.round(img.height * s));
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      var data = c.toDataURL('image/jpeg', 0.6);
+      if (kind === 'photo'){ FORM.photo = data; }
+      else { VIEW.medPhoto = data; }
+      URL.revokeObjectURL(url);
+      if (kind === 'photo') saveDraft();
+      render(true);
+      toast('사진을 첨부했어요');
+    } catch (e) {
+      URL.revokeObjectURL(url);
+      toast('사진을 처리하지 못했어요. 다시 찍어 주세요.');
+    }
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast('사진을 읽지 못했어요. 다시 찍어 주세요.'); };
+  img.src = url;
+}
+
+function onAudio(input){
+  var file = input.files && input.files[0];
+  if (!file || !FORM) return;
+  if (file.size > 1500000){ toast('1.5MB 이하 음성만 첨부할 수 있어요'); return; }
+  var fr = new FileReader();
+  fr.onload = function(){
+    FORM.audio = String(fr.result);
+    FORM.audioDur = 0;
+    try {
+      var a = new Audio(FORM.audio);
+      a.addEventListener('loadedmetadata', function(){
+        if (isFinite(a.duration) && a.duration > 0){ FORM.audioDur = Math.round(a.duration); render(true); }
+      });
+    } catch (e) {}
+    render(true);
+    toast('음성 파일을 첨부했어요');
+  };
+  fr.onerror = function(){ toast('음성 파일을 읽지 못했어요'); };
+  fr.readAsDataURL(file);
+}
+
+function sendVisit(){
+  if (BUSY) return;
+  if (!FORM.meal || !FORM.med || !FORM.bowel){ toast('식사·투약·배변을 모두 골라 주세요'); return; }
+  var memo = (FORM.memo || '').trim();
+  if (!FORM.audio && !memo){ toast('음성 녹음이나 한 줄 메모를 남겨 주세요'); return; }
+  if (!FORM.bpS && !FORM.bpD){
+    modal('혈압을 입력하지 않았어요', '혈압을 비워 두고 전송할까요? 나중에 센터에서 확인할 수 있습니다.', [
+      { label: '돌아가서 입력', cls: 'ghost' },
+      { label: '그대로 전송', cls: 'pri', fn: doSend }
+    ]);
+    return;
+  }
+  doSend();
+}
+function doSend(){
+  BUSY = true; render(true);
+  setTimeout(function(){
+    var rid = FORM.rid;
+    var v = {
+      id: 'v' + Date.now(), rid: rid, date: shift(0), at: nowHM(),
+      staff: DB.settings.staff || '담당 직원',
+      bpS: num(FORM.bpS), bpD: num(FORM.bpD), pulse: num(FORM.pulse), temp: 36.5,
+      glucose: num(FORM.glucose), meal: FORM.meal, med: FORM.med, bowel: FORM.bowel,
+      cares: FORM.cares.slice(),
+      photo: (FORM.photo && FORM.photoConsent) ? FORM.photo : '',
+      photoConsent: !!FORM.photoConsent,
+      audio: FORM.audio || '', audioDur: FORM.audioDur || 0,
+      memo: (FORM.memo || '').trim(), sentAt: shift(0) + ' ' + nowHM()
+    };
+    DB.visits.push(v);
+    save();
+    clearDraft(rid);
+    BUSY = false;
+    FORM = null; REC.has = false;
+    VIEW.rid = rid;
+    go('done');
+  }, 700);
+}
+function num(v){ var n = parseInt(String(v || '').replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; }
+
+function modal(title, body, actions){
+  closeModal();
+  var wrap = document.createElement('div');
+  wrap.className = 'overlay';
+  wrap.innerHTML = '<div class="sheet" role="dialog" aria-modal="true"><h3>' + title + '</h3>' +
+    '<div class="sheet-body">' + body + '</div><div class="sheet-actions"></div></div>';
+  var box = wrap.querySelector('.sheet-actions');
+  (actions || []).forEach(function(a){
+    if (a.href){
+      var link = document.createElement('a');
+      link.className = 'a-tel ' + (a.cls || 'ghost');
+      link.href = a.href;
+      link.textContent = a.label;
+      box.appendChild(link);
+      return;
+    }
+    var b = document.createElement('button');
+    b.className = 'btn ' + (a.cls || 'ghost');
+    b.textContent = a.label;
+    b.onclick = function(){ if (!a.keep) closeModal(); if (a.fn) a.fn(); };
+    box.appendChild(b);
+  });
+  wrap.addEventListener('click', function(e){ if (e.target === wrap) closeModal(); });
+  document.body.appendChild(wrap);
+  var f = wrap.querySelector('input');
+  if (f) setTimeout(function(){ try { f.focus(); } catch (e) {} }, 60);
+  return wrap;
+}
+function closeModal(){ var o = document.querySelector('.overlay'); if (o && o.parentNode) o.parentNode.removeChild(o); }
+
+function doSOS(){
+  var rid = (FORM && FORM.rid) || VIEW.rid || null;
+  var r = rid ? res(rid) : null;
+  modal('🚨 긴급 SOS',
+    (r ? '<b>' + esc(r.name) + ' 어르신 댁</b>에서 ' : '') + '긴급 상황인가요?<br>센터장 화면에 즉시 알림이 기록되고, 119·센터장 연락 안내가 열립니다.',
+    [
+      { label: '취소', cls: 'ghost' },
+      { label: '🚨 SOS 보내기', cls: 'sos', fn: function(){
+          var s = { id: 's' + Date.now(), rid: rid, at: shift(0) + ' ' + nowHM(), staff: DB.settings.staff || '담당 직원', ack: false };
+          DB.sos.push(s); save();
+          var phone = (DB.settings.centerPhone || '').replace(/[^0-9]/g, '');
+          modal('알림을 보냈어요',
+            '① 먼저 <b>가까운 안전</b>을 확보하세요. (넘어짐·출혈 확인)<br>' +
+            '② 의식·호흡이 위험하면 <b>119</b>에 전화하세요.<br>' +
+            '③ 센터장 화면에 SOS 기록이 남았습니다.',
+            [
+              { label: '📞 119 전화', cls: 'red', href: 'tel:119' },
+              phone
+                ? { label: '📞 센터장에게 전화', cls: 'ghost', href: 'tel:' + phone }
+                : { label: '센터장 연락처 미등록', cls: 'off', href: '#' },
+              { label: '닫기', cls: 'ghost' }
+            ]);
+        } }
+    ]);
+}
+
+function handleAction(act, el){
+  var rid = el.getAttribute('data-rid');
+  var v = el.getAttribute('data-v');
+  switch (act){
+    case 'go-home':
+      if (REC.mr && REC.mr.state === 'recording') stopRec();
+      SESS = { role: null, rid: null }; VIEW.prev = null; go('home'); break;
+    case 'go-staff-login': PINBUF = ''; go('staffLogin'); break;
+    case 'go-guardian-login': CODEBUF = ''; go('guardianLogin'); break;
+    case 'go-admin-login': PINBUF = ''; go('adminLogin'); break;
+
+    case 'pin':
+      if (LOCK.until > Date.now()){ toast('잠시 후 다시 시도해 주세요'); break; }
+      PINBUF += el.getAttribute('data-k');
+      paintDots(PINBUF.length);
+      if (PINBUF.length >= 4){
+        var pin = PINBUF;
+        if (VIEW.name === 'staffLogin' && pin === STAFF_PIN){
+          SESS = { role: 'staff', rid: null }; PINBUF = ''; go('staff1');
+        } else if (VIEW.name === 'adminLogin' && pin === ADMIN_PIN){
+          SESS = { role: 'admin', rid: null }; PINBUF = ''; go('admin');
+        } else {
+          PINBUF = ''; LOCK.fails++;
+          if (LOCK.fails >= 5){ LOCK.until = Date.now() + 30000; LOCK.fails = 0; }
+          render(); toast('PIN이 맞지 않아요. 다시 눌러 주세요.');
+        }
+      }
+      break;
+    case 'pin-del': PINBUF = PINBUF.slice(0, -1); paintDots(PINBUF.length); break;
+    case 'pin-clear': PINBUF = ''; paintDots(0); break;
+
+    case 'code':
+      if (LOCK.until > Date.now()){ toast('잠시 후 다시 시도해 주세요'); break; }
+      CODEBUF += el.getAttribute('data-k');
+      paintDots(CODEBUF.length);
+      if (CODEBUF.length >= 4){
+        var code = CODEBUF;
+        var found = null;
+        for (var i = 0; i < DB.residents.length; i++){ if (DB.residents[i].code === code) found = DB.residents[i]; }
+        CODEBUF = '';
+        if (!found){ LOCK.fails++; render(); toast('코드를 확인해 주세요.'); break; }
+        if (!found.codeOn){ render(); toast('이용이 중지된 코드입니다. 센터로 문의해 주세요.'); break; }
+        SESS = { role: 'guardian', rid: found.id };
+        go('guardian');
+      }
+      break;
+    case 'code-del': CODEBUF = CODEBUF.slice(0, -1); paintDots(CODEBUF.length); break;
+    case 'code-clear': CODEBUF = ''; paintDots(0); break;
+
+    case 'font': {
+      var seq = [1, 1.12, 1.25];
+      var cur = DB.settings.fontScale || 1;
+      var idx = seq.indexOf(cur);
+      DB.settings.fontScale = seq[(idx + 1) % seq.length];
+      save(); render(true);
+      toast('글씨 크기 ' + Math.round(DB.settings.fontScale * 100) + '%');
+      break;
+    }
+
+    case 'pick-staff':
+      DB.settings.staff = v; save(); render(); break;
+
+    case 'pick-resident': {
+      VIEW.name = 'staff2'; PINBUF = '';
+      var df = draftOf(rid);
+      FORM = df || newForm(rid);
+      if (!FORM.staff) FORM.staff = DB.settings.staff;
+      render();
+      break;
+    }
+
+    case 'seg': {
+      if (!FORM) break;
+      var q = el.getAttribute('data-q');
+      FORM[q] = v; pickSeg(el, v); saveDraft();
+      break;
+    }
+    case 'care': {
+      if (!FORM) break;
+      var idx2 = FORM.cares.indexOf(v);
+      if (idx2 >= 0) FORM.cares.splice(idx2, 1); else FORM.cares.push(v);
+      saveDraft(); paintCares();
+      break;
+    }
+    case 'same-last': {
+      var last = lastVisitBeforeToday(FORM.rid);
+      if (!last){ toast('지난 방문 기록이 없어요'); break; }
+      FORM.bpS = last.bpS ? String(last.bpS) : '';
+      FORM.bpD = last.bpD ? String(last.bpD) : '';
+      FORM.glucose = last.glucose ? String(last.glucose) : '';
+      FORM.pulse = last.pulse ? String(last.pulse) : '';
+      ['bpS','bpD','glucose','pulse'].forEach(function(k){
+        var inp = document.querySelector('[data-f="' + k + '"]');
+        if (inp) inp.value = FORM[k];
+      });
+      saveDraft();
+      toast('지난 방문 수치를 채웠어요');
+      break;
+    }
+    case 'consent':
+      if (!FORM) break;
+      FORM.photoConsent = !FORM.photoConsent; saveDraft(); render(true);
+      break;
+    case 'photo-pick': {
+      var pi = document.getElementById('photoInput');
+      if (pi) pi.click();
+      break;
+    }
+    case 'to-step3':
+      if (!FORM) break;
+      FORM.memo = (document.querySelector('[data-f="memo"]') || {}).value || FORM.memo;
+      saveDraft();
+      VIEW.name = 'staff3'; render();
+      break;
+
+    case 'rec-toggle': startRec(); break;
+    case 'rec-stop': stopRec(); break;
+    case 'audio-pick': {
+      var af = document.getElementById('audioFile');
+      if (af) af.click();
+      break;
+    }
+    case 'rec-redo':
+      FORM.audio = ''; FORM.audioDur = 0; REC.err = ''; render(true);
+      break;
+    case 'memo-chip': {
+      if (!FORM) break;
+      var txt = (FORM.memo || '').trim();
+      FORM.memo = txt ? txt + ' ' + v : v;
+      var ta = document.querySelector('[data-f="memo"]');
+      if (ta) ta.value = FORM.memo;
+      saveDraft();
+      break;
+    }
+    case 'send': sendVisit(); break;
+
+    case 'sos': doSOS(); break;
+
+    case 'go-staff1':
+      if (FORM) saveDraft();
+      if (REC.mr && REC.mr.state === 'recording') stopRec();
+      REC.has = false; VIEW.name = 'staff1'; render(); break;
+    case 'go-staff2':
+      if (FORM){ FORM.memo = (document.querySelector('[data-f="memo"]') || {}).value || FORM.memo; }
+      VIEW.name = 'staff2'; render(); break;
+    case 'go-med':
+      if (FORM) VIEW.rid = FORM.rid;
+      if (!VIEW.rid) VIEW.rid = DB.residents[0].id;
+      VIEW.medMemo = null; VIEW.fallMemo = null; VIEW.fall = null;
+      VIEW.name = 'med'; render(); break;
+    case 'med-res':
+      VIEW.rid = rid; VIEW.medMemo = null; VIEW.fallMemo = null; VIEW.fall = null;
+      render(); break;
+    case 'med-photo': {
+      var mi = document.getElementById('medPhotoInput');
+      if (mi) mi.click();
+      break;
+    }
+    case 'med-chip': {
+      var base = VIEW.medMemo != null ? VIEW.medMemo : ((lastMed(VIEW.rid) || {}).memo || '');
+      VIEW.medMemo = (base ? base + ' ' : '') + v;
+      var tm = document.querySelector('[data-f="medMemo"]');
+      if (tm) tm.value = VIEW.medMemo;
+      break;
+    }
+    case 'fall': {
+      var it = el.getAttribute('data-it');
+      if (!VIEW.fall){
+        var lf = lastFall(VIEW.rid);
+        VIEW.fall = {};
+        FALL_ITEMS.forEach(function(k){ VIEW.fall[k] = (lf && lf.items && lf.items[k]) || ''; });
+      }
+      VIEW.fall[it] = v; pickSeg(el, v);
+      break;
+    }
+    case 'med-save': {
+      var fallMemo = (document.querySelector('[data-f="fallMemo"]') || {}).value || '';
+      var medMemo = (document.querySelector('[data-f="medMemo"]') || {}).value || '';
+      var items = {};
+      var cur = VIEW.fall;
+      if (!cur){
+        var lf2 = lastFall(VIEW.rid);
+        FALL_ITEMS.forEach(function(k){ items[k] = (lf2 && lf2.items && lf2.items[k]) || ''; });
+      } else {
+        FALL_ITEMS.forEach(function(k){ items[k] = cur[k] || ''; });
+      }
+      var missing = FALL_ITEMS.filter(function(k){ return !items[k]; });
+      if (missing.length < FALL_ITEMS.length){
+        DB.falls.push({ id: 'f' + Date.now(), rid: VIEW.rid, at: shift(0) + ' ' + nowHM(), staff: DB.settings.staff || '담당 직원', items: items, memo: fallMemo.trim() });
+      }
+      if (medMemo.trim() || VIEW.medPhoto){
+        DB.medbags.push({ id: 'm' + Date.now(), rid: VIEW.rid, at: shift(0) + ' ' + nowHM(), staff: DB.settings.staff || '담당 직원', photo: VIEW.medPhoto || '', memo: medMemo.trim() });
+      }
+      save();
+      VIEW.medMemo = null; VIEW.fallMemo = null; VIEW.fall = null; VIEW.medPhoto = null;
+      render(true);
+      toast(missing.length ? '저장했어요 · ' + missing.length + '항목은 아직 비어 있어요' : '낙상 점검까지 저장했어요');
+      break;
+    }
+
+    case 'doctor':
+      VIEW.rid = (SESS.role === 'admin') ? (VIEW.rid || SESS.rid) : SESS.rid;
+      VIEW.prev = (SESS.role === 'admin' ? 'admin' : 'guardian');
+      VIEW.name = 'doctor'; render(); break;
+    case 'admin-doctor': VIEW.rid = rid; VIEW.prev = 'admin'; VIEW.name = 'doctor'; render(); break;
+    case 'back-admin': VIEW.name = 'admin'; render(); break;
+    case 'back-guardian': VIEW.name = 'guardian'; render(); break;
+    case 'print': try { window.print(); } catch (e) { toast('인쇄 창을 열 수 없어요'); } break;
+
+    case 'admin-guardian':
+      SESS = { role: 'admin', rid: rid };
+      VIEW.prev = 'admin';
+      go('guardian');
+      break;
+
+    case 'ack': {
+      var id = el.getAttribute('data-id');
+      DB.sos.forEach(function(s){ if (s.id === id) s.ack = true; });
+      save(); render(); toast('SOS 알림을 확인 처리했어요');
+      break;
+    }
+    case 'code-change': {
+      var target = res(rid);
+      modal('보호자 코드 변경', '<b>' + esc(target.name) + '</b> 어르신의 새 4자리 코드를 입력하세요.<div><input id="newCode" type="text" inputmode="numeric" maxlength="4" placeholder="4자리"></div>', [
+        { label: '취소', cls: 'ghost' },
+        { label: '변경하기', cls: 'pri', keep: true, fn: function(){
+            var inp = document.getElementById('newCode');
+            var val = (inp && inp.value ? inp.value : '').replace(/[^0-9]/g, '');
+            if (val.length !== 4){ toast('4자리 숫자를 입력해 주세요'); return; }
+            var dup = DB.residents.filter(function(x){ return x.code === val && x.id !== target.id; });
+            if (dup.length){ toast('다른 어르신이 쓰는 코드예요'); return; }
+            closeModal();
+            target.code = val; target.codeOn = true; save(); render();
+            toast('코드를 변경했어요 · 새 코드 ' + val);
+          } }
+      ]);
+      break;
+    }
+    case 'code-toggle': {
+      var t2 = res(rid);
+      t2.codeOn = !t2.codeOn; save(); render();
+      toast(t2.name + ' 어르신 코드 ' + (t2.codeOn ? '사용 재개' : '차단'));
+      break;
+    }
+    case 'phone-set': {
+      modal('센터장 연락처', 'SOS 화면의 전화 버튼에 쓰입니다. 이 기기에만 저장됩니다.<div><input id="cPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" value="' + esc(DB.settings.centerPhone || '') + '"></div>', [
+        { label: '취소', cls: 'ghost' },
+        { label: '저장', cls: 'pri', keep: true, fn: function(){
+            var inp = document.getElementById('cPhone');
+            DB.settings.centerPhone = (inp && inp.value ? inp.value : '').trim();
+            closeModal();
+            save(); render(); toast('센터장 연락처를 저장했어요');
+          } }
+      ]);
+      break;
+    }
+    case 'reset-demo':
+      modal('시연 데이터 초기화', '저장된 기록을 지우고 가상 어르신 3명 데이터를 다시 만듭니다. 계속할까요?', [
+        { label: '취소', cls: 'ghost' },
+        { label: '초기화', cls: 'pri', fn: function(){
+            DB = seedDB(); save();
+            ['r1','r2','r3'].forEach(clearDraft);
+            VIEW.rid = null; render(); toast('시연 데이터를 다시 만들었어요');
+          } }
+      ]);
+      break;
+
+    case 'logout': SESS = { role: null, rid: null }; VIEW.prev = null; go('home'); break;
+    default: break;
+  }
+}
+
+/* ===== 시작 ===== */
+DB = load();
+save();
+
+var appEl = document.getElementById('app');
+appEl.addEventListener('click', function(ev){
+  var el = ev.target.closest('[data-act]');
+  if (!el) return;
+  if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
+  handleAction(el.getAttribute('data-act'), el);
+});
+appEl.addEventListener('input', function(ev){
+  var el = ev.target.closest('[data-f]');
+  if (!el) return;
+  var f = el.getAttribute('data-f');
+  if (f === 'medMemo'){ VIEW.medMemo = el.value; return; }
+  if (f === 'fallMemo'){ VIEW.fallMemo = el.value; return; }
+  if (!FORM) return;
+  FORM[f] = el.value;
+  saveDraft();
+});
+
+render();
+})();
+</script>
+</body>
+</html>
