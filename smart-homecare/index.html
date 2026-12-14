@@ -2037,13 +2037,13 @@ function viewClient(){
 /* ===== 외국인 VIP 트랙 ===== */
 function viewVip(){
   var lang = VIEW.vlang || DB.settings.lang || 'en';
-  if (lang==='ko') lang='en';
+  if (!VIEW.vlang && lang === 'ko') lang = 'en';
   var vips = [];
   for (var i=0;i<DB.clients.length;i++) if (DB.clients[i].tier.indexOf('VIP')===0) vips.push(DB.clients[i]);
   var h = '<div class="wrap">' + topbar('외국인 VIP 트랙', '다국어 의전 · 영문 서류 · 실명 마스킹', 'go-home');
   h += protoNote();
   h += '<div class="langtabs">';
-  var ls = [{k:'en',t:'English'},{k:'zh',t:'中文'},{k:'ja',t:'日本語'}];
+  var ls = [{k:'ko',t:'한국어'},{k:'en',t:'English'},{k:'zh',t:'中文'},{k:'ja',t:'日本語'}];
   for (var l=0;l<ls.length;l++) h += '<button class="' + (lang===ls[l].k?'on':'') + '" data-act="vip-lang" data-v="' + ls[l].k + '">' + ls[l].t + '</button>';
   h += '</div>';
   h += '<div class="switchrow"><div class="tx"><b>VIP 실명 마스킹</b><small>' + (DB.settings.mask?'이니셜·코드로 표시 (권장)':'실명 표시') + '</small></div><button class="sw ' + (DB.settings.mask?'on':'') + '" data-act="toggle-mask"><i></i></button></div>';
