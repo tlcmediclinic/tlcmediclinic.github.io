@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v2.1 (RN Hoya)</title>
+<title>스마트 VIP 컨시어지 v2.2 (RN Hoya)</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<script>window.APP_VERSION = 'v2.2';</script>
 <meta name="description" content="1인 기업 간호사 컨시어지의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 관리자 재배분 · 전국 병원 예약 · 수익 시뮬레이터. RN Hoya 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#123C4C">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -361,6 +365,18 @@ a{color:var(--pri)}
 /* footer */
 .footer{margin:22px 0 0;padding:16px 0 4px;text-align:center;color:#97A3A7;font-size:.7rem;line-height:1.8;font-weight:700}
 .footer b{color:#75868C}
+.footer .fver{display:inline-block;margin:0 0 3px;padding:3px 10px;border-radius:999px;background:var(--gold-soft);color:var(--gold2);box-shadow:inset 0 0 0 1px #EADCB8;font-size:.72rem;font-weight:900;letter-spacing:.01em}
+
+/* ── v2.2: 버전 배지 · 업로드 즉시 최신본 반영 ── */
+.verbadge{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;background:linear-gradient(135deg,#123C4C 0%,#0B2A36 100%);color:#F1D68B;font-size:.72rem;font-weight:900;letter-spacing:.02em;line-height:1.2;padding:5px 10px;border-radius:999px;border:1px solid #C9A227;box-shadow:0 2px 8px rgba(18,60,76,.16);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.verbadge .vdot{width:5px;height:5px;border-radius:50%;background:#7BD8A8;flex:0 0 auto}
+.verbadge:active{transform:scale(.97)}
+.verbar{display:flex;justify-content:flex-end;padding:10px 2px 0}
+.verbar .verbadge{font-size:.7rem;padding:4px 9px}
+.updbanner{position:fixed;left:0;right:0;bottom:0;z-index:130;display:flex;align-items:center;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:#123C4C;color:#fff;font-size:.8rem;font-weight:800;line-height:1.4;box-shadow:0 -6px 20px rgba(0,0,0,.2)}
+.updbanner b{color:#F1D68B}
+.updbanner button{margin-left:auto;flex:0 0 auto;background:#C9A227;color:#231A00;border:0;border-radius:10px;padding:9px 13px;font-weight:900;font-size:.78rem;white-space:nowrap}
+@media print{.verbadge,.verbar,.updbanner{display:none!important}}
 
 /* login */
 .pinbox{text-align:center;padding-top:8px}
@@ -488,7 +504,8 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '2.1';
+var VERSION = '2.2';
+var BUILD_DATE = '2026-12-15';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
 var ME = { id:'c1', name:'김하늘', role:'개별 컨시어지(1인 사업자)', spec:'내과·노인간호', langs:['KO','EN'] };
@@ -1355,10 +1372,17 @@ function topbar(title, sub, backAct, right){
   return '<div class="topbar">' +
     (backAct ? '<button class="iconbtn" data-act="' + backAct + '" aria-label="뒤로">‹</button>' : '') +
     '<div class="topbar-t"><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div>' +
+    verBadge() +
     (right || '') + '</div>';
 }
+function verBadge(){
+  return '<button class="verbadge" data-act="check-ver" title="탭하면 최신 버전을 확인합니다" aria-label="현재 버전 v' + VERSION + ', 최신 버전 확인">' +
+    '<span class="vdot"></span>v' + VERSION + '</button>';
+}
 function footer(){
-  return '<div class="footer"><b>RN Hoya</b> · 스마트 VIP 컨시어지 v' + VERSION + '<br>' +
+  return '<div class="footer">' +
+    '<span class="fver">스마트 VIP 컨시어지 v' + VERSION + '</span><br>' +
+    '기획 김효숙 · <b>RN Hoya</b> · 최종배포 ' + BUILD_DATE + '<br>' +
     '시범·내부용 프로토타입 · 실제 의료·예약·정산 연동 전 데모 데이터 포함<br>' +
     '기록은 이 기기의 브라우저 저장소(localStorage)에만 보관됩니다.<br>ⓒ RN Hoya · 아이디어·기획 김효숙 · 무단 배포 금지</div>';
 }
@@ -1387,6 +1411,74 @@ function toast(msg){
   t.textContent = msg; t.hidden = false;
   clearTimeout(window.__toastT);
   window.__toastT = setTimeout(function(){ t.hidden = true; }, 2600);
+}
+
+/* ── v2.2: 서버 새 버전 자동 감지 · 자동 반영(캐시 없이) ── */
+var VERCHECK = { busy:false, last:0, remote:'' };
+function verParts(v){ return String(v||'').replace(/[^0-9.]/g,'').split('.').map(function(n){ return parseInt(n,10) || 0; }); }
+function verNewer(a, b){
+  var A = verParts(a), B = verParts(b), n = Math.max(A.length, B.length);
+  for (var i=0;i<n;i++){ var x = A[i]||0, y = B[i]||0; if (x !== y) return x > y; }
+  return false;
+}
+function hasPendingWork(){
+  var el = document.activeElement;
+  if (el && el.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return true;
+  try { if (typeof FORM !== 'undefined' && FORM && JSON.stringify(FORM).length > 60) return true; } catch(e){}
+  return false;
+}
+function verReload(remote){
+  var digits = String(remote||'').replace(/[^0-9]/g,'') || '0';
+  try { localStorage.setItem('rnhoya.app_version', 'v' + remote); } catch(e){}
+  try { sessionStorage.setItem('rnhoya.ver_reload', 'v' + remote + '@' + Date.now()); } catch(e){}
+  location.replace(location.pathname + '?v=' + digits + '&t=' + Date.now());
+}
+function verBanner(remote){
+  var b = document.getElementById('updbanner');
+  if (!b){
+    b = document.createElement('div');
+    b.id = 'updbanner'; b.className = 'updbanner';
+    document.body.appendChild(b);
+  }
+  b.innerHTML = '<span>새 버전 <b>v' + esc(remote) + '</b>이(가) 배포되었습니다.</span>' +
+    '<button id="updbannerNow">지금 새로고침</button>';
+  b.hidden = false;
+  var btn = document.getElementById('updbannerNow');
+  if (btn) btn.onclick = function(){ verReload(remote); };
+}
+function verHandle(txt, auto){
+  if (!txt) { if (!auto) toast('업데이트 확인에 실패했어요 (오프라인 상태일 수 있습니다)'); return; }
+  var m = txt.match(/window\.APP_VERSION\s*=\s*['"]v?([0-9.]+)/) || txt.match(/var\s+VERSION\s*=\s*['"]([0-9.]+)/);
+  if (!m) { if (!auto) toast('서버 버전을 읽지 못했습니다'); return; }
+  var remote = m[1];
+  VERCHECK.remote = remote; VERCHECK.last = Date.now();
+  try { localStorage.setItem('rnhoya.app_version', 'v' + VERSION); } catch(e){}
+  if (!verNewer(remote, VERSION)){
+    if (!auto) toast('이미 최신 버전 v' + VERSION + '입니다');
+    return;
+  }
+  /* 새 버전 발견 */
+  var recent = '';
+  try { recent = sessionStorage.getItem('rnhoya.ver_reload') || ''; } catch(e){}
+  var already = recent.indexOf('v' + remote + '@') === 0 && (Date.now() - (parseInt(recent.split('@')[1],10)||0) < 180000);
+  verBanner(remote);
+  if (auto && !already && !hasPendingWork()){
+    setTimeout(function(){ verReload(remote); }, 1200);
+  }
+}
+function checkVersion(auto){
+  if (VERCHECK.busy) return;
+  VERCHECK.busy = true;
+  var probe = location.pathname + '?t=' + Date.now();
+  var finish = function(txt){ VERCHECK.busy = false; verHandle(txt, auto); };
+  if (window.fetch && location.protocol !== 'file:'){
+    fetch(probe, { cache:'no-store', headers:{ 'Cache-Control':'no-cache' } })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(finish)
+      .catch(function(){ VERCHECK.busy = false; if (!auto) toast('업데이트 확인에 실패했어요 (오프라인 상태일 수 있습니다)'); });
+  } else {
+    VERCHECK.busy = false;
+  }
 }
 function modal(title, body, actions){
   closeModal();
@@ -2828,7 +2920,7 @@ function viewAdmin(){
     '<div class="tile gold"><div class="k">예약 확인중</div><div class="v">' + d.confirm.length + '<small>건</small></div></div></div>';
 
   h += '<button class="card" data-act="go-assign" style="width:100%;text-align:left;display:block;background:linear-gradient(150deg,#123C4C,#0B2A36);color:#fff">' +
-    '<div class="card-h" style="color:#fff;margin-bottom:5px">👑 컨시어지 배정 <span class="badge gold">v2.1</span></div>' +
+    '<div class="card-h" style="color:#fff;margin-bottom:5px">👑 컨시어지 배정 <span class="badge gold">v' + VERSION + '</span></div>' +
     '<div style="font-size:.78rem;font-weight:700;color:#CFDEE3;line-height:1.55">고객 특성(외국인 VIP·고령·만성질환·동행/응급) × 컨시어지 <b style="color:#E3C87F">등급(S/A/B)·특성 만족도</b>로 종합 배분 — 적합한 컨시어지가 자동으로 1순위에 배치됩니다.</div>' +
     '<div class="flags" style="margin-top:8px">' + CONCIERGES.map(function(x){ return '<span class="flag ' + (cgGrade(x)==='VVIP'?'gold':'') + '" style="background:rgba(255,255,255,.12);color:#fff">' + cgGrade(x) + ' ' + x.name + ' ' + evalTotal(x) + '점</span>'; }).join('') + '</div></button>';
 
@@ -3521,6 +3613,7 @@ function render(keepScroll){
     default: html = viewHome();
   }
   if (NAV_VIEWS[name] && html.indexOf('class="nav"') < 0) html += nav(name);
+  if (html.indexOf('class="topbar"') < 0) html = '<div class="verbar">' + verBadge() + '</div>' + html;
   var y = window.pageYOffset || 0;
   app.innerHTML = html;
   document.documentElement.style.setProperty('--tscale', String((DB.settings.fontScale||1)));
@@ -3749,6 +3842,10 @@ function handleAction(act, el){
   var v = el.getAttribute('data-v');
   var i;
   switch (act){
+    case 'check-ver':
+      if (VERCHECK.busy) { toast('확인 중이에요…'); break; }
+      toast('최신 버전 v' + VERSION + ' 확인 중…'); checkVersion(false); break;
+    case 'ver-reload': verReload(VERCHECK.remote || VERSION); break;
     case 'logout':
       SESS = { role:null, cid:null }; FORM = null; VIEW = { name:'home', sub:1, cid:null, prev:null, stack:[], ym:'', day:'', termCat:'전체', q:'' };
       render(); break;
@@ -4626,6 +4723,12 @@ VIEW.day = shift(0);
 VIEW.bq = ''; VIEW.bregion = '전체'; VIEW.blang = '전체'; VIEW.bdate = shift(1); VIEW.btime = '10:00'; VIEW.bookMode = 'online'; VIEW.bcomp = true;
 VIEW.name = 'home';
 render();
+
+/* v2.2: 업로드된 최신본을 캐시 없이 확인해 자동 반영 */
+setTimeout(function(){ checkVersion(true); }, 1000);
+setInterval(function(){ checkVersion(true); }, 300000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkVersion(true); });
+window.addEventListener('focus', function(){ checkVersion(true); });
 
 })();
 </script>
