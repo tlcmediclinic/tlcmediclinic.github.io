@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v2.5 · TLC Healthcare</title>
+<title>스마트 VIP 컨시어지 v2.6 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v2.5';</script>
-<meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 관리자 재배분 · 전국 병원 예약 · 수익 시뮬레이터. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
+<script>window.APP_VERSION = 'v2.6';</script>
+<meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 위탁 파트너 가용·배정 관리 · 건강보험심사평가원 공개자료 기반 병원·의원 검색. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#0D1F4F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=25">
-<link rel="manifest" href="site.webmanifest?v=25">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=26">
+<link rel="manifest" href="site.webmanifest?v=26">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VIP 컨시어지">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=25">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1F4F'/%3E%3Cpath d='M32 13l4.6 10.2L47 28l-10.4 4.8L32 43l-4.6-10.2L17 28l10.4-4.8z' fill='%23CD9D86'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=26">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=26">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=26">
 <style>
 :root{
   --bg:#F5F7FB; --card:#FFFFFF; --ink:#0F1D3A; --muted:#67728C; --muted2:#8A94AC;
@@ -405,6 +406,14 @@ a{color:var(--pri)}
 @media print{.verbadge,.verbar,.updbanner{display:none!important}}
 
 /* login */
+.brandline{display:flex;align-items:center;gap:9px;margin:0 2px 10px}
+.brandline img{width:36px;height:36px;border-radius:10px;box-shadow:0 3px 10px rgba(13,26,58,.22)}
+.brandline b{display:block;font-size:0.92rem;font-weight:800;color:var(--pri);letter-spacing:-.02em}
+.brandline small{display:block;font-size:0.7rem;font-weight:700;color:var(--muted)}
+.gate{text-align:center;padding:14px 0 4px}
+.gate-logo{width:84px;height:84px;border-radius:22px;display:block;margin:0 auto 10px;box-shadow:0 8px 22px rgba(13,26,58,.28)}
+.gate-t{font-size:1.18rem;font-weight:800;letter-spacing:-.02em;color:var(--pri)}
+.gate-s{font-size:0.74rem;font-weight:700;color:var(--muted);margin-top:3px}
 .pinbox{text-align:center;padding-top:8px}
 .pinbox h2{font-size:1.22rem;margin:12px 0 4px;font-weight:700}
 .pinbox p{color:var(--muted);font-size:0.82rem;margin:0 0 16px;font-weight:700;line-height:1.5}
@@ -587,7 +596,7 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '2.5';
+var VERSION = '2.6';
 var BUILD_DATE = '2026-12-15';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
@@ -996,48 +1005,119 @@ var I18N = {
 function T(k){ var l=DB && DB.settings ? DB.settings.lang : 'ko'; var d=I18N[l]||I18N.ko; return d[k]||I18N.ko[k]||k; }
 function sT(k, l){ var d = I18N[l]||I18N.ko; return d[k]||I18N.ko[k]||k; }
 
-/* ===== 병원 샘플 DB ===== */
+/* ===== 실제 병원·의원 DB =====
+   출처: 공공데이터포털 「건강보험심사평가원_전국 병의원 및 약국 현황_20260930」
+   (https://www.data.go.kr/data/15051059/fileData.do · 기준일 2026-09-30)
+   기관명·주소·전화번호·좌표·진료과목·응급실병상수·홈페이지는 원본 값 그대로이며, 추측으로 채운 값은 없습니다.
+   진료과목은 심평원 신고 진료과목, 응급실 여부는 응급실 병상수 보유 여부입니다. */
 var HOSPITALS = [
-  { id:'h1', name:'서울아산병원', region:'서울', area:'송파', addr:'서울 송파구 올림픽로43길 88', lat:37.5266, lng:127.1085, depts:['순환기내과','내분비내과','신경과','정형외과','건강검진센터'], level:'hospital', langs:['EN','ZH','JA','RU'], online:true, rev:{score:4.6,count:328,summary:'외국어 응대가 체계적이고 진료 대기가 비교적 짧다는 후기가 많습니다.',tags:['외국어 응대','친절한 설명','주차 편함']} },
-  { id:'h2', name:'삼성서울병원', region:'서울', area:'강남', addr:'서울 강남구 일원로 81', lat:37.4882, lng:127.0858, depts:['순환기내과','종양내과','신경과','안과'], level:'hospital', langs:['EN','ZH','JA'], online:true, rev:{score:4.7,count:412,summary:'초진 상담이 꼼꼼하고 시설이 깨끗하다는 평가가 많습니다.',tags:['초진 꼼꼼','시설 깨끗','외국어 응대']} },
-  { id:'h3', name:'서울대학교병원', region:'서울', area:'종로', addr:'서울 종로구 대학로 101', lat:37.5796, lng:126.9990, depts:['내분비내과','순환기내과','재활의학과'], level:'hospital', langs:['EN','ZH'], online:false, rev:{score:4.5,count:286,summary:'진료는 꼼꼼하지만 대기가 길다는 후기가 있습니다.',tags:['초진 꼼꼼','친절한 설명']} },
-  { id:'h4', name:'세브란스병원', region:'서울', area:'서대문', addr:'서울 서대문구 연세로 50-1', lat:37.5620, lng:126.9409, depts:['신경과','정형외과','이비인후과'], level:'hospital', langs:['EN','ZH','JA'], online:true, rev:{score:4.4,count:265,summary:'주차가 편하고 재진 예약이 정확하다는 평가입니다.',tags:['주차 편함','재진 편리']} },
-  { id:'h5', name:'서울성모병원', region:'서울', area:'서초', addr:'서울 서초구 반포대로 222', lat:37.5029, lng:127.0048, depts:['순환기내과','내분비내과','피부과'], level:'hospital', langs:['EN','JA'], online:true, rev:{score:4.5,count:243,summary:'외국어 안내가 가능하고 대기 시간이 짧은 편입니다.',tags:['외국어 응대','대기 짧음']} },
-  { id:'h6', name:'고려대안암병원', region:'서울', area:'성북', addr:'서울 성북구 고려대로 73', lat:37.5866, lng:127.0264, depts:['내분비내과','신장내과','정형외과'], level:'hospital', langs:['EN'], online:true, rev:{score:4.2,count:167,summary:'친절한 설명과 빠른 접수가 좋았다는 후기가 있습니다.',tags:['친절한 설명','대기 짧음']} },
-  { id:'h7', name:'경희대병원', region:'서울', area:'동대문', addr:'서울 동대문구 경희대로 23', lat:37.5939, lng:127.0515, depts:['한방내과','신경과','재활의학과'], level:'hospital', langs:['EN','ZH'], online:false, rev:{score:4.1,count:142,summary:'한방·재활 치료 만족도가 높다는 후기가 있습니다.',tags:['친절한 설명','재진 편리']} },
-  { id:'h8', name:'분당서울대병원', region:'경기', area:'성남 분당', addr:'경기 성남시 분당구 구미로173번길 82', lat:37.3510, lng:127.1230, depts:['내분비내과','순환기내과','신경과','건강검진센터'], level:'hospital', langs:['EN','ZH','JA'], online:true, rev:{score:4.6,count:301,summary:'주차가 편하고 외국어 응대가 가능하다는 후기가 많습니다.',tags:['주차 편함','외국어 응대','시설 깨끗']} },
-  { id:'h9', name:'아주대병원', region:'경기', area:'수원', addr:'경기 수원시 영통구 월드컵로 164', lat:37.2795, lng:127.0475, depts:['순환기내과','신장내과','정형외과'], level:'hospital', langs:['EN','ZH'], online:true, rev:{score:4.3,count:188,summary:'응급 진료가 빠르고 설명이 친절합니다.',tags:['친절한 설명','대기 짧음']} },
-  { id:'h10', name:'성남중앙병원', region:'경기', area:'성남 중원', addr:'경기 성남시 중원구 둔촌대로 156', lat:37.4400, lng:127.1380, depts:['내과','정형외과','재활의학과'], level:'hospital', langs:['EN'], online:false, rev:{score:4.0,count:96,summary:'동네 병원이라 접수가 빠르고 대기가 짧습니다.',tags:['대기 짧음','친절한 설명']} },
-  { id:'h11', name:'길병원', region:'인천', area:'남동', addr:'인천 남동구 남동대로 774', lat:37.4485, lng:126.7020, depts:['순환기내과','내분비내과','신경외과'], level:'hospital', langs:['EN','ZH'], online:true, rev:{score:4.3,count:174,summary:'주차가 편하고 셔틀 운행이 편리합니다.',tags:['주차 편함','셔틀 편리']} },
-  { id:'h12', name:'부산대병원', region:'부산', area:'서구', addr:'부산 서구 구덕로 179', lat:35.1005, lng:129.0180, depts:['순환기내과','신경과','정형외과'], level:'hospital', langs:['EN','JA'], online:true, rev:{score:4.4,count:203,summary:'외국어 응대와 초진 상담이 꼼꼼합니다.',tags:['외국어 응대','초진 꼼꼼']} },
-  { id:'h13', name:'경북대병원', region:'대구', area:'중구', addr:'대구 중구 동덕로 130', lat:35.8670, lng:128.6045, depts:['내분비내과','순환기내과','안과'], level:'hospital', langs:['EN'], online:false, rev:{score:4.2,count:155,summary:'대기가 길지만 설명이 자세하다는 후기가 있습니다.',tags:['친절한 설명']} },
-  { id:'h14', name:'전남대병원', region:'광주', area:'동구', addr:'광주 동구 제봉로 42', lat:35.1400, lng:126.9200, depts:['순환기내과','신장내과','재활의학과'], level:'hospital', langs:['EN'], online:false, rev:{score:4.1,count:121,summary:'재진 예약이 정확하고 시설이 깨끗합니다.',tags:['재진 편리','시설 깨끗']} },
-  { id:'h15', name:'충남대병원', region:'대전', area:'중구', addr:'대전 중구 문화로 282', lat:36.3230, lng:127.4240, depts:['내분비내과','신경과','정형외과'], level:'hospital', langs:['EN','ZH'], online:true, rev:{score:4.3,count:168,summary:'주차가 편하고 대기 시간이 짧은 편입니다.',tags:['주차 편함','대기 짧음']} },
-  { id:'h16', name:'울산대병원', region:'울산', area:'동구', addr:'울산 동구 대학병원로 25', lat:35.5200, lng:129.4250, depts:['순환기내과','정형외과','건강검진센터'], level:'hospital', langs:['EN'], online:true, rev:{score:4.2,count:131,summary:'건강검진 동선이 편리하다는 후기가 있습니다.',tags:['시설 깨끗','친절한 설명']} },
-  { id:'h17', name:'제주대병원', region:'제주', area:'제주시', addr:'제주 제주시 아란13길 15', lat:33.4660, lng:126.5450, depts:['내과','정형외과','재활의학과'], level:'hospital', langs:['EN','ZH','JA'], online:false, rev:{score:4.1,count:88,summary:'외국어 응대가 가능하고 주차가 편합니다.',tags:['외국어 응대','주차 편함']} },
-  { id:'h18', name:'강릉아산병원', region:'강원', area:'강릉', addr:'강원 강릉시 사천면 방동길 38', lat:37.7900, lng:128.8900, depts:['내과','순환기내과','정형외과'], level:'hospital', langs:['EN'], online:true, rev:{score:4.2,count:74,summary:'대기가 짧고 설명이 친절합니다.',tags:['대기 짧음','친절한 설명']} }
+  { id:'r1', name:'삼성서울병원', level:'tertiary', region:'서울', area:'강남 일원', addr:'서울특별시 강남구 일원로 81, (일원동, 삼성의료원)', tel:'02-3410-2114', lat:37.4882977, lng:127.0851508, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:63, doctors:1313, home:'http://www.samsunghospital.com', cls:'상급종합' },
+  { id:'r2', name:'강남세브란스병원', level:'tertiary', region:'서울', area:'강남 도곡', addr:'서울특별시 강남구 언주로 211, 강남세브란스병원 (도곡동)', tel:'02-2019-3114', lat:37.4929296, lng:127.0462683, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:28, doctors:537, home:'http://gs.iseverance.com', cls:'상급종합' },
+  { id:'r3', name:'서울아산병원', level:'tertiary', region:'서울', area:'송파 풍납', addr:'서울특별시 송파구 올림픽로43길 88, 서울아산병원 (풍납동)', tel:'02-3010-3114', lat:37.5265762, lng:127.107935, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:93, doctors:1598, home:'http://www.amc.seoul.kr', cls:'상급종합' },
+  { id:'r4', name:'서울성모병원', level:'tertiary', region:'서울', area:'서초 반포', addr:'서울특별시 서초구 반포대로 222, (반포동)', tel:'02-1588-1511', lat:37.5009444, lng:127.0051154, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:43, doctors:861, home:'http://www.cmcseoul.or.kr/', cls:'상급종합' },
+  { id:'r5', name:'서울대학교병원', level:'tertiary', region:'서울', area:'종로 연건', addr:'서울특별시 종로구 대학로 101, (연건동)', tel:'02-1588-5700', lat:37.5797151, lng:126.9990168, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:48, doctors:1512, home:'http://www.snuh.org', cls:'상급종합' },
+  { id:'r6', name:'강북삼성병원', level:'tertiary', region:'서울', area:'종로 평', addr:'서울특별시 종로구 새문안로 29, (평동)', tel:'02-2001-2001', lat:37.5684083, lng:126.96775, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:20, doctors:396, home:'http://www.kbsmc.co.kr', cls:'상급종합' },
+  { id:'r7', name:'분당서울대병원', level:'tertiary', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 구미로173번길 82, (구미동, 분당서울대학교병원)', tel:'031-787-2114', lat:37.3516694, lng:127.1234066, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:42, doctors:804, home:'http://www.snubh.org/index.do', cls:'상급종합' },
+  { id:'r8', name:'아주대병원', level:'tertiary', region:'경기', area:'수원 영통', addr:'경기도 수원시 영통구 월드컵로 164, (원천동)', tel:'031-219-5114', lat:37.2794612, lng:127.0476837, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:52, doctors:647, home:'http://hosp.ajoumc.or.kr/', cls:'상급종합' },
+  { id:'r9', name:'성빈센트병원', level:'tertiary', region:'경기', area:'수원 팔달', addr:'경기도 수원시 팔달구 중부대로 93, (지동)', tel:'031-1577-8588', lat:37.2779855, lng:127.0274271, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:45, doctors:362, home:'http://www.cmcvincent.or.kr/skip.html', cls:'상급종합' },
+  { id:'r10', name:'분당차병원', level:'general', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 야탑로 59, (야탑동)', tel:'031-780-5000', lat:37.4102384, lng:127.1254535, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:40, doctors:478, home:'bundang.chamc.co.kr', cls:'종합병원' },
+  { id:'r11', name:'분당제생병원', level:'general', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 서현로180번길 20, (서현동)', tel:'031-779-0114', lat:37.3882035, lng:127.1217783, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:30, doctors:193, home:'http://www.dmc.or.kr', cls:'종합병원' },
+  { id:'r12', name:'국군수도병원', level:'general', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 새마을로177번길 81, (율동)', tel:'031-725-6075', lat:37.3923789, lng:127.1490674, depts:['내과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과', '정신건강의학과'], er:true, erBeds:28, doctors:118, home:'', cls:'종합병원' },
+  { id:'r13', name:'성남시의료원', level:'general', region:'경기', area:'성남 수정', addr:'경기도 성남시 수정구 수정로171번길 10, 성남시의료원 (태평동)', tel:'031-738-7000', lat:37.4449939, lng:127.1390646, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:29, doctors:68, home:'', cls:'종합병원' },
+  { id:'r14', name:'성남중앙병원', level:'general', region:'경기', area:'성남 중원', addr:'경기도 성남시 중원구 산성대로476번길 12, (금광동)', tel:'031-743-3000', lat:37.4528497, lng:127.1619932, depts:['내과', '가정의학과', '정형외과', '신경과', '신경외과', '이비인후과', '비뇨의학과', '소아청소년과', '산부인과', '외과'], er:true, erBeds:10, doctors:19, home:'http://www.schosp.co.kr', cls:'종합병원' },
+  { id:'r15', name:'성남정병원', level:'general', region:'경기', area:'성남 수정', addr:'경기도 성남시 수정구 수정로 76, 지하3~9층 (수진동)', tel:'031-750-6000', lat:37.4398589, lng:127.1290046, depts:['내과', '정형외과', '재활의학과', '신경과', '신경외과', '소아청소년과', '산부인과', '외과', '마취통증의학과', '응급의학과'], er:true, erBeds:11, doctors:24, home:'http://www.chungsh.com', cls:'종합병원' },
+  { id:'r16', name:'강남차병원', level:'general', region:'서울', area:'강남 역삼', addr:'서울특별시 강남구 논현로 566, 강남차병원(역삼동650-9, 606-4, 605외2필지(지하7층~지하1층, 지상2층~7층)) (역삼동)', tel:'02-3468-3000', lat:37.5067005, lng:127.0345427, depts:['내과', '신경과', '신경외과', '비뇨의학과', '정신건강의학과', '소아청소년과', '산부인과', '외과', '마취통증의학과', '영상의학과'], er:true, erBeds:6, doctors:104, home:'http://gangnam.chamc.co.kr', cls:'종합병원' },
+  { id:'r17', name:'강남베드로병원', level:'general', region:'서울', area:'강남 도곡', addr:'서울특별시 강남구 남부순환로 2649, 베드로병원 (도곡동)', tel:'02-1544-7522', lat:37.4856196, lng:127.0396045, depts:['내과', '정형외과', '재활의학과', '신경과', '신경외과', '비뇨의학과', '산부인과', '외과', '마취통증의학과', '응급의학과'], er:true, erBeds:6, doctors:35, home:'', cls:'종합병원' },
+  { id:'r18', name:'경찰병원', level:'general', region:'서울', area:'송파 가락', addr:'서울특별시 송파구 송이로 123, 국립경찰병원 (가락동)', tel:'02-3400-1114', lat:37.4963836, lng:127.1235089, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:5, doctors:98, home:'http://www.nph.go.kr', cls:'종합병원' },
+  { id:'r19', name:'기쁨병원', level:'general', region:'서울', area:'서초 서초', addr:'서울특별시 서초구 서초중앙로 4, 기쁨병원 (서초동)', tel:'02-570-1234', lat:37.4827157, lng:127.0180814, depts:['내과', '가정의학과', '정형외과', '신경과', '이비인후과', '피부과', '비뇨의학과', '소아청소년과', '산부인과', '외과'], er:true, erBeds:5, doctors:48, home:'http://gibbeumhospital.com', cls:'종합병원' },
+  { id:'r20', name:'국립중앙의료원', level:'general', region:'서울', area:'중 을지로', addr:'서울특별시 중구 을지로 245, 국립중앙의료원 (을지로6가)', tel:'02-2260-7114', lat:37.5672137, lng:127.0056709, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:31, doctors:222, home:'http://www.nmc.or.kr', cls:'종합병원' },
+  { id:'r21', name:'서울적십자병원', level:'general', region:'서울', area:'종로 평', addr:'서울특별시 종로구 새문안로 9, 적십자병원 (평동)', tel:'02-2002-8000', lat:37.5671805, lng:126.9669974, depts:['내과', '가정의학과', '정형외과', '신경과', '이비인후과', '안과', '피부과', '비뇨의학과', '정신건강의학과', '소아청소년과'], er:true, erBeds:11, doctors:43, home:'https://www.rch.or.kr/web/rchseoul/main/', cls:'종합병원' },
+  { id:'r22', name:'세란병원', level:'general', region:'서울', area:'종로 무악', addr:'서울특별시 종로구 통일로 256, (무악동)', tel:'02-737-0181', lat:37.5751835, lng:126.9574606, depts:['내과', '가정의학과', '정형외과', '신경과', '신경외과', '안과', '비뇨의학과', '소아청소년과', '산부인과', '외과'], er:true, erBeds:10, doctors:56, home:'http://www.seran.co.kr/', cls:'종합병원' },
+  { id:'r23', name:'동수원병원', level:'general', region:'경기', area:'수원 팔달', addr:'경기도 수원시 팔달구 중부대로 165, (우만동)', tel:'031-210-0114', lat:37.2780648, lng:127.0345486, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '안과', '피부과', '비뇨의학과'], er:true, erBeds:20, doctors:77, home:'http://www.dswhosp.co.kr', cls:'종합병원' },
+  { id:'r24', name:'수원덕산병원', level:'general', region:'경기', area:'수원 권선', addr:'경기도 수원시 권선구 서부로 1674, (고색동)', tel:'031-686-2000', lat:37.2586103, lng:126.9743992, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '비뇨의학과', '정신건강의학과', '소아청소년과'], er:true, erBeds:30, doctors:61, home:'https://swdeoksanmc.com/main/', cls:'종합병원' },
+  { id:'r25', name:'화홍병원', level:'general', region:'경기', area:'수원 권선', addr:'경기도 수원시 권선구 호매실로90번길 98, (호매실동)', tel:'031-278-0119', lat:37.2601268, lng:126.9639084, depts:['내과', '가정의학과', '정형외과', '신경과', '신경외과', '이비인후과', '비뇨의학과', '정신건강의학과', '소아청소년과', '산부인과'], er:true, erBeds:20, doctors:64, home:'', cls:'종합병원' },
+  { id:'r26', name:'윌스기념병원', level:'general', region:'경기', area:'수원 팔달', addr:'경기도 수원시 팔달구 경수대로 437, (인계동)', tel:'031-223-2233', lat:37.2652013, lng:127.02548, depts:['내과', '정형외과', '재활의학과', '신경과', '신경외과', '이비인후과', '비뇨의학과', '소아청소년과', '산부인과', '외과'], er:true, erBeds:21, doctors:72, home:'', cls:'종합병원' },
+  { id:'r27', name:'바른세상병원', level:'hospital', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 야탑로75번길 5, 중앙빌딩 지1~5층 (야탑동)', tel:'031-703-5575', lat:37.4103088, lng:127.1268211, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '피부과', '마취통증의학과', '영상의학과', '성형외과'], er:false, erBeds:0, doctors:27, home:'http://www.barunsesang.co.kr', cls:'병원' },
+  { id:'r28', name:'분당척병원', level:'hospital', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 932, 1~9층 별관:성남대로926번길 932, 1~9층 별관:성남대로926번길 12, 금탑프라자 702~706호 (야탑동)', tel:'031-788-5000', lat:37.4128879, lng:127.1292726, depts:['가정의학과', '정형외과', '재활의학과', '신경외과', '마취통증의학과', '영상의학과'], er:false, erBeds:0, doctors:16, home:'http://www.chukmedical.com', cls:'병원' },
+  { id:'r29', name:'서울나우병원', level:'hospital', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 분당로 43, 나우빌딩 5~11층,12일부층 (서현동)', tel:'031-1588-2691', lat:37.3840714, lng:127.1202711, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '마취통증의학과', '영상의학과'], er:false, erBeds:0, doctors:14, home:'', cls:'병원' },
+  { id:'r30', name:'분당러스크재활병원', level:'hospital', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 정자일로156번길 6, 3~8층 (정자동, 뉴본타워)', tel:'031-716-0007', lat:37.363982, lng:127.106323, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과'], er:false, erBeds:0, doctors:0, home:'http://rusk.co.kr', cls:'병원' },
+  { id:'r31', name:'바른마디병원', level:'hospital', region:'경기', area:'성남 중원', addr:'경기도 성남시 중원구 광명로 330, (금광동)', tel:'031-1599-0015', lat:37.4452633, lng:127.1625749, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '외과', '마취통증의학과', '응급의학과', '영상의학과'], er:true, erBeds:2, doctors:13, home:'', cls:'병원' },
+  { id:'r32', name:'성모윌병원', level:'hospital', region:'경기', area:'성남 수정', addr:'경기도 성남시 수정구 성남대로 1171, 삼성화재빌딩 1층일부, 2~9층 (수진동)', tel:'031-751-2075', lat:37.4344532, lng:127.1282926, depts:['내과', '가정의학과', '정형외과', '신경과', '신경외과', '소아청소년과', '외과', '마취통증의학과', '응급의학과', '영상의학과'], er:true, erBeds:5, doctors:15, home:'', cls:'병원' },
+  { id:'r33', name:'나누리병원', level:'hospital', region:'서울', area:'강남 논현', addr:'서울특별시 강남구 언주로 731, 나누리병원 (논현동)', tel:'02-6003-9718', lat:37.5203058, lng:127.034005, depts:['내과', '정형외과', '신경과', '신경외과', '외과', '마취통증의학과', '영상의학과'], er:false, erBeds:0, doctors:16, home:'www.nanoori.co.kr/', cls:'병원' },
+  { id:'r34', name:'우리들병원', level:'hospital', region:'서울', area:'강남 청담', addr:'서울특별시 강남구 학동로 445, 우리들병원 (청담동)', tel:'02-513-8000', lat:37.5190451, lng:127.0497016, depts:['내과', '정형외과', '재활의학과', '신경과', '신경외과', '외과', '마취통증의학과', '영상의학과', '심장혈관흉부외과'], er:false, erBeds:0, doctors:30, home:'https://www.wooridul.co.kr/', cls:'병원' },
+  { id:'r35', name:'제일정형외과병원', level:'hospital', region:'서울', area:'강남 청담', addr:'서울특별시 강남구 영동대로 726, 경일빌딩 1~14층, 지하1~2층, 지하4~5층 (청담동)', tel:'02-501-6868', lat:37.5228163, lng:127.0561257, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경외과', '마취통증의학과', '영상의학과', '심장혈관흉부외과'], er:false, erBeds:0, doctors:20, home:'http://www.cheilos.com', cls:'병원' },
+  { id:'r36', name:'강철병원', level:'hospital', region:'서울', area:'송파 삼전', addr:'서울특별시 송파구 백제고분로 252, SH타워 2~8층 (삼전동)', tel:'02-6287-5500', lat:37.5023107, lng:127.0942945, depts:['내과', '정형외과', '신경외과', '마취통증의학과', '영상의학과'], er:true, erBeds:4, doctors:5, home:'', cls:'병원' },
+  { id:'r37', name:'한솔병원', level:'hospital', region:'서울', area:'송파 석촌', addr:'서울특별시 송파구 송파대로 445, 한솔병원 (석촌동)', tel:'02-2147-6000', lat:37.5061156, lng:127.1059179, depts:['내과', '가정의학과', '외과', '마취통증의학과', '영상의학과', '치과'], er:false, erBeds:0, doctors:31, home:'http://www.hansolh.co.kr', cls:'병원' },
+  { id:'r38', name:'서울송도병원', level:'hospital', region:'서울', area:'중 신당', addr:'서울특별시 중구 다산로 78, 송도병원 (신당동)', tel:'02-2231-0900', lat:37.5513137, lng:127.0082458, depts:['내과', '가정의학과', '신경과', '안과', '비뇨의학과', '외과', '마취통증의학과', '영상의학과', '병리과', '진단검사의학과'], er:false, erBeds:0, doctors:38, home:'http://www.isongdo.com', cls:'병원' },
+  { id:'r39', name:'대항병원', level:'hospital', region:'서울', area:'서초 방배', addr:'서울특별시 서초구 남부순환로 2151, (방배동)', tel:'02-6388-8114', lat:37.475619, lng:126.9878808, depts:['내과', '가정의학과', '비뇨의학과', '산부인과', '외과', '마취통증의학과', '영상의학과', '병리과', '심장혈관흉부외과'], er:false, erBeds:0, doctors:23, home:'http://www.daehang.com', cls:'병원' },
+  { id:'r40', name:'연세사랑병원', level:'hospital', region:'서울', area:'서초 방배', addr:'서울특별시 서초구 남부순환로 2205, 지하4층~지상6층 (방배동)', tel:'02-1577-0050', lat:37.4740477, lng:126.9937383, depts:['내과', '정형외과', '신경외과', '마취통증의학과', '영상의학과'], er:false, erBeds:0, doctors:23, home:'http://www.yonserang.com', cls:'병원' },
+  { id:'r41', name:'고도일병원', level:'hospital', region:'서울', area:'서초 반포', addr:'서울특별시 서초구 강남대로 505, (반포동, 고도일 병원)', tel:'02-1577-8907', lat:37.5070301, lng:127.0227848, depts:['가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '마취통증의학과', '영상의학과', '진단검사의학과'], er:false, erBeds:0, doctors:10, home:'http://www.godoil.com', cls:'병원' },
+  { id:'r42', name:'백성병원', level:'hospital', region:'경기', area:'수원 팔달', addr:'경기도 수원시 팔달구 인계로 102, (인계동)', tel:'031-238-9121', lat:37.2677965, lng:127.0286143, depts:['내과', '정형외과', '산부인과', '외과', '마취통증의학과', '영상의학과', '통합치의학과'], er:true, erBeds:10, doctors:10, home:'', cls:'병원' },
+  { id:'r43', name:'매듭병원', level:'hospital', region:'경기', area:'수원 영통', addr:'경기도 수원시 영통구 태장로 68, 매듭병원 (망포동)', tel:'031-1800-9909', lat:37.2389192, lng:127.0535389, depts:['내과', '정형외과', '재활의학과', '신경외과', '마취통증의학과', '응급의학과', '영상의학과'], er:true, erBeds:5, doctors:12, home:'', cls:'병원' },
+  { id:'r44', name:'필립의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 황새울로311번길 10, 필립메디컬센터 (서현동)', tel:'031-789-5800', lat:37.3852816, lng:127.1198192, depts:['내과', '가정의학과', '신경과', '피부과', '산부인과', '직업환경의학과', '영상의학과', '진단검사의학과'], er:false, erBeds:0, doctors:32, home:'', cls:'의원' },
+  { id:'r45', name:'분당21세기의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 서현로321번길 10, 3층일부, 4층 (서현동)', tel:'031-703-1021', lat:37.3799841, lng:127.1360479, depts:['내과', '산부인과', '영상의학과'], er:false, erBeds:0, doctors:9, home:'', cls:'의원' },
+  { id:'r46', name:'메디피움 분당의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 중앙공원로40번길 32, (서현동)', tel:'031-701-7333', lat:37.3786829, lng:127.1320504, depts:['내과', '가정의학과', '소아청소년과', '산부인과', '영상의학과'], er:false, erBeds:0, doctors:7, home:'', cls:'의원' },
+  { id:'r47', name:'메디피움의원(판교)', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 분당내곡로 159, A동 2층 3층 (삼평동, 판교역KCC웰츠타워)', tel:'031-1899-0050', lat:37.3977124, lng:127.1125495, depts:['내과', '가정의학과', '소아청소년과', '산부인과', '영상의학과'], er:false, erBeds:0, doctors:10, home:'', cls:'의원' },
+  { id:'r48', name:'본척척재활의학과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로916번길 5, 관보골든쇼핑스포츠빌딩 2층 일부호 (야탑동)', tel:'031-702-8575', lat:37.411548, lng:127.1298679, depts:['내과', '정형외과', '재활의학과', '신경과', '신경외과', '마취통증의학과'], er:false, erBeds:0, doctors:6, home:'', cls:'의원' },
+  { id:'r49', name:'콕마취통증의학과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 돌마로 43, 메디파크빌딩 501, 601, 701(일부), 201호 (금곡동)', tel:'031-1899-9542', lat:37.3503551, lng:127.1066794, depts:['정형외과', '재활의학과', '신경과', '신경외과', '마취통증의학과', '영상의학과'], er:false, erBeds:0, doctors:6, home:'', cls:'의원' },
+  { id:'r50', name:'서울신경외과재활의학과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 돌마로 68, 분당프라자 401,401-1,402,501,511호 (구미동)', tel:'031-786-1666', lat:37.3496446, lng:127.1095409, depts:['내과', '정형외과', '재활의학과', '신경외과', '마취통증의학과', '영상의학과'], er:false, erBeds:0, doctors:5, home:'', cls:'의원' },
+  { id:'r51', name:'수내본정형외과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 백현로101번길 22, 3층 (수내동, 성남농협)', tel:'031-712-4770', lat:37.3773959, lng:127.1132495, depts:['정형외과', '재활의학과', '신경외과', '마취통증의학과', '응급의학과'], er:false, erBeds:0, doctors:5, home:'', cls:'의원' },
+  { id:'r52', name:'코앤코이비인후과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 백현로101번길 24, 301,402호 (수내동, 미도프라자2)', tel:'031-713-0100', lat:37.3775746, lng:127.1135454, depts:['이비인후과'], er:false, erBeds:0, doctors:5, home:'', cls:'의원' },
+  { id:'r53', name:'리지안안과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 돌마로 68, 211호 3층일부호 (구미동, 분당프라자)', tel:'031-719-7582', lat:37.3496446, lng:127.1095409, depts:['안과'], er:false, erBeds:0, doctors:5, home:'http://www.bundangclean.com', cls:'의원' },
+  { id:'r54', name:'분당연세플러스안과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 168, 501호(일부), 502~505호 (금곡동, 미도프라자)', tel:'031-714-3232', lat:37.3508865, lng:127.1094943, depts:['안과', '성형외과'], er:false, erBeds:0, doctors:5, home:'https://www.pluseye.co.kr/', cls:'의원' },
+  { id:'r55', name:'분당안과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 912, 분당BYC빌딩 407,408,409-1,410호 (야탑동)', tel:'031-703-6464', lat:37.4109685, lng:127.1292477, depts:['안과'], er:false, erBeds:0, doctors:4, home:'', cls:'의원' },
+  { id:'r56', name:'서현365의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 황새울로335번길 5, 601호 (서현동)', tel:'031-697-8975', lat:37.3860493, lng:127.1216975, depts:['내과', '가정의학과', '정형외과', '신경과', '신경외과', '이비인후과', '피부과', '비뇨의학과', '소아청소년과', '산부인과'], er:false, erBeds:0, doctors:5, home:'', cls:'의원' },
+  { id:'r57', name:'윙이비인후과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 판교역로 152, 알파돔타워 2층, 지하1층 일부호 (백현동)', tel:'031-622-7299', lat:37.3942126, lng:127.1102892, depts:['내과', '신경과', '이비인후과', '정신건강의학과', '소아청소년과'], er:false, erBeds:0, doctors:4, home:'', cls:'의원' },
+  { id:'r58', name:'티케이정형외과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 동판교로 55, 로제비앙스퀘어 1~5층 일부호 (백현동)', tel:'031-1899-5533', lat:37.3882472, lng:127.1146681, depts:['내과', '가정의학과', '정형외과', '재활의학과', '마취통증의학과', '영상의학과'], er:false, erBeds:0, doctors:5, home:'', cls:'의원' },
+  { id:'r59', name:'분당삼성내과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 32, 보명프라자 3층 301호, 302호, 303호 (구미동)', tel:'031-711-5255', lat:37.3386555, lng:127.1093949, depts:['내과', '이비인후과', '소아청소년과'], er:false, erBeds:0, doctors:3, home:'', cls:'의원' },
+  { id:'r60', name:'리체내과신경과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 385, 402호 (정자동, 분당클리닉)', tel:'031-710-9510', lat:37.3705719, lng:127.1075607, depts:['내과', '신경과', '영상의학과'], er:false, erBeds:0, doctors:3, home:'', cls:'의원' },
+  { id:'r61', name:'21세기연세의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 345, 7층 701~703호 (정자동, 정자역프라자)', tel:'031-711-0078', lat:37.3669303, lng:127.1077021, depts:['내과', '가정의학과', '소아청소년과', '영상의학과'], er:false, erBeds:0, doctors:3, home:'', cls:'의원' },
+  { id:'r62', name:'로아신경과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 168, 304호 (금곡동, 미도프라자)', tel:'031-718-6700', lat:37.3508865, lng:127.1094943, depts:['내과', '가정의학과', '신경과', '정신건강의학과', '소아청소년과'], er:false, erBeds:0, doctors:2, home:'', cls:'의원' },
+  { id:'r63', name:'마음속내과의원', level:'clinic', region:'경기', area:'성남 중원', addr:'경기도 성남시 중원구 성남대로1130번길 3, 엠스퀘어빌딩 3층일부,4층 (성남동)', tel:'031-757-3800', lat:37.4307282, lng:127.1297997, depts:['내과', '이비인후과', '소아청소년과'], er:false, erBeds:0, doctors:4, home:'', cls:'의원' },
+  { id:'r64', name:'우리희망내과의원', level:'clinic', region:'경기', area:'성남 중원', addr:'경기도 성남시 중원구 산성대로 366, 벽산프라자 5,9층 (중앙동)', tel:'031-757-1717', lat:37.4444495, lng:127.1568151, depts:['내과', '가정의학과', '이비인후과', '피부과', '소아청소년과'], er:false, erBeds:0, doctors:3, home:'http://www.hopemed.net/index.asp', cls:'의원' },
+  { id:'r65', name:'강남재활의학과의원(성남)', level:'clinic', region:'경기', area:'성남 중원', addr:'경기도 성남시 중원구 광명로 299, 행림빌딩 2층 (금광동)', tel:'031-733-7588', lat:37.4446663, lng:127.159374, depts:['정형외과', '재활의학과', '신경외과', '마취통증의학과'], er:false, erBeds:0, doctors:2, home:'', cls:'의원' },
+  { id:'r66', name:'연세플러스내과의원', level:'clinic', region:'경기', area:'성남 수정', addr:'경기도 성남시 수정구 수정로 162, 2,3,4층 (신흥동)', tel:'031-755-0875', lat:37.4425447, lng:127.1380238, depts:['내과', '영상의학과'], er:false, erBeds:0, doctors:5, home:'', cls:'의원' },
+  { id:'r67', name:'연세내과의원(수진)', level:'clinic', region:'경기', area:'성남 수정', addr:'경기도 성남시 수정구 수정로 106, 수진동 SR프라자 2층 202,203,204호 (수진동)', tel:'031-753-8275', lat:37.4407268, lng:127.1322097, depts:['내과', '가정의학과'], er:false, erBeds:0, doctors:3, home:'', cls:'의원' },
+  { id:'r68', name:'삼성탑내과의원', level:'clinic', region:'경기', area:'성남 수정', addr:'경기도 성남시 수정구 산성대로 267, 411~419호, 426호 (신흥동)', tel:'031-745-8875', lat:37.441324, lng:127.1464467, depts:['내과', '가정의학과', '신경과', '이비인후과', '피부과', '비뇨의학과', '소아청소년과'], er:false, erBeds:0, doctors:3, home:'', cls:'의원' },
+  { id:'r69', name:'바른힐정형외과의원', level:'clinic', region:'경기', area:'성남 수정', addr:'경기도 성남시 수정구 수정로 106, 수진동 SR프라자 8,9층 (수진동)', tel:'031-606-8888', lat:37.4407268, lng:127.1322097, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '소아청소년과', '마취통증의학과', '응급의학과', '영상의학과'], er:false, erBeds:0, doctors:3, home:'', cls:'의원' },
+  { id:'r70', name:'서울대병원 강남의원', level:'clinic', region:'서울', area:'강남 역삼', addr:'서울특별시 강남구 테헤란로 152, (역삼동, 강남파이낸스센터 38층,39층, 3층일부)', tel:'02-2112-5500', lat:37.5000263, lng:127.0365456, depts:['내과', '가정의학과', '이비인후과', '안과', '정신건강의학과', '산부인과', '외과', '영상의학과'], er:false, erBeds:0, doctors:61, home:'http://healthcare.snuh.org', cls:'의원' },
+  { id:'r71', name:'강남하트스캔의원', level:'clinic', region:'서울', area:'강남 대치', addr:'서울특별시 강남구 테헤란로114길 38, 동일타워 지하1층 (대치동)', tel:'02-564-3070', lat:37.5071243, lng:127.0669929, depts:['내과', '신경과', '피부과', '비뇨의학과', '정신건강의학과', '외과', '영상의학과'], er:false, erBeds:0, doctors:14, home:'http://www.heartscan.co.kr/', cls:'의원' },
+  { id:'r72', name:'차움의원', level:'clinic', region:'서울', area:'강남 청담', addr:'서울특별시 강남구 도산대로 442, 피엔폴루스 2층일부, 3층일부 (청담동)', tel:'02-3015-5000', lat:37.5233218, lng:127.0441055, depts:['내과', '가정의학과', '정형외과', '재활의학과', '신경과', '신경외과', '피부과', '비뇨의학과', '정신건강의학과', '산부인과'], er:false, erBeds:0, doctors:24, home:'http://www.chaum.net', cls:'의원' },
+  { id:'r73', name:'상상의원', level:'clinic', region:'서울', area:'강남 신사', addr:'서울특별시 강남구 도산대로 131, 지하1층,2-4층 (신사동)', tel:'02-424-4895', lat:37.5178402, lng:127.0228003, depts:['가정의학과', '피부과'], er:false, erBeds:0, doctors:12, home:'', cls:'의원' },
+  { id:'r74', name:'닥터스피부과의원', level:'clinic', region:'서울', area:'강남 신사', addr:'서울특별시 강남구 가로수길 17, 1~4층 (신사동)', tel:'02-1670-1637', lat:37.5190404, lng:127.0229736, depts:['가정의학과', '피부과', '성형외과'], er:false, erBeds:0, doctors:10, home:'', cls:'의원' },
+  { id:'r75', name:'미래와희망산부인과의원', level:'clinic', region:'서울', area:'강남 논현', addr:'서울특별시 강남구 언주로 707, 지하1층~11층 (논현동)', tel:'02-3446-0011', lat:37.5162232, lng:127.0350108, depts:['내과', '가정의학과', '비뇨의학과', '소아청소년과', '산부인과', '외과', '마취통증의학과', '영상의학과'], er:false, erBeds:0, doctors:14, home:'http://www.miraewa.com/main/main.php', cls:'의원' },
+  { id:'r76', name:'한신메디피아의원', level:'clinic', region:'서울', area:'서초 잠원', addr:'서울특별시 서초구 잠원로 94, 한신빌딩 2,3,지하1층 (잠원동, 한신빌딩)', tel:'02-1588-3778', lat:37.5127259, lng:127.0068701, depts:['내과', '가정의학과', '안과', '직업환경의학과', '영상의학과', '진단검사의학과'], er:false, erBeds:0, doctors:21, home:'www.hsmedipia.co.kr', cls:'의원' },
+  { id:'r77', name:'연세곰돌이소아청소년과의원', level:'clinic', region:'서울', area:'서초 방배', addr:'서울특별시 서초구 방배로 226, 넥센강남타워 3층 (방배동)', tel:'02-596-4585', lat:37.4933795, lng:126.9904635, depts:['내과', '가정의학과', '이비인후과', '안과', '피부과', '비뇨의학과', '소아청소년과', '영상의학과'], er:false, erBeds:0, doctors:5, home:'', cls:'의원' },
+  { id:'r78', name:'반포키즈소아청소년과의원', level:'clinic', region:'서울', area:'서초 잠원', addr:'서울특별시 서초구 신반포로 257, 4층 (잠원동, 뉴타운)', tel:'02-533-7075', lat:37.508618, lng:127.0119428, depts:['내과', '정형외과', '이비인후과', '안과', '피부과', '소아청소년과'], er:false, erBeds:0, doctors:4, home:'', cls:'의원' },
+  { id:'r79', name:'뉴스타의원', level:'clinic', region:'서울', area:'서초 반포', addr:'서울특별시 서초구 강남대로 531, 11~14층 (반포동)', tel:'02-514-6800', lat:37.5093346, lng:127.0216132, depts:['내과', '피부과', '비뇨의학과', '성형외과'], er:false, erBeds:0, doctors:4, home:'', cls:'의원' },
+  { id:'r80', name:'클럽미즈라미체의원', level:'clinic', region:'서울', area:'송파 잠실', addr:'서울특별시 송파구 백제고분로7길 14, 태원빌딩 (잠실동)', tel:'02-422-9888', lat:37.5102788, lng:127.0804735, depts:['내과', '가정의학과', '피부과'], er:false, erBeds:0, doctors:17, home:'http://www.lamiche.co.kr', cls:'의원' },
+  { id:'r81', name:'유앤아이의원', level:'clinic', region:'서울', area:'송파 잠실', addr:'서울특별시 송파구 올림픽로 240, 롯데월드 웰빙센터동 3층 1호 (잠실동)', tel:'02-425-6020', lat:37.5110794, lng:127.0981638, depts:['가정의학과', '피부과'], er:false, erBeds:0, doctors:10, home:'', cls:'의원' },
+  { id:'r82', name:'드림권내과의원', level:'clinic', region:'서울', area:'송파 가락', addr:'서울특별시 송파구 송파대로 345, 4,5층 일부호 (가락동, 헬리오시티)', tel:'02-6224-7575', lat:37.4976183, lng:127.1072604, depts:['내과', '이비인후과', '소아청소년과'], er:false, erBeds:0, doctors:6, home:'', cls:'의원' },
+  { id:'r83', name:'연세국민건강내과소아청소년과의원', level:'clinic', region:'서울', area:'송파 가락', addr:'서울특별시 송파구 중대로 105, 가락 ID TOWER 201~203, 301, 303호 (가락동)', tel:'02-6954-7525', lat:37.4935764, lng:127.1200406, depts:['내과', '가정의학과', '정형외과', '이비인후과', '안과', '피부과', '비뇨의학과', '정신건강의학과', '소아청소년과', '산부인과'], er:false, erBeds:0, doctors:6, home:'', cls:'의원' },
+  { id:'r84', name:'다온헬스케어의원', level:'clinic', region:'서울', area:'송파 문정', addr:'서울특별시 송파구 송파대로 111, (문정동, 파크하비오 하비오타워 법조대로 205동 401~419호)', tel:'02-6941-0101', lat:37.4805094, lng:127.1232611, depts:['내과', '가정의학과', '소아청소년과', '산부인과', '외과', '직업환경의학과', '영상의학과'], er:false, erBeds:0, doctors:8, home:'', cls:'의원' },
+  { id:'r85', name:'포유문산부인과의원', level:'clinic', region:'서울', area:'송파 가락', addr:'서울특별시 송파구 양재대로60길 3-13, 가락동 문산부인과 (가락동)', tel:'02-443-1600', lat:37.4989265, lng:127.1171358, depts:['내과', '소아청소년과', '산부인과', '외과', '영상의학과'], er:false, erBeds:0, doctors:13, home:'http://www.moonob.co.kr', cls:'의원' },
+  { id:'r86', name:'지인내과의원', level:'clinic', region:'서울', area:'종로 연건', addr:'서울특별시 종로구 율곡로 202-7, 제일빌딩 A,B동 3층 (연건동)', tel:'02-744-2223', lat:37.5756649, lng:127.0014312, depts:['내과', '정형외과', '이비인후과', '소아청소년과'], er:false, erBeds:0, doctors:2, home:'', cls:'의원' },
+  { id:'r87', name:'광화문헬스케어의원', level:'clinic', region:'서울', area:'종로 종로', addr:'서울특별시 종로구 종로 1, 2층 (종로1가, 교보생명빌딩)', tel:'02-721-3791', lat:37.5709477, lng:126.9778787, depts:['가정의학과'], er:false, erBeds:0, doctors:1, home:'', cls:'의원' },
+  { id:'r88', name:'연세다나이비인후과의원', level:'clinic', region:'서울', area:'종로 종로', addr:'서울특별시 종로구 종로 19, 322호,323호 (종로1가, 르메이에르종로타운)', tel:'02-2075-5075', lat:37.5708345, lng:126.9798606, depts:['내과', '신경과', '이비인후과', '성형외과'], er:false, erBeds:0, doctors:1, home:'http://jp.strikingly.com/', cls:'의원' },
+  { id:'r89', name:'강남지인병원', level:'hospital', region:'서울', area:'강남 논현', addr:'서울특별시 강남구 언주로 631, 강남지인병원 지하2층. 2~6층 (논현동)', tel:'02-6985-4119', lat:37.5127891, lng:127.03505, depts:['내과', '가정의학과', '정형외과', '외과'], er:false, erBeds:0, doctors:13, home:'', cls:'병원' }
 ];
-/* ===== v2.4 의원급(1차 의원) · 야간/휴일 진료 데이터 ===== */
-(function addClinics(){
-  var CLINICS = [
-    { id:'c1', name:'샛별내과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기 성남시 분당구 야탑로 100 (샛별마을)', lat:37.3388, lng:127.1090, depts:['내과','가정의학과'], langs:['EN'], online:true, night:true,
-      rev:{ score:4.5, count:86, summary:'동네 단골이 많고 대기 10분 내로 짧습니다.', tags:['대기 짧음','친절한 설명'] } },
-    { id:'c2', name:'정자연세이비인후과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기 성남시 분당구 정자일로 120', lat:37.3658, lng:127.1080, depts:['이비인후과','소아청소년과'], langs:['EN','ZH'], online:true, night:false,
-      rev:{ score:4.4, count:64, summary:'아이 진료가 꼼꼼하고 예약이 편하다는 후기가 있습니다.', tags:['초진 꼼꼼','예약 편리'] } },
-    { id:'c3', name:'금곡우리정형외과의원', level:'clinic', region:'경기', area:'성남 분당', addr:'경기 성남시 분당구 금곡로 30', lat:37.3402, lng:127.1011, depts:['정형외과','재활의학과'], langs:['EN'], online:true, night:false,
-      rev:{ score:4.3, count:41, summary:'물리치료 예약이 빠르고 주차가 쉽습니다.', tags:['주차 편함','재진 편리'] } },
-    { id:'c4', name:'한남가정의학과의원', level:'clinic', region:'서울', area:'용산', addr:'서울 용산구 이태원로 200', lat:37.5338, lng:127.0014, depts:['가정의학과','내과'], langs:['EN','ZH'], online:true, night:true,
-      rev:{ score:4.4, count:52, summary:'외국인 환자 응대가 가능하고 야간 진료가 편리합니다.', tags:['외국어 응대','야간 진료'] } },
-    { id:'c5', name:'도산내과의원', level:'clinic', region:'서울', area:'강남', addr:'서울 강남구 도산대로 210', lat:37.5235, lng:127.0362, depts:['내과','내분비내과'], langs:['EN','JA'], online:true, night:false,
-      rev:{ score:4.2, count:37, summary:'예약 없이도 대기가 짧고 처방 설명이 자세합니다.', tags:['대기 짧음','친절한 설명'] } },
-    { id:'c6', name:'반포메디컬의원', level:'clinic', region:'서울', area:'서초', addr:'서울 서초구 반포대로 150', lat:37.5040, lng:127.0050, depts:['내과','이비인후과'], langs:['EN'], online:true, night:false,
-      rev:{ score:4.1, count:29, summary:'보호자와 함께 방문하기 좋은 1차 의원입니다.', tags:['친절한 설명'] } }
-  ];
-  for (var i=0;i<CLINICS.length;i++) HOSPITALS.push(CLINICS[i]);
-})();
+for (var _hz=0;_hz<HOSPITALS.length;_hz++){ HOSPITALS[_hz].deptListStr = HOSPITALS[_hz].depts.join(' '); }
+
+/* 심평원 비급여 진료비용 공개(공식 조회 화면) — 새 창으로 엽니다. */
+var NPAY_URL = 'https://www.hira.or.kr/npay/index.do?pgmid=HIRAA030009000000';
+/* 기관 규모 배지 */
+function lvlName(hs){
+  if (!hs) return '';
+  if (hs.level === 'tertiary') return '상급종합';
+  if (hs.level === 'general') return '종합병원';
+  if (hs.level === 'hospital') return '병원';
+  return '의원급';
+}
+function lvlBadge(hs){ return badge(lvlName(hs), hs.level === 'clinic' ? '' : 'navy'); }
+
 function hospName(id){ for (var i=0;i<HOSPITALS.length;i++) if (HOSPITALS[i].id===id) return HOSPITALS[i].name; return id||'협약의원'; }
 
-/* ===== v2.4: 고객·보호자 만족도 시드 / 컨시어지 근태 시드 ===== */
+/* ===== 고객·보호자 만족도 시드 / 위탁 파트너 가용 상태 시드 ===== */
 function seedRatings(){
   var t = shift(0);
   return [
@@ -1050,11 +1130,12 @@ function seedRatings(){
   ];
 }
 function seedAtt(){
+  /* 위탁 파트너의 '가용 상태' 시드 — 근무기록이 아니라 배정 가능 / 수행 중 / 휴무입니다. */
   return {
-    c2:{ in:'08:35', place:'분당서울대병원 내분비내과', state:'동행 진행 중', memo:'바이탈·복약 확인 진행' },
-    c3:{ in:'09:10', place:'삼성서울병원', state:'이동 중', memo:'14:00 VIP 동행 출발' },
-    c4:{ in:'', place:'', state:'휴무', memo:'오늘 근무 없음' },
-    c5:{ in:'08:05', place:'서울아산병원 순환기내과', state:'현장 수행 중', memo:'동행 접수·서류 제시' }
+    c2:{ avail:'수행 중', place:'분당서울대병원 내분비내과', memo:'바이탈·복약 확인 진행' },
+    c3:{ avail:'수행 중', place:'삼성서울병원', memo:'14:00 VIP 동행 출발' },
+    c4:{ avail:'휴무', place:'', memo:'오늘 수락한 일정 없음' },
+    c5:{ avail:'수행 중', place:'서울아산병원 내분비내과', memo:'동행 접수·서류 제시' }
   };
 }
 
@@ -1157,9 +1238,9 @@ function seedDB(){
 
   /* 예약 */
   DB.bookings = [
-    { id:'b1', cid:'p2', hospital:'h1', dept:'순환기내과', date:addDays(t,4), time:'10:00', mode:'phone', status:'확정', companion:true, memo:'휠체어 필요 · 보호자 동행' },
-    { id:'b2', cid:'p4', hospital:'h8', dept:'내분비내과', date:addDays(t,2), time:'14:00', mode:'online', status:'확인중', companion:true, memo:'일본어 가능 의료진 요청' },
-    { id:'b3', cid:'p6', hospital:'h2', dept:'신경과', date:addDays(t,5), time:'09:30', mode:'phone', status:'요청됨', companion:true, memo:'INR 결과 지참 · 영어 통역' }
+    { id:'b1', cid:'p2', hospital:'r3', dept:'내과', date:addDays(t,4), time:'10:00', mode:'self', status:'동행 등록', companion:true, memo:'휠체어 필요 · 보호자 동행' },
+    { id:'b2', cid:'p4', hospital:'r7', dept:'내과', date:addDays(t,2), time:'14:00', mode:'self', status:'동행 등록', companion:true, memo:'통역 동행 요청' },
+    { id:'b3', cid:'p6', hospital:'r1', dept:'신경과', date:addDays(t,5), time:'09:30', mode:'self', status:'동행 등록', companion:true, memo:'INR 결과 지참 · 영어 통역' }
   ];
 
   /* 캘린더 일정 시드 (±3주) */
@@ -1228,69 +1309,51 @@ function deptMatch(hd, target){
   if (target.indexOf(hd) >= 0) return true;
   return false;
 }
-function hospitalsForDepts(depts, langs){
+function hospitalsForDepts(depts){
   var out = [];
   for (var i=0;i<HOSPITALS.length;i++){
     var hs = HOSPITALS[i], ok = false;
     if (!depts.length) ok = true;
     for (var d=0;d<hs.depts.length;d++){ for (var t=0;t<depts.length;t++){ if (deptMatch(hs.depts[d], depts[t])) ok = true; } }
     if (!ok) continue;
-    if (langs && langs !== '전체' && hs.langs.indexOf(langs) < 0) continue;
     out.push(hs);
   }
   return out;
 }
 
-/* ===== 약국 샘플 DB ===== */
+/* ===== 실제 약국 DB =====
+   출처: 위와 동일(건강보험심사평가원_전국 병의원 및 약국 현황 2026.9). 영업시간은 공개자료에 없어 비워 두었습니다. */
 var PHARMACIES = [
-  { id:'ph1', name:'샛별약국', region:'경기', area:'성남 분당', addr:'성남시 분당구 샛별마을로 12', hours:'09:00–21:00', night:false, holiday:true, langs:['EN'], tel:'031-000-1001', km:0.3 },
-  { id:'ph2', name:'분당온누리약국', region:'경기', area:'성남 분당', addr:'성남시 분당구 정자일로 95', hours:'08:30–22:00', night:true, holiday:true, langs:['EN','ZH'], tel:'031-000-1002', km:0.8 },
-  { id:'ph3', name:'정자24시약국', region:'경기', area:'성남 정자', addr:'성남시 분당구 정자동 12-3', hours:'24시간', night:true, holiday:true, langs:['EN'], tel:'031-000-1003', km:1.4 },
-  { id:'ph4', name:'강남메디약국', region:'서울', area:'강남 역삼', addr:'서울시 강남구 테헤란로 152', hours:'08:00–23:00', night:true, holiday:true, langs:['EN','JA','ZH'], tel:'02-000-2001', km:0.5 },
-  { id:'ph5', name:'청담약국', region:'서울', area:'강남 청담', addr:'서울시 강남구 도산대로 442', hours:'09:00–20:00', night:false, holiday:false, langs:['EN'], tel:'02-000-2002', km:1.1 },
-  { id:'ph6', name:'서울역약국', region:'서울', area:'용산 서울역', addr:'서울시 용산구 한강대로 405', hours:'07:00–23:00', night:true, holiday:true, langs:['EN','ZH','JA'], tel:'02-000-2003', km:0.2 },
-  { id:'ph7', name:'한남외국인약국', region:'서울', area:'용산 한남', addr:'서울시 용산구 이태원로 210', hours:'09:00–22:00', night:true, holiday:true, langs:['EN','ZH','JA'], tel:'02-000-2004', km:1.8 },
-  { id:'ph8', name:'송도헬스약국', region:'인천', area:'연수 송도', addr:'인천시 연수구 컨벤시아대로 88', hours:'09:00–21:00', night:false, holiday:true, langs:['EN','ZH'], tel:'032-000-3001', km:0.6 },
-  { id:'ph9', name:'해운대밤약국', region:'부산', area:'해운대', addr:'부산시 해운대구 해운대로 620', hours:'24시간', night:true, holiday:true, langs:['EN','JA'], tel:'051-000-4001', km:0.4 },
-  { id:'ph10', name:'동성로약국', region:'대구', area:'중구 동성로', addr:'대구시 중구 동성로 2가 88', hours:'09:00–22:00', night:true, holiday:true, langs:['EN'], tel:'053-000-5001', km:0.7 },
-  { id:'ph11', name:'충장로약국', region:'광주', area:'동구 충장로', addr:'광주시 동구 충장로 45', hours:'09:00–20:30', night:false, holiday:false, langs:['EN'], tel:'062-000-6001', km:0.9 },
-  { id:'ph12', name:'둔산약국', region:'대전', area:'서구 둔산', addr:'대전시 서구 둔산로 120', hours:'08:30–21:00', night:false, holiday:true, langs:['EN','ZH'], tel:'042-000-7001', km:0.5 },
-  { id:'ph13', name:'제주공항약국', region:'제주', area:'제주시 공항', addr:'제주시 공항로 2', hours:'07:00–22:00', night:true, holiday:true, langs:['EN','ZH','JA'], tel:'064-000-8001', km:0.2 },
-  { id:'ph14', name:'강릉역약국', region:'강원', area:'강릉', addr:'강릉시 용지로 176', hours:'09:00–20:00', night:false, holiday:true, langs:['EN'], tel:'033-000-9001', km:0.6 }
+  { id:'p1', name:'5층종로약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 926, 506호 (야탑동, 메트로빌딩)', tel:'031-781-3133', hours:'', lat:37.4125779, lng:127.129292, cls:'약국' },
+  { id:'p2', name:'그린탑약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 934, 궁전프라자2 102, 101일부호 (야탑동)', tel:'031-8016-5515', hours:'', lat:37.4131626, lng:127.1292862, cls:'약국' },
+  { id:'p3', name:'2층스마일약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 정자일로 121, 2층 G22호 (정자동, 더샵스타파크)', tel:'031-604-2609', hours:'', lat:37.3611713, lng:127.1052642, cls:'약국' },
+  { id:'p4', name:'J정약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 느티로 16, 102호 (정자동, 젤존타워1)', tel:'031-712-5756', hours:'', lat:37.3681714, lng:127.1063065, cls:'약국' },
+  { id:'p5', name:'21세기연세약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 서현로321번길 10, 1층 (서현동)', tel:'031-707-7990', hours:'', lat:37.3799841, lng:127.1360479, cls:'약국' },
+  { id:'p6', name:'건강한약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 황새울로311번길 14, 101호 (서현동, 서현리더스빌딩)', tel:'031-705-1181', hours:'', lat:37.3854947, lng:127.1196311, cls:'약국' },
+  { id:'p7', name:'365언제나약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 불정로 266, 유신제일조합 101-1호 (수내동)', tel:'031-698-2306', hours:'', lat:37.3670981, lng:127.1276937, cls:'약국' },
+  { id:'p8', name:'365그린약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 성남대로 165, 천사의도시1 오피스텔 2층 231호 (금곡동)', tel:'031-717-2267', hours:'', lat:37.350748, lng:127.1083309, cls:'약국' },
+  { id:'p9', name:'가까운약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 돌마로 68, 403-1호 (구미동, 분당프라자)', tel:'031-712-7300', hours:'', lat:37.3496446, lng:127.1095409, cls:'약국' },
+  { id:'p10', name:'광장약국', region:'경기', area:'성남 분당', addr:'경기도 성남시 분당구 대왕판교로 670, (삼평동, 유스페이스2)', tel:'031-628-6161', hours:'', lat:37.4020288, lng:127.1066516, cls:'약국' },
+  { id:'p11', name:'365강남역약국', region:'서울', area:'강남 역삼', addr:'서울특별시 강남구 강남대로 396, 강남역 103-104호 (역삼동)', tel:'02-554-5628', hours:'', lat:37.4981647, lng:127.0283079, cls:'약국' },
+  { id:'p12', name:'365논현역약국', region:'서울', area:'강남 논현', addr:'서울특별시 강남구 학동로 102, 논현역 지하층 208호 (논현동)', tel:'02-3443-0365', hours:'', lat:37.5111988, lng:127.0216578, cls:'약국' },
+  { id:'p13', name:'가온약국', region:'서울', area:'강남 청담', addr:'서울특별시 강남구 학동로 413, 청담빌딩 2층 (청담동)', tel:'02-545-0546', hours:'', lat:37.5181798, lng:127.0451947, cls:'약국' },
+  { id:'p14', name:'2층은약국', region:'서울', area:'서초 반포', addr:'서울특별시 서초구 서초중앙로 230, 2층 208호 (반포동, 동화반포프라자상가)', tel:'02-533-2440', hours:'', lat:37.5021689, lng:127.0120781, cls:'약국' },
+  { id:'p15', name:'365연약국', region:'서울', area:'서초 잠원', addr:'서울특별시 서초구 잠원로4길 50, 2층 1-213호 (잠원동)', tel:'02-533-3653', hours:'', lat:37.5127408, lng:127.0117711, cls:'약국' },
+  { id:'p16', name:'갤러리약국', region:'서울', area:'송파 잠실', addr:'서울특별시 송파구 올림픽로 212, (잠실동)', tel:'02-412-8579', hours:'', lat:37.5111896, lng:127.0939713, cls:'약국' },
+  { id:'p17', name:'가락약국', region:'서울', area:'송파 가락', addr:'서울특별시 송파구 송파대로 286, 신흥빌딩 1층 (가락동)', tel:'02-449-8421', hours:'', lat:37.4949179, lng:127.1171884, cls:'약국' },
+  { id:'p18', name:'123약국', region:'서울', area:'중 을지로', addr:'서울특별시 중구 을지로43길 5-6, 더 스텔라 팰리스 1층 101호 (을지로6가)', tel:'02-2272-2456', hours:'', lat:37.5668293, lng:127.006393, cls:'약국' }
 ];
-/* 약국 좌표(데모) — GPS 거리 계산용 */
-var PHARM_COORD = {
-  ph1:[37.3590,127.1075], ph2:[37.3665,127.1085], ph3:[37.3670,127.1100], ph4:[37.5005,127.0365],
-  ph5:[37.5240,127.0520], ph6:[37.5547,126.9707], ph7:[37.5340,127.0010], ph8:[37.3890,126.6390],
-  ph9:[35.1590,129.1630], ph10:[35.8690,128.5960], ph11:[35.1480,126.9150], ph12:[36.3510,127.3840],
-  ph13:[33.5070,126.4930], ph14:[37.7640,128.8990]
-};
-for (var _pi=0;_pi<PHARMACIES.length;_pi++){
-  var _pc = PHARM_COORD[PHARMACIES[_pi].id];
-  if (_pc){ PHARMACIES[_pi].lat = _pc[0]; PHARMACIES[_pi].lng = _pc[1]; }
-}
+/* 영업시간·야간/휴일 운영 여부는 공개자료에 없으므로 표시하지 않습니다. */
 var REV_TAGS = ['친절한 설명','대기 짧음','외국어 응대','주차 편함','초진 꼼꼼','재진 편리','시설 깨끗','셔틀 편리'];
 function mapNaver(name, addr){ return 'https://map.naver.com/p/search/' + encodeURIComponent(name + ' ' + addr); }
 function mapKakao(name, addr){ return 'https://map.kakao.com/?q=' + encodeURIComponent(name + ' ' + addr); }
 
-/* 대표 병원에 기본 진료과 보강 (증상 매칭용) */
-var EXTRA_DEPTS = {
-  h1:['내과','응급의학과'], h2:['내과','피부과'], h3:['내과'], h4:['내과'], h5:['내과'],
-  h6:['내과','비뇨의학과'], h7:['내과'], h8:['내과','정신건강의학과'], h9:['내과','응급의학과'],
-  h10:['응급의학과'], h11:['내과','응급의학과','비뇨의학과'], h12:['내과'], h13:['내과'],
-  h14:['내과'], h15:['내과','응급의학과'], h16:['내과'], h17:['내과'], h18:['내과']
-};
-for (var _hi=0;_hi<HOSPITALS.length;_hi++){
-  var _ex = EXTRA_DEPTS[HOSPITALS[_hi].id] || [];
-  for (var _ei=0;_ei<_ex.length;_ei++) if (HOSPITALS[_hi].depts.indexOf(_ex[_ei]) < 0) HOSPITALS[_hi].depts.push(_ex[_ei]);
-  HOSPITALS[_hi].deptListStr = HOSPITALS[_hi].depts.join(' ');
-}
 /* ===== 상태 ===== */
 var DB = null;
 var VIEW = { name:'home', sub:1, cid:null, prev:null, ym:'', day:'', hosp:'', dept:'', bookMode:'online', termCat:'전체', q:'', tab:'all', edit:false };
 var SESS = { role:null, cid:null };
 var FORM = null;
-var PINBUF = '', CODEBUF = '', BUSY = false, LOCK = { fails:0, until:0 };
+var PINBUF = '', CODEBUF = '', GATEBUF = '', BUSY = false, LOCK = { fails:0, until:0 };
 var RR_SEL = '';
 var SIGN = { drawing:false, has:false };
 var ER_AUTO = { sig:'', timer:null };
@@ -1619,6 +1682,13 @@ function navUrls(name, addr, lat, lng){
 function navBtns(name, addr, lat, lng, opt){
   opt = opt || {};
   var u = navUrls(name, addr, lat, lng);
+  if (opt.compact){
+    /* 목록 카드용: 큰 지도 박스 없이 길찾기 3개만 */
+    return '<div class="btnrow mt8">' +
+      '<a class="btn sm ghost" href="' + u.kakaoNavi + '" style="text-decoration:none">🧭 카카오내비</a>' +
+      '<a class="btn sm ghost" href="' + u.naver + '" target="_blank" rel="noopener" style="text-decoration:none">🟢 네이버지도</a>' +
+      '<a class="btn sm ghost" href="' + u.apple + '" target="_blank" rel="noopener" style="text-decoration:none">🍎 애플지도</a></div>';
+  }
   var h = '<div class="navbox">';
   h += '<div class="navbox-t">' + (opt.hideName ? '' : '<b>🧭 ' + esc(name) + '</b>') + (addr ? '<span>' + (opt.hideName ? '📍 ' : '') + esc(addr) + '</span>' : '') + (u.has ? '<span class="tiny">' + lat + ', ' + lng + ' · 좌표 전달</span>' : '<span class="tiny">좌표 없음 · 이름으로 검색</span>') + '</div>';
   h += '<div class="navgrid">';
@@ -2127,6 +2197,7 @@ function viewHome(){
   var h = '<div class="wrap">';
   h += topbar('스마트 VIP 컨시어지', ME.name + ' · ' + md(shift(0)) + '(' + wd(shift(0)) + ') ' + nowHM(),
     '', '<button class="iconbtn" data-act="logout" aria-label="나가기">⏻</button>');
+  h += '<div class="brandline"><img src="icon-192.png?v=26" alt="VIP 컨시어지 로고"><div><b>스마트 VIP 컨시어지</b><small>TLC Healthcare · v' + VERSION + ' · 시범·내부용</small></div></div>';
   h += protoNote();
 
   /* 지금 할 일 */
@@ -2150,8 +2221,8 @@ function viewHome(){
   for (var r=0;r<DB.requests.length;r++) if (DB.requests[r].status==='요청') openReq++;
   if (openReq && SESS.role === 'admin') alerts.push({ ico:'🚨', t:'긴급 재배정 요청 ' + openReq + '건', s:'관제탑에서 가용 컨시어지를 확인하세요', act:'go-admin', cls:'bad' });
   var pend = 0;
-  for (var b=0;b<DB.bookings.length;b++) if (DB.bookings[b].status==='확인중' || DB.bookings[b].status==='요청됨') pend++;
-  if (pend) alerts.push({ ico:'📞', t:'예약 진행 중 ' + pend + '건', s:'요청됨 → 확인중 → 예약확정', act:'go-booking', cls:'gold' });
+  for (var b=0;b<DB.bookings.length;b++) if (DB.bookings[b].date >= shift(0)) pend++;
+  if (pend) alerts.push({ ico:'🗓', t:'동행 일정 ' + pend + '건 예정', s:'고객 직접 예약 · 동행만 등록', act:'go-booking', cls:'gold' });
   for (var hh=0; hh<DB.handoffs.length; hh++){ if (DB.handoffs[hh].to===ME.id && !DB.handoffs[hh].ack) alerts.push({ ico:'📋', t:'인계받은 고객 SBAR', s:dispName(cl(DB.handoffs[hh].cid)) + ' · 새 담당자 인계팩 도착', act:'go-handoff', cls:'navy' }); }
   if (alerts.length){
     h += '<div class="card tight"><div class="card-h">알림 <span class="r">' + alerts.length + '건</span></div>';
@@ -2178,7 +2249,7 @@ function viewHome(){
   h += '<div class="card"><div class="card-h">바로가기</div><div class="tiles">';
   h += '<button class="tile" data-act="go-vip"><div class="k">🌐 외국인 VIP</div><div class="v" style="font-size:0.94rem;font-weight:700">다국어·영문서류</div></button>';
   h += '<button class="tile" data-act="go-trans"><div class="k">🎙️ 즉시 통역</div><div class="v" style="font-size:0.94rem;font-weight:700">양방향·영어기본</div></button>';
-  h += '<button class="tile" data-act="go-booking"><div class="k">🏥 병원 예약</div><div class="v" style="font-size:0.94rem;font-weight:700">전국·AI 전화대행</div></button>';
+  h += '<button class="tile" data-act="go-booking"><div class="k">🏥 병원·의원</div><div class="v" style="font-size:0.94rem;font-weight:700">심평원 자료·동행</div></button>';
   h += '<button class="tile" data-act="go-board"><div class="k">📊 현황판</div><div class="v" style="font-size:0.94rem;font-weight:700">실시간 상태</div></button>';
   h += '<button class="tile" data-act="er-manual" data-rid="' + (next?next.cid:(DB.clients[0]?DB.clients[0].id:'')) + '" style="background:#FDECEC"><div class="k" style="color:#8E211A">🚨 119 연계 매뉴얼</div><div class="v" style="font-size:0.94rem;font-weight:700;color:#8E211A">자동 브리핑·신고</div></button>';
   h += '<button class="tile" data-act="go-remote" style="background:#EDF1FA"><div class="k">🫀 원격건강관리</div><div class="v" style="font-size:0.94rem;font-weight:700">살핌·연락·연결</div></button>';
@@ -2194,10 +2265,9 @@ function viewHome(){
 
   h += '<div class="safebox">🔒 기록은 이 기기의 브라우저 저장소에만 저장됩니다. 실제 운영 시 서버 암호화·접근 만료·감사로그가 필요합니다. (프로토타입)</div>';
 
-  h += '<div class="card"><div class="card-h">입장 · 모드 전환</div><div class="btnrow wr">' +
-    '<button class="btn sm ghost" data-act="go-staff-login">🩺 현장 1111</button>' +
-    '<button class="btn sm ghost" data-act="go-admin-login">🎛 관제 1216</button>' +
-    '<button class="btn sm ghost" data-act="go-guardian-login">👨‍👩‍👧 보호자</button></div>' +    '<div class="tiny mt8">보호자 코드는 고객별 4자리(1004·2004·3004·4004·5004·6004)입니다.</div></div>';
+  h += '<div class="card"><div class="card-h">계정</div><div class="btnrow wr">' +
+    '<button class="btn sm ghost" data-act="logout">⏻ 로그아웃 · 입장 코드 다시 입력</button></div>' +
+    '<div class="tiny mt8">입장 코드는 개인별로 발급됩니다. 분실 시 관리자에게 재발급을 요청하세요.</div></div>';
   h += footer() + '</div>';
   h += nav('home');
   return h;
@@ -2216,7 +2286,22 @@ function pinScreen(kind){
   for (var n=1;n<=9;n++) h += '<button data-act="pin" data-k="' + n + '">' + n + '</button>';
   h += '<button class="fn" data-act="pin-clear">전체 삭제</button><button data-act="pin" data-k="0">0</button><button class="fn" data-act="pin-del">←</button>';
   h += '</div>';
-  h += '<div class="pin-hint"><b>시범용 코드 안내</b><br>현장 컨시어지 <b>1111</b> · 관리자 <b>1216</b><br>보호자 코드는 고객별 4자리(1004/2004/3004/4004/5004/6004)입니다.</div>';
+  h += '<div class="pin-hint">코드는 발급받은 <b>개인 코드</b>입니다. 분실·유출 시 즉시 관리자에게 재발급을 요청하세요.</div>';
+  h += '</div>' + footer() + '</div>';
+  return h;
+}
+/* ===== 개인 입장 코드(단일 게이트) ===== */
+function viewGate(){
+  var h = '<div class="wrap">';
+  h += '<div class="gate"><img class="gate-logo" src="icon-192.png?v=26" alt="스마트 VIP 컨시어지"><div class="gate-t">스마트 VIP 컨시어지</div><div class="gate-s">TLC Healthcare · v' + VERSION + '</div></div>';
+  h += '<div class="pinbox" style="padding-top:14px">';
+  h += '<h2>개인 입장 코드</h2><p>발급받은 4자리 코드를 입력하세요</p>';
+  h += '<div class="dots">' + [0,1,2,3].map(function(i){ return '<div class="d" data-dot="' + i + '"></div>'; }).join('') + '</div>';
+  h += '<div class="keypad">';
+  for (var n=1;n<=9;n++) h += '<button data-act="gate" data-k="' + n + '">' + n + '</button>';
+  h += '<button class="fn" data-act="gate-clear">전체 삭제</button><button data-act="gate" data-k="0">0</button><button class="fn" data-act="gate-del">←</button>';
+  h += '</div>';
+  h += '<div class="pin-hint">코드에 따라 열리는 화면이 다릅니다. 현장 파트너는 본인 담당 루틴, 보호자는 가족 안심 리포트, 관리자는 관제 화면만 표시됩니다.</div>';
   h += '</div>' + footer() + '</div>';
   return h;
 }
@@ -2228,7 +2313,7 @@ function codeScreen(){
   for (var n=1;n<=9;n++) h += '<button data-act="code" data-k="' + n + '">' + n + '</button>';
   h += '<button class="fn" data-act="code-clear">전체 삭제</button><button data-act="code" data-k="0">0</button><button class="fn" data-act="code-del">←</button>';
   h += '</div>';
-  h += '<div class="pin-hint"><b>시범용 코드</b> 1004 · 2004 · 3004 · 4004 · 5004 · 6004<br>코드는 고객 1명에게만 연결되어 다른 고객 정보는 보이지 않습니다.</div>';
+  h += '<div class="pin-hint">보호자 코드는 고객 1명에게만 연결되어 다른 고객 정보는 표시되지 않습니다.</div>';
   h += '</div>' + footer() + '</div>';
   return h;
 }
@@ -2879,7 +2964,7 @@ function viewPharmPrint(){
   var plang = VIEW.plang || (c && c.lang && c.lang !== 'ko' ? c.lang : 'en');
   if (plang === 'ko') plang = 'en';
   if (!ph){
-    for (var i=0;i<PHARMACIES.length;i++){ if (PHARMACIES[i].langs.indexOf(plang.toUpperCase()) >= 0){ ph = PHARMACIES[i]; break; } }
+    for (var i=0;i<PHARMACIES.length;i++){ if (PHARMACIES[i].region === (c ? c.region : '')) { ph = PHARMACIES[i]; break; } }
     if (!ph) ph = PHARMACIES[0];
   }
   var ids = (c && c.meds && c.meds.length) ? c.meds : ['amlo','metf','asp'];
@@ -2896,9 +2981,9 @@ function viewPharmPrint(){
   h += '<div class="rsec"><h2>① 약국 정보 / Pharmacy information</h2><table class="rtable">';
   h += '<tr><th style="width:26%">약국 / Pharmacy</th><td>' + esc(ph.name) + ' <span style="color:#67728C">(' + esc(ph.area) + ')</span></td></tr>';
   h += '<tr><th>주소 / Address</th><td>' + esc(ph.addr) + '</td></tr>';
-  h += '<tr><th>영업시간 / Hours</th><td>' + esc(ph.hours) + (ph.night?' · 심야 / Late-night':'') + (ph.holiday?' · 휴일 / Holiday':'') + '</td></tr>';
+  h += '<tr><th>영업시간 / Hours</th><td>방문 전 전화 확인 / Call before visiting</td></tr>';
   h += '<tr><th>전화 / Tel</th><td>' + esc(ph.tel) + '</td></tr>';
-  h += '<tr><th>응대 언어 / Languages</th><td>' + ph.langs.join(' · ') + ' <span style="color:#67728C">(가능 여부는 방문 전 확인)</span></td></tr>';
+  h += '<tr><th>응대 언어 / Languages</th><td>기관 확인 필요 / Confirm with the pharmacy</td></tr>';
   h += '</table></div>';
   h += '<div class="rsec"><h2>② 복약 설명 / How to take the medicine</h2><table class="rtable"><tr><th style="width:34%">약 / Ingredient</th><th style="width:30%">복용법 (한국어)</th><th>' + langLabel(plang) + '</th></tr>';
   for (var m=0;m<ids.length;m++){
@@ -3356,7 +3441,8 @@ function viewClients(){
   for (var i=0;i<fs.length;i++) h += '<button class="chip sm ' + (filter===fs[i].k?'on':'') + '" data-act="client-filter" data-v="' + fs[i].k + '">' + fs[i].t + '</button>';
   h += '</div>';
   for (var j=0;j<DB.clients.length;j++){
-    var c = DB.clients[j];
+    var c = DB.clients[j], ca = assignOf(c.id);
+    if (SESS.role !== 'admin' && !(ca && ca.c === ME.id)) continue;
     if (filter==='vip' && c.tier.indexOf('VIP')!==0) continue;
     if (filter==='domestic' && c.nat!=='KR') continue;
     if (filter==='today' && !assignOf(c.id)) continue;
@@ -3365,7 +3451,7 @@ function viewClients(){
       '<div class="row" style="padding:0"><div class="av ' + (c.tier.indexOf('VIP')===0?'gold':'') + '">' + (c.nat!=='KR'?c.nat:'👤') + '</div>' +
       '<div class="who"><b>' + esc(dispName(c)) + ' <span class="tiny">' + c.age + '세</span></b><small>' + c.conditions.join('·') + '</small>' +
       '<div class="flags">' + (c.tier.indexOf('VIP')===0?'<span class="flag gold">'+c.tier+'</span>':'<span class="flag" style="background:#F1F3F9;color:#54607A">'+c.tier+'</span>') +
-      (a?'<span class="flag">'+a.time+' '+typeInfo(a.type).name+'</span>':'') + '<span class="flag" style="background:#F1F3F9;color:#54607A">코드 '+c.code+'</span></div></div>' +
+      (a?'<span class="flag">'+a.time+' '+typeInfo(a.type).name+'</span>':'') + (SESS.role === 'admin' ? '<span class="flag" style="background:#F1F3F9;color:#54607A">보호자 코드 발급됨</span>' : '') + '</div></div>' +
       '<div class="right">' + (a?stageBadge(c.id):badge('일정 없음','')) + '</div></div></button>';
   }
   h += footer() + '</div>';
@@ -3451,7 +3537,7 @@ function cgNewInit(){
 function cgNewView(){
   var f = cgNewInit();
   var h = '<div class="wrap">' + topbar('새 컨시어지 등록', '간호사 · 면허·언어·특성·초기 등급', 'go-eval');
-  h += '<div class="proto"><span>👩‍⚕️</span><div>등록하면 <b>근태 보드 · 역량 평가 · 예약 배정 후보</b>에 바로 반영됩니다. 실제 운영 시 면허 진위 확인은 별도 절차가 필요합니다.</div></div>';
+  h += '<div class="proto"><span>👩‍⚕️</span><div>등록하면 <b>가용 상태 보드 · 역량 평가 · 배정 후보</b>에 바로 반영됩니다. 위탁 파트너이므로 배정 수락·거절은 본인이 정하며 근무태도 지시·감독은 하지 않습니다. 실제 운영 시 면허 진위 확인은 별도 절차가 필요합니다.</div></div>';
   h += '<div class="card"><div class="card-h">① 기본 정보</div>';
   h += '<label class="lbl">성명 (필수)</label><input class="inp nm" data-cgf="name" value="' + esc(f.name) + '" placeholder="예: 김하늘">';
   h += '<label class="lbl mt12">연락처 (필수)</label><input class="inp" data-cgf="tel" inputmode="tel" value="' + esc(f.tel) + '" placeholder="010-0000-0000">';
@@ -3709,13 +3795,14 @@ function viewVip(){
 /* ===== 병원 예약 ===== */
 function viewBooking(){
   var tab = VIEW.btab || 'search';
-  var h = '<div class="wrap">' + topbar('병원 예약 · 찾기', '병원 · 증상 · 약국 · 내 예약', 'go-home');
-  h += '<div class="segtabs"><button class="' + (tab==='search'?'on':'') + '" data-act="btab" data-v="search"><span class="ic">🏥</span><span class="lb">병원</span></button><button class="' + (tab==='symptom'?'on':'') + '" data-act="btab" data-v="symptom"><span class="ic">🩺</span><span class="lb">증상</span></button><button class="' + (tab==='pharmacy'?'on':'') + '" data-act="btab" data-v="pharmacy"><span class="ic">💊</span><span class="lb">약국</span></button><button class="' + (tab==='emergency'?'on':'') + '" data-act="btab" data-v="emergency" style="' + (tab==='emergency'?'background:#B3261E;color:#fff':'color:#B3261E') + '"><span class="ic">🚨</span><span class="lb">응급</span></button><button class="' + (tab==='mine'?'on':'') + '" data-act="btab" data-v="mine"><span class="ic">📋</span><span class="lb">예약<span class="cnt">' + DB.bookings.length + '</span></span></button></div>';
+  var h = '<div class="wrap">' + topbar('병원 · 의원 찾기', '심평원 공개자료 기반 단순 검색 · 동행 일정', 'go-home');
+  h += '<div class="segtabs"><button class="' + (tab==='search'?'on':'') + '" data-act="btab" data-v="search"><span class="ic">🏥</span><span class="lb">병원</span></button><button class="' + (tab==='symptom'?'on':'') + '" data-act="btab" data-v="symptom"><span class="ic">🩺</span><span class="lb">증상</span></button><button class="' + (tab==='pharmacy'?'on':'') + '" data-act="btab" data-v="pharmacy"><span class="ic">💊</span><span class="lb">약국</span></button><button class="' + (tab==='emergency'?'on':'') + '" data-act="btab" data-v="emergency" style="' + (tab==='emergency'?'background:#B3261E;color:#fff':'color:#B3261E') + '"><span class="ic">🚨</span><span class="lb">응급</span></button><button class="' + (tab==='mine'?'on':'') + '" data-act="btab" data-v="mine"><span class="ic">🗓</span><span class="lb">동행<span class="cnt">' + DB.bookings.length + '</span></span></button></div>';
   if (tab === 'emergency'){ h += emergencySection(); }
   else if (tab === 'symptom'){ h += symptomSection(); }
   else if (tab === 'pharmacy'){ h += pharmacySection(); }
   else if (tab === 'search'){
-    h += '<div class="searchbar"><span class="ic">🔎</span><input id="bookingQ" placeholder="병원·진료과·후기 검색" value="' + esc(VIEW.bq||'') + '"></div>';
+    h += '<div class="card tight" style="background:#F6F8FC;border:1px solid #DCE4F1"><div class="tiny" style="line-height:1.65;color:#3C4864"><b>ℹ️ 심평원 공개 자료 기반 단순 위치·진료과 검색</b><br>특정 병원 <b>추천·알선이 아니며 수수료 0원</b>입니다. 앱은 예약을 대행하지 않고, 고객이 직접 고른 병원의 <b>공식 홈페이지·전화 연결</b>과 <b>동행 일정 등록</b>만 돕습니다. 진료과·응급실·주소·전화번호는 건강보험심사평가원 공개자료(2026-09-30 기준) 그대로이며, 실제 운영 여부는 방문 전 기관에 확인하세요.</div></div>';
+    h += '<div class="searchbar"><span class="ic">🔎</span><input id="bookingQ" placeholder="병원·의원 이름 · 주소 · 진료과 검색" value="' + esc(VIEW.bq||'') + '"></div>';
 
     /* 고객 댁 기준 */
     var cgeo = VIEW.bcust ? clientGeo(VIEW.bcust) : null;
@@ -3739,66 +3826,56 @@ function viewBooking(){
     else if (base) h += '<div class="safebox" style="margin-top:8px">📡 ' + esc(VIEW.bgeoLabel||'기준 위치') + ' (' + base.lat.toFixed(4) + ', ' + base.lng.toFixed(4) + ') 에서 가까운 순서로 표시합니다. 아이폰은 사파리 위치 권한을 확인해 주세요.</div>';
     h += '</div>';
 
-    /* 후기 조건 */
-    h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">⭐ 후기 조건 검색 <span class="r">' + (VIEW.bmin?'★'+VIEW.bmin+' 이상':'평점 전체') + '</span></div>';
-    h += '<div class="lbl">최소 평점</div><div class="chips">';
-    var mins = [{k:0,t:'전체'},{k:4,t:'★4.0 이상'},{k:4.3,t:'★4.3 이상'},{k:4.5,t:'★4.5 이상'}];
-    for (var mi=0;mi<mins.length;mi++) h += '<button class="chip sm ' + ((VIEW.bmin||0)==mins[mi].k?'on':'') + '" data-act="b-min" data-v="' + mins[mi].k + '">' + mins[mi].t + '</button>';
-    h += '</div><div class="lbl mt12">후기 태그 (여러 개 선택)</div><div class="chips">';
-    var rt2 = VIEW.rtags || [];
-    for (var tg=0;tg<REV_TAGS.length;tg++) h += '<button class="chip sm ' + (rt2.indexOf(REV_TAGS[tg])>=0?'on':'') + '" data-act="b-tag" data-v="' + REV_TAGS[tg] + '">#' + REV_TAGS[tg] + '</button>';
-    h += '</div>' + (rt2.length?'<button class="btn xs ghost mt8" data-act="b-reset">후기 조건 초기화</button>':'') + '</div>';
+    /* 심평원 비급여 수가 조회 안내 */
+    h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">💳 심평원 비급여 진료비 공개 <span class="r">공식 조회</span></div>';
+    h += '<div class="tiny" style="line-height:1.65">각 기관 카드의 <b>[심평원 비급여 수가 조회]</b>를 누르면 건강보험심사평가원 공식 화면이 새 창으로 열립니다. 지역·기관명으로 검색해 비급여 항목 가격을 직접 비교하세요.</div>';
+    h += '<div class="btnrow mt8"><a class="btn sm pri" href="' + NPAY_URL + '" target="_blank" rel="noopener" style="text-decoration:none">💳 심평원 비급여 진료비 공개 열기</a></div>';
+    h += '<div class="tiny" style="margin-top:7px;color:#8A5C43">심평원 안내: 공개자료를 상업용 앱에서 <b>환자 유인·알선</b>에 활용하면 의료법에 따라 처벌될 수 있습니다. 이 앱은 알선·추천을 하지 않습니다.</div></div>';
 
     h += '<div class="chips" style="margin-bottom:10px">';
-    var regions = ['전체','서울','경기','인천','부산','대구','광주','대전','울산','제주','강원'];
+    var regions = ['전체','서울','경기'];
     for (var i=0;i<regions.length;i++) h += '<button class="chip sm " data-act="bregion" data-v="' + regions[i] + '" style="' + ((VIEW.bregion||'전체')===regions[i]?'background:var(--pri-soft);border-color:var(--pri);color:var(--pri2)':'') + '">' + regions[i] + '</button>';
     h += '</div>';
-    h += '<div class="chips" style="margin-bottom:10px">';
-    var langs = ['전체','EN','ZH','JA'];
-    for (var j=0;j<langs.length;j++) h += '<button class="chip sm ' + ((VIEW.blang||'전체')===langs[j]?'on':'') + '" data-act="blang" data-v="' + langs[j] + '">' + (langs[j]==='전체'?'외국어 전체':langs[j]+' 가능') + '</button>';
-    h += '</div>';
+    h += '<div class="tiny" style="margin:0 2px 10px;color:#67728C">외국어 응대·통역 가능 여부는 공개자료에 없습니다. 필요하면 기관에 직접 확인하고, 동행 시 통역은 즉시 통역 메뉴를 쓰세요.</div>';
 
     /* v2.4 기관 규모 필터 */
-    h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">🏥 기관 규모 <span class="r">' + (VIEW.blvl==='clinic'?'의원급(1차 의원)':(VIEW.blvl==='hospital'?'병원·종합병원':(VIEW.blvl==='er'?'응급·야간':'전체'))) + '</span></div><div class="chips">';
-    var LV = [{k:'',t:'전체'},{k:'clinic',t:'의원급'},{k:'hospital',t:'병원·종합병원'},{k:'er',t:'🚨 응급·야간'}];
+    h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">🏥 기관 규모 <span class="r">' + (VIEW.blvl==='clinic'?'의원급':(VIEW.blvl==='hospital'?'병원':(VIEW.blvl==='general'?'종합병원':(VIEW.blvl==='tertiary'?'상급종합':(VIEW.blvl==='er'?'응급실 보유':'전체'))))) + '</span></div><div class="chips">';
+    var LV = [{k:'',t:'전체'},{k:'clinic',t:'의원급'},{k:'hospital',t:'병원'},{k:'general',t:'종합병원'},{k:'tertiary',t:'상급종합'},{k:'er',t:'🚨 응급실'}];
     for (var lv2=0;lv2<LV.length;lv2++) h += '<button class="chip sm ' + ((VIEW.blvl||'')===LV[lv2].k?'on':'') + '" data-act="b-lvl" data-v="' + LV[lv2].k + '">' + LV[lv2].t + '</button>';
-    h += '</div><div class="tiny" style="margin-top:7px">의원급을 고르면 동네 1차 의원만 추려 예약·길찾기를 바로 할 수 있습니다.</div></div>';
+    h += '</div><div class="tiny" style="margin-top:7px">의원급은 동네 1차 의원, 응급실은 응급실 병상을 가진 기관만 추립니다.</div></div>';
 
-    var q = (VIEW.bq||'').toLowerCase().trim(), reg = VIEW.bregion||'전체', lng = VIEW.blang||'전체';
-    var minSc = VIEW.bmin || 0, wantTags = VIEW.rtags || [];
+    var q = (VIEW.bq||'').toLowerCase().trim(), reg = VIEW.bregion||'전체';
     var list = [];
     for (var k=0;k<HOSPITALS.length;k++){
-      var hs = HOSPITALS[k], rv = hs.rev || { score:0, count:0, summary:'', tags:[] };
+      var hs = HOSPITALS[k];
       if (reg!=='전체' && hs.region!==reg) continue;
-      if (VIEW.blvl === 'clinic' && hs.level !== 'clinic') continue;
-      if (VIEW.blvl === 'hospital' && hs.level === 'clinic') continue;
-      if (VIEW.blvl === 'er' && !(hs.er || hs.night)) continue;
-      if (lng!=='전체' && hs.langs.indexOf(lng)<0) continue;
-      if (q && (hs.name.toLowerCase()+' '+hs.deptListStr+' '+hs.area+' '+String(rv.summary).toLowerCase()+' '+rv.tags.join(' ')).indexOf(q)<0) continue;
-      if (minSc && rv.score < minSc) continue;
-      var tagOk = true;
-      for (var w3=0;w3<wantTags.length;w3++) if (rv.tags.indexOf(wantTags[w3])<0) tagOk = false;
-      if (!tagOk) continue;
+      if (VIEW.blvl && VIEW.blvl !== 'er' && hs.level !== VIEW.blvl) continue;
+      if (VIEW.blvl === 'er' && !hs.er) continue;
+      if (q && (hs.name.toLowerCase()+' '+hs.deptListStr+' '+hs.area+' '+hs.addr).indexOf(q)<0) continue;
       var km = base ? havKm(base.lat, base.lng, hs.lat, hs.lng) : null;
-      list.push({ hs:hs, rv:rv, km:km });
+      list.push({ hs:hs, km:km });
     }
     if (base) list.sort(function(a,b){ return (a.km==null?999:a.km) - (b.km==null?999:b.km); });
-    else list.sort(function(a,b){ return b.rv.score - a.rv.score || b.rv.count - a.rv.count; });
+    else list.sort(function(a,b){ return a.hs.name < b.hs.name ? -1 : 1; });
 
-    h += '<div class="card"><div class="card-h">병원 ' + list.length + '곳 <span class="r">' + (base?(cgeo?'고객 댁 기준 가까운 순':'가까운 순'):(q||wantTags.length||minSc?'조건 일치·평점순':'평점순')) + '</span></div>';
-    if (!list.length) h += '<div class="empty">조건에 맞는 병원이 없습니다. 평점·태그 조건을 풀어 보세요.</div>';
+    h += '<div class="card"><div class="card-h">병원·의원 ' + list.length + '곳 <span class="r">' + (base?(cgeo?'고객 댁 기준 가까운 순':'가까운 순'):'이름 순') + '</span></div>';
+    if (!list.length) h += '<div class="empty">조건에 맞는 기관이 없습니다. 검색어나 규모 조건을 풀어 보세요.</div>';
     for (var o=0;o<list.length;o++){
-      var hs2 = list[o].hs, rv2 = list[o].rv, km2 = list[o].km;
+      var hs2 = list[o].hs, km2 = list[o].km;
       h += '<div class="hosp">';
-      h += '<div class="top"><b>' + esc(hs2.name) + '</b><div class="badges">' + (hs2.level==='clinic'?badge('의원급',''):badge('병원·종합','navy')) + (hs2.online?badge('온라인 즉시','good'):badge('전화 대행','gold')) + (hs2.night?badge('야간','warn'):'') + (km2!=null?badge('📍 ' + km2 + 'km',''):'') + '</div></div>';
-      h += '<div class="meta">' + hs2.region + ' · ' + hs2.area + ' · ' + hs2.depts.slice(0,3).join('·') + '</div>';
-      h += '<div class="tags">' + hs2.langs.map(function(x){ return '<span class="flag" style="background:#F1F4FA;color:#4A5672">' + x + ' 가능</span>'; }).join('') + '</div>';
-      h += '<div class="rev"><div class="sc">★ ' + rv2.score.toFixed(1) + ' <span class="tiny">후기 ' + rv2.count + '건</span></div><div class="tx">' + esc(rv2.summary) + '</div><div class="tg">' + rv2.tags.map(function(x){ return '<span>#' + x + '</span>'; }).join('') + '</div></div>';
-      h += '<div class="btnrow mt8"><button class="btn sm pri" data-act="pick-hosp" data-v="' + hs2.id + '">예약하기</button></div>';
-      h += navBtns(hs2.name, hs2.addr, hs2.lat, hs2.lng, { hideName:true });
+      h += '<div class="top"><b>' + esc(hs2.name) + '</b><div class="badges">' + lvlBadge(hs2) + (hs2.er ? badge('응급실','bad') : '') + (km2!=null?badge('📍 ' + km2 + 'km',''):'') + '</div></div>';
+      h += '<div class="meta">' + esc(hs2.region) + ' · ' + esc(hs2.area) + ' · ' + esc(hs2.depts.slice(0,3).join('·')) + '</div>';
+      h += '<div class="tiny" style="margin-top:5px;line-height:1.6">' + esc(hs2.addr) + (hs2.tel ? '<br>☎ ' + esc(hs2.tel) : '<br>☎ 번호는 기관 검색으로 확인') + (hs2.er ? ' · 🚨 응급실 ' + hs2.erBeds + '병상' : '') + '</div>';
+      h += '<div class="btnrow mt8">' +
+        (hs2.tel ? '<a class="btn sm ghost" href="tel:' + hs2.tel.replace(/[^0-9]/g,'') + '" style="text-decoration:none">📞 전화</a>'
+                 : '<a class="btn sm ghost" href="' + erSearchUrl(hs2.name) + '" target="_blank" rel="noopener" style="text-decoration:none">☎️ 번호 검색</a>') +
+        (hs2.home ? '<a class="btn sm ghost" href="' + esc(hs2.home) + '" target="_blank" rel="noopener" style="text-decoration:none">🌐 공식 홈페이지</a>' : '') +
+        '<a class="btn sm ghost" href="' + NPAY_URL + '" target="_blank" rel="noopener" style="text-decoration:none">💳 심평원 비급여 수가 조회</a></div>';
+      h += '<div class="btnrow mt8"><button class="btn sm pri" data-act="pick-hosp" data-v="' + hs2.id + '">이 기관 선택 · 동행 일정 등록</button></div>';
+      h += navBtns(hs2.name, hs2.addr, hs2.lat, hs2.lng, { hideName:true, compact:true });
       h += '</div>';
     }
-    h += '<div class="safebox">🏥 병원·후기는 대표 샘플 DB입니다. 실제 예약 가능 여부·진료과·후기는 병원에 확인해야 하며, 전화 대행은 담당자가 확인 후 확정합니다.</div>';
+    h += '<div class="safebox">🏥 기관 정보는 건강보험심사평가원 공개자료(2026-09-30) 기준입니다. <b>특정 병원 추천·알선 아님 · 수수료 0원</b> — 고객이 직접 선택한 기관의 공식 채널로 예약하고, 이 앱에는 <b>동행 일정</b>만 등록합니다. 진료·처방·수가는 의료기관 안내를 따르세요.</div>';
   } else {
     h += bookingListHtml(false);
   }
@@ -3807,17 +3884,7 @@ function viewBooking(){
 }
 for (var hi=0;hi<HOSPITALS.length;hi++) HOSPITALS[hi].deptListStr = HOSPITALS[hi].depts.join(' ');
 
-/* ===== v2.4 응급 · 야간/휴일 진료 ===== */
-/* 전화번호는 공식 안내로 확인된 곳만 표기하고, 나머지는 번호 검색으로 연결합니다. */
-var ER_TEL = {
-  h1:{ tel:'1688-7575', note:'응급실 24시간 · 대표 1688-7575 / 응급실 02-3010-3114', hours:'24시간' },
-  h8:{ tel:'1588-3369', note:'응급실 24시간 · 대표 1588-3369 / 응급실 031-787-3036', hours:'24시간' }
-};
-for (var er1=0; er1<HOSPITALS.length; er1++){
-  var eh = HOSPITALS[er1];
-  eh.er = true;
-  eh.erHours = (ER_TEL[eh.id] && ER_TEL[eh.id].hours) || '24시간 응급실 운영(방문 전 확인)';
-}
+/* ===== 응급실: 위 실DB의 er(응급실 병상수 보유)·erBeds 값을 사용합니다. ===== */
 function clientGeo(cid){
   var c = cl(cid); if (!c) return null;
   if (c.lat && c.lng) return { lat:c.lat, lng:c.lng, label:(dispName(c) + ' 댁') };
@@ -3845,25 +3912,23 @@ function emergencySection(){
   var list = [];
   for (var k=0;k<HOSPITALS.length;k++){
     var hs = HOSPITALS[k];
-    if (!(hs.er || hs.night)) continue;
-    if (VIEW.blvl === 'clinic' && hs.level !== 'clinic') continue;
-    if (VIEW.blvl === 'hospital' && hs.level === 'clinic') continue;
+    if (!hs.er) continue;
     if (q && (hs.name.toLowerCase() + ' ' + hs.region + ' ' + hs.area + ' ' + hs.deptListStr).indexOf(q) < 0) continue;
     var km = base ? havKm(base.lat, base.lng, hs.lat, hs.lng) : null;
     list.push({ hs:hs, km:km });
   }
   if (base) list.sort(function(a,b){ return (a.km==null?999:a.km) - (b.km==null?999:b.km); });
 
-  h += '<div class="card"><div class="card-h">🚑 응급·야간 진료 ' + list.length + '곳 <span class="r">' + (base ? '가까운 순' : '전체') + '</span></div>';
-  for (var o=0;o<list.length && o<8;o++){
-    var hs2 = list[o].hs, km2 = list[o].km, tel2 = ER_TEL[hs2.id];
+  h += '<div class="card"><div class="card-h">🚑 응급실 보유 기관 ' + list.length + '곳 <span class="r">' + (base ? '가까운 순' : '전체') + '</span></div>';
+  for (var o=0;o<list.length && o<10;o++){
+    var hs2 = list[o].hs, km2 = list[o].km;
     h += '<div class="hosp" style="border-left:4px solid #B3261E">';
     h += '<div class="top"><b>' + esc(hs2.name) + '</b>' + (km2 != null ? '<span class="dist">📍 ' + km2 + 'km</span>' : '') + '</div>';
-    h += '<div class="meta">' + hs2.region + ' · ' + hs2.area + ' · ' + esc(hs2.addr) + '</div>';
-    h += '<div class="tags"><span class="flag" style="background:#FBEAE8;color:#B3261E">' + (hs2.level === 'clinic' ? '🌙 야간·휴일 진료(확인 필요)' : '🚨 ' + esc(hs2.erHours)) + '</span><span class="flag" style="background:#F1F4FA;color:#4A5672">' + (hs2.level === 'clinic' ? '의원급' : '병원·종합') + '</span>' + (tel2 ? '<span class="flag" style="background:#F1F4FA;color:#4A5672">' + esc(tel2.note) + '</span>' : '<span class="flag" style="background:#F1F4FA;color:#4A5672">전화번호는 아래 검색으로 확인</span>') + '</div>';
+    h += '<div class="meta">' + esc(lvlName(hs2)) + ' · ' + esc(hs2.area) + ' · ' + esc(hs2.addr) + '</div>';
+    h += '<div class="tags"><span class="flag" style="background:#FBEAE8;color:#B3261E">🚨 응급실 병상 ' + hs2.erBeds + '</span><span class="flag" style="background:#F1F4FA;color:#4A5672">' + (hs2.tel ? esc(hs2.tel) : '번호 검색') + '</span></div>';
     h += '<div class="btnrow mt8">' +
-      (tel2 ? '<a class="btn sm danger" href="tel:' + tel2.tel + '" style="text-decoration:none">📞 전화 연결</a>'
-            : '<a class="btn sm ghost" href="' + erSearchUrl(hs2.name) + '" target="_blank" rel="noopener" style="text-decoration:none">☎️ 번호 검색</a>') +
+      (hs2.tel ? '<a class="btn sm danger" href="tel:' + hs2.tel.replace(/[^0-9]/g,'') + '" style="text-decoration:none">📞 전화 연결</a>'
+               : '<a class="btn sm ghost" href="' + erSearchUrl(hs2.name) + '" target="_blank" rel="noopener" style="text-decoration:none">☎️ 번호 검색</a>') +
       '<a class="btn sm ghost" href="' + navUrls(hs2.name, hs2.addr, hs2.lat, hs2.lng).kakaoNavi + '" style="text-decoration:none">🧭 카카오내비</a></div>';
     var u2 = navUrls(hs2.name, hs2.addr, hs2.lat, hs2.lng);
     h += '<div class="navweb" style="margin-top:6px"><a href="' + u2.apple + '" target="_blank" rel="noopener">애플지도</a>' +
@@ -3871,32 +3936,30 @@ function emergencySection(){
          '<a href="' + u2.naver + '">네이버지도</a></div>';
     h += '</div>';
   }
-  h += '<div class="safebox">야간·휴일 진료는 병원별로 다릅니다. 응급실은 24시간이지만 <b>소아·정신·산과</b>는 당직 여부를 방문 전에 꼭 전화로 확인하세요. 응급 판단·이송은 119와 의료기관이 수행합니다.</div></div>';
+  h += '<div class="safebox">응급실 병상 수는 심평원 공개자료(2026-09-30) 기준입니다. 실제 수용·당직 여부는 방문 전에 전화로 확인하세요. 응급 판단·이송은 119와 의료기관이 수행합니다.</div></div>';
   return h;
 }
 
 function bookingStatusStep(status){
-  var steps = ['요청됨','확인중','예약확정'];
-  var idx = status==='확정'?2:(status==='확인중'?1:0);
-  var h = '<div class="statussteps">';
-  for (var i=0;i<3;i++) h += '<div class="s ' + (i<idx?'done':(i===idx?'on':'')) + '"><div class="d"></div>' + steps[i] + '</div>';
-  return h + '</div>';
+  /* 앱은 병원 예약을 대행하지 않습니다 — 동행 일정만 등록합니다. */
+  return '<div class="safebox" style="margin:9px 0 0">🗓 이 기록은 <b>동행 일정</b>입니다. 진료 예약은 고객이 기관의 공식 홈페이지·전화로 직접 진행하며, 앱은 예약을 대행·알선하지 않습니다.</div>';
 }
 function bookingListHtml(admin){
   var h = '';
-  if (!DB.bookings.length) return '<div class="card"><div class="empty">예약이 없습니다</div></div>';
+  if (!DB.bookings.length) return '<div class="card"><div class="empty">등록된 동행 일정이 없습니다</div></div>';
   for (var i=DB.bookings.length-1;i>=0;i--){
-    var b = DB.bookings[i], c = cl(b.cid);
-    h += '<div class="card"><div class="card-h">' + esc(hospName(b.hospital)) + ' <span class="r">' + badge(b.status, b.status==='확정'?'good':(b.status==='확인중'?'warn':'')) + '</span></div>';
-    h += '<div class="sub-t">' + esc(b.dept) + ' · ' + md(b.date) + '(' + wd(b.date) + ') ' + b.time + ' · ' + (b.mode==='online'?'온라인 즉시':'피클형 AI 전화 대행') + '</div>';
-    h += '<div class="kv"><span class="k">고객</span><span class="v">' + esc(dispName(c)) + (b.companion?' · 동행 필요':'') + '</span></div>';
+    var b = DB.bookings[i], c = cl(b.cid), bh = hospOf(b.hospital);
+    h += '<div class="card"><div class="card-h">' + esc(hospName(b.hospital)) + ' <span class="r">' + badge('동행 일정', 'good') + '</span></div>';
+    h += '<div class="sub-t">' + esc(b.dept) + ' · ' + md(b.date) + '(' + wd(b.date) + ') ' + b.time + ' · 고객 직접 예약</div>';
+    h += '<div class="kv"><span class="k">고객</span><span class="v">' + esc(dispName(c)) + (b.companion?' · 동행':'') + '</span></div>';
     if (b.memo) h += '<div class="kv"><span class="k">요청</span><span class="v" style="font-weight:700">' + esc(b.memo) + '</span></div>';
+    if (bh && bh.tel) h += '<div class="kv"><span class="k">기관 연락처</span><span class="v">' + esc(bh.tel) + '</span></div>';
+    var acts = '<button class="btn sm ghost" data-act="book-escort" data-v="' + b.id + '">동행 일정 보기</button>';
+    acts += '<a class="btn sm ghost" href="' + NPAY_URL + '" target="_blank" rel="noopener" style="text-decoration:none">💳 비급여 조회</a>';
+    if (bh && bh.tel) acts += '<a class="btn sm ghost" href="tel:' + bh.tel.replace(/[^0-9]/g,'') + '" style="text-decoration:none">📞 기관 전화</a>';
+    if (bh && bh.home) acts += '<a class="btn sm ghost" href="' + esc(bh.home) + '" target="_blank" rel="noopener" style="text-decoration:none">🌐 공식 홈페이지</a>';
+    h += '<div class="btnrow mt8 wr">' + acts + '</div>';
     h += bookingStatusStep(b.status);
-    var acts = '';
-    if (b.status==='요청됨') acts += '<button class="btn sm pri" data-act="book-advance" data-v="' + b.id + '">확인중으로</button>';
-    if (b.status==='확인중') acts += '<button class="btn sm pri" data-act="book-confirm" data-v="' + b.id + '">예약확정</button>';
-    if (b.status==='확정') acts += '<button class="btn sm ghost" data-act="book-escort" data-v="' + b.id + '">동행 일정 확인</button>';
-    if (acts) h += '<div class="btnrow mt8">' + acts + '</div>';
     h += '</div>';
   }
   return h;
@@ -3906,26 +3969,28 @@ function viewBookingNew(){
   var hs = null;
   for (var i=0;i<HOSPITALS.length;i++) if (HOSPITALS[i].id===VIEW.hosp) hs = HOSPITALS[i];
   if (!hs) return viewBooking();
-  var h = '<div class="wrap">' + topbar('예약 진행', hs.name, 'go-booking');
-  h += '<div class="card"><div class="card-h">' + hs.name + ' <span class="r">' + hs.region + ' ' + hs.area + '</span></div>';
-  h += '<div class="chips" style="margin-bottom:10px">' + hs.langs.map(function(x){ return '<span class="flag" style="background:#F1F4FA;color:#4A5672">' + x + ' 가능</span>'; }).join('') + '</div>';
-  h += '<label class="lbl">진료과</label><div class="chips">';
-  for (var d=0;d<hs.depts.length;d++) h += '<button class="chip ' + (VIEW.dept===hs.depts[d]?'on':'') + '" data-act="pick-dept" data-v="' + hs.depts[d] + '">' + hs.depts[d] + '</button>';
-  h += '</div></div>';
+  var h = '<div class="wrap">' + topbar('동행 일정 등록', hs.name, 'go-booking');
+  h += '<div class="card"><div class="card-h">' + esc(hs.name) + ' <span class="r">' + esc(lvlName(hs)) + '</span></div>';
+  h += '<div class="tiny" style="line-height:1.65">' + esc(hs.addr) + (hs.tel ? '<br>☎ ' + esc(hs.tel) : '') + (hs.er ? ' · 🚨 응급실 ' + hs.erBeds + '병상' : '') + '</div>';
+  h += '<div class="btnrow mt8">' +
+       (hs.tel ? '<a class="btn sm pri" href="tel:' + hs.tel.replace(/[^0-9]/g,'') + '" style="text-decoration:none">📞 기관 전화</a>' : '') +
+       (hs.home ? '<a class="btn sm ghost" href="' + esc(hs.home) + '" target="_blank" rel="noopener" style="text-decoration:none">🌐 공식 홈페이지</a>' : '') +
+       '<a class="btn sm ghost" href="' + NPAY_URL + '" target="_blank" rel="noopener" style="text-decoration:none">💳 심평원 비급여 수가 조회</a></div>';
+  h += '<div class="safebox" style="margin-top:9px">고객이 <b>직접 고른 기관</b>입니다. 진료 예약은 위 공식 채널로 고객·보호자가 직접 진행하고, 이 앱에는 <b>동행 일정</b>만 등록합니다. 추천·알선 아님 · 수수료 0원.</div></div>';
 
-  h += '<div class="card"><div class="card-h">날짜</div><div class="chips">';
+  h += '<div class="card"><div class="card-h">진료과 <span class="r">심평원 신고 진료과목</span></div><div class="chips">';
+  for (var d=0;d<hs.depts.length;d++) h += '<button class="chip ' + (VIEW.dept===hs.depts[d]?'on':'') + '" data-act="pick-dept" data-v="' + hs.depts[d] + '">' + hs.depts[d] + '</button>';
+  h += '</div><div class="tiny" style="margin-top:7px">방문할 진료과를 고르면 동행 기록에 함께 남습니다.</div></div>';
+
+  h += '<div class="card"><div class="card-h">동행 날짜·시간</div><div class="chips">';
   for (var n=0;n<7;n++){
     var dt = shift(n);
     h += '<button class="chip ' + (VIEW.bdate===dt?'on':'') + '" data-act="pick-date" data-v="' + dt + '">' + md(dt) + '(' + wd(dt) + ')' + (n===0?' 오늘':'') + '</button>';
   }
   h += '</div><label class="lbl mt12">시간</label><div class="chips">';
   var times = ['09:00','09:30','10:00','10:30','11:00','13:30','14:00','14:30','15:00','16:00'];
-  for (var t=0;t<times.length;t++) h += '<button class="chip ' + (VIEW.btime===times[t]?'on':'') + '" data-act="pick-time" data-v="' + times[t] + '">' + times[t] + '</button>';
-  h += '</div></div>';
-
-  h += '<div class="card"><div class="card-h">예약 방식</div>';
-  h += '<button class="ckbig ' + (VIEW.bookMode==='online'?'on':'') + '" data-act="book-mode" data-v="online" style="width:100%"><div class="box">' + (VIEW.bookMode==='online'?'✓':'') + '</div><div class="tx"><b>온라인 즉시 예약</b><small>병원 온라인 접수 · 접수 후 확인중 → 확정</small></div></button>';
-  h += '<button class="ckbig ' + (VIEW.bookMode==='phone'?'on':'') + '" data-act="book-mode" data-v="phone" style="width:100%"><div class="box">' + (VIEW.bookMode==='phone'?'✓':'') + '</div><div class="tx"><b>피클형 AI 전화 예약 대행</b><small>요청 → 담당자 확인중 → 예약확정</small></div></button></div>';
+  for (var t2=0;t2<times.length;t2++) h += '<button class="chip ' + (VIEW.btime===times[t2]?'on':'') + '" data-act="pick-time" data-v="' + times[t2] + '">' + times[t2] + '</button>';
+  h += '</div><div class="tiny" style="margin-top:7px">기관 예약 시간이 정해졌다면 그 시각을, 아직이면 예상 시각을 넣어 두세요.</div></div>';
 
   h += '<div class="card"><div class="card-h">고객</div><div class="chips">';
   for (var c=0;c<DB.clients.length;c++){
@@ -3933,11 +3998,11 @@ function viewBookingNew(){
     h += '<button class="chip ' + (VIEW.bcid===cc.id?'on':'') + '" data-act="pick-bcid" data-v="' + cc.id + '">' + dispName(cc) + '</button>';
   }
   h += '</div>';
-  h += '<div class="switchrow" style="box-shadow:none;padding:10px 0 0;margin:6px 0 0;border-top:1px solid var(--line2)"><div class="tx"><b>동행 필요</b><small>확정 시 컨시어지 일정에 자동 연결</small></div><button class="sw ' + (VIEW.bcomp?'on':'') + '" data-act="toggle-comp"><i></i></button></div>';
-  h += '<textarea class="inp mt12" id="bookMemo" placeholder="요청 사항 (예: 일본어 가능 의료진, 휠체어 필요)">' + esc(VIEW.bmemo||'') + '</textarea></div>';
+  h += '<div class="switchrow" style="box-shadow:none;padding:10px 0 0;margin:6px 0 0;border-top:1px solid var(--line2)"><div class="tx"><b>동행 필요</b><small>등록 시 파트너 배정 후보에 올라갑니다</small></div><button class="sw ' + (VIEW.bcomp?'on':'') + '" data-act="toggle-comp"><i></i></button></div>';
+  h += '<textarea class="inp mt12" id="bookMemo" placeholder="동행 요청 사항 (예: 휠체어 필요, 접수·수납 대행, 통역 동행)">' + esc(VIEW.bmemo||'') + '</textarea></div>';
 
-  h += '<button class="btn pri" data-act="book-create">예약 ' + (VIEW.bookMode==='online'?'접수':'요청') + '하기</button>';
-  h += '<div class="safebox mt12">정식 연동 전 데모입니다. 온라인 접수도 실제 병원에는 전달되지 않으며, 전화 대행은 담당자가 확인하는 흐름을 재현합니다.</div>';
+  h += '<button class="btn pri" data-act="book-create">동행 일정 등록하기</button>';
+  h += '<div class="safebox mt12">이 앱은 병원 예약을 하지 않습니다. 등록되는 것은 <b>동행 일정</b>이며, 진료 예약·수납·처방은 기관에서 이뤄집니다. 본 문서는 공식 의무기록이 아닌 비의료 케어 요약입니다.</div>';
   h += footer() + '</div>';
   return h;
 }
@@ -4000,21 +4065,24 @@ function boardData(scope){
     var item = { a:a, c:cl(a.cid), st:st };
     if (st===5) d.done.push(item); else if (st>=2) d.doing.push(item); else d.wait.push(item);
   }
-  for (var b=0;b<DB.bookings.length;b++){ var bk = DB.bookings[b]; if (bk.status!=='확정') d.confirm.push(bk); }
+  for (var b=0;b<DB.bookings.length;b++){ var bk = DB.bookings[b]; if (bk.date >= shift(0)) d.confirm.push(bk); }
   for (var r=0;r<DB.requests.length;r++){ if (DB.requests[r].status==='요청') d.urgent.push(DB.requests[r]); }
   return d;
 }
 function viewBoard(){
   var scope = VIEW.tab === 'all' ? 'all' : 'mine';
+  if (SESS.role !== 'admin') scope = 'mine';
   var d = boardData(scope);
   var h = '<div class="wrap">' + topbar('실시간 현황판', md(shift(0)) + ' ' + nowHM() + ' · ' + (SESS.role==='admin'?'전체':'내 일정'), 'go-home', SESS.role==='admin'?'<button class="iconbtn" data-act="logout">⏻</button>':'');
-  h += '<div class="langtabs" style="grid-template-columns:1fr 1fr"><button class="' + (scope==='mine'?'on':'') + '" data-act="board-scope" data-v="mine">내 일정</button><button class="' + (scope==='all'?'on':'') + '" data-act="board-scope" data-v="all">전체 현황</button></div>';
+  h += SESS.role === 'admin'
+    ? '<div class="langtabs" style="grid-template-columns:1fr 1fr"><button class="' + (scope==='mine'?'on':'') + '" data-act="board-scope" data-v="mine">내 일정</button><button class="' + (scope==='all'?'on':'') + '" data-act="board-scope" data-v="all">전체 현황</button></div>'
+    : '<div class="safebox">👤 내 담당 일정만 표시됩니다.</div>';
   h += '<div class="tiles" style="grid-template-columns:1fr 1fr 1fr;gap:6px">';
   h += '<button class="tile" data-act="board-jump" data-v="doing" style="text-align:left"><div class="k">진행 중</div><div class="v">' + d.doing.length + '</div></button>';
   h += '<button class="tile" data-act="board-jump" data-v="wait" style="text-align:left"><div class="k">대기</div><div class="v">' + d.wait.length + '</div></button>';
   h += '<button class="tile" data-act="board-jump" data-v="done" style="text-align:left"><div class="k">완료</div><div class="v">' + d.done.length + '</div></button>';
   h += '</div><div class="tiles mt8" style="grid-template-columns:1fr 1fr;gap:6px">';
-  h += '<button class="tile gold" data-act="go-booking" style="text-align:left"><div class="k">예약 확인중</div><div class="v">' + d.confirm.length + '</div></button>';
+  h += '<button class="tile gold" data-act="go-booking" style="text-align:left"><div class="k">🗓 동행 일정</div><div class="v">' + d.confirm.length + '</div></button>';
   h += '<button class="tile" data-act="go-admin" style="text-align:left;background:' + (d.urgent.length?'#FDECEC':'#F6F8FC') + '"><div class="k">🚨 긴급 재배정</div><div class="v" style="color:' + (d.urgent.length?'#B3261E':'inherit') + '">' + d.urgent.length + '</div></button></div>';
 
   function section(title, rows, count, id){
@@ -4030,10 +4098,10 @@ function viewBoard(){
   h += section('✅ 완료', rowsDone, d.done.length, 'sec-done');
 
   if (d.confirm.length){
-    h += '<div class="card"><div class="card-h">📞 예약 확인중 <span class="r">' + d.confirm.length + '건</span></div>';
+    h += '<div class="card"><div class="card-h">🗓 동행 일정 <span class="r">' + d.confirm.length + '건</span></div>';
     for (var q=0;q<d.confirm.length;q++){
       var b = d.confirm[q];
-      h += '<div class="row"><div class="av">📞</div><div class="who"><b>' + esc(hospName(b.hospital)) + ' · ' + esc(b.dept) + '</b><small>' + md(b.date) + ' ' + b.time + ' · ' + esc(dispName(cl(b.cid))) + ' · ' + b.status + '</small></div><div class="right">' + (b.status==='요청됨'?'<button class="btn xs pri" data-act="book-advance" data-v="' + b.id + '">확인중</button>':'<button class="btn xs pri" data-act="book-confirm" data-v="' + b.id + '">확정</button>') + '</div></div>';
+      h += '<div class="row"><div class="av">🗓</div><div class="who"><b>' + esc(hospName(b.hospital)) + ' · ' + esc(b.dept) + '</b><small>' + md(b.date) + ' ' + b.time + ' · ' + esc(dispName(cl(b.cid))) + ' · 고객 직접 예약</small></div><div class="right"><button class="btn xs ghost" data-act="book-escort" data-v="' + b.id + '">보기</button></div></div>';
     }
     h += '</div>';
   }
@@ -4052,11 +4120,12 @@ function viewBoard(){
 
 /* ===== 관리자 관제탑 ===== */
 
-/* ===== v2.4 관리자 관제 — 컨시어지 근태·동행 실시간 추적 ===== */
+/* ===== 관리자 관제 — 위탁 파트너 가용 상태·동행 실시간 추적 ===== */
 function attOf(cg){
   if (!cg) return {};
-  if (DB.att && DB.att[cg.id]) return DB.att[cg.id];
-  return {};
+  var a = (DB.att && DB.att[cg.id]) ? DB.att[cg.id] : {};
+  if (!a.avail && a.state) a.avail = a.state;   /* 이전 저장값 호환 */
+  return a;
 }
 /* 오늘 배정/수행 집계 */
 function cgTodayWork(cg){
@@ -4073,30 +4142,23 @@ function cgTodayWork(cg){
   }
   return { total: items.length, done: done, items: items, cur: cur };
 }
+/* 위탁 파트너 가용 상태 — 배정 가능 / 수행 중 / 휴무 (업무 수행 상태만) */
 function cgLiveState(cg){
   var a = attOf(cg), w = cgTodayWork(cg);
-  var inAt = a.in || '';
-  if (!inAt && cg.id === ME.id){
-    var ma = myAssign();
-    for (var i=0;i<ma.length;i++){ var at = rtAt(ma[i].cid, 'pre'); if (at){ inAt = at; break; } }
-  }
-  if (a.state === '휴무') return { t:'휴무', cls:'', inAt:'', detail:'오늘 근무 없음' };
-  if (!inAt && !w.total) return { t:'미출근', cls:'bad', inAt:'', detail:'오늘 배정 없음' };
-  if (!inAt) return { t:'출근 미인증', cls:'bad', inAt:'', detail:'배정 ' + w.total + '건 · 출근 기록 없음' };
+  if (a.avail === '휴무') return { t:'휴무', cls:'', detail:'오늘 수락한 일정 없음' };
   if (w.cur){
     var st = w.cur.st, nm = ['방문 전 준비','현장 수행','방문 후 리포트','일일 마감'][Math.max(0, Math.min(3, st-1))];
-    var subTxt = '';
-    if (st === 2){
-      var sub = (w.cur.c && VIEW.cid === w.cur.c.id) ? (VIEW.sub || 1) : 1;
-      subTxt = ' · ' + sub + '단계';
-    }
-    return { t:'동행 진행 중', cls:'navy', inAt:inAt, detail: nm + subTxt + ' · ' + (w.cur.s.time) + ' ' + dispName(w.cur.c), cur:w.cur };
+    return { t:'수행 중', cls:'navy', detail: nm + ' · ' + (w.cur.s.time) + ' ' + dispName(w.cur.c), cur:w.cur };
   }
-  if (w.total && w.done >= w.total) return { t:'수행 완료', cls:'good', inAt:inAt, detail: '오늘 ' + w.done + '/' + w.total + '건 마감' };
-  if (a.state) return { t:a.state, cls:'navy', inAt:inAt, detail: a.memo || (a.place || '') };
-  if (w.total) return { t:'대기', cls:'', inAt:inAt, detail:'다음 ' + w.items[0].s.time + ' ' + dispName(w.items[0].c) };
-  return { t:'대기', cls:'', inAt:inAt, detail:'배정 대기' };
+  if (w.total && w.done >= w.total) return { t:'수행 중', cls:'navy', detail: '오늘 ' + w.done + '/' + w.total + '건 수행 완료' };
+  if (a.avail === '수행 중') return { t:'수행 중', cls:'navy', detail: a.memo || (a.place || '') };
+  if (w.total) return { t:'배정 가능', cls:'good', detail:'다음 ' + w.items[0].s.time + ' ' + dispName(w.items[0].c) };
+  return { t:'배정 가능', cls:'good', detail:'배정 대기 · 수락 여부는 파트너가 결정' };
 }
+/* 위탁 파트너 자율권 고지 */
+var PARTNER_LINE = '위탁 계약(도급): 배정 <b>수락·거절 자율권</b> 보유 · <b>타 기관 겸업 제한 없음</b> · 업무시간·근무태도 지시·감독 없음. 아래 표시는 위탁 업무의 <b>수행 상태</b>(가용/수행 중/휴무)일 뿐입니다.';
+function partnerBox(){ return '<div class="safebox" style="margin-top:9px">🤝 ' + PARTNER_LINE + '</div>'; }
+
 /* ===== v2.5 재택 원격 담당(다중 허용) · 긴급 배정 제외 ===== */
 var REMOTE_CAP = 15;                    /* 컨시어지 1인 적정 원격 담당 상한(명) */
 var REMOTE_SLA_H = 24;                  /* 원격 케어 SLA(시간) */
@@ -4259,14 +4321,13 @@ function adminAlerts(){
     var cg = CONCIERGES[i], a = attOf(cg), w = cgTodayWork(cg);
     var rst = remoteStatsOf(cg.id);
     if (rst.over) out.push({ ico:'🫀', t:cg.name + ' 원격 담당 상한 초과', s:'원격 ' + rst.n + '명 / 적정 상한 ' + rst.cap + '명 · 고객 분배 필요', cls:'bad', act:'adm-cg', v:cg.id });
-    else if (rst.late) out.push({ ico:'🫀', t:cg.name + ' 원격 케어 SLA 지연', s:'원격 ' + rst.n + '명 중 ' + rst.late + '명 확인 지연 · 연락 필요', cls:'bad', act:'adm-cg', v:cg.id });
+    else if (rst.late) out.push({ ico:'🫀', t:cg.name + ' 원격 응답 SLA 지연', s:'원격 ' + rst.n + '명 중 ' + rst.late + '명 응답 지연 · 연락 필요', cls:'bad', act:'adm-cg', v:cg.id });
     else if (rst.pend) out.push({ ico:'🫀', t:cg.name + ' 원격 미처리 ' + rst.pend + '건', s:'오늘 살피기(REVIEW) 미완료 · 원격 ' + rst.n + '명 담당', cls:'warn', act:'adm-cg', v:cg.id });
-    if (a.state === '휴무') continue;
-    if (w.total && !a.in && cg.id !== ME.id) out.push({ ico:'⏰', t:cg.name + ' 출근 미인증', s:'오늘 배정 ' + w.total + '건 · 출근 기록 없음', cls:'bad', act:'adm-att', v:cg.id });
+    if (a.avail === '휴무') continue;
     for (var j=0;j<w.items.length;j++){
       var it = w.items[j];
       if (it.st === 1 && it.s.time <= now && !rtOf(it.s.cid).on.gps)
-        out.push({ ico:'🚩', t:cg.name + ' ' + it.s.time + ' ' + dispName(it.c) + ' 도착 미확인', s:'예약 시간 경과 · 연락 또는 재배정 필요', cls:'bad', act:'adm-trip', v:it.s.cid });
+        out.push({ ico:'🚩', t:cg.name + ' 수락한 동행 일정 예정시각 미도착', s:it.s.time + ' ' + dispName(it.c) + ' · 연락 또는 재배정 검토', cls:'bad', act:'adm-trip', v:it.s.cid });
     }
   }
   /* 위험 바이탈 */
@@ -4286,11 +4347,11 @@ function adminAlerts(){
 function viewAdmin(){
   var d = boardData('all');
   var alerts = adminAlerts();
-  var h = '<div class="wrap">' + topbar('관리자 관제', '컨시어지 근태·동행 실시간 · ' + md(shift(0)) + ' ' + nowHM(), '', '<button class="iconbtn" data-act="logout">⏻</button>');
+  var h = '<div class="wrap">' + topbar('관리자 관제', '위탁 파트너 가용·동행 상태 · ' + md(shift(0)) + ' ' + nowHM(), '', '<button class="iconbtn" data-act="logout">⏻</button>');
   h += '<div class="proto"><span>🎛</span><div><b>관리자 모드</b> — 컨시어지가 시행한 <b>예약·배정·수행 결과</b>만 관리합니다. 현장 수행 메뉴는 표시되지 않습니다.</div></div>';
 
   /* 경보 */
-  h += '<div class="card" style="background:' + (alerts.length ? '#FDECEC' : '#F7FAFD') + '"><div class="card-h" style="color:' + (alerts.length ? '#8E211A' : '#1D7A5C') + '">🚨 지연·미출근·이상징후 경보 <span class="r">' + alerts.length + '건</span></div>';
+  h += '<div class="card" style="background:' + (alerts.length ? '#FDECEC' : '#F7FAFD') + '"><div class="card-h" style="color:' + (alerts.length ? '#8E211A' : '#1D7A5C') + '">🚨 일정 미도착·응답 지연·이상징후 경보 <span class="r">' + alerts.length + '건</span></div>';
   if (!alerts.length) h += '<div class="sub-t" style="color:#1D7A5C;margin:0">현재 경보가 없습니다. 모든 컨시어지가 정상 진행 중입니다.</div>';
   for (var al=0;al<alerts.length && al<6;al++){
     var a = alerts[al];
@@ -4304,8 +4365,8 @@ function viewAdmin(){
     '<button class="tile" data-act="go-adminwork" style="padding:9px 8px"><div class="k">② 수행·정산</div><div class="v" style="font-size:0.95rem">' + countPerfToday() + ' 건</div></button>' +
     '<button class="tile gold" data-act="go-eval" style="padding:9px 8px"><div class="k">③ 역량·등급</div><div class="v" style="font-size:0.95rem">' + CONCIERGES.length + ' 명</div></button></div>';
 
-  /* 근태·상태 보드 */
-  h += '<div class="card"><div class="card-h">👩‍⚕️ 컨시어지 실시간 근태·상태 <span class="r">' + CONCIERGES.length + '명</span></div>';
+  /* 가용·상태 보드 */
+  h += '<div class="card"><div class="card-h">🤝 위탁 파트너 가용 상태 <span class="r">' + CONCIERGES.length + '명</span></div>';
   for (var i=0;i<CONCIERGES.length;i++){
     var cg = CONCIERGES[i], st = cgLiveState(cg), w = cgTodayWork(cg), att = attOf(cg);
     var place = (st.cur && st.cur.s.hospital) ? st.cur.s.hospital : (att.place || (st.cur ? (st.cur.c ? st.cur.c.addr : '') : ''));
@@ -4313,12 +4374,12 @@ function viewAdmin(){
       '<div class="who"><b>' + cg.name + ' <span class="grade ' + cgGrade(cg) + '">' + cgGrade(cg) + '</span></b>' +
       '<small>' + esc(st.detail || '') + '</small>' +
       '<div class="flags"><span class="flag ' + (st.cls === 'bad' ? 'bad' : '') + '" style="' + (st.cls === 'good' ? 'background:#E4F2EB;color:#1D7A5C' : (st.cls === 'navy' ? 'background:#E8EDF7;color:#0D1F4F' : '')) + '">' + st.t + '</span>' +
-      (st.t.indexOf('출근') >= 0 ? '' : '<span class="flag" style="background:#F1F4FA;color:#4A5672">출근 ' + (st.inAt || '미인증') + '</span>') + (remoteStatsOf(cg.id).n ? remoteFlagHtml(cg.id) : '') +
+      (remoteStatsOf(cg.id).n ? remoteFlagHtml(cg.id) : '') +
       (place ? '<span class="flag" style="background:#F1F4FA;color:#4A5672">' + esc(String(place).slice(0, 18)) + '</span>' : '') +
       '<span class="flag gold">수행 ' + w.done + '/' + w.total + '</span></div></div>' +
       '<div class="right"><b>' + w.done + '<span class="tiny">/' + w.total + '</span></b></div></button>';
   }
-  h += '<div class="tiny" style="margin-top:7px">행을 누르면 그 컨시어지의 오늘 동행 타임라인과 배정을 확인할 수 있습니다.</div></div>';
+  h += '<div class="tiny" style="margin-top:7px">행을 누르면 그 파트너의 오늘 동행 타임라인과 배정을 확인할 수 있습니다.</div>' + partnerBox() + '</div>';
 
   /* v2.5 재택 원격 담당 보드 — 다중 동시 담당 허용 · 상한/SLA 관리 */
   h += '<div class="card"><div class="card-h">🫀 재택 원격 담당 <span class="r">상한 ' + REMOTE_CAP + '명 · SLA ' + REMOTE_SLA_H + 'h</span></div>';
@@ -4928,7 +4989,7 @@ function symptomSection(){
     var ALLD = ['내과','순환기내과','내분비내과','소화기내과','신경과','정형외과','재활의학과','이비인후과','피부과','정신건강의학과','비뇨의학과','신장내과','호흡기내과','응급의학과','안과'];
     for (var a=0;a<ALLD.length;a++) if (ALLD[a].indexOf(q)>=0 || q.indexOf(ALLD[a])>=0){ if (depts.indexOf(ALLD[a])<0) depts.push(ALLD[a]); }
   }
-  var h = '<div class="safebox" style="margin-bottom:10px">🩺 진료과 찾기 <b>보조용</b>이며 의학적 진단이 아닙니다. 흉통·호흡곤란·의식저하 등 응급 증상은 선택 시 <b>119 연계 매뉴얼이 자동으로 열립니다</b>.</div>';
+  var h = '<div class="safebox" style="margin-bottom:10px">🩺 심평원 공개자료 기반 단순 진료과 검색 <b>보조용</b>이며 의학적 진단·추천이 아닙니다. 흉통·호흡곤란·의식저하 등 응급 증상은 선택 시 <b>119 연계 매뉴얼이 자동으로 열립니다</b>.</div>';
   h += '<div class="card"><div class="card-h">증상을 고르세요 <span class="r">자주 겪는 증상</span></div><div class="chips">';
   for (var k=0;k<SYMPTOMS.length;k++){
     var s2 = SYMPTOMS[k];
@@ -4949,17 +5010,16 @@ function symptomSection(){
     h += '</div></div>';
 
     var hs = hospitalsForDepts(depts, '전체');
-    h += '<div class="card"><div class="card-h">이 진료과를 보는 병원 <span class="r">' + hs.length + '곳</span></div>';
+    h += '<div class="card"><div class="card-h">이 진료과를 신고한 기관 <span class="r">' + hs.length + '곳</span></div>';
     if (!hs.length) h += '<div class="empty">조건에 맞는 병원이 없습니다. 지역을 넓혀 보세요.</div>';
     for (var m=0;m<hs.length;m++){
       var hp = hs[m];
       var deptHit = hp.depts[0];
       for (var x=0;x<hp.depts.length;x++){ for (var t=0;t<depts.length;t++){ if (deptMatch(hp.depts[x], depts[t])) deptHit = hp.depts[x]; } }
-      h += '<div class="row" style="align-items:flex-start"><div class="av">🏥</div><div class="who"><b>' + hp.name + '</b><small>' + hp.region + ' · ' + hp.area + ' · ' + deptHit + '</small>' +
-        '<div class="flags">' + hp.langs.map(function(l){ return '<span class="flag" style="background:#F1F4FA;color:#4A5672">' + l + '</span>'; }).join('') + '</div></div>' +
-        '<div class="right"><button class="btn xs pri" data-act="sym-book" data-h="' + hp.id + '" data-d="' + esc(deptHit) + '">예약</button></div></div>';
+      h += '<div class="row" style="align-items:flex-start"><div class="av">🏥</div><div class="who"><b>' + esc(hp.name) + '</b><small>' + esc(hp.region) + ' · ' + esc(hp.area) + ' · ' + esc(deptHit) + (hp.er ? ' · 🚨 응급실' : '') + '</small></div>' +
+        '<div class="right"><button class="btn xs pri" data-act="sym-book" data-h="' + hp.id + '" data-d="' + esc(deptHit) + '">정보</button></div></div>';
     }
-    h += '<div class="tiny mt8">예약을 누르면 해당 진료과로 예약 화면이 바로 열립니다. (피클형 전화 대행 선택 가능)</div></div>';
+    h += '<div class="tiny mt8">기관을 누르면 주소·전화·공식 홈페이지·심평원 비급여 조회로 이어집니다. 예약은 고객이 기관 공식 채널로 직접 진행합니다.</div></div>';
   } else {
     h += '<div class="card"><div class="empty">증상을 선택하거나 키워드로 검색하면 진료과와 병원을 찾아 드립니다</div></div>';
   }
@@ -4983,7 +5043,7 @@ function pharmacySection(){
   list.sort(function(a,b){ return (a.km==null?999:a.km) - (b.km==null?999:b.km); });
   var h = '<div class="searchbar"><span class="ic">🔎</span><input id="pharmQ" placeholder="지역·역명·주소 (예: 분당, 서울역)" value="' + esc(VIEW.pq||'') + '"></div>';
   h += '<div class="chips" style="margin-bottom:10px">';
-  var regs = ['전체','서울','경기','인천','부산','대구','광주','대전','제주','강원'];
+  var regs = ['전체','서울','경기'];
   for (var r=0;r<regs.length;r++) h += '<button class="chip sm ' + (reg===regs[r]?'on':'') + '" data-act="pharm-region" data-v="' + regs[r] + '">' + regs[r] + '</button>';
   h += '</div>';
   h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">📍 내 위치(GPS) 거리 <span class="r">' + (base?esc(VIEW.pgeoLabel||'기준 위치'):'GPS 꺼짐') + '</span></div>';
@@ -4997,29 +5057,31 @@ function pharmacySection(){
     var p2 = list[k].ph, km2 = list[k].km;
     h += '<div class="hosp">';
     h += '<div class="top"><b>' + esc(p2.name) + '</b>' + (km2!=null?'<span class="dist">📍 ' + km2 + 'km</span>':'') + '</div>';
-    h += '<div class="meta">' + esc(p2.area) + ' · ' + esc(p2.hours) + '</div>';
-    h += '<div class="tags">' + (p2.night?'<span class="flag" style="background:#E8EDF7;color:#0D1F4F">🌙 심야</span>':'') + (p2.holiday?'<span class="flag" style="background:#FBEFE8;color:#0D1F4F">🎉 휴일</span>':'') + p2.langs.map(function(l){ return '<span class="flag" style="background:#F1F4FA;color:#4A5672">🌐 ' + l + '</span>'; }).join('') + '</div>';
+    h += '<div class="meta">' + esc(p2.area) + ' · 영업시간 미확인</div>';
+    h += '<div class="tags"><span class="flag" style="background:#F1F4FA;color:#4A5672">☎ 전화 확인</span></div>';
     h += '<div class="tiny" style="margin-top:6px">' + esc(p2.addr) + ' · ' + esc(p2.tel) + '</div>';
-    h += '<div class="btnrow" style="margin-top:9px"><a class="btn sm ghost" style="text-decoration:none" href="tel:' + p2.tel.replace(/[^0-9+]/g,'') + '">📞 전화</a>' +
+    h += '<div class="btnrow" style="margin-top:9px">' + (p2.tel ? '<a class="btn sm ghost" style="text-decoration:none" href="tel:' + p2.tel.replace(/[^0-9+]/g,'') + '">📞 전화</a>' : '') +
       '<button class="btn sm gold" data-act="pharm-pdf" data-v="' + p2.id + '">🌐 외국인 설명 PDF</button></div>';
     h += navBtns(p2.name, p2.addr, p2.lat, p2.lng);
     h += '</div>';
   }
   h += '</div>';
-  h += '<div class="safebox">💊 [외국인 설명 PDF]는 한·영·중·일 병기 약국 안내·복약 설명서로 바로 열립니다(인쇄·PDF·공유 지원). 당번·심야 약국 정보는 지자체 공고와 약국 사정에 따라 달라지므로 방문 전 전화 확인을 권합니다.</div>';
+  h += '<div class="safebox">💊 약국 정보는 심평원 공개자료(2026-09-30) 기준입니다. 영업시간·야간·공휴일 운영은 공개자료에 없어 표시하지 않으며, 방문 전 전화 확인을 권합니다.</div>';
   return h;
 }
 /* ===== 예약 현황 (관리자) ===== */
 function viewAdminBookings(){
-  var h = '<div class="wrap">' + topbar('예약 현황', '요청됨 → 확인중 → 예약확정', 'go-admin');
-  var counts = { '요청됨':0, '확인중':0, '확정':0 };
-  for (var i=0;i<DB.bookings.length;i++) counts[DB.bookings[i].status] = (counts[DB.bookings[i].status]||0)+1;
-  h += '<div class="tiles" style="grid-template-columns:1fr 1fr 1fr;gap:6px">' +
-    '<div class="tile"><div class="k">요청됨</div><div class="v">' + (counts['요청됨']||0) + '</div></div>' +
-    '<div class="tile gold"><div class="k">확인중</div><div class="v">' + (counts['확인중']||0) + '</div></div>' +
-    '<div class="tile"><div class="k">확정</div><div class="v">' + (counts['확정']||0) + '</div></div></div>';
+  var h = '<div class="wrap">' + topbar('동행 일정 현황', '고객 직접 예약 · 동행만 등록', 'go-admin');
+  var todayN = 0, upN = 0;
+  for (var i=0;i<DB.bookings.length;i++){
+    if (DB.bookings[i].date === shift(0)) todayN++;
+    if (DB.bookings[i].date > shift(0)) upN++;
+  }
+  h += '<div class="tiles" style="grid-template-columns:1fr 1fr;gap:6px">' +
+    '<div class="tile gold"><div class="k">오늘 동행</div><div class="v">' + todayN + '</div></div>' +
+    '<div class="tile"><div class="k">예정 동행</div><div class="v">' + upN + '</div></div></div>';
   if (SESS.role === 'admin'){
-    h += '<div class="card"><div class="card-h">📌 예약별 담당·수행 상태 <span class="r">' + DB.bookings.length + '건</span></div>';
+    h += '<div class="card"><div class="card-h">📌 동행별 담당·수행 상태 <span class="r">' + DB.bookings.length + '건</span></div>';
     for (var i2=0;i2<DB.bookings.length;i2++){
       var b2 = DB.bookings[i2], sc = null;
       for (var j2=0;j2<DB.sched.length;j2++) if (DB.sched[j2].booking === b2.id) sc = DB.sched[j2];
@@ -5052,6 +5114,7 @@ function viewReport(){
   h += '<div style="font-size:0.78rem;color:#C7D2E4;font-weight:700;margin-top:3px">' + md(v?v.date:shift(0)) + ' · ' + ME.name + ' 컨시어지</div>';
   h += '</div>';
 
+  h += '<div class="safebox" style="margin-bottom:10px"><b>본 문서는 공식 의무기록이 아닌 비의료 케어 요약입니다.</b> 진단·처방·검사 결과는 의료기관이 발급한 기록을 확인하세요. 침습적 처치·진단·처방은 컨시어지가 수행하지 않습니다(의료기관 연계 대상).</div>';
   h += '<div class="card"><div class="card-h">' + (v && v.date === shift(0) ? sT('todayReport', lang) : '최근 안심 리포트') + ' <span class="r">' + (v?md(v.date):'—') + '</span></div><div class="quote" style="white-space:pre-wrap">' + esc(rep) + '</div>';
   if (v && v.audio) h += '<audio controls src="' + v.audio + '"></audio>';
   h += '</div>';
@@ -5115,7 +5178,7 @@ function nav(active){
   /* v2.4: 관리자(1216)는 컨시어지가 행한 일만 관리 — 현장 메뉴를 노출하지 않는다 */
   var items = SESS.role === 'admin'
     ? [['admin','🎛','관제·배정','go-admin'],['adminWork','📋','수행·정산','go-adminwork'],['eval','🧮','컨시어지 관리','go-eval']]
-    : [['home','🏠','홈'],['routine','✅','루틴'],['calendar','📅','캘린더'],['booking','🏥','예약'],['revenue','💰','수익']];
+    : [['home','🏠','홈'],['routine','✅','루틴'],['calendar','📅','캘린더'],['booking','🏥','병원'],['revenue','💰','수익']];
   var h = '<div class="nav"><div class="nav-in">';
   for (var i=0;i<items.length;i++){
     var it = items[i];
@@ -5129,8 +5192,10 @@ var NAV_VIEWS = { home:1, routine:1, clients:1, booking:1, revenue:1, calendar:1
 function render(keepScroll){
   var app = document.getElementById('app');
   if (!app) return;
-  var name = VIEW.name, html = '';
+  var name = guardView(VIEW.name); VIEW.name = name;
+  var html = '';
   switch (name){
+    case 'gate': html = viewGate(); break;
     case 'home': html = viewHome(); break;
     case 'loginField': html = pinScreen('field'); break;
     case 'loginAdmin': html = pinScreen('admin'); break;
@@ -5246,12 +5311,25 @@ function bindInputs(){
       ts[k].style.display = (hay.indexOf(q) >= 0) ? '' : 'none';
     }
   });
-  var bq = document.getElementById('bookingQ');
-  if (bq) bq.addEventListener('change', function(){ VIEW.bq = this.value; render(true); });
-  var sq = document.getElementById('symQ');
-  if (sq) sq.addEventListener('change', function(){ VIEW.symq = this.value; render(true); });
-  var pq = document.getElementById('pharmQ');
-  if (pq) pq.addEventListener('change', function(){ VIEW.pq = this.value; render(true); });
+  /* 검색창: 입력 중 400ms 뒤 자동 적용(포커스·커서 유지) + Enter 즉시 적용 */
+  function liveSearch(el, key){
+    if (!el) return;
+    var tm = null;
+    el.addEventListener('change', function(){ var v = this.value; setTimeout(function(){ VIEW[key] = v; render(true); }, 0); });
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); if (tm) clearTimeout(tm); VIEW[key] = this.value; render(true); } });
+    el.addEventListener('input', function(){
+      var v = this.value, focused = (document.activeElement === el);
+      if (tm) clearTimeout(tm);
+      tm = setTimeout(function(){
+        VIEW[key] = v; render(true);
+        var again = document.getElementById(el.id);
+        if (again && focused){ again.focus(); try { again.setSelectionRange(v.length, v.length); } catch (e) {} }
+      }, 400);
+    });
+  }
+  liveSearch(document.getElementById('bookingQ'), 'bq');
+  liveSearch(document.getElementById('symQ'), 'symq');
+  liveSearch(document.getElementById('pharmQ'), 'pq');
   var mp = document.getElementById('medPhoto');
   if (mp) mp.addEventListener('change', function(){ onMedPhoto(mp); });
   var evfs = document.querySelectorAll('[data-evf]');
@@ -5392,7 +5470,8 @@ function copyText(t){
 function printDocHtml(){
   var el = document.getElementById('printDoc');
   var st = document.querySelector('style');
-  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(document.title) + '</title><style>' + (st?st.innerHTML:'') + '</style></head><body>' + (el?el.outerHTML:'') + '</body></html>';
+  var notice = '<div style="margin:0 0 10px;padding:9px 11px;border:1px solid #DCE4F1;background:#F6F8FC;border-radius:10px;font-size:11px;line-height:1.6;color:#3C4864;font-weight:700">본 문서는 공식 의무기록이 아닌 비의료 케어 요약입니다. · 진단·처방은 의료기관 기록을 따릅니다.</div>';
+  return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(document.title) + '</title><style>' + (st?st.innerHTML:'') + '</style></head><body>' + notice + (el?el.outerHTML:'') + notice + '</body></html>';
 }
 function docDownload(name){
   try {
@@ -5416,8 +5495,19 @@ function retagText(){
 /* ===== 액션 ===== */
 /* v2.4: 관리자 모드에서 현장(컨시어지) 화면 접근 차단 */
 var FIELD_ONLY = { home:1, routine:1, pre:1, onsite:1, med:1, escort:1, docs:1, docsShow:1, trans:1, brief:1, receipt:1, medguide:1, pharmPrint:1, post:1, close:1, done:1, clients:1, client:1, vip:1, booking:1, bookingNew:1, remote:1, er:1, erPrint:1, report:1 };
+/* v2.6 역할별 접근 잠금 — 화면 이름으로만 판정하며 URL 해시·로컬 상태로 우회할 수 없습니다. */
+var ADMIN_ONLY = { admin:1, adminWork:1, adminBookings:1, eval:1, reassign:1, assign:1, cgNew:1 };
+var GUARDIAN_OK = { report:1 };
+var PUBLIC_VIEW = { gate:1, loginField:1, loginAdmin:1, loginGuardian:1 };
+function guardView(name){
+  if (!SESS.role) return PUBLIC_VIEW[name] ? name : 'gate';
+  if (SESS.role === 'guardian') return GUARDIAN_OK[name] ? name : 'report';
+  if (SESS.role === 'field' && ADMIN_ONLY[name]) return 'home';
+  if (SESS.role === 'admin' && FIELD_ONLY[name]) return 'admin';
+  return name;
+}
 function jump(name){
-  if (SESS.role === 'admin' && FIELD_ONLY[name]) name = 'admin';
+  name = guardView(name);
   if (!VIEW.stack) VIEW.stack = [];
   if (VIEW.name && VIEW.name !== name) VIEW.stack.push(VIEW.name);
   if (VIEW.stack.length > 24) VIEW.stack.shift();
@@ -5490,7 +5580,8 @@ function handleAction(act, el){
     case 'adm-trip': { VIEW.cid = el.getAttribute('data-v') || VIEW.cid; modal('🕒 ' + (cl(VIEW.cid) ? dispName(cl(VIEW.cid)) : '동행') + ' 단계별 타임라인', tripTimeline(VIEW.cid), [{ label:'닫기', cls:'ghost' }]); break; }
     case 'adm-cg': {
       var acg2 = concierge(el.getAttribute('data-v')) || CONCIERGES[0], aw = cgTodayWork(acg2), ast = cgLiveState(acg2);
-      var bd = '<div class="kv"><span class="k">상태</span><span class="v">' + ast.t + (ast.inAt ? ' · 출근 ' + ast.inAt : '') + '</span></div>' +
+      var bd = '<div class="kv"><span class="k">가용 상태</span><span class="v">' + ast.t + '</span></div>' +
+        '<div class="kv"><span class="k">계약 형태</span><span class="v">위탁 파트너 · 수락·거절 자율 · 겸업 제한 없음</span></div>' +
         '<div class="kv"><span class="k">오늘 수행</span><span class="v">' + aw.done + '/' + aw.total + '건</span></div>' +
         '<div class="kv"><span class="k">등급·종합</span><span class="v">' + cgGrade(acg2) + ' · ' + cgFinal(acg2).toFixed(1) + '점</span></div>';
       if (aw.items.length){
@@ -5501,16 +5592,16 @@ function handleAction(act, el){
         }
         bd += '<div class="tiny" style="margin-top:8px">첫 예약의 타임라인은 아래 「동행 타임라인」에서 확인하세요.</div>';
       } else bd += '<div class="tiny" style="margin-top:8px">오늘 배정된 예약이 없습니다.</div>';
-      modal('👩‍⚕️ ' + acg2.name + ' 근태·배정', bd, [
+      modal('👩‍⚕️ ' + acg2.name + ' 가용·배정', bd + '<div class="tiny" style="margin-top:9px">🤝 ' + PARTNER_LINE + '</div>', [
         { label:'동행 타임라인', cls:'pri', fn:function(){ if (aw.items.length){ var cid9 = aw.items[0].s.cid; closeModal(); modal('🕒 ' + dispName(cl(cid9)) + ' 타임라인', tripTimeline(cid9), [{label:'닫기', cls:'ghost'}]); } } },
         { label:'닫기', cls:'ghost' }
       ]);
       break;
     }
     case 'adm-att': {
-      var acg3 = concierge(el.getAttribute('data-v')) || CONCIERGES[0];
-      modal('⏰ ' + acg3.name + ' 출근 확인', '<b>' + acg3.name + '</b> 컨시어지의 출근 인증이 없습니다.<div class="tiny" style="margin-top:8px">현장 앱(1111)에서 1단계 방문 전 체크를 저장하면 출근 시각이 기록됩니다. 연락 후에도 기록이 없으면 재배정으로 전환하세요.</div>', [
-        { label:'연락 기록 남기기', cls:'pri', fn:function(){ if (!DB.msgLog) DB.msgLog = []; DB.msgLog.push({ to:acg3.id, at:nowHM(), date:shift(0), kind:'출근 확인 요청' }); save(); closeModal(); toast(acg3.name + '님께 출근 확인 요청을 기록했습니다'); render(); } },
+      var acg3 = concierge(el.getAttribute('data-v')) || CONCIERGES[0], ast3 = cgLiveState(acg3);
+      modal('🤝 ' + acg3.name + ' 가용 상태', '<b>' + acg3.name + '</b> 파트너의 현재 상태는 <b>' + ast3.t + '</b>입니다.<div class="tiny" style="margin-top:8px">' + ast3.detail + '</div><div class="tiny" style="margin-top:9px">🤝 ' + PARTNER_LINE + '</div>', [
+        { label:'연락 기록 남기기', cls:'pri', fn:function(){ if (!DB.msgLog) DB.msgLog = []; DB.msgLog.push({ to:acg3.id, at:nowHM(), date:shift(0), kind:'일정 조율 연락' }); save(); closeModal(); toast(acg3.name + ' 파트너에게 일정 조율 연락을 기록했습니다'); render(); } },
         { label:'닫기', cls:'ghost' }
       ]);
       break;
@@ -5572,6 +5663,22 @@ function handleAction(act, el){
       go('med'); break;
     case 'go-escort': VIEW.cid = el.getAttribute('data-rid') || VIEW.cid; VIEW.esc = ensureForm(VIEW.cid).escort.stage || 1; go('escort'); break;
 
+    case 'gate': {
+      if (LOCK.until > Date.now()){ toast('잠시 후 다시 시도해 주세요'); break; }
+      GATEBUF += el.getAttribute('data-k'); paintDots(GATEBUF.length);
+      if (GATEBUF.length >= 4){
+        var gc = GATEBUF; GATEBUF = '';
+        var gfound = null;
+        for (i=0;i<DB.clients.length;i++) if (DB.clients[i].code===gc) gfound = DB.clients[i];
+        if (gc === PIN_ADMIN){ SESS = { role:'admin', cid:null }; jump('admin'); render(); }
+        else if (gc === PIN_FIELD){ SESS = { role:'field', cid:ME.id }; jump('home'); render(); }
+        else if (gfound){ SESS = { role:'guardian', cid:gfound.id }; VIEW.rlang = gfound.lang; jump('report'); render(); }
+        else { LOCK.fails++; if (LOCK.fails>=5){ LOCK.until=Date.now()+30000; LOCK.fails=0; } render(); toast('코드가 맞지 않아요'); }
+      }
+      break;
+    }
+    case 'gate-del': GATEBUF = GATEBUF.slice(0,-1); paintDots(GATEBUF.length); break;
+    case 'gate-clear': GATEBUF=''; paintDots(0); break;
     case 'pin':
       if (LOCK.until > Date.now()){ toast('잠시 후 다시 시도해 주세요'); break; }
       PINBUF += el.getAttribute('data-k'); paintDots(PINBUF.length);
@@ -5993,7 +6100,7 @@ function handleAction(act, el){
       DB.att[cgid] = { in:'', place:'', state:'휴무', memo:'신규 등록 · 배정 대기' };
       save();
       VIEW.cg = null; VIEW.evalCid = cgid;
-      go('eval'); toast(newCg.name + ' 컨시어지 등록 완료 · 평가·배정·근태에 반영');
+      go('eval'); toast(newCg.name + ' 파트너 등록 완료 · 평가·배정·가용 상태에 반영');
       break;
     }
     case 'new-client': VIEW.nf = null; nfInit(); go('clientNew'); break;
@@ -6127,7 +6234,6 @@ function handleAction(act, el){
       var shId = el.getAttribute('data-h'), shDept = el.getAttribute('data-d');
       VIEW.hosp = shId; VIEW.dept = shDept; VIEW.bdate = shift(1); VIEW.btime = '10:00';
       var sh = null; for (i=0;i<HOSPITALS.length;i++) if (HOSPITALS[i].id===shId) sh = HOSPITALS[i];
-      VIEW.bookMode = (sh && sh.online) ? 'online' : 'phone';
       if (!VIEW.bcid) VIEW.bcid = DB.clients[0].id;
       VIEW.bcomp = true;
       jump('bookingNew'); render(); break;
@@ -6180,13 +6286,12 @@ function handleAction(act, el){
       var hs2 = null; for (i=0;i<HOSPITALS.length;i++) if (HOSPITALS[i].id===v) hs2 = HOSPITALS[i];
       if (!hs2) break;
       VIEW.hosp = v; VIEW.dept = hs2.depts[0]; VIEW.bdate = shift(1); VIEW.btime = '10:00';
-      VIEW.bookMode = hs2.online ? 'online' : 'phone'; VIEW.bcid = VIEW.bcid || DB.clients[0].id; VIEW.bcomp = true;
+      VIEW.bcid = VIEW.bcid || DB.clients[0].id; VIEW.bcomp = true;
       jump('bookingNew'); render(); break;
     }
     case 'pick-dept': VIEW.dept = v; render(true); break;
     case 'pick-date': VIEW.bdate = v; render(true); break;
     case 'pick-time': VIEW.btime = v; render(true); break;
-    case 'book-mode': VIEW.bookMode = v; render(true); break;
     case 'pick-bcid': VIEW.bcid = v; render(true); break;
     case 'toggle-comp': VIEW.bcomp = !VIEW.bcomp; render(true); break;
     case 'book-create': {
@@ -6194,29 +6299,14 @@ function handleAction(act, el){
       var memoEl = document.getElementById('bookMemo');
       var memo = memoEl ? memoEl.value : (VIEW.bmemo||'');
       var bk = { id:'b'+Date.now(), cid:VIEW.bcid, hospital:VIEW.hosp, dept:VIEW.dept, date:VIEW.bdate, time:VIEW.btime,
-        mode:VIEW.bookMode, status:(VIEW.bookMode==='online'?'확인중':'요청됨'), companion:!!VIEW.bcomp, memo:memo };
+        mode:'self', status:'동행 등록', companion:!!VIEW.bcomp, memo:memo };
       DB.bookings.push(bk);
       if (DB.remote && DB.remote[bk.cid]){ if (!DB.remote[bk.cid].checks) DB.remote[bk.cid].checks = {}; DB.remote[bk.cid].checks.connect = shift(0) + ' ' + nowHM(); }
       DB.sched.push({ date:bk.date, time:bk.time, type:'booking', cid:bk.cid, c:'c1', hospital:hospName(bk.hospital), dept:bk.dept, booking:bk.id });
       var r6 = rtOf(bk.cid); if (bk.cid===VIEW.cid) r6.post.booking = 1;
       save(); VIEW.btab='mine'; jump('booking');
-      modal('예약 ' + (bk.status==='확인중'?'접수':'요청') + ' 완료', '<b>' + esc(hospName(bk.hospital)) + ' ' + esc(bk.dept) + '</b><br>' + md(bk.date) + '(' + wd(bk.date) + ') ' + bk.time + '<br><br>상태: <b>' + bk.status + '</b> — ' + (bk.status==='확인중'?'병원 확인 후 예약확정으로 바뀝니다.':'담당자 확인 후 연락드립니다.') + (bk.companion?'<br>동행 확정 시 컨시어지 일정에 자동 연결됩니다.':'') , [{ label:'예약 현황 보기', cls:'pri', fn:function(){ closeModal(); render(); } }]);
+      modal('🗓 동행 일정 등록 완료', '<b>' + esc(hospName(bk.hospital)) + ' ' + esc(bk.dept) + '</b><br>' + md(bk.date) + '(' + wd(bk.date) + ') ' + bk.time + '<br><br>진료 예약은 기관 공식 채널로 고객이 직접 진행합니다. 이 앱에는 <b>동행 일정</b>만 등록되었습니다.' + (bk.companion?'<br>동행 필요로 표시되어 파트너 배정 후보에 올랐습니다.':'') , [{ label:'동행 일정 보기', cls:'pri', fn:function(){ closeModal(); render(); } }]);
       break;
-    }
-    case 'book-advance': {
-      for (i=0;i<DB.bookings.length;i++) if (DB.bookings[i].id===v) DB.bookings[i].status='확인중';
-      save(); render(true); toast('확인중으로 변경했어요'); break;
-    }
-    case 'book-confirm': {
-      var bb = null; for (i=0;i<DB.bookings.length;i++) if (DB.bookings[i].id===v) bb = DB.bookings[i];
-      if (!bb) break;
-      bb.status = '확정';
-      if (bb.companion){
-        var exists = false;
-        for (i=0;i<DB.sched.length;i++) if (DB.sched[i].booking===bb.id && DB.sched[i].type==='escort') exists = true;
-        if (!exists) DB.sched.push({ date:bb.date, time:bb.time, type:'escort', cid:bb.cid, c:'c1', hospital:hospName(bb.hospital), dept:bb.dept, docs:docsReadyCount(bb.cid), booking:bb.id });
-      }
-      save(); render(true); toast('예약확정 · 동행 일정에 연결했어요'); break;
     }
     case 'book-escort': {
       var b2 = null; for (i=0;i<DB.bookings.length;i++) if (DB.bookings[i].id===v) b2 = DB.bookings[i];
@@ -6582,7 +6672,7 @@ syncGradeRates();
 VIEW.ym = shift(0).slice(0,7);
 VIEW.day = shift(0);
 VIEW.bq = ''; VIEW.bregion = '전체'; VIEW.blang = '전체'; VIEW.bdate = shift(1); VIEW.btime = '10:00'; VIEW.bookMode = 'online'; VIEW.bcomp = true;
-VIEW.name = 'home';
+if (location.search.indexOf('mode=admin') >= 0 || location.hash === '#admin') VIEW.name = 'loginAdmin';
 render();
 
 /* v2.2: 업로드된 최신본을 캐시 없이 확인해 자동 반영 */
