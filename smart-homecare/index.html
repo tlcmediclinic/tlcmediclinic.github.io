@@ -796,13 +796,12 @@ function interpIndex(){
   }
   return IT_IDX;
 }
-/* 내장 사전 문장 매칭 → 없으면 용어 치환 */
+/* 내장 사전 문장 매칭 (정확 일치만 — 부분 일치로 문장이 잘리지 않게) */
 function interpLookup(text, src, dst){
   var k = normKey(text); if (!k) return null;
   var idx = interpIndex(), i, l, e;
   for (i=0;i<idx.length;i++){ e = idx[i]; if (e.keys[src] && e.keys[src] === k && e.p[dst]) return e.p; }
   for (i=0;i<idx.length;i++){ e = idx[i]; for (l in e.keys){ if (e.keys[l] && e.keys[l] === k && e.p[dst]) return e.p; } }
-  for (i=0;i<idx.length;i++){ e = idx[i]; if (e.keys[src] && e.keys[src].length >= 8 && k.indexOf(e.keys[src]) >= 0 && e.p[dst]) return e.p; }
   return null;
 }
 function glossBack(text, src){
@@ -820,30 +819,63 @@ function glossBack(text, src){
   return { text: out, used: used };
 }
 function itMarkHtml(s){ return esc(s).replace(/\u0001/g,'<span class="hl">').replace(/\u0002/g,'</span>'); }
-/* 번역 실행: { a:원문, b:번역문, html, hit, used, src, dst } */
-function interpChunks(s, src, dst){
-  var parts = String(s).match(/[^.!?。？！\n]+[.!?。？！\n]*/g) || [];
-  if (parts.length < 2) return null;
-  var out = [];
-  for (var i=0;i<parts.length;i++){
-    var p = interpLookup(parts[i].trim(), src, dst);
-    if (!p) return null;
-    out.push(p[dst] || p.en);
-  }
-  return out.join(' ');
+/* 한국어 문장 어미 패턴 → 영어 (내장 사전에 없는 문장 보완) */
+function termToEn(x){
+  var s = String(x||'').trim(), all = TERMS.concat(PHRASES), t = null, i;
+  for (i=0;i<all.length;i++){ if (all[i].ko === s){ t = all[i]; break; } }
+  if (!t) for (i=0;i<all.length;i++){ if (s.indexOf(all[i].ko) >= 0 && all[i].ko.length >= 2){ t = all[i]; break; } }
+  if (!t) return s;
+  var en = String(t.en||s);
+  if (/^[A-Z]{2,}/.test(en)) return en;
+  return en.charAt(0).toLowerCase() + en.slice(1);
 }
+var KO_EN_TAILS = [
+  { re:/^(.+?)(?:이|가)\s*(?:높습니다|높아요|높음)$/, fn:function(x){ return 'Your ' + x + ' is high.'; } },
+  { re:/^(.+?)(?:이|가)\s*(?:낮습니다|낮아요|낮음)$/, fn:function(x){ return 'Your ' + x + ' is low.'; } },
+  { re:/^(.+?)(?:이|가)\s*(?:정상입니다|정상이에요|정상)$/, fn:function(x){ return 'Your ' + x + ' is normal.'; } },
+  { re:/^(.+?)(?:이|가)\s*(?:아픕니다|아파요|아프세요|아프십니까)$/, fn:function(x){ return 'Does your ' + x + ' hurt?'; } },
+  { re:/^(.+?)(?:이|가)\s*(?:있습니다|있어요|있으세요)$/, fn:function(x){ return 'You have ' + x + '.'; } },
+  { re:/^(.+?)(?:을|를)\s*(?:드세요|드십시오|복용하세요)$/, fn:function(x){ return 'Please take ' + x + '.'; } },
+  { re:/^(.+?)(?:이|가)\s*(?:필요합니다|필요해요|필요합니다)$/, fn:function(x){ return 'You need ' + x + '.'; } },
+  { re:/^(.+?)\s*(?:하겠습니다|하겠어요|할게요)$/, fn:function(x){ return 'I will ' + x + '.'; } },
+  { re:/^(.+?)\s*주세요$/, fn:function(x){ return 'Please ' + x + '.'; } }
+];
+function koToEnLite(s){
+  var t = String(s||'').replace(/[.?!。？！]\s*$/,'').trim();
+  if (!t) return null;
+  for (var i=0;i<KO_EN_TAILS.length;i++){
+    var m = t.match(KO_EN_TAILS[i].re);
+    if (m) return KO_EN_TAILS[i].fn(termToEn(m[1]));
+  }
+  return null;
+}
+/* 한 절 번역: 내장 문장 → 한국어 어미 패턴 → 의학용어 치환 */
+function clauseTranslate(c, src, dst){
+  var p = interpLookup(c, src, dst);
+  if (p) return { t: p[dst] || p.en, ok: true };
+  if (src === 'ko' && dst === 'en'){ var lite = koToEnLite(c); if (lite) return { t: lite, ok: true }; }
+  var r = (src === 'ko') ? freeTranslate(c, dst) : glossBack(c, src);
+  var raw = String(r.text);
+  if (src === 'ko') raw = raw.replace(/\[([^\]]+)\]/g, '\u0001$1\u0002');
+  return { t: raw, ok: false };
+}
+/* 번역 실행: { a:원문, b:번역문, html, hit, used, src, dst } */
 function interpTranslate(text, src, dst){
   var s = String(text||'').trim();
   if (!s) return { a:'', b:'', html:'', hit:false, used:[], src:src, dst:dst };
   var p = interpLookup(s, src, dst);
-  if (p) return { a:s, b:p[dst] || p.en, html:esc(p[dst] || p.en), hit:true, used:[], src:src, dst:dst };
-  var multi = interpChunks(s, src, dst);
-  if (multi) return { a:s, b:multi, html:esc(multi), hit:true, used:[], src:src, dst:dst };
-  var r = (src === 'ko') ? freeTranslate(s, dst) : glossBack(s, src);
-  var raw = String(r.text);
-  if (src === 'ko') raw = raw.replace(/\[([^\]]+)\]/g, '\u0001$1\u0002');
+  if (p) return { a:s, b:(p[dst] || p.en), html:esc(p[dst] || p.en), hit:true, used:[], src:src, dst:dst };
+  var parts = s.match(/[^.!?。？！\n]+[.!?。？！\n]*/g) || [s], outs = [], allOk = true;
+  for (var i=0;i<parts.length;i++){
+    var c = parts[i].trim(); if (!c) continue;
+    var r1 = clauseTranslate(c, src, dst);
+    if (!r1.ok) allOk = false;
+    outs.push(r1.t);
+  }
+  var raw = outs.join(' ').trim();
+  if (!raw) raw = s;
   var plain = raw.replace(/[\u0001\u0002]/g, '');
-  return { a:s, b:plain, html: itMarkHtml(raw), hit:false, used:r.used || [], src:src, dst:dst };
+  return { a:s, b:plain, html: itMarkHtml(raw), hit:(allOk && outs.length > 1), used:[], src:src, dst:dst };
 }
 function detectScript(t){
   var s = String(t||'');
@@ -2626,7 +2658,7 @@ function viewPharmPrint(){
 }
 
 /* ===== v2.3 실시간 양방향 즉시 통역 ===== */
-var IT = { log: [], live: false, dt: null, last: null };
+var IT = { log: [], live: false, dt: null, ct: null, last: null, preview: null, shown: null };
 var SR = { rec: null, want: false, once: false, denied: false, side: 'ko' };
 function itTarget(){
   var l = VIEW.tlang;
@@ -2641,7 +2673,7 @@ function itOutHtml(r){
   return '<div class="k">' + (r.src==='ko' ? '👩‍⚕️ 한국어 → ' + langLabel(r.dst) : '🧑 고객 ' + langLabel(r.src) + ' → 한국어') + ' · ' + r.at + '</div>' +
     '<div class="a">' + esc(r.a) + '</div>' +
     '<div class="b">' + r.html + '</div>' +
-    '<div class="btnrow mt8"><button class="btn sm pri" data-act="it-tts">🔊 ' + langLabel(r.dst) + ' 다시 읽기</button><button class="btn sm ghost" data-act="it-big">👁 크게 보여주기</button></div>';
+    '<div class="btnrow mt8"><button class="btn sm pri" data-act="it-tts">🔊 ' + langLabel(r.dst) + ' 읽기</button><button class="btn sm ghost" data-act="it-big">👁 크게 보여주기</button></div>';
 }
 function itOutInitHtml(){
   if (IT.log.length) return itOutHtml(IT.log[IT.log.length-1]);
@@ -2687,16 +2719,29 @@ function itFocusIn(){
   try { i.focus(); } catch (e) {}
 }
 /* 번역 실행 + 타임라인 + 자동 발음 */
+function itPreview(text){
+  var s = String(text||'').trim();
+  if (!s){ itPaintOut(null); return null; }
+  var src = detectScript(s), dst = (src === 'ko') ? itTarget() : 'ko';
+  var r = interpTranslate(s, src, dst);
+  r.at = nowHM(); r.preview = true;
+  IT.preview = r; IT.shown = r;
+  itPaintOut(r);
+  itStatus(r.hit ? '✓ ' + langLabel(dst) + ' 번역 미리보기 · 입력이 끝나면 자동 발음' : '내장 사전·패턴으로 일부 구간만 번역 · 문장 고도화는 추후 API 연동 시 확장', r.hit ? 'good' : 'warn');
+  return r;
+}
 function itRun(text, src, opts){
   opts = opts || {};
   var s = String(text||'').trim();
   if (!s){ itStatus('먼저 말하거나 문장을 입력해 주세요', 'warn'); return null; }
   src = src || detectScript(s);
   var dst = (src === 'ko') ? itTarget() : 'ko';
+  var lastOne = IT.log.length ? IT.log[IT.log.length-1] : null;
+  if (lastOne && lastOne.a === s && lastOne.src === src && !opts.force){ itPaintOut(lastOne); return lastOne; }
   var r = interpTranslate(s, src, dst);
   r.at = nowHM();
   IT.log.push(r); while (IT.log.length > 30) IT.log.shift();
-  IT.last = r;
+  IT.last = r; IT.shown = r;
   if (src === 'ko') VIEW.itText = s;
   itPaintOut(r); itPaintBubbles();
   var say = (opts.speak === undefined) ? true : !!opts.speak;
@@ -2769,25 +2814,28 @@ function srFinal(text){
     setTimeout(function(){ srListen(src === 'ko' ? 'fo' : 'ko'); }, 280);
   }});
 }
-/* 입력창: 입력 멈춤 감지(디바운스) → 자동 번역 */
+/* 입력창: 입력 멈춤 감지(디바운스) → 미리보기 → 자동 번역·발음 */
 function bindInterp(){
   var inp = document.getElementById('itIn');
   if (!inp || inp.__itb) return;
   inp.__itb = 1;
   inp.addEventListener('input', function(){
     VIEW.itText = inp.value;
-    clearTimeout(IT.dt);
     var v = String(inp.value||'').trim();
-    IT.dt = setTimeout(function(){
-      if (!v){ itPaintOut(null); return; }
-      itRun(v, detectScript(v), { speak: !!IT.live });
-    }, IT.live ? 620 : 460);
+    clearTimeout(IT.dt); clearTimeout(IT.ct);
+    if (!v){ itPaintOut(null); return; }
+    IT.dt = setTimeout(function(){ itPreview(v); }, 300);
+    IT.ct = setTimeout(function(){
+      var w = String(inp.value||'').trim();
+      if (w) itRun(w, detectScript(w), { speak: !!IT.live });
+    }, 1500);
   });
   inp.addEventListener('keydown', function(e){
     if (e.key === 'Enter'){
       e.preventDefault();
+      clearTimeout(IT.ct);
       var v = String(inp.value||'').trim();
-      if (v) itRun(v, detectScript(v), { speak: true });
+      if (v) itRun(v, detectScript(v), { speak: true, force: true });
     }
   });
 }
@@ -4724,12 +4772,14 @@ function handleAction(act, el){
       break;
     }
     case 'it-q': itRun(QUICK8[parseInt(el.getAttribute('data-i'),10) || 0], 'ko', { speak: true }); break;
-    case 'it-tts':
-      if (IT.last) speak(IT.last.b, IT.last.dst); else toast('먼저 말하거나 문장을 입력해 주세요');
+    case 'it-tts': {
+      var ts = IT.shown || IT.last;
+      if (ts) speak(ts.b, ts.dst); else toast('먼저 말하거나 문장을 입력해 주세요');
       break;
+    }
     case 'it-big': {
-      if (!IT.last){ toast('먼저 말하거나 문장을 입력해 주세요'); break; }
-      var lr = IT.last;
+      var lr = IT.shown || IT.last;
+      if (!lr){ toast('먼저 말하거나 문장을 입력해 주세요'); break; }
       modal('고객에게 크게 보여주기',
         '<div style="font-size:1.5rem;font-weight:900;line-height:1.35;text-align:center;padding:6px 0">' + esc(lr.b) + '</div>' +
         '<div style="text-align:center;color:#6C7B81;font-weight:700;font-size:.85rem;margin-top:6px">' + esc(lr.a) + '</div>',
