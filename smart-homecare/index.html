@@ -4311,7 +4311,7 @@ function tripTimeline(cid){
       '<div class="tx"><b>' + x.t + ((x.at || (x.ok ? fbAt : '')) ? ' <span class="tiny">' + (x.at || fbAt) + '</span>' : '') + '</b><small>' + (x.ok ? (x.memo || x.d) : (cur ? '진행 대기 · ' + x.d : '미완료 · ' + x.d)) + '</small></div></div>';
   }
   h += '</div>';
-  h += '<div class="safebox" style="margin-top:10px">현재 ' + (st === 5 ? '4단계 마감 완료' : st + '단계 진행 중') + ' · 현장(1111)에서 저장하면 이 타임라인에 그대로 반영됩니다.</div>';
+  h += '<div class="safebox" style="margin-top:10px">현재 ' + (st === 5 ? '4단계 마감 완료' : st + '단계 진행 중') + ' · 현장 앱에서 저장하면 이 타임라인에 그대로 반영됩니다.</div>';
   return h;
 }
 /* 경보 */
@@ -4776,7 +4776,7 @@ function viewEval(){
   h += '<div class="kv"><span class="k">최종 종합</span><span class="v">' + fin0.toFixed(1) + '점 → ' + cgGradeFinal(cg) + '</span></div>';
   h += '<div class="kv"><span class="k">인센티브·차감</span><span class="v" style="color:' + (inc0.pct > 0 ? '#1D7A5C' : (inc0.pct < 0 ? '#B3261E' : '#54607A')) + '">' + (inc0.pct > 0 ? '+' : '') + inc0.pct + '%</span></div>';
   h += '<div class="kv"><span class="k">8시간 동행 단가(적용)</span><span class="v">' + money(pay0.amount) + '원 <span class="tiny">(기본 ' + money(pay0.base) + '원)</span></span></div>';
-  h += '<div class="tiny" style="margin-top:7px">' + esc(inc0.why) + ' · 계산식: 역량×0.8 + 만족도환산×0.2 → 등급 → 단가×(1+인센티브). 보호자(2004)가 별점을 남기면 즉시 다시 계산됩니다.</div></div>';
+  h += '<div class="tiny" style="margin-top:7px">' + esc(inc0.why) + ' · 계산식: 역량×0.8 + 만족도환산×0.2 → 등급 → 단가×(1+인센티브). 보호자가 별점을 남기면 즉시 다시 계산됩니다.</div></div>';
 
   h += '<div class="card"><div class="card-h">⑥개 영역 점수 입력 <span class="r">합산 100점</span></div>';
   for (var a=0;a<EVAL_AREAS.length;a++){
@@ -4810,7 +4810,7 @@ function viewEval(){
     h += '<button class="row" data-act="eval-pick" data-v="' + rc.id + '" style="width:100%"><div class="av">' + (r2+1) + '</div><div class="who"><b>' + rc.name + ' <span class="grade ' + rg + '">' + rg + '</span></b><small style="white-space:normal">' + rc.spec + ' · 8시간 동행 ' + payRange(rg) + '</small></div><div class="right"><b>' + evalTotal(rc) + '점</b></div></button>';
   }
   h += '</div>';
-  h += '<div class="safebox">📋 평가는 관리자(1216)만 입력·확정합니다. 확정 등급은 배정 추천과 수익·정산에 그대로 반영되며, 근거(면허·경력·실기·교육)를 확인한 뒤 확정하세요.</div>';
+  h += '<div class="safebox">📋 평가는 관리자만 입력·확정합니다. 확정 등급은 배정 추천과 수익·정산에 그대로 반영되며, 근거(면허·경력·실기·교육)를 확인한 뒤 확정하세요.</div>';
   h += footer() + '</div>';
   return h;
 }
@@ -4938,7 +4938,7 @@ function viewRevenue(){
   h += '<div class="kv"><span class="k">만족도 인센티브</span><span class="v" style="color:' + (minc.pct > 0 ? '#1D7A5C' : (minc.pct < 0 ? '#B3261E' : '#54607A')) + '">' + (minc.pct > 0 ? '+' : '') + minc.pct + '%</span></div>';
   h += '<div class="kv"><span class="k">8시간 병원 동행</span><span class="v money">' + money(mpay.amount) + '원 <span class="tiny">(기본 ' + money(mpay.base) + '원)</span></span></div>';
   h += '<div class="kv"><span class="k">원격건강관리</span><span class="v money">' + money(remoteMonthly()) + '원 <span class="tiny">(담당 ' + remoteClients() + '명 × ' + money(REMOTE_FEE) + '원)</span></span></div>';
-  h += '<div class="tiny" style="margin-top:7px">' + esc(minc.why) + '<br>동행 단가는 등급 × 인센티브로 자동 적용되어 위 업무별 단가·수익에 그대로 반영됩니다. 만족도는 보호자 화면(2004) 별점이 쌓이면 실시간으로 바뀝니다.</div></div>';
+  h += '<div class="tiny" style="margin-top:7px">' + esc(minc.why) + '<br>동행 단가는 등급 × 인센티브로 자동 적용되어 위 업무별 단가·수익에 그대로 반영됩니다. 만족도는 보호자 화면 별점이 쌓이면 실시간으로 바뀝니다.</div></div>';
 
   h += '<div class="card"><div class="card-h">업무 카테고리별 <span class="r">단가 × 건수</span></div>';
   for (var c=0;c<CATS.length;c++){
@@ -5569,7 +5569,7 @@ function handleAction(act, el){
       var et = cgFinal(ecg), eg = cgGradeFinal(ecg);
       if (eg === '미달'){ toast('70점 미만은 등급을 확정할 수 없어요'); break; }
       modal('등급 확정', '<b>' + ecg.name + '</b> 컨시어지를 <b>' + eg + '</b> (' + et + '점)으로 확정할까요?<div class="tiny" style="margin-top:8px">8시간 병원 동행 ' + payRange(eg) + ' · 원격건강관리 월 ' + money(REMOTE_FEE) + '원/고객이 적용됩니다.</div>', [
-        { label:'확정 저장', cls:'pri', fn:function(){ ee.confirmed = { grade:eg, total:et, at:shift(0) + ' ' + nowHM(), by:'관리자(1216)' }; if (!DB.evalLog) DB.evalLog = []; DB.evalLog.push({ cid:ecg.id, at:nowHM(), date:shift(0), grade:eg, total:et }); save(); syncGradeRates(); closeModal(); render(); toast(ecg.name + ' · ' + eg + ' 확정'); } },
+        { label:'확정 저장', cls:'pri', fn:function(){ ee.confirmed = { grade:eg, total:et, at:shift(0) + ' ' + nowHM(), by:'관리자' }; if (!DB.evalLog) DB.evalLog = []; DB.evalLog.push({ cid:ecg.id, at:nowHM(), date:shift(0), grade:eg, total:et }); save(); syncGradeRates(); closeModal(); render(); toast(ecg.name + ' · ' + eg + ' 확정'); } },
         { label:'취소', cls:'ghost' }
       ]);
       break;
