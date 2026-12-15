@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v2.6 · TLC Healthcare</title>
+<title>스마트 VIP 컨시어지 v2.7 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v2.6';</script>
+<script>window.APP_VERSION = 'v2.7';</script>
 <meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 위탁 파트너 가용·배정 관리 · 건강보험심사평가원 공개자료 기반 병원·의원 검색. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#0D1F4F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=26">
-<link rel="manifest" href="site.webmanifest?v=26">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=27">
+<link rel="manifest" href="site.webmanifest?v=27">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VIP 컨시어지">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=26">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=26">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=26">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=27">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=27">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=27">
 <style>
 :root{
   --bg:#F5F7FB; --card:#FFFFFF; --ink:#0F1D3A; --muted:#67728C; --muted2:#8A94AC;
@@ -596,7 +596,7 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '2.6';
+var VERSION = '2.7';
 var BUILD_DATE = '2026-12-15';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
@@ -2069,7 +2069,19 @@ function verNewer(a, b){
   for (var i=0;i<n;i++){ var x = A[i]||0, y = B[i]||0; if (x !== y) return x > y; }
   return false;
 }
+/* v2.7 한글 IME 조합 상태(전역)
+   조합이 진행 중(compositionstart~compositionend)인 동안에는 화면 재렌더·값 덮어쓰기·자동 새로고침을 하지 않습니다.
+   iOS Safari는 조합 중에 입력창 DOM이 교체되면 자모를 분리(`티엘ㅆ ㅣ`)해 버립니다. */
+var IME = { composing:false, el:null };
+function imeStart(el){ IME.composing = true; IME.el = el || null; }
+function imeEnd(el){ IME.composing = false; if (!el || IME.el === el) IME.el = null; }
+function imeBusy(){ return !!IME.composing; }
+if (typeof document !== 'undefined' && document.addEventListener){
+  document.addEventListener('compositionstart', function(e){ imeStart(e.target); }, true);
+  document.addEventListener('compositionend', function(e){ imeEnd(e.target); }, true);
+}
 function hasPendingWork(){
+  if (imeBusy()) return true;
   var el = document.activeElement;
   if (el && el.tagName && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return true;
   try { if (typeof FORM !== 'undefined' && FORM && JSON.stringify(FORM).length > 60) return true; } catch(e){}
@@ -2197,7 +2209,7 @@ function viewHome(){
   var h = '<div class="wrap">';
   h += topbar('스마트 VIP 컨시어지', ME.name + ' · ' + md(shift(0)) + '(' + wd(shift(0)) + ') ' + nowHM(),
     '', '<button class="iconbtn" data-act="logout" aria-label="나가기">⏻</button>');
-  h += '<div class="brandline"><img src="icon-192.png?v=26" alt="VIP 컨시어지 로고"><div><b>스마트 VIP 컨시어지</b><small>TLC Healthcare · v' + VERSION + ' · 시범·내부용</small></div></div>';
+  h += '<div class="brandline"><img src="icon-192.png?v=27" alt="VIP 컨시어지 로고"><div><b>스마트 VIP 컨시어지</b><small>TLC Healthcare · v' + VERSION + ' · 시범·내부용</small></div></div>';
   h += protoNote();
 
   /* 지금 할 일 */
@@ -2293,7 +2305,7 @@ function pinScreen(kind){
 /* ===== 개인 입장 코드(단일 게이트) ===== */
 function viewGate(){
   var h = '<div class="wrap">';
-  h += '<div class="gate"><img class="gate-logo" src="icon-192.png?v=26" alt="스마트 VIP 컨시어지"><div class="gate-t">스마트 VIP 컨시어지</div><div class="gate-s">TLC Healthcare · v' + VERSION + '</div></div>';
+  h += '<div class="gate"><img class="gate-logo" src="icon-192.png?v=27" alt="스마트 VIP 컨시어지"><div class="gate-t">스마트 VIP 컨시어지</div><div class="gate-s">TLC Healthcare · v' + VERSION + '</div></div>';
   h += '<div class="pinbox" style="padding-top:14px">';
   h += '<h2>개인 입장 코드</h2><p>발급받은 4자리 코드를 입력하세요</p>';
   h += '<div class="dots">' + [0,1,2,3].map(function(i){ return '<div class="d" data-dot="' + i + '"></div>'; }).join('') + '</div>';
@@ -3844,6 +3856,20 @@ function viewBooking(){
     for (var lv2=0;lv2<LV.length;lv2++) h += '<button class="chip sm ' + ((VIEW.blvl||'')===LV[lv2].k?'on':'') + '" data-act="b-lvl" data-v="' + LV[lv2].k + '">' + LV[lv2].t + '</button>';
     h += '</div><div class="tiny" style="margin-top:7px">의원급은 동네 1차 의원, 응급실은 응급실 병상을 가진 기관만 추립니다.</div></div>';
 
+    h += '<div id="resHosp">' + hospResultsHtml() + '</div>';
+  } else {
+    h += bookingListHtml(false);
+  }
+  h += footer() + '</div>';
+  return h;
+}
+/* v2.7 · 검색 결과 전용 렌더러
+   입력창(<input>)은 DOM에 그대로 두고 결과 영역(#resHosp)만 교체합니다.
+   한글 IME 조합 중에 부모를 innerHTML로 다시 그리면 자모가 분리되므로 전체 render()를 부르지 않습니다. */
+function hospResultsHtml(){
+  var cgeo = VIEW.bcust ? clientGeo(VIEW.bcust) : null;
+  var base = cgeo ? cgeo : (VIEW.bgeo ? VIEW.bgeo : null);
+  var h = '';
     var q = (VIEW.bq||'').toLowerCase().trim(), reg = VIEW.bregion||'전체';
     var list = [];
     for (var k=0;k<HOSPITALS.length;k++){
@@ -3876,10 +3902,6 @@ function viewBooking(){
       h += '</div>';
     }
     h += '<div class="safebox">🏥 기관 정보는 건강보험심사평가원 공개자료(2026-09-30) 기준입니다. <b>특정 병원 추천·알선 아님 · 수수료 0원</b> — 고객이 직접 선택한 기관의 공식 채널로 예약하고, 이 앱에는 <b>동행 일정</b>만 등록합니다. 진료·처방·수가는 의료기관 안내를 따르세요.</div>';
-  } else {
-    h += bookingListHtml(false);
-  }
-  h += footer() + '</div>';
   return h;
 }
 for (var hi=0;hi<HOSPITALS.length;hi++) HOSPITALS[hi].deptListStr = HOSPITALS[hi].depts.join(' ');
@@ -4997,6 +5019,25 @@ function symptomSection(){
   }
   h += '</div><div class="searchbar mt12" style="margin-top:12px"><span class="ic">🔎</span><input id="symQ" placeholder="증상 키워드 (예: 어지럼, 배 아픔)" value="' + esc(VIEW.symq||'') + '"></div></div>';
 
+  h += '<div id="resSym">' + symResultsHtml() + '</div>';
+  return h;
+}
+
+/* v2.7 · 증상 검색 결과 전용 렌더러 — #resSym만 교체 */
+function symResultsHtml(){
+  var sym = VIEW.sym ? symOf(VIEW.sym) : null;
+  var q = (VIEW.symq || '').toLowerCase().trim();
+  var depts = [], hits = [];
+  if (sym){ depts = sym.depts.slice(); hits.push(sym); }
+  if (q){
+    for (var i=0;i<SYMPTOMS.length;i++){
+      var sy = SYMPTOMS[i];
+      if ((sy.ko+' '+sy.kw).toLowerCase().indexOf(q) >= 0 && hits.indexOf(sy) < 0) { hits.push(sy); for (var d=0;d<sy.depts.length;d++) if (depts.indexOf(sy.depts[d])<0) depts.push(sy.depts[d]); }
+    }
+    var ALLD = ['내과','순환기내과','내분비내과','소화기내과','신경과','정형외과','재활의학과','이비인후과','피부과','정신건강의학과','비뇨의학과','신장내과','호흡기내과','응급의학과','안과'];
+    for (var a=0;a<ALLD.length;a++) if (ALLD[a].indexOf(q)>=0 || q.indexOf(ALLD[a])>=0){ if (depts.indexOf(ALLD[a])<0) depts.push(ALLD[a]); }
+  }
+  var h = '';
   if (sym){
     h += '<div class="card" style="background:' + (sym.urgent?'#FDECEC':'#F6F8FC') + '"><div class="card-h" style="color:' + (sym.urgent?'#8E211A':'inherit') + '">' + sym.ico + ' ' + sym.ko + (sym.urgent?' — 응급 가능':'') + '</div>';
     h += '<div class="sub-t" style="margin:0;color:' + (sym.urgent?'#8E211A':'#4A5672') + '">' + esc(sym.tip) + '</div>';
@@ -5026,7 +5067,6 @@ function symptomSection(){
   h += '<div class="safebox">⚠️ 이 결과는 진료과 탐색 보조입니다. 확진·처방은 의료기관에서 이뤄지며, 응급 증상은 119가 우선입니다.</div>';
   return h;
 }
-
 /* ===== 약국 찾기 ===== */
 function pharmacySection(){
   var reg = VIEW.preg || '전체';
@@ -5051,6 +5091,24 @@ function pharmacySection(){
   h += '<div class="chips mt8">';
   for (var b=0;b<BASE_GEO.length;b++) h += '<button class="chip sm ' + (VIEW.pgeoBase===BASE_GEO[b].k?'on':'') + '" data-act="pharm-base" data-v="' + BASE_GEO[b].k + '">' + BASE_GEO[b].label + '</button>';
   h += '</div></div>';
+  h += '<div id="resPharm">' + pharmResultsHtml() + '</div>';
+  return h;
+}
+/* v2.7 · 약국 결과 전용 렌더러 — #resPharm만 교체 */
+function pharmResultsHtml(){
+  var reg = VIEW.preg || '전체';
+  var q = (VIEW.pq || '').toLowerCase().trim();
+  var base = VIEW.pgeo || null;
+  var list = [];
+  for (var i=0;i<PHARMACIES.length;i++){
+    var ph = PHARMACIES[i];
+    if (reg !== '전체' && ph.region !== reg) continue;
+    if (q && (ph.name + ' ' + ph.area + ' ' + ph.addr + ' ' + ph.region).toLowerCase().indexOf(q) < 0) continue;
+    var km = base ? havKm(base.lat, base.lng, ph.lat, ph.lng) : ph.km;
+    list.push({ ph:ph, km:km });
+  }
+  list.sort(function(a,b){ return (a.km==null?999:a.km) - (b.km==null?999:b.km); });
+  var h = '';
   h += '<div class="card mt12"><div class="card-h">주변 약국 <span class="r">' + list.length + '곳 · 거리순</span></div>';
   if (!list.length) h += '<div class="empty">조건에 맞는 약국이 없습니다</div>';
   for (var k=0;k<list.length;k++){
@@ -5311,34 +5369,56 @@ function bindInputs(){
       ts[k].style.display = (hay.indexOf(q) >= 0) ? '' : 'none';
     }
   });
-  /* 검색창: 입력 중 400ms 뒤 자동 적용(포커스·커서 유지) + Enter 즉시 적용 */
-  function liveSearch(el, key){
+  /* 검색창(v2.7): 입력창 노드는 그대로 두고 결과 영역(boxId)만 부분 교체합니다.
+     한글 IME 조합 중에는 재렌더·값 덮어쓰기를 하지 않아 자모 분리(`티엘ㅆ ㅣ`)가 생기지 않습니다. */
+  function liveSearch(el, key, boxId, build){
     if (!el) return;
-    var tm = null;
-    el.addEventListener('change', function(){ var v = this.value; setTimeout(function(){ VIEW[key] = v; render(true); }, 0); });
-    el.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); if (tm) clearTimeout(tm); VIEW[key] = this.value; render(true); } });
-    el.addEventListener('input', function(){
-      var v = this.value, focused = (document.activeElement === el);
+    var tm = null, composing = false;
+    function commit(){
+      if (composing) return;
+      VIEW[key] = el.value;
+      var box = boxId ? document.getElementById(boxId) : null;
+      if (box && typeof build === 'function') box.innerHTML = build();
+    }
+    el.addEventListener('compositionstart', function(){ composing = true; imeStart(el); });
+    el.addEventListener('compositionend', function(){
+      composing = false; imeEnd(el);
       if (tm) clearTimeout(tm);
-      tm = setTimeout(function(){
-        VIEW[key] = v; render(true);
-        var again = document.getElementById(el.id);
-        if (again && focused){ again.focus(); try { again.setSelectionRange(v.length, v.length); } catch (e) {} }
-      }, 400);
+      tm = setTimeout(commit, 0);
     });
+    el.addEventListener('input', function(ev){
+      VIEW[key] = el.value;                 /* 모델 값만 갱신 — DOM은 건드리지 않음 */
+      if (composing || (ev && (ev.isComposing || ev.keyCode === 229))) return;
+      if (tm) clearTimeout(tm);
+      tm = setTimeout(commit, 260);
+    });
+    el.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter'){ ev.preventDefault(); if (tm) clearTimeout(tm); composing = false; imeEnd(el); commit(); }
+    });
+    el.addEventListener('change', function(){ composing = false; if (tm) clearTimeout(tm); commit(); });
   }
-  liveSearch(document.getElementById('bookingQ'), 'bq');
-  liveSearch(document.getElementById('symQ'), 'symq');
-  liveSearch(document.getElementById('pharmQ'), 'pq');
+  liveSearch(document.getElementById('bookingQ'), 'bq', 'resHosp', hospResultsHtml);
+  liveSearch(document.getElementById('symQ'), 'symq', 'resSym', symResultsHtml);
+  liveSearch(document.getElementById('pharmQ'), 'pq', 'resPharm', pharmResultsHtml);
   var mp = document.getElementById('medPhoto');
   if (mp) mp.addEventListener('change', function(){ onMedPhoto(mp); });
   var evfs = document.querySelectorAll('[data-evf]');
   for (i=0;i<evfs.length;i++){
+    evfs[i].addEventListener('input', function(){
+      /* v2.7 · 입력 중에는 모델 값만 반영하고 화면은 그대로 둡니다(입력창 재생성·커서 손실 방지). */
+      var p = String(this.getAttribute('data-evf')).split(':'), ccid = p[0], kk = p[1], mx = 10, j;
+      for (j=0;j<EVAL_AREAS.length;j++) if (EVAL_AREAS[j].k === kk) mx = EVAL_AREAS[j].max;
+      var raw = parseInt(String(this.value).replace(/[^0-9]/g,''),10);
+      if (isNaN(raw)) return;
+      evalOf(ccid).scores[kk] = Math.max(0, Math.min(mx, raw));
+    });
     evfs[i].addEventListener('change', function(){
+      if (imeBusy()) return;
       var p = String(this.getAttribute('data-evf')).split(':'), ccid = p[0], kk = p[1], mx = 10, j;
       for (j=0;j<EVAL_AREAS.length;j++) if (EVAL_AREAS[j].k === kk) mx = EVAL_AREAS[j].max;
       var val = parseInt(String(this.value).replace(/[^0-9]/g,''),10); if (isNaN(val)) val = 0;
       val = Math.max(0, Math.min(mx, val));
+      this.value = String(val);
       var e2 = evalOf(ccid); e2.scores[kk] = val;
       save(); syncGradeRates();
       setTimeout(function(){ render(true); }, 30);
