@@ -6563,7 +6563,7 @@ function careReportText(cid){
   var moodPart = sig.mood ? '오늘 마음은 ‘' + sig.mood.t + '’이라고 알려 주셨어요.' : '오늘 마음 기록은 아직 없어요.';
   var sleepPart = sig.sleepH != null ? '어젯밤 잠은 ' + sig.sleepH.toFixed(1) + '시간이고 ' + (ptSleepQ(sig.sleepQ) ? ptSleepQ(sig.sleepQ).t : '') + '.' : '';
   var lifePart = life.has ? ' 오늘 식사는 ' + (life.meal || '미기록') + ', 물은 ' + money(life.water) + 'ml(' + life.pct + '%) 드셨어요.' : '';
-  return '[티엘씨헬스케어 재택 안심 리포트 · ' + md(shift(0)) + ']\n' + clientName(c, false) + ' 님은 오늘 재택 원격 케어로 하루를 지켰습니다.\n' + sleepPart + ' ' + moodPart + lifePart + '\n담당 컨시어지 ' + ME.name + '가 오늘 안부를 확인했고, 불편한 점이 있으면 바로 연락드리겠습니다. 늘 곁에서 살피겠습니다.';
+  return '[티엘씨헬스케어 재택 안심 리포트 · ' + md(shift(0)) + ']\n' + clientName(c, false) + ' 님은 오늘도 재택 원격 케어와 함께 하루를 보내고 계십니다.\n' + sleepPart + ' ' + moodPart + lifePart + '\n담당 컨시어지 ' + ME.name + '가 오늘 안부를 확인했고, 불편한 점이 있으면 바로 연락드리겠습니다. 늘 곁에서 살피겠습니다.';
 }
 
 /* ---------- 재택 고객 상세 ---------- */
