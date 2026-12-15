@@ -5373,29 +5373,34 @@ function bindInputs(){
      한글 IME 조합 중에는 재렌더·값 덮어쓰기를 하지 않아 자모 분리(`티엘ㅆ ㅣ`)가 생기지 않습니다. */
   function liveSearch(el, key, boxId, build){
     if (!el) return;
-    var tm = null, composing = false;
-    function commit(){
-      if (composing) return;
-      VIEW[key] = el.value;
+    var tm = null, composing = false, lastVal = (typeof VIEW[key] === 'string') ? VIEW[key] : '';
+    function paint(){
+      VIEW[key] = el.value; lastVal = el.value;
       var box = boxId ? document.getElementById(boxId) : null;
       if (box && typeof build === 'function') box.innerHTML = build();
     }
+    function commit(){ if (composing) return; paint(); }
     el.addEventListener('compositionstart', function(){ composing = true; imeStart(el); });
     el.addEventListener('compositionend', function(){
       composing = false; imeEnd(el);
-      if (tm) clearTimeout(tm);
-      tm = setTimeout(commit, 0);
+      if (tm){ clearTimeout(tm); tm = null; }
+      setTimeout(commit, 0);
     });
     el.addEventListener('input', function(ev){
       VIEW[key] = el.value;                 /* 모델 값만 갱신 — DOM은 건드리지 않음 */
       if (composing || (ev && (ev.isComposing || ev.keyCode === 229))) return;
       if (tm) clearTimeout(tm);
-      tm = setTimeout(commit, 260);
+      tm = setTimeout(function(){ tm = null; commit(); }, 260);
     });
     el.addEventListener('keydown', function(ev){
-      if (ev.key === 'Enter'){ ev.preventDefault(); if (tm) clearTimeout(tm); composing = false; imeEnd(el); commit(); }
+      if (ev.key === 'Enter'){ ev.preventDefault(); if (tm){ clearTimeout(tm); tm = null; } composing = false; imeEnd(el); commit(); }
     });
-    el.addEventListener('change', function(){ composing = false; if (tm) clearTimeout(tm); commit(); });
+    el.addEventListener('change', function(){
+      composing = false;
+      if (tm) return;                     /* 예약된 디바운스가 곰 반영 */
+      if (el.value === lastVal) return;   /* 결과가 이미 최신 — 탭 직전 재렌더로 클릭을 잃지 않게 */
+      setTimeout(commit, 120);
+    });
   }
   liveSearch(document.getElementById('bookingQ'), 'bq', 'resHosp', hospResultsHtml);
   liveSearch(document.getElementById('symQ'), 'symq', 'resSym', symResultsHtml);
