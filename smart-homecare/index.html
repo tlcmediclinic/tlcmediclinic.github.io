@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v2.9 · TLC Healthcare</title>
+<title>스마트 VIP 컨시어지 v3.0 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v2.9';</script>
+<script>window.APP_VERSION = 'v3.0';</script>
 <meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 위탁 파트너 가용·배정 관리 · 건강보험심사평가원 공개자료 기반 병원·의원 검색. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#0D1F4F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=29">
-<link rel="manifest" href="site.webmanifest?v=29">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=30">
+<link rel="manifest" href="site.webmanifest?v=30">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VIP 컨시어지">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=29">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=29">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=29">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=30">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=30">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=30">
 <style>
 :root{
   --bg:#F5F7FB; --card:#FFFFFF; --ink:#0F1D3A; --muted:#67728C; --muted2:#8A94AC;
@@ -563,6 +563,117 @@ a{color:var(--pri)}
 .whiteit{background:#fff;border-radius:16px;padding:13px;box-shadow:var(--shadow);margin-bottom:11px}
 .whiteit .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;font-size:0.96rem;margin-bottom:8px}
 .whiteit .hd .r{font-size:0.765rem;font-weight:600;color:var(--muted)}
+/* ── v3.0 🙋 환자 앱 · 🏠 재택 루틴 · 1:1 톡 ───────────────── */
+.modetabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border-radius:16px;padding:5px;box-shadow:var(--shadow);margin:0 0 10px}
+.modetabs button{min-height:58px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:0.765rem;font-weight:700;line-height:1.2;color:var(--muted);background:transparent;padding:4px 6px;text-align:center}
+.modetabs button b{display:block;font-size:0.88rem;font-weight:700;letter-spacing:-.01em}
+.modetabs button.on{background:var(--pri);color:#fff}
+.modetabs button.on small{color:#D6DEEC}
+.modetabs button small{display:block;font-size:0.765rem;font-weight:600;color:var(--muted2)}
+.modetabs button.on .ic{color:#E9C9B7}
+.modetabs button .ic{font-size:1.06rem;line-height:1.2}
+
+/* 환자 앱 — 따뜻한 샌드 톤 */
+.warmhero{background:linear-gradient(155deg,#FBF1E9 0%,#F6E4D8 58%,#EFD8C9 100%);border-radius:22px;padding:18px 18px 15px;margin-bottom:11px;box-shadow:0 8px 22px rgba(160,112,88,.14);position:relative;overflow:hidden}
+.warmhero:after{content:"";position:absolute;right:-26px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.42)}
+.warmhero .hi{font-size:0.8rem;font-weight:700;color:#8A6249;letter-spacing:.01em}
+.warmhero h2{margin:5px 0 4px;font-size:1.28rem;font-weight:700;color:#3E2A20;letter-spacing:-.02em;line-height:1.4}
+.warmhero p{margin:0;font-size:0.84rem;font-weight:600;color:#7A5643;line-height:1.55}
+.warmhero .leaf{position:absolute;right:14px;bottom:12px;font-size:1.5rem;opacity:.55}
+.ptcard{background:#fff;border-radius:20px;padding:16px;margin-bottom:11px;box-shadow:0 6px 20px rgba(13,26,58,.06)}
+.ptcard-h{font-size:0.98rem;font-weight:700;letter-spacing:-.01em;margin-bottom:3px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ptcard-h .r{font-size:0.765rem;font-weight:600;color:var(--muted)}
+.ptcard-s{font-size:0.765rem;font-weight:600;color:var(--muted);line-height:1.5;margin:0 0 11px}
+.moodgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.moodgrid button{min-height:74px;border-radius:16px;background:#FBF6F2;box-shadow:inset 0 0 0 1.5px #EEDFD4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:0.78rem;font-weight:700;color:#6D5040;padding:6px 3px}
+.moodgrid button .ic{font-size:1.5rem;line-height:1.1}
+.moodgrid button.on{background:#0D1F4F;box-shadow:0 6px 14px rgba(13,31,79,.2);color:#fff}
+.moodgrid button.on .ic{transform:scale(1.06)}
+.sleepctl{display:flex;align-items:center;gap:10px;background:#F7F3EF;border-radius:16px;padding:10px 12px;margin-top:4px}
+.sleepctl .big{font-size:1.5rem;font-weight:700;color:#3E2A20;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.sleepctl .big small{font-size:0.78rem;font-weight:600;color:#8A6249;margin-left:2px}
+.sleepctl .ctl{display:flex;align-items:center;margin-left:auto;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1px #E7DDD4}
+.sleepctl .ctl button{width:44px;height:44px;font-size:1.05rem;font-weight:700;color:var(--pri);display:flex;align-items:center;justify-content:center}
+.sleepq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.sleepq button{min-height:56px;border-radius:13px;background:#FBF6F2;box-shadow:inset 0 0 0 1.5px #EEDFD4;font-size:0.765rem;font-weight:700;color:#6D5040;line-height:1.3;padding:4px}
+.sleepq button .ic{display:block;font-size:1.06rem;margin-bottom:1px}
+.sleepq button.on{background:var(--gold-soft);box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold2)}
+.pttile{background:#FBF6F2;border-radius:15px;padding:10px 12px;min-width:0}
+.pttile .k{font-size:0.765rem;font-weight:600;color:#8A6249}
+.pttile .v{font-size:1.12rem;font-weight:700;color:#3E2A20;margin-top:1px;letter-spacing:-.02em;white-space:nowrap}
+.pttile .v small{font-size:0.765rem;font-weight:600;color:#8A6249;margin-left:1px}
+.quiet{background:#FAF7F4;border-radius:14px;padding:12px 13px;font-size:0.8rem;font-weight:600;color:#6D5040;line-height:1.6}
+
+/* 1:1 톡 */
+.chat{display:flex;flex-direction:column;gap:8px;padding:4px 0 2px}
+.bub{max-width:84%;padding:10px 13px;border-radius:17px;font-size:0.88rem;font-weight:600;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.bub .t{display:block;font-size:0.765rem;font-weight:600;opacity:.62;margin-top:4px}
+.bub.me{align-self:flex-end;background:var(--pri);color:#fff;border-bottom-right-radius:6px}
+.bub.cg{align-self:flex-start;background:#fff;color:#2A3651;box-shadow:inset 0 0 0 1.5px var(--line);border-bottom-left-radius:6px}
+.bub.sys{align-self:center;background:#F1F4FA;color:#5A6684;font-size:0.765rem;font-weight:700;padding:6px 11px;border-radius:99px;max-width:100%}
+.chatbar{display:flex;gap:7px;align-items:flex-end;margin-top:10px}
+.chatbar textarea{flex:1;min-width:0;border:2px solid var(--line);border-radius:15px;padding:10px 12px;font-size:0.9rem;font-weight:600;line-height:1.45;outline:none;background:#fff;resize:none;min-height:48px;max-height:120px}
+.chatbar textarea:focus{border-color:var(--pri)}
+.chatbar .send{flex:0 0 auto;width:52px;height:52px;border-radius:16px;background:var(--pri);color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(13,31,79,.24)}
+.chatbar .send:disabled{opacity:.4;box-shadow:none}
+.phrase{background:#F6F8FC;border-radius:14px;padding:11px 12px;margin-bottom:7px}
+.phrase .k{font-size:0.765rem;font-weight:700;color:#8A6249;margin-bottom:3px}
+.phrase .tx{font-size:0.82rem;font-weight:600;line-height:1.55;color:#2A3651}
+.phrase .btns{display:flex;gap:6px;margin-top:7px}
+.phrase .btns button{min-height:40px;border-radius:10px;padding:0 11px;font-size:0.765rem;font-weight:700;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);color:#37435D;display:inline-flex;align-items:center;gap:4px}
+
+/* 재택 루틴 보드 */
+.csrow{display:flex;align-items:center;gap:10px;width:100%;padding:11px 0;border-top:1px solid var(--line2);text-align:left}
+.csrow:first-of-type{border-top:0;padding-top:2px}
+.csrow .num{width:26px;height:26px;border-radius:9px;background:var(--pri-soft);color:var(--pri);font-size:0.765rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.csrow.red .num{background:var(--bad-soft);color:var(--bad)}
+.csrow.watch .num{background:var(--warn-soft);color:var(--warn)}
+.csrow .who{flex:1;min-width:0}
+.csrow .who b{display:block;font-size:0.92rem;font-weight:700}
+.csrow .who small{display:block;font-size:0.765rem;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.4}
+.lvdot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.lvdot.red{background:var(--bad)}.lvdot.watch{background:var(--warn)}.lvdot.ok{background:var(--good)}
+.stepsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0 2px}
+.stepsum button{background:#F6F8FC;border-radius:13px;padding:9px 4px;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:inset 0 0 0 1.5px transparent}
+.stepsum button.on{background:var(--pri);color:#fff;box-shadow:0 5px 14px rgba(13,31,79,.2)}
+.stepsum button .no{font-size:0.765rem;font-weight:700;opacity:.8}
+.stepsum button .nm{font-size:0.765rem;font-weight:700;line-height:1.2;margin-top:1px}
+.stepsum button .ct{font-size:0.765rem;font-weight:700;color:var(--gold2);background:var(--gold-soft);border-radius:99px;padding:0 6px;margin-top:2px}
+.stepsum button.on .ct{background:rgba(255,255,255,.22);color:#fff}
+.pillrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pillrow button{min-height:52px;border-radius:13px;font-size:0.8rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#F6F8FC;color:#37435D;box-shadow:inset 0 0 0 1.5px var(--line);padding:4px}
+.pillrow button.on{background:var(--pri);color:#fff;box-shadow:none}
+.pillrow button.red{background:var(--bad-soft);color:var(--bad);box-shadow:inset 0 0 0 1.5px #EBB4AF}
+.pillrow button.red.on{background:var(--bad);color:#fff;box-shadow:none}
+.pillrow button.watch{background:var(--warn-soft);color:var(--warn);box-shadow:inset 0 0 0 1.5px #EBD5A9}
+.pillrow button.watch.on{background:var(--warn);color:#fff}
+.pillrow button .ic{font-size:1rem;line-height:1.1}
+.minibar{display:flex;align-items:flex-end;gap:4px;height:64px;margin-top:6px}
+.minibar .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:2px}
+.minibar .c i{display:block;width:100%;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#D9B4A0,#0D1F4F);min-height:4px}
+.minibar .c small{font-size:0.765rem;font-weight:700;color:var(--muted2);line-height:1}
+.moodline{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.moodline span{font-size:0.765rem;font-weight:700;background:#FBF1E9;color:#8A6249;border-radius:8px;padding:3px 7px}
+.redbox{background:#FDECEC;border-radius:14px;padding:11px 13px;font-size:0.8rem;font-weight:700;color:#8E211A;line-height:1.55}
+.redbox b{font-weight:700}
+.manualsec{background:#F6F8FC;border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.manualsec b{display:block;font-size:0.86rem;font-weight:700;color:var(--pri2);margin-bottom:4px}
+.manualsec p{margin:0;font-size:0.8rem;font-weight:600;line-height:1.6;color:#38445F;white-space:pre-wrap}
+.banlist{counter-reset:b;margin:0;padding:0;list-style:none}
+.banlist li{position:relative;padding:7px 0 7px 30px;font-size:0.82rem;font-weight:600;line-height:1.55;color:#38445F;border-top:1px dashed var(--line2)}
+.banlist li:first-child{border-top:0}
+.banlist li:before{counter-increment:b;content:counter(b);position:absolute;left:0;top:6px;width:21px;height:21px;border-radius:7px;background:var(--bad-soft);color:var(--bad);font-size:0.765rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.recbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:62px;border-radius:18px;background:#FBF1E9;color:#8A4B32;font-size:0.94rem;font-weight:700;box-shadow:inset 0 0 0 1.5px #E8CDBF}
+.recbtn.on{background:var(--bad);color:#fff;box-shadow:0 6px 16px rgba(179,38,30,.26)}
+.recbtn .dotlive{width:9px;height:9px;border-radius:50%;background:#B3261E;animation:pulse 1s infinite}
+.recbtn.on .dotlive{background:#fff}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.entrylist{display:flex;flex-direction:column;gap:7px}
+.entry{background:#FAF7F4;border-radius:14px;padding:11px 12px}
+.entry .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:0.765rem;font-weight:700;color:#8A6249}
+.entry .tx{font-size:0.85rem;font-weight:600;line-height:1.6;color:#3E2A20;margin-top:4px;white-space:pre-wrap}
+.entry audio{width:100%;margin-top:7px}
+
 @media print{
   body{background:#fff}
   .no-print,.nav,.footer,.topbar,.stickybar{display:none!important}
@@ -596,8 +707,8 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '2.9';
-var BUILD_DATE = '2026-12-15';
+var VERSION = '3.0';
+var BUILD_DATE = '2026-12-16';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
 var ME = { id:'c1', name:'김하늘', role:'TLC 컨시어지 간호사', spec:'내과·노인간호', langs:['KO','EN'] };
@@ -605,7 +716,7 @@ var ME = { id:'c1', name:'김하늘', role:'TLC 컨시어지 간호사', spec:'�
 var CATS = [
   { id:'escort',  ico:'🏥', name:'병원 동행',          short:'병원 동행',   en:'Hospital Escort',      unit:120000 },
   { id:'med',     ico:'💊', name:'약 관리·복약 확인',    short:'약 관리·복약', en:'Medication Check',unit:45000 },
-  { id:'nursing', ico:'🩺', name:'기초간호',            short:'기초간호',    en:'Basic Nursing Care',   unit:60000 },
+  { id:'nursing', ico:'🤝', name:'생활 돌봄',            short:'생활 돌봄',    en:'Daily Care Support',   unit:60000 },
   { id:'vip',     ico:'🌐', name:'외국인 VIP 의전',     short:'외국인 VIP',  en:'Foreign VIP Protocol', unit:200000 },
   { id:'docs',    ico:'📄', name:'영문·주치의 서류',    short:'영문·서류',   en:'Medical Documents',    unit:35000 }
 ];
@@ -1218,6 +1329,7 @@ function blankDB(){
     rt:{}, assign:[], visits:[], services:[], bookings:[], requests:[], handoffs:[], sched:[],
     docs:{}, goals:{ satisfaction:88, renewal:81 },
     consents: seedConsents(), life: seedLife(),
+    pt: seedPt(), care: seedCare(),
     demoLoaded:false
   };
 }
@@ -1747,7 +1859,31 @@ function load(){
   if (!d || !d.v || d.v < 2){ d = seedDB(); try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
   return d;
 }
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { toast('저장 공간이 부족해요'); } }
+function save(){
+  try {
+    localStorage.setItem(KEY, JSON.stringify(DB));
+    localStorage.setItem(KEY + '.rev', String(Date.now()) + '.' + Math.random().toString(36).slice(2, 7));
+    SYNCREV = localStorage.getItem(KEY + '.rev') || '';
+  } catch (e) { toast('저장 공간이 부족해요'); }
+}
+/* v3.0 가족 앱(family/)과 같은 저장소를 쓰므로, 바뀐 내용을 주기적으로 다시 읽어 화면에 반영합니다. */
+var SYNCREV = '';
+function storeRev(){ try { return localStorage.getItem(KEY + '.rev') || ''; } catch (e) { return ''; } }
+function syncTick(){
+  if (document.hidden) return;
+  var r = storeRev();
+  if (!r || r === SYNCREV) return;
+  var ae = document.activeElement;
+  if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
+  if (document.querySelector('[data-overlay="1"]')) return;
+  try {
+    var fresh = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!fresh || !fresh.clients) return;
+    if (!fresh.pt) fresh.pt = {};
+    DB = fresh; SYNCREV = r; render(true);
+    toast('가족 앱에서 새 기록이 도착했어요');
+  } catch (e) {}
+}
 function resetAll(){ try { localStorage.removeItem(KEY); } catch (e) {} DB = seedDB(); save(); }
 
 /* ===== 조회 ===== */
@@ -1785,7 +1921,7 @@ function myAssign(){ var a=[]; for (var i=0;i<DB.assign.length;i++) if (DB.assig
 function assignOf(cid){ for (var i=0;i<DB.assign.length;i++) if (DB.assign[i].cid===cid) return DB.assign[i]; return null; }
 function typeInfo(t){
   if (t==='escort') return { ico:'🏥', name:'병원 동행', c:'#0D1F4F' };
-  if (t==='nursing') return { ico:'🩺', name:'방문 기초간호', c:'#1D7A5C' };
+  if (t==='nursing') return { ico:'🤝', name:'방문 생활 돌봄', c:'#1D7A5C' };
   if (t==='vip') return { ico:'🌐', name:'VIP 의전', c:'#CD9D86' };
   if (t==='booking') return { ico:'📞', name:'병원 예약', c:'#6B5B95' };
   return { ico:'📄', name:'업무', c:'#67728C' };
@@ -1884,7 +2020,7 @@ function sbarPack(cid){
 
 /* ===== 안심리포트 문장 생성 ===== */
 function careText(cares){
-  if (!cares || !cares.length) return '기초간호';
+  if (!cares || !cares.length) return '생활 돌봄';
   return cares.join('·');
 }
 function reassurance(cid, lang, v){
@@ -2251,15 +2387,29 @@ function upsertVisit(){
 function draftKey(cid){ return 'rnhoya.vip.draft.' + cid; }
 function saveDraft(){ if (FORM) { try { localStorage.setItem(draftKey(FORM.cid), JSON.stringify(FORM)); } catch (e) {} } }
 
-/* ===== 홈 ===== */
+/* ===== 홈 — v3.0: 재택(기본) ↔ 병원 동행 전환 ===== */
 function viewHome(){
-  var a = myAssign();
-  var next = null, nextStage = 5;
-  for (var i=0;i<a.length;i++){ var s = stageOf(a[i].cid); if (s < 5){ next = a[i]; nextStage = s; break; } }
+  if (SESS.role !== 'field') return viewVisitHome();
   var h = '<div class="wrap">';
   h += topbar('스마트 VIP 컨시어지', ME.name + ' · ' + md(shift(0)) + '(' + wd(shift(0)) + ') ' + nowHM(),
     '', '<button class="iconbtn" data-act="logout" aria-label="나가기">⏻</button>');
-  h += '<div class="brandline"><img src="icon-192.png?v=29" alt="VIP 컨시어지 로고"><div><b>스마트 VIP 컨시어지</b><small>TLC Healthcare · v' + VERSION + ' · 시범·내부용</small></div></div>';
+  h += '<div class="brandline"><img src="icon-192.png?v=30" alt="VIP 컨시어지 로고"><div><b>스마트 VIP 컨시어지</b><small>TLC Healthcare · v' + VERSION + ' · 시범·내부용</small></div></div>';
+  h += modeTabs();
+  if (VIEW.cmode === 'visit'){
+    h += protoNote();
+    h += visitHomeBody();
+  } else {
+    h += careHomeBody();
+  }
+  h += footer() + '</div>';
+  h += nav('home');
+  return h;
+}
+function visitHomeBody(){
+  var a = myAssign();
+  var next = null, nextStage = 5;
+  for (var i=0;i<a.length;i++){ var s = stageOf(a[i].cid); if (s < 5){ next = a[i]; nextStage = s; break; } }
+  var h = '';
   h += protoNote();
 
   /* 지금 할 일 */
@@ -2333,8 +2483,6 @@ function viewHome(){
   h += '<div class="card"><div class="card-h">계정</div><div class="btnrow wr">' +
     '<button class="btn sm ghost" data-act="logout">⏻ 로그아웃 · 입장 코드 다시 입력</button></div>' +
     '<div class="tiny mt8">입장 코드는 개인별로 발급됩니다. 분실 시 관리자에게 재발급을 요청하세요.</div></div>';
-  h += footer() + '</div>';
-  h += nav('home');
   return h;
 }
 
@@ -2358,7 +2506,7 @@ function pinScreen(kind){
 /* ===== 개인 입장 코드(단일 게이트) ===== */
 function viewGate(){
   var h = '<div class="wrap">';
-  h += '<div class="gate"><img class="gate-logo" src="icon-192.png?v=29" alt="스마트 VIP 컨시어지"><div class="gate-t">스마트 VIP 컨시어지</div><div class="gate-s">TLC Healthcare · v' + VERSION + '</div></div>';
+  h += '<div class="gate"><img class="gate-logo" src="icon-192.png?v=30" alt="스마트 VIP 컨시어지"><div class="gate-t">스마트 VIP 컨시어지</div><div class="gate-s">TLC Healthcare · v' + VERSION + '</div></div>';
   h += '<div class="pinbox" style="padding-top:14px">';
   h += '<h2>개인 입장 코드</h2><p>발급받은 4자리 코드를 입력하세요</p>';
   h += '<div class="dots">' + [0,1,2,3].map(function(i){ return '<div class="d" data-dot="' + i + '"></div>'; }).join('') + '</div>';
@@ -2366,23 +2514,10 @@ function viewGate(){
   for (var n=1;n<=9;n++) h += '<button data-act="gate" data-k="' + n + '">' + n + '</button>';
   h += '<button class="fn" data-act="gate-clear">전체 삭제</button><button data-act="gate" data-k="0">0</button><button class="fn" data-act="gate-del">←</button>';
   h += '</div>';
-  h += '<div class="pin-hint">코드에 따라 열리는 화면이 다릅니다. 현장 파트너는 본인 담당 루틴, 보호자는 가족 안심 리포트, 관리자는 관제 화면만 표시됩니다.</div>';
+  h += '<div class="pin-hint">업무용 앱입니다. 현장 컨시어지는 본인 담당 루틴, 관리자는 관제 화면만 열립니다. 고객·보호자는 별도 앱(가족 앱)을 사용합니다.</div>';
   h += '</div>' + footer() + '</div>';
   return h;
 }
-function codeScreen(){
-  var h = '<div class="wrap">' + topbar('보호자 리포트', '고객별 4자리 코드', 'go-home');
-  h += '<div class="pinbox"><div style="font-size:2.2rem">👨‍👩‍👧</div><h2>보호자 코드</h2><p>고객에게 발급된 4자리 코드를 입력하세요</p>';
-  h += '<div class="dots">' + [0,1,2,3].map(function(i){ return '<div class="d" data-dot="' + i + '"></div>'; }).join('') + '</div>';
-  h += '<div class="keypad">';
-  for (var n=1;n<=9;n++) h += '<button data-act="code" data-k="' + n + '">' + n + '</button>';
-  h += '<button class="fn" data-act="code-clear">전체 삭제</button><button data-act="code" data-k="0">0</button><button class="fn" data-act="code-del">←</button>';
-  h += '</div>';
-  h += '<div class="pin-hint">보호자 코드는 고객 1명에게만 연결되어 다른 고객 정보는 표시되지 않습니다.</div>';
-  h += '</div>' + footer() + '</div>';
-  return h;
-}
-
 /* ===== 루틴 개요 ===== */
 function viewRoutine(){
   var a = myAssign();
@@ -2403,7 +2538,7 @@ function viewRoutine(){
   h += stepper(st);
   var steps = [
     { n:1, ico:'📋', t:'방문 전 (Pre-Visit)', d:'배정 일정 · 전일 SBAR · 변경 처방을 확인합니다', s:'3개 확인 후 다음 단계' },
-    { n:2, ico:'🩺', t:'현장 수행 (표준 프로토콜)', d:'도착 → 바이탈 → 약 확인 → 기초간호 → 병원 동행', s:'5개 단계로 하나씩' },
+    { n:2, ico:'🩺', t:'현장 수행 (표준 프로토콜)', d:'도착 → 자가측정 기록 → 약 확인 → 생활 돌봄 → 병원 동행', s:'5개 단계로 하나씩' },
     { n:3, ico:'💬', t:'방문 후 (Post-Visit)', d:'보호자 30초 안심 리포트 · 다음 예약 요청', s:'음성/텍스트 전송' },
     { n:4, ico:'🧾', t:'일일 마감 (Daily Close)', d:'수행 증빙 마감 · SBAR 1분 인계팩 저장', s:'정산 반영' }
   ];
@@ -2470,13 +2605,11 @@ function viewPre(){
 function viewOnsite(){
   var cid = VIEW.cid, c = cl(cid), a = assignOf(cid), r = rtOf(cid);
   var f = ensureForm(cid), sub = VIEW.sub || 1;
-  var names = ['도착 확인','필수 바이탈','약 확인','기초간호','병원 동행·마무리'];
+  var names = ['도착 확인','자가측정 기록','약 확인','생활 돌봄','병원 동행·마무리'];
   var h = '<div class="wrap">' + topbar('2단계 · 현장 수행', dispName(c) + ' · ' + names[sub-1], 'go-routine');
   h += stepper(2);
   h += '<div class="stephd"><div class="n">2-' + sub + '</div><div class="t"><b>지금: ' + names[sub-1] + '</b><small>매뉴얼 순서대로 큰 버튼만 누르세요 (' + sub + '/5)</small></div></div>';
   h += wizdots(5, sub, 5);
-  h += modeBanner(cid);
-  var hcMode = svcMode(cid).mode === 'homecare';
 
   if (sub === 1){
     var g = f.escort.gps;
@@ -2492,8 +2625,7 @@ function viewOnsite(){
   if (sub === 2){
     var lv = prevVisit(cid);
     var fl = vitalFlags(f);
-    h += hcMode ? '<div class="nowcard"><div class="k">STEP 2</div><h2>필수 바이탈 4가지를 입력하세요</h2><p>혈압 · 혈당 · 체온 · 산소포화도 (지시서 범위 · 위험 수치는 즉시 경보)</p></div>'
-      : '<div class="nowcard"><div class="k">STEP 2</div><h2>고객 자가측정 수치를 기록하세요</h2><p>고객이 직접 잰 혈압·혈당 등을 옮겨 적기만 합니다 · 해석·판단은 의원 (위험 수치는 즉시 119·의원 연결)</p></div>';
+    h += '<div class="nowcard"><div class="k">STEP 2</div><h2>고객 자가측정 수치를 기록하세요</h2><p>고객이 직접 잰 혈압·혈당 등을 옮겨 적기만 합니다 · 해석·판단은 의원 (위험 수치는 즉시 119·의원 연결)</p></div>';
     if (lv) h += '<div class="tiny" style="margin:-4px 0 8px">직전 기록 ' + md(lv.date) + ' · ' + lv.bpS + '/' + lv.bpD + ' · 혈당 ' + lv.glucose + ' · SpO2 ' + lv.spo2 + '%</div>';
     h += '<div class="vitals">';
     h += '<div class="field span2"><label>혈압 (수축기 / 이완기)</label><div class="bp"><input data-vf="bpS" inputmode="numeric" maxlength="3" placeholder="120" value="' + esc(f.bpS) + '"><span>/</span><input data-vf="bpD" inputmode="numeric" maxlength="3" placeholder="80" value="' + esc(f.bpD) + '"><span class="u">mmHg</span></div></div>';
@@ -2511,15 +2643,14 @@ function viewOnsite(){
     if (fl.length && worstFlag(fl).lv === 'bad') h += '<div class="medwarn" style="margin-top:9px">🚨 위험 수치 감지 — 119 연계 매뉴얼이 자동으로 전개됩니다.</div>';
     h += '<button class="btn sm danger mt8" data-act="er-manual" data-rid="' + cid + '">🖨 119 연계 매뉴얼 바로 열기</button></div>';
     h += '<div class="btnrow mt12"><button class="btn ghost" data-act="fill-last" data-rid="' + cid + '">지난 수치 채우기</button></div>';
-    h += '<div class="safebox">' + (hcMode ? '의료법 경계: 의사 지시서 범위 안의 간호행위만 수행하고, 기록은 의원 진료기록에 연동합니다. 진단·처방·투여는 의료기관 소관입니다.' : '의료법 경계: 컨시어지는 <b>고객 자가측정 확인·기록</b>만 합니다. 측정값 해석·판단·진료 연결은 의원 소관입니다.') + '</div>';
+    h += '<div class="safebox">의료법 경계: 컨시어지는 <b>고객 자가측정 확인·기록</b>만 합니다. 측정값 해석·판단·진료 연결은 의원 소관입니다.</div>';
     /* v2.9 ① 현장 사진 — 안부 */
     h += photoCard(cid, f, { tag:'안부' });
   }
 
   if (sub === 3){
     var warns = medWarnings(c.meds);
-    h += hcMode ? '<div class="nowcard"><div class="k">STEP 3</div><h2>약을 확인하고 약전을 조회하세요</h2><p>' + c.meds.length + '종 복용 · 지시서 범위의 투약 확인</p></div>'
-      : '<div class="nowcard"><div class="k">STEP 3</div><h2>약을 드셨는지 확인하세요</h2><p>' + c.meds.length + '종 · 복용 여부만 확인 · 약 분류·투약은 하지 않음 · 궁금한 점은 약사·의원으로</p></div>';
+    h += '<div class="nowcard"><div class="k">STEP 3</div><h2>약을 드셨는지 확인하세요</h2><p>' + c.meds.length + '종 · 복용 여부만 확인 · 약 분류·투약은 하지 않음 · 궁금한 점은 약사·의원으로</p></div>';
     h += '<div class="card"><div class="card-h">복용 약 <span class="r">' + badge(warns.length?warns.length+'건 주의':'특이 없음', warns.length?'warn':'good') + '</span></div>';
     for (var i=0;i<c.meds.length;i++){
       var m = med(c.meds[i]); if (!m) continue;
@@ -2528,18 +2659,18 @@ function viewOnsite(){
     h += '</div>';
     h += '<button class="btn ' + (f.medOk?'soft':'pri') + '" data-act="go-med" data-rid="' + cid + '">💊 약전 조회 · 복약 확인하기</button>';
     if (f.medOk) h += '<div class="medwarn gold" style="margin-top:10px">✅ 복약 확인 완료 — ' + nowHM() + ' 기록됨</div>';
-    h += '<div class="safebox">' + (hcMode ? '고령자 주의: 지시서 범위의 투약 확인만 하고, 이상 시 복용을 임의 조정하지 말고 처방의에게 확인합니다.' : '고객이 스스로 드셨는지만 확인합니다. 약 이름·용량·복용법 상담은 약사·의원으로 안내합니다(약사법 제24조 복약지도는 약사 업무).') + '</div>';
+    h += '<div class="safebox">고객이 스스로 드셨는지만 확인합니다. 약 이름·용량·복용법 상담은 약사·의원으로 안내합니다(약사법 제24조 복약지도는 약사 업무).</div>';
     /* v2.9 ① 현장 사진 — 약통 정리·식사 */
     h += photoCard(cid, f, { tag:'약통 정리' });
   }
 
   if (sub === 4){
-    h += '<div class="nowcard"><div class="k">STEP 4</div><h2>' + (hcMode ? '오늘 수행한 간호·돌봄·처치를 고르세요' : '오늘 한 생활 돌봄을 고르세요') + '</h2><p>' + (hcMode ? '의사 지시서 범위 안 · 여러 개 선택' : '비의료 돌봄만 · 🔒 항목은 가정간호 모드 전용') + '</p></div>';
+    h += '<div class="nowcard"><div class="k">STEP 4</div><h2>오늘 한 생활 돌봄을 고르세요</h2><p>비의료 돌봄만 · 여러 개 선택</p></div>';
     h += careGroups(cid, f);
     h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">👨‍👩‍👧 보호자 안내 문구</div><div class="tiny">선택한 항목은 3단계 안심 리포트에 그대로 들어갑니다.</div></div>';
     /* v2.9 ② 식단·수분·운동 기록 */
     h += lifeCard(cid);
-    h += '<div class="safebox">' + (hcMode ? '🩺 가정간호 모드 — 의사 지시서 범위 안에서만 수행하고, 지시서에 없는 행위는 하지 않습니다.' : '🚫 의료법 경계 — 주사·수액·처치(상처 소독 이상)·투약 대행은 하지 않습니다. 관찰·측정·기록·교육·환경 점검까지가 컨시어지 범위입니다.') + '</div>';
+    h += '<div class="safebox">🚫 의료법 경계 — 진단·처방·주사·수액·상처 처치·투약 대행은 하지 않습니다. 관찰·측정 기록·복약 확인·생활 코칭·환경 점검까지가 컨시어지 범위입니다.</div>';
   }
 
   if (sub === 5){
@@ -2553,7 +2684,7 @@ function viewOnsite(){
       h += '<div class="kv"><span class="k">도착</span><span class="v">' + (f.escort.gps?f.escort.gps.at:'미기록') + '</span></div>';
       h += '<div class="kv"><span class="k">바이탈</span><span class="v">' + (f.bpS?f.bpS+'/'+f.bpD:'미입력') + '</span></div>';
       h += '<div class="kv"><span class="k">복약 확인</span><span class="v">' + (f.medOk?'완료':'미확인') + '</span></div>';
-      h += '<div class="kv"><span class="k">기초간호</span><span class="v">' + (f.cares.length?f.cares.join('·'):'미선택') + '</span></div>';
+      h += '<div class="kv"><span class="k">생활 돌봄</span><span class="v">' + (f.cares.length?f.cares.join('·'):'미선택') + '</span></div>';
       h += '<div class="kv"><span class="k">식단·수분·운동</span><span class="v">' + (lifeSummary(cid).has ? (lifeSummary(cid).meal || '식사 미기록') + ' · ' + lifeSummary(cid).water + 'ml · ' + (lifeSummary(cid).ex || '운동 미기록') : '미기록') + '</span></div>';
       h += '<div class="kv"><span class="k">현장 사진</span><span class="v">' + photosOf(f).length + '장 / ' + PHOTO_MAX + '장</span></div></div>';
     }
@@ -3688,7 +3819,7 @@ function viewConsent(){
   h += '<h1>개인정보 및 민감(의료)정보 수집·이용·제3자 제공 동의서</h1>';
   h += '<div class="r-sub">' + esc(who) + ' · 작성일 ' + md(shift(0)) + ' ' + nowHM() + ' · 시범 운영용 전자문서</div>';
 
-  h += '<div class="rsec"><h2>① 수집·이용 목적</h2><p>병원 동행 및 진료 지원, 재가 건강관리(바이탈 측정·복약 확인·기초간호), 보호자 안심 리포트 제공, 예약·정산 등 서비스 운영을 위해 이용합니다.</p></div>';
+  h += '<div class="rsec"><h2>① 수집·이용 목적</h2><p>병원 동행 및 진료 지원, 재가 생활 돌봄(자가측정 기록·복약 확인·생활 관찰), 보호자 안심 리포트 제공, 예약·정산 등 서비스 운영을 위해 이용합니다.</p></div>';
   h += '<div class="rsec"><h2>② 수집 항목</h2><p>성명 · 생년월일(나이) · 연락처 · 주소 · 보호자 성함·연락처 · 기저질환 · 복용 약물 · 알레르기 · 바이탈 수치(혈압·혈당·체온·산소포화도) · 수행 기록 · 식사량·수분 섭취·운동 기록 · 현장 사진(안부·식사·약통 정리·원무 접수증, 동의한 경우에 한함)</p></div>';
   h += '<div class="rsec"><h2>③ 보유·이용 기간</h2><p>서비스 종료 후 <b>3년</b> 또는 <b>동의 철회 시까지</b> 보관하며, 기간 경과 시 지체 없이 파기합니다. (계약·정산 관련 기록은 관계 법령이 정한 기간)</p></div>';
   h += '<div class="rsec"><h2>④ 동의를 거부할 권리와 불이익</h2><p>동의는 자유이며 언제든지 철회할 수 있습니다. 다만 <b>필수 항목 동의를 거부하면 병원 동행·재가 건강관리 서비스를 제공할 수 없습니다.</b> 제3자 제공(선택) 동의를 거부해도 서비스 이용에는 제한이 없습니다.</p></div>';
@@ -3813,8 +3944,8 @@ function viewClient(){
   h += '<div class="kv"><span class="k">현장 사진 동의</span><span class="v">' + (pcs ? '동의 완료 · ' + esc(pcs.at || '') : '미동의') + '</span></div></div>';
   if (!pcs) h += '<button class="btn sm ghost mt8" data-act="photo-consent" data-rid="' + cid + '">🧾 전자동의서에서 현장 사진 동의 받기</button>';
 
-  /* v2.8 서비스 모드·국내 거주 확인 (가정간호 ↔ 컨시어지) */
-  h += modeCard(cid);
+  /* v3.0 비급여 VIP 컨시어지 단일 모델 · 국내 거주 확인 */
+  h += singleModelBox();
   h += residentCard(c);
 
   if (a){
@@ -4382,12 +4513,12 @@ function assignStatus(cid, dateStr){
 function perfSummary(cid, type){
   var r = rtOf(cid), v = lastVisit(cid), f = ensureForm(cid);
   var st = stageOf(cid);
-  var plan = (type === 'escort' || type === 'vip') ? '동행·접수·수납·통역·서류 4종 제시' : '바이탈 측정·복약 확인·기초간호·환경 점검';
+  var plan = (type === 'escort' || type === 'vip') ? '동행·접수·수납·통역·서류 4종 제시' : '자가측정 기록·복약 확인·생활 돌봄·환경 점검';
   if (st >= 5){
     var done = [];
     if (v && v.bpS) done.push('바이탈 ' + v.bpS + '/' + v.bpD + '·혈당 ' + (v.glucose || '-') + '·SpO2 ' + (v.spo2 || '-') + '%');
     if (v && v.medOk) done.push('복약 확인');
-    if (v && v.cares && v.cares.length) done.push('기초간호 ' + v.cares.length + '건(' + v.cares.slice(0, 2).join('·') + ')');
+    if (v && v.cares && v.cares.length) done.push('생활 돌봄 ' + v.cares.length + '건(' + v.cares.slice(0, 2).join('·') + ')');
     if (r.post && r.post.sent) done.push('보호자 리포트 전송');
     if (r.close && r.close.proof) done.push('수행 증빙 마감');
     return done.length ? done.join(' · ') : plan;
@@ -4397,7 +4528,7 @@ function perfSummary(cid, type){
     now.push(r.on.gps ? '도착 ' + rtAt(cid, 'gps') : '도착 미기록');
     now.push(r.on.vitals ? '바이탈 완료' : '바이탈 예정');
     now.push(r.on.med ? '복약 확인 완료' : '복약 확인 예정');
-    now.push(r.on.care ? '기초간호 완료' : '기초간호 예정');
+    now.push(r.on.care ? '생활 돌봄 완료' : '생활 돌봄 예정');
     return now.join(' · ');
   }
   var pre = [];
@@ -4428,7 +4559,7 @@ function tripTimeline(cid){
     { k:'gps',    t:'② 도착 기록', d:'현장 도착 시각·위치', ok:!!r.on.gps, at:rtAt(cid,'gps'), memo:(f.escort && f.escort.gps && f.escort.gps.mode === 'real') ? 'GPS 실측' : '모의 기록' },
     { k:'vitals', t:'③ 필수 바이탈', d:'혈압·혈당·체온·SpO2', ok:!!r.on.vitals, at:rtAt(cid,'vitals'), memo:rtLog(cid,'vitals') || (v && v.bpS ? '혈압 ' + v.bpS + '/' + v.bpD : '') },
     { k:'med',    t:'④ 약 확인', d:'약전 조회·복약 확인', ok:!!r.on.med, at:rtAt(cid,'med'), memo:r.on.med ? '복용 확인·이상반응 없음' : '' },
-    { k:'care',   t:'⑤ 간호·동행', d:'기초간호·병원 동행', ok:!!r.on.care, at:rtAt(cid,'care'), memo:rtLog(cid,'care') || (v && v.cares ? v.cares.join('·') : '') },
+    { k:'care',   t:'⑤ 돌봄·동행', d:'생활 돌봄·병원 동행', ok:!!r.on.care, at:rtAt(cid,'care'), memo:rtLog(cid,'care') || (v && v.cares ? v.cares.join('·') : '') },
     { k:'post',   t:'⑥ 보호자 리포트', d:'30초 안심 리포트 전송', ok:!!r.post.sent, at:rtAt(cid,'post'), memo:r.post.sent ? '전송 완료' : '' },
     { k:'close',  t:'⑦ 일일 마감', d:'수행 증빙·SBAR 인계팩', ok:allOn(r.close, ['proof','pack']), at:rtAt(cid,'close'), memo:(r.close.proof?'증빙 완료 ':'')+(r.close.pack?'인계팩 완료':'') }
   ];
@@ -4493,6 +4624,19 @@ function viewAdmin(){
     '<button class="tile pri" data-act="go-admin" style="padding:9px 8px"><div class="k">① 관제·배정</div><div class="v" style="font-size:0.95rem">' + d.doing.length + ' 진행</div></button>' +
     '<button class="tile" data-act="go-adminwork" style="padding:9px 8px"><div class="k">② 수행·정산</div><div class="v" style="font-size:0.95rem">' + countPerfToday() + ' 건</div></button>' +
     '<button class="tile gold" data-act="go-eval" style="padding:9px 8px"><div class="k">③ 역량·등급</div><div class="v" style="font-size:0.95rem">' + CONCIERGES.length + ' 명</div></button></div>';
+
+  /* v3.0 🏠 재택 케어 현황 — 환자 앱 기록과 연동 */
+  var ccare = careCounts();
+  h += '<button class="card" data-act="go-careboard" style="width:100%;text-align:left;display:block">' +
+    '<div class="card-h" style="margin-bottom:6px">🏠 재택 원격 케어 현황 <span class="r">환자 앱 연동 · ' + md(shift(0)) + '</span></div>' +
+    '<div class="tiles" style="grid-template-columns:1fr 1fr 1fr;gap:6px">' +
+    '<div class="tile" style="background:' + (ccare.red ? '#FDECEC' : '#F6F8FC') + '"><div class="k">🚨 레드플래그</div><div class="v">' + ccare.red + ' <small>명</small></div></div>' +
+    '<div class="tile"><div class="k">⚠️ 주의 관찰</div><div class="v">' + ccare.watch + ' <small>명</small></div></div>' +
+    '<div class="tile gold"><div class="k">💬 답장 대기</div><div class="v">' + ccare.waiting + ' <small>건</small></div></div></div>' +
+    '<div class="kv" style="margin-top:8px"><span class="k">살폈음</span><span class="v">' + ccare.reviewed + '/' + ccare.n + '명</span></div>' +
+    '<div class="kv"><span class="k">판별 완료</span><span class="v">' + ccare.triaged + '/' + ccare.n + '명</span></div>' +
+    '<div class="kv"><span class="k">보호자 리포트 · SBAR</span><span class="v">리포트 ' + ccare.report + '건 · SBAR ' + ccare.sbar + '건</span></div>' +
+    '<div class="tiny" style="margin-top:7px">컨시어지 재택 루틴 보드(① 살핌 → ④ SBAR 인계)로 바로 이동합니다.</div></button>';
 
   /* 가용·상태 보드 */
   h += '<div class="card"><div class="card-h">🤝 위탁 파트너 가용 상태 <span class="r">' + CONCIERGES.length + '명</span></div>';
@@ -4648,6 +4792,14 @@ function viewReassign(){
   h += '</div>';
 
   var pack = sbarPack(req.cid);
+  var careS = careLastSbar(req.cid);
+  if (careS){
+    h += '<div class="card" style="background:#F8FAFD"><div class="card-h">🏠 직전 재택 SBAR 인계지 <span class="r">' + md(careS.date) + '</span></div>';
+    h += '<div class="quote" style="white-space:pre-wrap;font-size:0.765rem">' + esc(careS.text) + '</div>';
+    if (careS.note) h += '<div class="tiny" style="margin-top:7px">특이사항 · ' + esc(careS.note) + '</div>';
+    h += '<div class="btnrow mt8"><button class="btn sm ghost" data-act="care-sbar-view" data-v="' + req.cid + '">전문 보기</button><button class="btn sm soft" data-act="care-sbar-transfer" data-v="' + req.cid + '">새 담당자에게 전달</button></div>';
+    h += '<div class="tiny" style="margin-top:7px">재배정하면 이 인계지가 아래 SBAR 1분 인계팩과 함께 새 담당자에게 붙습니다.</div></div>';
+  }
   h += '<div class="card"><div class="card-h">이관될 SBAR 1분 인계팩</div><div class="quote" style="white-space:pre-wrap;font-size:0.765rem">' + esc(pack.text) + '</div></div>';
   h += '<div class="card tight"><div class="card-h" style="margin-bottom:6px">함께 이관되는 동행 서류함</div><div class="flags">' + DOC_DEFS.map(function(x){ var st=docsOf(req.cid)[x.k].state; return '<span class="flag ' + (st?'':'bad') + '" style="background:' + (st?'#E4F2EB':'#FBEAE8') + ';color:' + (st?'#1D7A5C':'#B3261E') + '">' + (st?'✓ ':'✕ ') + x.t.split(' ')[0] + '</span>'; }).join('') + '</div></div>';
 
@@ -4730,6 +4882,8 @@ function doReassign(reqId, toId){
   for (var a=0;a<DB.assign.length;a++) if (DB.assign[a].cid===req.cid){ DB.assign[a].c = toId; DB.assign[a].offer = { status:'제안', at:nowHM(), from:'관리자' }; }
   req.status = '완료'; req.to = toId; req.doneAt = nowHM();
   var pack = sbarPack(req.cid);
+  var careLast = careLastSbar(req.cid);
+  if (careLast && careLast.text) pack.text = pack.text + '\n\n[재택 원격 SBAR 인계지 · ' + md(careLast.date) + ']\n' + careLast.text.replace(/^\[SBAR 재택 인계 카드[^\]]*\]\n?/, '');
   DB.handoffs.push({ id:'hf'+Date.now(), cid:req.cid, from:req.from, to:toId, at:nowHM(), pack:pack.text, docs:docsReadyCount(req.cid)+'/4', ack:false });
   save();
   closeModal();
@@ -5287,104 +5441,6 @@ function viewAdminBookings(){
 }
 
 /* ===== 보호자 리포트 ===== */
-function viewReport(){
-  var cid = SESS.cid, c = cl(cid);
-  if (!c) return viewHome();
-  var lang = VIEW.rlang || c.lang || 'ko';
-  var v = lastVisit(cid), vs = lastThree(cid), r = rtOf(cid), d = docsOf(cid);
-  var rep = (v && v.report) ? v.report : reassurance(cid, lang, v||{});
-  var h = '<div class="wrap">' + topbar('보호자 리포트', dispName(c), '', '<button class="iconbtn" data-act="logout">⏻</button>');
-  h += '<div class="langtabs">';
-  var ls = [{k:'ko',t:'한국어'},{k:'en',t:'English'},{k:'zh',t:'中文'},{k:'ja',t:'日本語'}];
-  for (var i=0;i<ls.length;i++) h += '<button class="' + (lang===ls[i].k?'on':'') + '" data-act="rep-lang" data-v="' + ls[i].k + '">' + ls[i].t + '</button>';
-  h += '</div>';
-
-  h += '<div class="g-hero" style="background:linear-gradient(140deg,#0D1F4F,#08172F);color:#fff;border-radius:20px;padding:18px;margin-bottom:11px">';
-  h += '<div style="font-size:0.765rem;font-weight:700;color:#E9C9B7">' + esc(sT('todayReport', lang)) + '</div>';
-  h += '<div style="font-size:1.3rem;font-weight:700;margin-top:4px">' + esc(clientName(c,false)) + '</div>';
-  h += '<div style="font-size:0.78rem;color:#C7D2E4;font-weight:700;margin-top:3px">' + md(v?v.date:shift(0)) + ' · ' + ME.name + ' 컨시어지</div>';
-  h += '</div>';
-
-  h += '<div class="safebox" style="margin-bottom:10px"><b>본 문서는 공식 의무기록이 아닌 비의료 케어 요약입니다.</b> 진단·처방·검사 결과는 의료기관이 발급한 기록을 확인하세요. 침습적 처치·진단·처방은 컨시어지가 수행하지 않습니다(의료기관 연계 대상).</div>';
-  h += '<div class="card"><div class="card-h">' + (v && v.date === shift(0) ? sT('todayReport', lang) : '최근 안심 리포트') + ' <span class="r">' + (v?md(v.date):'—') + '</span></div><div class="quote" style="white-space:pre-wrap">' + esc(rep) + '</div>';
-  if (v && v.audio) h += '<audio controls src="' + v.audio + '"></audio>';
-  h += '</div>';
-
-  /* v2.9 ① 보호자 안심 리포트 현장 사진 */
-  var gph = (v && v.photos) ? v.photos : [];
-  if (gph.length){
-    h += '<div class="card"><div class="card-h">📷 오늘의 현장 사진 <span class="r">' + gph.length + '장 · 동의 후 촬영</span></div><div class="tiles">';
-    for (var pi=0;pi<gph.length;pi++){
-      var pv = gph[pi];
-      h += '<div class="tile" style="padding:0;overflow:hidden"><img src="' + pv.data + '" alt="' + esc(pv.tag||'안부') + ' 사진" style="width:100%;height:130px;object-fit:cover;display:block"><div style="padding:7px 9px"><div class="tiny" style="font-weight:700">' + esc(pv.tag || '안부') + ' · ' + esc(pv.at || '') + '</div></div></div>';
-    }
-    h += '</div><div class="tiny" style="margin-top:8px">환부·상처, 다른 사람의 얼굴, 주민번호가 보이는 서류는 촬영하지 않습니다. 사진은 담당 컨시어지가 고객·보호자 동의 후 촬영했습니다.</div></div>';
-  }
-
-  /* v2.9 ② 오늘 식단·수분·운동 */
-  var gls = lifeSummary(cid, (v && v.date) || shift(0));
-  if (gls.has){
-    h += '<div class="card"><div class="card-h">🍚 오늘 식단 · 수분 · 운동 <span class="r">' + (v?md(v.date):md(shift(0))) + '</span></div>';
-    h += '<div class="kv"><span class="k">식사량</span><span class="v" style="white-space:normal;text-align:right">' + esc(gls.meal || '미기록') + '</span></div>';
-    h += '<div class="kv"><span class="k">수분 섭취</span><span class="v">' + money(gls.water) + 'ml · ' + gls.pct + '%</span></div>';
-    h += '<div style="margin-top:6px;background:#EDF2FA;border-radius:10px;height:12px;overflow:hidden"><div style="height:100%;width:' + gls.pct + '%;background:linear-gradient(90deg,#8FB2DE,#0D1F4F)"></div></div>';
-    h += '<div class="kv" style="margin-top:6px"><span class="k">운동 · 활동</span><span class="v" style="white-space:normal;text-align:right">' + esc(gls.ex || '미기록') + '</span></div></div>';
-  }
-
-  if (v){
-    h += '<div class="card"><div class="card-h">' + sT('vitals', lang) + '</div><div class="tiles">' +
-      tile(sT('bp', lang), v.bpS+'/'+v.bpD+' <small>mmHg</small>') + tile(sT('glucose', lang), v.glucose+' <small>mg/dL</small>') +
-      tile(sT('temp', lang), v.temp+' <small>℃</small>') + tile(sT('spo2', lang), v.spo2+' <small>%</small>') + '</div>';
-    h += '<div class="chart mt12" style="height:96px">';
-    for (var j=vs.length-1;j>=0;j--){
-      var x = vs[j], ht = Math.max(8, Math.min(100, (x.bpS-90)/90*100));
-      h += '<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%"><div class="bval">' + x.bpS + '</div><div style="width:100%;flex:1;display:flex;align-items:flex-end;background:#F1F4FA;border-radius:8px;overflow:hidden"><div style="width:100%;height:' + ht + '%;background:linear-gradient(180deg,#C08A70,#0D1F4F);border-radius:8px 8px 0 0"></div></div><div class="blab">' + md(x.date) + '</div></div>';
-    }
-    h += '</div></div>';
-  }
-
-  h += '<div class="card"><div class="card-h">' + sT('meds', lang) + ' <span class="r">' + c.meds.length + '종</span></div>';
-  for (var m=0;m<c.meds.length;m++){ var mm = med(c.meds[m]); if (mm) h += '<div class="row"><div class="av">💊</div><div class="who"><b>' + esc(mm.ko) + '</b><small>' + esc(mm.use) + '</small></div></div>'; }
-  h += '<div class="hintbox">' + (c.allergy!=='없음'?'⚠️ 알레르기: '+esc(c.allergy):'알레르기 없음') + ' · 복용을 임의로 바꾸지 마세요.</div></div>';
-
-  if (v && v.escort && v.escort.stage){
-    h += '<div class="card"><div class="card-h">' + sT('escortRecord', lang) + '</div>';
-    h += '<div class="kv"><span class="k">이동</span><span class="v">' + transportName(v.escort.transport) + '</span></div>';
-    h += '<div class="kv"><span class="k">픽업 출발</span><span class="v">' + ((v.escort.trip&&v.escort.trip.pickup)||'—') + '</span></div>';
-    h += '<div class="kv"><span class="k">병원 도착</span><span class="v">' + ((v.escort.trip&&v.escort.trip.arrived)||'—') + '</span></div>';
-    h += '<div class="kv"><span class="k">귀가 완료</span><span class="v">' + ((v.escort.trip&&v.escort.trip.back)||'—') + '</span></div></div>';
-  }
-
-  h += '<div class="card"><div class="card-h">' + sT('nextAppt', lang) + '</div><div class="sub-t" style="margin:0">' + esc(c.next||'미정') + '</div>';
-  h += '<div class="flags" style="margin-top:8px"><span class="flag">서류함 ' + docsReadyCount(cid) + '/4</span><span class="flag">' + (d.consent.state?'동의 완료':'동의 확인 필요') + '</span></div></div>';
-
-  /* v2.4: 보호자 만족도 평가 → 컨시어지 등급·보수 반영 */
-  var cgR = cgOfClient(cid), myRate = null;
-  for (var rl=0;rl<satLog().length;rl++) if (satLog()[rl].cid === cid && satLog()[rl].date === shift(0)) myRate = satLog()[rl];
-  h += '<div class="card"><div class="card-h">⭐ 오늘 서비스 평가 <span class="r">' + (myRate ? '평가 완료' : '30초') + '</span></div>';
-  if (myRate){
-    h += '<div class="kv"><span class="k">담당 컨시어지</span><span class="v">' + esc(cgR.name) + ' · ' + cgGrade(cgR) + '</span></div>';
-    h += '<div class="kv"><span class="k">내가 준 별점</span><span class="v" style="color:#8A5C43">' + '★'.repeat(myRate.stars) + '☆'.repeat(5 - myRate.stars) + '</span></div>';
-    if (myRate.tags && myRate.tags.length) h += '<div class="flags" style="margin-top:6px">' + myRate.tags.map(function(t){ return '<span class="flag gold">' + esc(t) + '</span>'; }).join('') + '</div>';
-    h += '<div class="tiny" style="margin-top:8px">' + myRate.at + ' 접수 · 감사합니다. 남겨 주신 평가는 담당 컨시어지의 등급과 보수에 반영됩니다.</div>';
-  } else {
-    h += '<div class="sub-t" style="margin:-2px 0 8px">담당 <b>' + esc(cgR.name) + '</b> 컨시어지의 오늘 서비스는 어떠셨나요?</div>';
-    h += '<div class="rate-stars">';
-    for (var st4=1; st4<=5; st4++) h += '<button data-act="rate-star" data-v="' + st4 + '" aria-label="별점 ' + st4 + '">' + (st4 <= (VIEW.rateStars || 0) ? '★' : '☆') + '</button>';
-    h += '</div>';
-    h += '<div class="chips" style="margin-top:10px">';
-    var RTAGS = ['친절해요', '설명이 자세해요', '시간을 잘 지켜요', '투약을 꼼꼼히 확인해요', '동행이 안심돼요'];
-    for (var rt2=0;rt2<RTAGS.length;rt2++){ var onT = (VIEW.rateTags || []).indexOf(RTAGS[rt2]) >= 0; h += '<button class="chip sm ' + (onT ? 'on' : '') + '" data-act="rate-tag" data-v="' + RTAGS[rt2] + '">' + (onT ? '✓ ' : '') + RTAGS[rt2] + '</button>'; }
-    h += '</div>';
-    h += '<button class="btn pri mt12" data-act="rate-send">평가 보내기</button>';
-    h += '<div class="tiny" style="margin-top:7px">별점은 담당 컨시어지의 등급·보수(만족도 20% 반영, 4.8 이상 +10%)에 자동 반영됩니다.</div>';
-  }
-  h += '</div>';
-  h += '<div class="safebox">' + sT('disclaimer', lang) + '<br>보호자 코드는 이 고객에게만 연결되어 다른 고객 정보는 표시되지 않습니다.</div>';
-  h += footer() + '</div>';
-  return h;
-}
-
 /* ===== 하단 내비 ===== */
 function nav(active){
   /* v2.4: 관리자(1216)는 컨시어지가 행한 일만 관리 — 현장 메뉴를 노출하지 않는다 */
@@ -5401,13 +5457,12 @@ function nav(active){
 
 /* ===================================================================
    v2.8 법적 준수(컴플라이언스) — 법률 검토안 병합 (v2.7 기능 위에 이식)
-   ① 두 서비스 모드: 컨시어지(티엘씨헬스케어 · 비의료) / 가정간호(의원 · 의사 지시서)
+   ① 서비스 구분: 비급여 VIP 컨시어지(티엘씨헬스케어 · 비의료) 단일 모델
    ② 위탁계약·자격·보험·서약·교육·부속서 관리 → 만료·미제출 시 배정 자동 차단
    ③ 배정은 '제안 → 컨시어지 수락' (거절 자유 · 불이익 없음)
    ④ 위치정보 수집 동의(도착 1회) · 정보주체 권리 요청(10일) · 유출 72시간 대응
    ⑤ 국내 거주 외국인 확인 · 처방전 대리수령 범위 · 유인 금지 · 안전·학대 신고
    =================================================================== */
-var CARE_NURSING = ['혈압 측정','혈당 측정','체온·SpO2 측정','투약 확인','체위 변경','구강 위생','상처 관찰'];
 var CARE_LIFE = ['자가측정 보조·기록','식사·수면 관찰','정서·대화 지원','낙상 예방 환경 점검','수분 섭취 독려','보행 보조'];
 var LEGAL_VER = '2026-12 v1';
 var LEGAL_CHECKS = [
@@ -5415,7 +5470,6 @@ var LEGAL_CHECKS = [
   { k:'terms',   t:'고객 서비스 이용약관 고지·동의', law:'약관의 규제에 관한 법률 제3조' },
   { k:'policy',  t:'개인정보 처리방침에 처리위탁(컨시어지) 공개', law:'개인정보보호법 제26조·제30조' },
   { k:'ins',     t:'전원 전문직 배상책임보험 + 상해보험 가입', law:'위탁계약 손해배상 조항' },
-  { k:'homecare',t:'가정간호 체계(가정전문간호사·의사 지시서·의원 기록) 갖춤', law:'의료법 제33조, 시행규칙 제24조' },
   { k:'foreign', t:'방한 외국인 환자(A트랙)는 유치 등록 전까지 보류', law:'의료해외진출법 제6조' },
   { k:'ad',      t:'모집 사이트·바이탈프레임 광고 표현 검토(의료기기·의료광고)', law:'의료기기법 제24조·제25조, 의료법 제56조' },
   { k:'server',  t:'서버 이전·개인별 로그인·접근 기록', law:'개인정보보호법 제29조(안전조치)' },
@@ -5442,17 +5496,17 @@ function dayDiff(a, b){ return Math.round((Date.parse(b) - Date.parse(a)) / 864e
 
 /* ---------- 컨시어지 위탁계약·자격·보험 ---------- */
 var CG_COMP_SEED = {
-  c1:{ license:'2026-03-02', homecareNurse:true,  clinicStaff:true,  contractFrom:'2026-03-02', contractTo:'2027-03-01', annex:LEGAL_VER, insuranceTo:'2027-03-01', privacyEdu:'2026-09-10', pledge:true, injuryIns:true },
-  c2:{ license:'2026-04-01', homecareNurse:false, clinicStaff:false, contractFrom:'2026-04-01', contractTo:'2027-03-31', annex:LEGAL_VER, insuranceTo:'2027-03-31', privacyEdu:'2026-10-02', pledge:true, injuryIns:true },
-  c3:{ license:'2026-05-11', homecareNurse:false, clinicStaff:false, contractFrom:'2026-05-11', contractTo:'2027-05-10', annex:LEGAL_VER, insuranceTo:'2026-11-30', privacyEdu:'2026-06-01', pledge:true, injuryIns:false },
-  c4:{ license:'2026-02-15', homecareNurse:true,  clinicStaff:false, contractFrom:'2026-02-15', contractTo:'2027-02-14', annex:LEGAL_VER, insuranceTo:'2027-02-14', privacyEdu:'2026-08-20', pledge:true, injuryIns:true },
-  c5:{ license:'2025-12-01', homecareNurse:false, clinicStaff:false, contractFrom:'2025-12-01', contractTo:'2026-12-31', annex:'2025-12 v0', insuranceTo:'2026-12-31', privacyEdu:'2025-11-20', pledge:true, injuryIns:true }
+  c1:{ license:'2026-03-02', contractFrom:'2026-03-02', contractTo:'2027-03-01', annex:LEGAL_VER, insuranceTo:'2027-03-01', privacyEdu:'2026-09-10', pledge:true, injuryIns:true },
+  c2:{ license:'2026-04-01', contractFrom:'2026-04-01', contractTo:'2027-03-31', annex:LEGAL_VER, insuranceTo:'2027-03-31', privacyEdu:'2026-10-02', pledge:true, injuryIns:true },
+  c3:{ license:'2026-05-11', contractFrom:'2026-05-11', contractTo:'2027-05-10', annex:LEGAL_VER, insuranceTo:'2026-11-30', privacyEdu:'2026-06-01', pledge:true, injuryIns:false },
+  c4:{ license:'2026-02-15', contractFrom:'2026-02-15', contractTo:'2027-02-14', annex:LEGAL_VER, insuranceTo:'2027-02-14', privacyEdu:'2026-08-20', pledge:true, injuryIns:true },
+  c5:{ license:'2025-12-01', contractFrom:'2025-12-01', contractTo:'2026-12-31', annex:'2025-12 v0', insuranceTo:'2026-12-31', privacyEdu:'2025-11-20', pledge:true, injuryIns:true }
 };
 function cgComp(id){
   if (!DB.cgComp) DB.cgComp = {};
   if (!DB.cgComp[id]){
     var seed = CG_COMP_SEED[id];
-    DB.cgComp[id] = seed ? { license:seed.license, homecareNurse:seed.homecareNurse, clinicStaff:seed.clinicStaff, contractFrom:seed.contractFrom, contractTo:seed.contractTo, annex:seed.annex, insuranceTo:seed.insuranceTo, privacyEdu:seed.privacyEdu, pledge:seed.pledge, injuryIns:seed.injuryIns } : { pledge:false };
+    DB.cgComp[id] = seed ? { license:seed.license, contractFrom:seed.contractFrom, contractTo:seed.contractTo, annex:seed.annex, insuranceTo:seed.insuranceTo, privacyEdu:seed.privacyEdu, pledge:seed.pledge, injuryIns:seed.injuryIns } : { pledge:false };
   }
   return DB.cgComp[id];
 }
@@ -5471,42 +5525,10 @@ function cgEligible(cg){
   if (!legalStore().geo[cg.id]) warns.push('위치정보 동의 전(실측 도착 기록 불가)');
   return { ok:!blocks.length, blocks:blocks, warns:warns };
 }
-function canHomecare(cg){ var c = cgComp(cg.id); return !!(c.clinicStaff && c.homecareNurse && cgEligible(cg).ok); }
 
-/* ---------- 서비스 모드 ---------- */
-function orderOf(cid){
-  if (!DB.orders) DB.orders = { p1:{ doctor:'이의성', clinic:'티엘씨청담의원', date:shift(-10), until:shift(20), text:'혈압·혈당·SpO2 측정, 투약 확인, 욕창 부위 관찰, 체위 변경(2시간)' } };
-  return DB.orders[cid] || null;
-}
-function clientModeOf(c){ if (c.mode) return c.mode; return c.id === 'p1' ? 'homecare' : 'concierge'; }
-function svcMode(cid){
-  var c = cl(cid); if (!c) return { mode:'concierge', why:'' };
-  if (clientModeOf(c) !== 'homecare') return { mode:'concierge', why:'티엘씨헬스케어 비의료 서비스 · 가정간호는 의원 소속·의사 지시서 필요' };
-  var o = orderOf(cid), a = assignOf(cid), cg = concierge(a ? a.c : ME.id) || myCg();
-  if (!o) return { mode:'concierge', why:'의사 지시서가 없어 컨시어지 모드로 수행', want:true };
-  if (o.until < shift(0)) return { mode:'concierge', why:'의사 지시서 기간 만료(' + md(o.until) + ')', want:true };
-  if (!canHomecare(cg)) return { mode:'concierge', why:cg.name + ' 컨시어지는 가정간호 수행 자격·소속 요건 미충족', want:true };
-  return { mode:'homecare', why:o.clinic + ' ' + o.doctor + ' 원장 지시서 · ' + md(o.until) + '까지', order:o };
-}
-function modeBanner(cid){
-  var m = svcMode(cid);
-  if (m.mode === 'homecare') return '<div class="safebox" style="margin-bottom:10px;background:#EAF3F0;color:#1D5C48">🩺 <b>가정간호 모드</b> · ' + esc(m.why) + '<br><span class="tiny">지시서 범위 안의 간호행위만 하고, 기록은 의원 진료기록에 연동합니다.</span></div>';
-  return '<div class="hintbox" style="margin-bottom:10px">🤝 <b>컨시어지 모드(비의료)</b> · ' + esc(m.why) + '<br><span class="tiny">측정은 고객 자가측정 확인·기록만, 해석·투약·처치는 하지 않습니다.</span></div>';
-}
-function modeCard(cid){
-  var c = cl(cid), m = svcMode(cid), o = orderOf(cid);
-  var h = '<div class="card"><div class="card-h">서비스 모드 <span class="r">' + badge(m.mode === 'homecare' ? '가정간호(의원)' : '컨시어지(비의료)', m.mode === 'homecare' ? 'good' : 'navy') + '</span></div>';
-  h += '<div class="sub-t" style="margin:0 0 6px">' + esc(m.why) + '</div>';
-  if (o) h += '<div class="kv"><span class="k">의사 지시서</span><span class="v" style="white-space:normal">' + esc(o.clinic) + ' ' + esc(o.doctor) + ' · ' + md(o.date) + '~' + md(o.until) + '</span></div><div class="kv"><span class="k">지시 내용</span><span class="v" style="white-space:normal">' + esc(o.text) + '</span></div>';
-  if (m.mode === 'homecare'){
-    var okT = [], noT = [];
-    for (var ti=0;ti<CARE_TREAT.length;ti++){ if (treatInOrder(cid, CARE_TREAT[ti].k)) okT.push(CARE_TREAT[ti].k); else noT.push(CARE_TREAT[ti].k); }
-    h += '<div class="kv"><span class="k">지시서 범위 처치</span><span class="v" style="white-space:normal;text-align:right">' + esc(okT.join('·') || '없음') + '</span></div>';
-    if (noT.length) h += '<div class="tiny" style="margin-top:4px;color:#8C6A25">🔒 지시서 범위 밖(수행 금지): ' + esc(noT.join('·')) + '</div>';
-  }
-  if (SESS.role === 'admin') h += '<div class="btnrow wr mt8"><button class="btn sm ghost" data-act="mode-toggle" data-rid="' + cid + '">' + (clientModeOf(c) === 'homecare' ? '컨시어지 모드로' : '가정간호 모드로') + '</button><button class="btn sm ghost" data-act="order-edit" data-rid="' + cid + '">지시서 ' + (o ? '수정' : '등록') + '</button></div>';
-  else h += '<div class="tiny mt8">모드 변경·지시서 등록은 관리자(의원)만 할 수 있습니다.</div>';
-  return h + '</div>';
+/* ---------- 서비스 구분: 비급여 VIP 컨시어지 단일 모델 ---------- */
+function singleModelBox(){
+  return '<div class="hintbox">🤝 <b>비급여 VIP 컨시어지</b> · 병원 동행·일정 조율·서류 준비·통역·복약 확인·생활 관찰·자가측정 기록·보호자 리포트를 수행합니다. 진단·처방·주사·수액·상처 처치·투약 대행은 하지 않으며 필요 시 의원·119로 연결합니다.</div>';
 }
 
 /* ---------- 국내 거주 외국인 확인 ---------- */
@@ -5539,8 +5561,8 @@ function offerCard(){
   var h = '<div class="card" style="border:2px solid var(--pri)"><div class="card-h">📩 새 배정 제안 <span class="r">' + os.length + '건</span></div>';
   h += '<div class="tiny" style="margin-bottom:8px">수락은 자유이며, 거절해도 평가·보수에 불이익이 없습니다(위탁계약 부속서).</div>';
   for (var i=0;i<os.length;i++){
-    var a = os[i], c = cl(a.cid), m = svcMode(a.cid);
-    h += '<div class="row"><div class="av">' + (m.mode === 'homecare' ? '🩺' : '🤝') + '</div><div class="who"><b>' + a.time + ' · ' + esc(dispName(c)) + '</b><small>' + typeInfo(a.type).name + (a.hospital ? ' · ' + esc(a.hospital) : '') + ' · ' + (m.mode === 'homecare' ? '가정간호' : '컨시어지') + '</small></div></div>';
+    var a = os[i], c = cl(a.cid);
+    h += '<div class="row"><div class="av">🤝</div><div class="who"><b>' + a.time + ' · ' + esc(dispName(c)) + '</b><small>' + typeInfo(a.type).name + (a.hospital ? ' · ' + esc(a.hospital) : '') + ' · 컨시어지</small></div></div>';
     h += '<div class="btnrow" style="margin:4px 0 10px"><button class="btn sm pri" data-act="offer-accept" data-rid="' + a.cid + '">수락</button><button class="btn sm ghost" data-act="offer-decline" data-rid="' + a.cid + '">거절</button></div>';
   }
   return h + '</div>';
@@ -5560,7 +5582,7 @@ function legalDraft(kind){
   if (kind === 'contract'){
     return '<div class="tiny" style="white-space:pre-wrap;line-height:1.7">［컨시어지 위탁계약서 초안 · 핵심］\n' +
       '제1조(목적) 회사(티엘씨헬스케어)가 고객에게 제공하는 컨시어지 서비스 업무를 수탁자에게 위탁합니다.\n' +
-      '제2조(업무 범위) 병원 동행·진료 일정·서류 준비·통역·생활 관찰·고객 자가측정 수치 기록·보호자 리포트·원격 연락. 진단·처방·처치·투약, 측정값 해석, 의약품 구매·전달·판매, 자차 유상운송, 진료 연결 대가 수수는 하지 않습니다. 바이탈·기초간호는 의원 가정간호(별도 계약)로만 합니다.\n' +
+      '제2조(업무 범위) 병원 동행·진료 일정·서류 준비·통역·생활 관찰·고객 자가측정 수치 기록·보호자 리포트·원격 연락. 진단·처방·처치·투약, 측정값 해석, 의약품 구매·전달·판매, 자차 유상운송, 진료 연결 대가 수수는 하지 않습니다. 의료행위가 필요한 경우 의료기관 진료로 연결합니다.\n' +
       '제3조(독립성) 회사는 업무를 "배정 제안"으로 알리고 수탁자는 수락 여부를 자율 결정. 거절 사유로 평가·보수·배정 불이익 없음. 근무시간·장소 지시 없음, 겸업 가능, 재위탁 금지, 취업규칙 미적용.\n' +
       '제4조(보수·정산) 등급 단가 + 월 성과 인센티브 + 원격건강관리 수당. 다음 달 15일 지급, 사업소득 3.3% 원천징수, 교통비 등 실비는 영수증 첨부 시 별도 정산.\n' +
       '제5조(평가) 부속서 2 기준으로 월 성과점수, 분기마다 등급 결정. 결과는 다음 달 5일 공개, 7일 내 이의신청. 평가 결과로 보수를 깎거나 징계하지 않으며, 기준 변경은 30일 전 알리고 동의를 받습니다.\n' +
@@ -5579,7 +5601,7 @@ function legalDraft(kind){
   if (kind === 'terms'){
     return '<div class="tiny" style="white-space:pre-wrap;line-height:1.7">［고객 서비스 이용약관 초안 · 핵심］\n' +
       '제1조(목적) 티엘씨헬스케어 스마트 VIP 컨시어지 서비스 이용 조건.\n' +
-      '제2조(제공자) 컨시어지 서비스는 회사가 제공하고 회사와 위탁계약을 맺은 간호사 면허 보유 컨시어지가 수행합니다. 바이탈 측정·기초간호 등 의료행위가 필요한 가정간호는 티엘씨청담의원·티엘씨분당의원이 의사 지시에 따라 제공하며 이 약관과 별도로 의원 진료 절차를 따릅니다.\n' +
+      '제2조(제공자) 컨시어지 서비스는 회사가 제공하고 회사와 위탁계약을 맺은 간호사 면허 보유 컨시어지가 수행합니다. 진단·처방·주사·수액·상처 처치 등 의료행위가 필요한 경우 회사는 진료를 대신하지 않고 티엘씨청담의원·티엘씨분당의원 등 의료기관 진료로 연결합니다.\n' +
       '제3조(내용·하지 않는 것) 병원 동행, 진료 예약·일정 관리, 통역, 서류 준비, 생활 관찰, 자가측정 수치 기록, 보호자 리포트, 원격 안부 연락. 진단·처방·처치·투약, 측정값의 의학적 판단, 의약품 구매·전달, 컨시어지 개인 차량을 이용한 유상 운송은 하지 않습니다. 환자 본인 없이 처방전을 대신 받는 일은 법에서 정한 친족 등만 할 수 있어 대행하지 않습니다.\n' +
       '제4조(이용 대상) 국내 거주 내국인과, 외국인등록·국민건강보험 가입이 확인된 국내 거주 외국인.\n' +
       '제5조(신청·성립) 신청서·의료정보 사전 동의서를 제출하고 회사가 담당 컨시어지를 정해 알리면 성립.\n' +
@@ -5587,7 +5609,7 @@ function legalDraft(kind){
       '제7조(고객의 협조) 건강 상태·복용약·알레르기를 정확히 알려야 합니다. 응급 상황에서는 119 신고가 우선이며 컨시어지는 119·의원 연결과 보호자 알림을 돕습니다.\n' +
       '제8조(개인정보) 「의료정보 사전 동의서」에 따라 항목별 동의 범위에서만 처리. 열람·정정·삭제·처리정지 요청 가능, 회사는 10일 안에 처리.\n' +
       '제9조(만족도 조사) 동의한 고객에게 방문 후 만족도 조사를 요청. 응답은 서비스 개선과 컨시어지 평가에만 쓰고 광고·홍보에 쓰지 않습니다.\n' +
-      '제10조(책임) 회사와 컨시어지의 고의·과실 손해는 배상. 의원이 제공한 가정간호·진료 책임은 해당 의원. 고객이 사실과 다른 정보를 알려 생긴 손해는 회사가 책임지지 않되 회사 고의·중대한 과실은 제외.\n' +
+      '제10조(책임) 회사와 컨시어지의 고의·과실 손해는 배상. 의료기관이 제공한 진료 책임은 해당 의원. 고객이 사실과 다른 정보를 알려 생긴 손해는 회사가 책임지지 않되 회사 고의·중대한 과실은 제외.\n' +
       '제11조(컨시어지 보호) 고객·가족이 폭언·성희롱·위협을 하면 회사는 서비스를 즉시 중단하고 계약을 해지할 수 있습니다.\n' +
       '제12조(분쟁) 협의 우선, 소비자는 한국소비자원 등에 조정 신청 가능.</div>' +
       '<div class="safebox">[결정 필요] 금액은 운영 전 확정해야 합니다. 시행 전 의료 전문 변호사 검토가 필요합니다.</div>';
@@ -5598,7 +5620,7 @@ function legalDraft(kind){
     '3) 컨시어지 위치정보 수집 동의서 — 목적: 방문 도착 시각 증빙(정산). 수집 항목: 앱의 "실측 위치 확인"을 누른 순간의 위치 1회(위도·경도)와 시각. 하지 않는 것: 실시간 이동 추적, 근무시간 감시, 다른 목적 이용. 보유 기간: 해당 월 정산 확정 후 1년, 이후 파기. 열람 범위: 총괄운영실장(정산 담당)만. 거부 권리: 동의하지 않아도 수동 도착 기록으로 업무·정산을 할 수 있고 불이익이 없으며 언제든 철회할 수 있습니다. / 동의 여부 □ 동의함 □ 동의하지 않음 / 날짜 [날짜] / 성명 [성명] (서명)</div>';
 }
 
-/* ---------- 관리자: 고객 법적 정보(모드·지시서·국내 거주) ---------- */
+/* ---------- 관리자: 고객 법적 정보(국내 거주 확인) ---------- */
 function viewAdminClient(){
   var cid = VIEW.acid || (DB.clients[0] ? DB.clients[0].id : null), c = cl(cid);
   if (!c) return '<div class="wrap">' + topbar('고객 법적 정보', '고객 없음', 'go-legal') + footer() + '</div>';
@@ -5607,9 +5629,9 @@ function viewAdminClient(){
   h += '<div class="kv"><span class="k">나이·국적</span><span class="v">' + c.age + '세 · ' + (c.nat==='KR'?'대한민국':c.nat) + '</span></div>';
   h += '<div class="kv"><span class="k">보호자</span><span class="v">' + esc(dispGuardian(c)) + '</span></div>';
   h += '<div class="kv"><span class="k">상주지</span><span class="v" style="white-space:normal">' + esc(c.addr) + '</span></div></div>';
-  h += modeCard(cid);
+  h += singleModelBox();
   h += residentCard(c);
-  h += '<div class="safebox">모드·지시서·국내 거주 확인은 이 화면에서만 바꿀 수 있습니다. 고객 현장 기록은 현장 컨시어지 화면에만 표시됩니다.</div>';
+  h += '<div class="safebox">국내 거주 확인은 이 화면에서만 바꿀 수 있습니다. 고객 현장 기록은 현장 컨시어지 화면에만 표시됩니다.</div>';
   h += footer() + '</div>' + nav('admin');
   return h;
 }
@@ -5617,7 +5639,7 @@ function viewAdminClient(){
 /* ---------- 관리자: 법적 준수 현황 ---------- */
 function viewLegal(){
   var L = legalStore(), t = shift(0);
-  var h = '<div class="wrap">' + topbar('법적 준수 현황', '계약·자격 · 모드 · 동의 · 안전', 'go-admin');
+  var h = '<div class="wrap">' + topbar('법적 준수 현황', '계약·자격 · 동의 · 안전', 'go-admin');
   var done = 0; for (var i=0;i<LEGAL_CHECKS.length;i++) if (L.checks[LEGAL_CHECKS[i].k]) done++;
   var blockN = 0; for (var j=0;j<CONCIERGES.length;j++) if (!cgEligible(CONCIERGES[j]).ok) blockN++;
   var openRights = 0;
@@ -5635,7 +5657,7 @@ function viewLegal(){
   for (var m=0;m<CONCIERGES.length;m++){
     var cg = CONCIERGES[m], el = cgEligible(cg), cc = cgComp(cg.id);
     h += '<div style="padding:10px 0;border-top:1px dashed var(--line2)">';
-    h += '<div class="row" style="padding:0"><div class="av ' + (cgGrade(cg) === 'VVIP' ? 'gold' : '') + '">' + cg.name.slice(0,1) + '</div><div class="who"><b>' + cg.name + ' ' + badge(el.ok ? '배정 가능' : '배정 불가', el.ok ? 'good' : 'bad') + (canHomecare(cg) ? ' ' + badge('가정간호 가능','navy') : '') + '</b>';
+    h += '<div class="row" style="padding:0"><div class="av ' + (cgGrade(cg) === 'VVIP' ? 'gold' : '') + '">' + cg.name.slice(0,1) + '</div><div class="who"><b>' + cg.name + ' ' + badge(el.ok ? '배정 가능' : '배정 불가', el.ok ? 'good' : 'bad') + '</b>';
     h += '<small style="white-space:normal;overflow:visible;text-overflow:clip">면허 확인 ' + (cc.license ? md(cc.license) : '없음') + ' · 계약 ~' + md(cc.contractTo || t) + ' · 보험 ~' + md(cc.insuranceTo || t) + '<br>교육 ' + (cc.privacyEdu ? md(cc.privacyEdu) : '없음') + ' · 부속서 ' + esc(cc.annex || '없음') + '</small></div></div>';
     if (el.blocks.length) h += '<div class="medwarn" style="margin:6px 0 0">' + el.blocks.join(' · ') + '</div>';
     if (el.warns.length) h += '<div class="tiny" style="margin-top:4px;color:#8C6A25">⚠ ' + el.warns.join(' · ') + '</div>';
@@ -5643,10 +5665,11 @@ function viewLegal(){
   }
   h += '<div class="tiny" style="margin-top:8px">면허는 보건의료인 면허 조회로 확인한 날짜만 기록합니다. 면허번호·주민번호는 앱에 저장하지 않습니다.</div></div>';
 
-  h += '<div class="card"><div class="card-h">③ 서비스 모드 <span class="r">고객별</span></div>';
+  h += '<div class="card"><div class="card-h">③ 서비스 구분 · 국내 거주 <span class="r">단일 모델(비급여 컨시어지)</span></div>';
+  h += '<div class="sub-t" style="margin:-4px 0 8px">모든 고객에게 <b>비급여 VIP 컨시어지</b> 하나로 서비스합니다.</div>';
   for (var p=0;p<DB.clients.length;p++){
-    var c = DB.clients[p], sm = svcMode(c.id);
-    h += '<button class="row" data-act="go-adminclient" data-rid="' + c.id + '" style="width:100%"><div class="av">' + (sm.mode === 'homecare' ? '🩺' : '🤝') + '</div><div class="who"><b>' + esc(dispName(c)) + ' ' + badge(sm.mode === 'homecare' ? '가정간호' : '컨시어지', sm.mode === 'homecare' ? 'good' : 'navy') + (isForeignClient(c) ? ' ' + badge(residentOk(c) ? '국내 거주' : '거주 미확인', residentOk(c) ? 'good' : 'warn') : '') + '</b><small style="white-space:normal;overflow:visible;text-overflow:clip">' + esc(sm.why) + '</small></div></button>';
+    var c = DB.clients[p];
+    h += '<button class="row" data-act="go-adminclient" data-rid="' + c.id + '" style="width:100%"><div class="av">🤝</div><div class="who"><b>' + esc(dispName(c)) + ' ' + badge('컨시어지','navy') + (isForeignClient(c) ? ' ' + badge(residentOk(c) ? '국내 거주' : '거주 미확인', residentOk(c) ? 'good' : 'warn') : '') + '</b><small style="white-space:normal;overflow:visible;text-overflow:clip">' + esc((c.conditions || []).slice(0,2).join('·') || '기저질환 없음') + ' · ' + esc(c.tier) + '</small></div></button>';
   }
   h += '</div>';
 
@@ -5692,15 +5715,6 @@ function legalEntryCard(){
 /* ---------- 클릭 가로채기: 모드·제안·위치정보·국내 거주 ---------- */
 function legalIntercept(act, el){
   var rid = el.getAttribute('data-rid');
-  if (act === 'care'){
-    var val = el.getAttribute('data-v');
-    if (CARE_NURSING.indexOf(val) >= 0 && svcMode(VIEW.cid).mode !== 'homecare'){ toast('가정간호 모드(의사 지시서) 전용 항목입니다'); return true; }
-    if (isTreat(val)){
-      if (svcMode(VIEW.cid).mode !== 'homecare'){ toast('방문간호 처치는 가정간호 모드 전용입니다'); return true; }
-      if (!treatInOrder(VIEW.cid, val)){ toast('의사 지시서 범위 밖 처치입니다 · 지시서 등록 후 수행할 수 있어요'); return true; }
-    }
-    return false;
-  }
   if (act === 'go-routine' && SESS.role !== 'admin'){
     var cid0 = rid || VIEW.cid, a0 = assignOf(cid0), o0 = offerOf(a0);
     if (o0 && o0.status === '제안'){ toast('배정 제안을 먼저 수락해 주세요'); return true; }
@@ -5740,28 +5754,6 @@ function legalAction(act, el, v){
     }
     case 'comp-renew': { var c1 = cgComp(v); c1.insuranceTo = addDays(shift(0), 365); c1.contractTo = addDays(shift(0), 365); c1.injuryIns = true; save(); toast('보험·계약을 1년 갱신으로 기록했어요'); render(true); return true; }
     case 'comp-edu': { var c2 = cgComp(v); c2.privacyEdu = shift(0); c2.annex = LEGAL_VER; c2.pledge = true; save(); toast('교육 이수·부속서 재서명을 기록했어요'); render(true); return true; }
-    case 'mode-toggle': {
-      var cm = cl(rid), cur = clientModeOf(cm);
-      if (cur !== 'homecare' && !orderOf(rid)){ toast('의사 지시서를 먼저 등록해 주세요'); legalAction('order-edit', el, v); return true; }
-      cm.mode = cur === 'homecare' ? 'concierge' : 'homecare'; save(); toast(cm.mode === 'homecare' ? '가정간호 모드로 변경했어요' : '컨시어지(비의료) 모드로 변경했어요'); render(true); return true;
-    }
-    case 'order-edit': {
-      var oc = rid, o = orderOf(oc) || { doctor:'', clinic:'티엘씨청담의원', date:shift(0), until:addDays(shift(0), 30), text:'' };
-      modal('의사 지시서(가정간호)', '<div class="field"><input id="odDoc" placeholder="지시 의사" value="' + esc(o.doctor) + '"></div>' +
-        '<div class="field mt8"><input id="odClinic" placeholder="의료기관" value="' + esc(o.clinic) + '"></div>' +
-        '<div class="field mt8"><input id="odUntil" type="date" value="' + esc(o.until) + '"></div>' +
-        '<div class="field mt8"><textarea id="odText" rows="3" placeholder="지시 내용(측정 항목·간호행위·주기)">' + esc(o.text) + '</textarea></div>' +
-        '<div class="tiny mt8">지시서 원본은 의원 진료기록(의사랑)에 보관하고, 여기에는 요약만 남깁니다.</div>', [
-        { label:'저장', cls:'pri', fn:function(){
-            var d = document.getElementById('odDoc').value.trim(), u = document.getElementById('odUntil').value, tx = document.getElementById('odText').value.trim();
-            if (!d || !u || !tx){ toast('의사·기간·지시 내용을 모두 적어 주세요'); return; }
-            orderOf(oc);
-            DB.orders[oc] = { doctor:d, clinic:document.getElementById('odClinic').value.trim() || '티엘씨청담의원', date:shift(0), until:u, text:tx };
-            save(); closeModal(); toast('지시서를 저장했어요'); render(true);
-          } },
-        { label:'취소', cls:'ghost' }]);
-      return true;
-    }
     case 'res-toggle': {
       residentOk(cl(rid));
       if (!DB.resident[rid]) DB.resident[rid] = {};
@@ -5799,7 +5791,7 @@ function legalAction(act, el, v){
 /* ===================================================================
    v2.9 — ① 보호자 안심 리포트 사진(촬영 가이드·전자동의 연동)
           ② 식단·수분·운동 일일 기록(터치 선택 → 리포트·고객 상세 연동)
-          ③ 가정간호 모드 방문간호 처치 체크리스트(지시서 범위 구분)
+          ③ 생활 돌봄 체크리스트(비의료 · 단일 모델)
    =================================================================== */
 
 /* ---------- ① 현장 사진 (최대 2장 · canvas 압축 · 동의 필수) ---------- */
@@ -6050,64 +6042,789 @@ function lifeAction(act, el, v){
   return false;
 }
 
-/* ---------- ③ 가정간호 모드 방문간호 처치 체크리스트 ---------- */
-var CARE_TREAT = [
-  { k:'활력징후 사정·해석', kw:['활력','혈압','혈당','spo2','체온','맥박'], d:'측정값 판정·보고' },
-  { k:'단순·욕창 드레싱', kw:['드레싱','소독','상처 처치'], d:'소독·드레싱' },
-  { k:'도뇨관(Foley) 관리', kw:['도뇨','foley','유치도뇨'], d:'유치도뇨관 관리' },
-  { k:'비위관(L-tube)·경관영양', kw:['비위','l-tube','경관','영양관'], d:'관 관리·경관영양' },
-  { k:'기관절개관·흡인(Suction)', kw:['기관절개','흡인','suction','trache'], d:'기관절개관·흡인' },
-  { k:'지시서상 주사·수액', kw:['주사','수액','정맥','iv '], d:'지시서 범위 내 주사·수액' },
-  { k:'주치의 보고·진료 연계', kw:[], d:'이상 시 주치의 보고·연계', always:true }
-];
-function treatDef(name){ for (var i=0;i<CARE_TREAT.length;i++) if (CARE_TREAT[i].k === name) return CARE_TREAT[i]; return null; }
-function isTreat(name){ return !!treatDef(name); }
-function treatInOrder(cid, name){
-  var def = treatDef(name); if (!def) return false;
-  if (def.always) return true;
-  var o = orderOf(cid); if (!o) return false;
-  var tx = String(o.text || '').toLowerCase();
-  for (var j=0;j<def.kw.length;j++) if (tx.indexOf(def.kw[j]) >= 0) return true;
-  return false;
-}
-function careLocked(cid, name){
-  var hc = svcMode(cid).mode === 'homecare';
-  if (CARE_NURSING.indexOf(name) >= 0) return !hc;
-  if (isTreat(name)) return !hc || !treatInOrder(cid, name);
-  return false;
-}
-function careChip(cid, name, f, note){
-  var lk = careLocked(cid, name), on = !lk && f.cares.indexOf(name) >= 0;
-  return '<button class="chip ' + (on?'on':'') + '" data-act="care" data-v="' + name + '"' + (lk ? ' style="opacity:.45" aria-disabled="true"' : '') + '>' + (lk ? '🔒 ' : (on?'✓ ':'')) + name + (note ? ' <span class="tiny">' + note + '</span>' : '') + '</button>';
+/* ---------- ③ 생활 돌봄 체크리스트 (비급여 VIP 컨시어지 단일 모델) ---------- */
+function careChip(name, f){
+  var on = f.cares.indexOf(name) >= 0;
+  return '<button class="chip ' + (on?'on':'') + '" data-act="care" data-v="' + name + '">' + (on?'✓ ':'') + name + '</button>';
 }
 function careGroups(cid, f){
-  var hc = svcMode(cid).mode === 'homecare';
   var h = '';
-  h += '<div class="card"><div class="card-h">🤝 생활 돌봄 <span class="r">비의료 · 6항목</span></div><div class="chips">';
-  for (var a=0;a<CARE_LIFE.length;a++) h += careChip(cid, CARE_LIFE[a], f, '');
+  h += '<div class="card"><div class="card-h">🤝 생활 돌봄 <span class="r">비의료 · ' + CARE_LIFE.length + '항목</span></div><div class="chips">';
+  for (var a=0;a<CARE_LIFE.length;a++) h += careChip(CARE_LIFE[a], f);
   h += '</div><div class="tiny" style="margin-top:8px">식사·수면 관찰, 정서 대화, 낙상 예방 점검, 수분 독려, 보행 보조 — 컨시어지가 언제나 수행할 수 있습니다.</div></div>';
+  h += '<div class="safebox">🚫 진단·처방·주사·수액·상처 처치·투약 대행은 <b>의료행위</b>라 하지 않습니다. 필요하면 의원·119로 연결하고, 측정값 해석은 의원 소관입니다.</div>';
+  return h;
+}
 
-  h += '<div class="card"><div class="card-h">🩺 간호행위 <span class="r">' + (hc ? '의사 지시서 범위' : '🔒 가정간호 모드 전용') + '</span></div><div class="chips">';
-  for (var n2=0;n2<CARE_NURSING.length;n2++) h += careChip(cid, CARE_NURSING[n2], f, '');
-  h += '</div>' + (hc ? '<div class="tiny" style="margin-top:8px">같은 화면에서 측정값을 해석·판정해 기록하고, 범위를 벗어난 값은 주치의에게 보고합니다.</div>' : '<div class="hintbox">🔒 간호행위 7개는 <b>가정간호 모드</b>(유효 의사 지시서 + 가정전문간호사 + 의원 소속)에서만 열립니다. 비의료 컨시어지는 고객 자가측정 확인·기록만 합니다.</div>') + '</div>';
+/* ===================================================================
+   v3.0 — 🙋 환자(고객) 앱 · 마음·수면 체크인 · 생활습관 · 마음 일기/녹음 · 1:1 톡
+   =================================================================== */
+var PT_MOODS = [
+  { k:'sun',   ico:'☀️', t:'맑음',  en:'Sunny',    tone:'good', line:'마음에 햇살이 머문 하루였으면 좋겠어요.' },
+  { k:'calm',  ico:'🌿', t:'평온',  en:'Calm',     tone:'good', line:'잔잔한 하루, 그대로 흘려보내도 괜찮아요.' },
+  { k:'cloud', ico:'⛅', t:'흐림',  en:'Cloudy',   tone:'mid',  line:'조금 가라앉는 날도 있어요. 천천히 가요.' },
+  { k:'tired', ico:'😴', t:'지침',  en:'Tired',    tone:'mid',  line:'오늘은 쉬는 게 제일 중요한 일이에요.' },
+  { k:'rain',  ico:'🌧️', t:'비',    en:'Rainy',    tone:'low',  line:'비 오는 날엔 마음도 젖어요. 제가 우산이 될게요.' },
+  { k:'fog',   ico:'🌫️', t:'불안',  en:'Anxious',  tone:'low',  line:'불안한 마음은 말해 주셔도 괜찮아요. 함께 있어요.' }
+];
+function ptMood(k){ for (var i=0;i<PT_MOODS.length;i++) if (PT_MOODS[i].k === k) return PT_MOODS[i]; return null; }
+var PT_SLEEP_Q = [
+  { k:'deep',  ico:'😊', t:'푹 잤어요',      en:'Slept well' },
+  { k:'light', ico:'😐', t:'자주 깼어요',    en:'Woke often' },
+  { k:'none',  ico:'😣', t:'거의 못 잤어요', en:'Barely slept' }
+];
+function ptSleepQ(k){ for (var i=0;i<PT_SLEEP_Q.length;i++) if (PT_SLEEP_Q[i].k === k) return PT_SLEEP_Q[i]; return null; }
+var PT_MEAL = [
+  { k:'완식(100%)',      ic:'😋', t:'잘 먹었어요' },
+  { k:'반식(50%)',       ic:'🙂', t:'반만 먹었어요' },
+  { k:'소량(30% 이하)',  ic:'😔', t:'거의 못 먹었어요' }
+];
+var PT_ACTS = [ { k:'외출 산책', min:20 }, { k:'실내 스트레칭', min:10 }, { k:'실내 보행', min:20 } ];
+var PT_SLOTS = ['아침','점심','저녁'];
 
-  h += '<div class="card"><div class="card-h">💉 방문간호 처치 <span class="r">' + (hc ? '지시서 확인 항목 · 7항목' : '🔒 가정간호 모드 전용') + '</span></div><div class="chips">';
-  for (var t2=0;t2<CARE_TREAT.length;t2++){
-    var td = CARE_TREAT[t2], lk = careLocked(cid, td.k);
-    var note = hc ? (lk ? '지시서 범위 밖' : '지시서 범위') : '가정간호 전용';
-    h += careChip(cid, td.k, f, note);
+/* ---------- 환자 데이터 (기기 저장 · 컨시어지/보호자 화면과 같은 DB) ---------- */
+function ptStore(){ if (!DB.pt) DB.pt = {}; return DB.pt; }
+function ptOf(cid){
+  var S = ptStore();
+  if (!S[cid]) S[cid] = { checkins:{}, diary:[], talk:[], vitals:[] };
+  var p = S[cid];
+  if (!p.checkins) p.checkins = {};
+  if (!p.diary) p.diary = [];
+  if (!p.talk) p.talk = [];
+  if (!p.vitals) p.vitals = [];
+  return p;
+}
+function ptCheckin(cid, date){ var p = ptOf(cid); return p.checkins[date || shift(0)] || null; }
+function ptCheckinList(cid, n){
+  var out = [], p = ptOf(cid);
+  for (var i=0;i<(n||7);i++){ var d = shift(-i); out.push({ date:d, ci:p.checkins[d] || null }); }
+  return out;
+}
+function ptLastCheckin(cid){
+  var p = ptOf(cid), best = null;
+  for (var k in p.checkins){ if (!p.checkins.hasOwnProperty(k)) continue; if (!best || k > best.date) best = { date:k, ci:p.checkins[k] }; }
+  return best;
+}
+function ptSelfVitals(cid){ return ptOf(cid).vitals.slice().sort(function(a,b){ return (a.date + a.at) < (b.date + b.at) ? 1 : -1; }); }
+function ptLastSelf(cid){ var a = ptSelfVitals(cid); return a.length ? a[0] : null; }
+function ptDiary(cid){ return ptOf(cid).diary.slice().sort(function(a,b){ return (a.date + a.at) < (b.date + b.at) ? 1 : -1; }); }
+function ptTalkList(cid){ return ptOf(cid).talk.slice(); }
+function ptLastCgMsg(cid){
+  var t = ptTalkList(cid);
+  for (var i=t.length-1;i>=0;i--) if (t[i].from === 'cg') return t[i];
+  return null;
+}
+function ptWaitingMsgs(cid){
+  var t = ptTalkList(cid), out = [], lastCg = -1, i;
+  for (i=0;i<t.length;i++) if (t[i].from === 'cg') lastCg = i;
+  for (i=lastCg + 1;i<t.length;i++) if (t[i].from === 'pt' || t[i].from === 'gd') out.push(t[i]);
+  return out;
+}
+function ptAddTalk(cid, from, text){
+  var p = ptOf(cid), hm = nowHM();
+  p.talk.push({ id:'tk' + Date.now() + Math.floor(Math.random()*900), from:from, text:String(text||''), at:hm, date:shift(0) });
+  if (p.talk.length > 200) p.talk = p.talk.slice(-200);
+  save();
+}
+function ptSleepAvg(cid, n){
+  var list = ptCheckinList(cid, n || 7), sum = 0, cnt = 0;
+  for (var i=0;i<list.length;i++) if (list[i].ci && typeof list[i].ci.sleepH === 'number'){ sum += list[i].ci.sleepH; cnt++; }
+  return cnt ? Math.round((sum / cnt) * 10) / 10 : null;
+}
+
+/* ---------- 시드 ---------- */
+function seedPt(){
+  var out = {};
+  function chk(cid, off, mood, h, q, at){
+    if (!out[cid]) out[cid] = { checkins:{}, diary:[], talk:[], vitals:[] };
+    out[cid].checkins[addDays(shift(0), off)] = { mood:mood, sleepH:h, sleepQ:q, at:at || '07:30', by:'pt' };
   }
-  h += '</div>';
-  if (hc){
-    var o3 = orderOf(cid);
-    h += '<div class="kv" style="margin-top:9px"><span class="k">의사 지시서</span><span class="v" style="white-space:normal">' + esc((o3 && o3.clinic) || '') + ' ' + esc((o3 && o3.doctor) || '') + ' · ' + md((o3 && o3.until) || shift(0)) + '까지</span></div>';
-    h += '<div class="tiny" style="margin-top:6px">지시 내용: ' + esc((o3 && o3.text) || '') + '</div>';
-    h += '<div class="hintbox">🔒 ‘지시서 범위 밖’ 처치는 지시서를 등록·수정한 뒤에만 수행·기록할 수 있습니다. 지시서에 없는 행위는 하지 않습니다.</div>';
-  } else {
-    h += '<div class="hintbox">🚫 드레싱·도뇨관·비위관·기관절개관·흡인·주사·수액은 <b>의료행위</b>입니다. 컨시어지는 수행하지 않고, 필요하면 의원·119로 연결합니다.</div>';
+  function dia(cid, off, at, text, dur){
+    if (!out[cid]) out[cid] = { checkins:{}, diary:[], talk:[], vitals:[] };
+    out[cid].diary.push({ id:'d' + cid + off + at.replace(':',''), date:addDays(shift(0), off), at:at, text:text, audio:null, sim:!!dur, dur:dur || 0, mood:'' });
+  }
+  function talk(cid, off, at, from, text){
+    if (!out[cid]) out[cid] = { checkins:{}, diary:[], talk:[], vitals:[] };
+    out[cid].talk.push({ id:'s' + cid + off + from + at.replace(':',''), from:from, text:text, at:at, date:addDays(shift(0), off) });
+  }
+  function vit(cid, off, at, s, d, g){
+    if (!out[cid]) out[cid] = { checkins:{}, diary:[], talk:[], vitals:[] };
+    out[cid].vitals.push({ id:'sv' + cid + off, date:addDays(shift(0), off), at:at, bpS:s, bpD:d, glucose:g, by:'pt' });
+  }
+  /* 김순자 — 수면 저하 · 자가혈압 높음 */
+  chk('p1', 0, 'cloud', 5.5, 'light', '07:40');
+  chk('p1', -1, 'rain', 5, 'light', '07:20');
+  chk('p1', -2, 'cloud', 6, 'light', '07:55');
+  chk('p1', -3, 'sun', 7, 'deep', '08:05');
+  chk('p1', -4, 'calm', 7.5, 'deep', '07:30');
+  chk('p1', -5, 'cloud', 6, 'light', '07:45');
+  dia('p1', -1, '21:40', '잠이 자주 깨서 낮에 힘이 없어요. 오늘은 조금 일찍 누워 볼게요.', 0);
+  vit('p1', 0, '07:35', 148, 92, 128);
+  vit('p1', -2, '07:50', 142, 88, 121);
+  vit('p1', -4, '08:00', 136, 84, 118);
+  /* 박영수 — 오늘 체크인 미기록 */
+  chk('p2', -1, 'calm', 6.5, 'deep', '07:10');
+  chk('p2', -2, 'cloud', 6, 'light', '07:25');
+  chk('p2', -3, 'calm', 7, 'deep', '07:00');
+  dia('p2', -2, '21:20', '요즘 밤에 자주 깨서 낮이 힘들어요. 아들이 자주 와 줬으면 좋겠어요.', 0);
+  talk('p2', -1, '18:20', 'cg', '영수 님, 오늘 혈압 142/86으로 잘 유지되고 있어요. 저녁 약 드신 것도 확인했어요. 오늘은 일찍 누우시고, 불편하면 이 톡으로 알려 주세요.');
+  talk('p2', -1, '19:02', 'pt', '고마워요. 오늘은 좀 나아요.');
+  /* 이말순 — 수면 부족 · 정서 신호 · 답장 대기 */
+  chk('p3', 0, 'fog', 3, 'none', '06:50');
+  chk('p3', -1, 'rain', 4, 'none', '07:05');
+  chk('p3', -2, 'fog', 4.5, 'light', '06:40');
+  chk('p3', -3, 'cloud', 6, 'light', '07:15');
+  dia('p3', 0, '03:12', '밤에 자꾸 무서워서 잠이 안 와요. 혼자인 것 같아요.', 14);
+  dia('p3', -1, '22:05', '낮에 며느리가 왔다 갔는데도 마음이 허전해요.', 0);
+  talk('p3', 0, '06:58', 'pt', '선생님, 오늘 아침이 너무 무서워요. 잠깐 얘기해도 될까요?');
+  /* Yuki Tanaka */
+  chk('p4', 0, 'sun', 7, 'deep', '07:10');
+  chk('p4', -1, 'calm', 7.5, 'deep', '07:20');
+  dia('p4', -1, '21:10', '昨夜はよく眠れました。ありがとうございます。', 0);
+  vit('p4', -1, '08:00', 126, 78, 101);
+  talk('p4', -2, '10:12', 'pt', '昨日は病院で付き添ってくださってありがとうございました。');
+  talk('p4', -2, '10:20', 'cg', '천만에요, 다나카 님. 다음 진료도 함께 가겠습니다. 편히 쉬세요.');
+  /* Chen Wei */
+  chk('p5', 0, 'tired', 6, 'light', '07:00');
+  chk('p5', -1, 'cloud', 6, 'light', '07:15');
+  dia('p5', -2, '22:30', '血糖が高いと言われて心配です。食事を気をつけます。', 0);
+  vit('p5', 0, '07:05', 132, 84, 288);
+  /* David Miller */
+  chk('p6', 0, 'sun', 6.5, 'light', '07:30');
+  chk('p6', -1, 'calm', 7, 'deep', '07:40');
+  dia('p6', -3, '21:00', 'Feeling a bit dizzy in the morning. Otherwise fine.', 0);
+  vit('p6', 0, '07:20', 185, 112, 118);
+  return out;
+}
+
+/* ---------- 재택 루틴 시드 (어제 마감 기록 · 오늘은 새로 시작) ---------- */
+function seedCare(){
+  var y = shift(-1), out = {};
+  out.p1 = {}; out.p1[y] = { review:'09:05', contact:'15:10', triage:'normal',
+    note:'저녁 19시 재측정 요청드림. 딸과 통화 완료. 내일 10시 내원 예약 확인 필요.',
+    report:'18:02',
+    sbar:'[SBAR 재택 인계 카드 · ' + md(y) + ' 18:00]\nS) 김순자 78세 여성 · 프리미엄 · 재택 원격 · 담당 김하늘\nB) 고혈압·2형 당뇨·골관절염 / 복용 아모디핀정 5mg, 메트포르민정 500mg, 아스피린장용정 100mg / 알레르기 없음\nA) 어젯밤 수면 6.0시간(자주 깸) · 오늘 마음 흐림 · 마음기록 1건 · 자가혈압 142/88 · 식사 반식(50%) · 수분 800ml(67%)\nR) 저녁 19시 자가혈압 재측정 요청, 6시간 내 회신 없으면 의원 내원 연결. 수면 위생 안내문 발송함.' };
+  out.p3 = {}; out.p3[y] = { review:'09:12', contact:'10:40', triage:'watch',
+    note:'야간 불안 호소. 낮에 며느리 방문 예정이라 안심시키고 15시 재연락. 의원 내원은 보류.',
+    report:'18:10', sbar:'' };
+  return out;
+}
+
+/* ---------- 시각 인사 ---------- */
+function ptGreeting(){
+  var hh = new Date().getHours();
+  if (hh < 6) return '늦은 시간까지 깨어 계시네요. 편안히 쉬어요.';
+  if (hh < 11) return '좋은 아침이에요. 오늘도 천천히 시작해요.';
+  if (hh < 14) return '점심 드시고 잠깐 쉬어 가요.';
+  if (hh < 18) return '오후에도 편안한 하루 보내고 계세요?';
+  if (hh < 22) return '저녁이에요. 오늘 하루 어땠는지 들려주세요.';
+  return '오늘 하루도 수고 많으셨어요. 마음을 내려놓고 쉬어요.';
+}
+
+/* ======================= 🙋 환자 앱은 별도 앱(family/)으로 분리 ======================= */
+function ptChatBubbles(cid, who){
+  var t = ptTalkList(cid), h = '<div class="chat" id="chatBox">';
+  if (!t.length) h += '<div class="bub sys">아직 대화가 없어요. 궁금한 것, 힘든 것 모두 편하게 말해 주세요.</div>';
+  for (var i=0;i<t.length;i++){
+    var m = t[i];
+    if (m.from === 'sys'){ h += '<div class="bub sys">' + esc(m.text) + '</div>'; continue; }
+    var mine = (who === 'pt') ? (m.from === 'pt') : (m.from === 'cg');
+    var cls = mine ? 'me' : (m.from === 'gd' ? 'gd' : 'cg');
+    var whoT = m.from === 'cg' ? ME.name + ' 간호사' : (m.from === 'gd' ? '보호자' : '나');
+    h += '<div class="bub ' + cls + '">' + esc(m.text) + '<span class="t">' + whoT + ' · ' + md(m.date) + ' ' + esc(m.at) + '</span></div>';
+  }
+  return h + '</div>';
+}
+/* ===================================================================
+   v3.0 — 🏠 컨시어지 재택 80% 루틴(SOP 4단계) · 매뉴얼 서랍 · SBAR 인계
+   =================================================================== */
+var RED5 = [
+  { k:'chest', ico:'💔', t:'가슴 통증 · 호흡곤란', s:'식은땀·왼팔 저림 동반 시 즉시 119' },
+  { k:'mind',  ico:'🧠', t:'의식 변화 · 쓰러짐 · 말 어눌', s:'한쪽 마비·발음 이상 포함' },
+  { k:'bp',    ico:'🩸', t:'혈압 180/110 이상 또는 90/60 미만', s:'심한 두통·어지럼 동반' },
+  { k:'sugar', ico:'🍬', t:'혈당 70 미만 또는 300 이상', s:'식은땀·떨림·심한 갈증' },
+  { k:'fever', ico:'🌡️', t:'38.5℃ 이상 고열 · SpO2 90% 미만', s:'숨참·입술 청색증 동반' }
+];
+var CARE_MANUAL = [
+  { k:'call', ico:'📞', t:'재택 안부 연락 기본',
+    body:'1) 첫인사 — "안녕하세요, 티엘씨헬스케어 컨시어지 ○○○입니다. 오늘 몸과 마음이 어떠신지 여쭤보려고 연락드렸어요."\n2) 안부 3문장 — ① 어젯밤 잠은 어떠셨어요? ② 오늘 식사는 하셨어요? ③ 몸에서 불편한 곳은 없으세요?\n3) 기록 확인 — 앱의 어제 수면·마음·자가측정을 먼저 읽고, 구체적으로 짚어 여쭙습니다.\n4) 마무리 — "말씀 감사해요. 오늘 하루도 편안히 보내시고, 불편하면 언제든 이 톡으로 알려 주세요."\n5) 통화는 원칙적으로 10분 이내, 응급 신호가 들리면 즉시 ③ 판별·연결로 전환합니다.' },
+  { k:'change', ico:'🗓️', t:'일정 변경 · 병원 연결',
+    body:'· 고객 요청 변경 — 사유·희망 일시를 확인하고, 같은 주 안에서 대체 일정 2개를 먼저 제안합니다.\n· 병원 사정 변경 — 접수처·진료과에 확인한 사실만 안내하고 추측은 말하지 않습니다.\n· 당일 취소 — 다음 가능 일정과 이동·동행 비용 처리 기준을 함께 안내합니다.\n· 변경은 반드시 앱 예약 화면에 기록해 보호자 리포트와 SBAR에 남깁니다.' },
+  { k:'complain', ico:'💬', t:'불만 응대 4단계',
+    body:'① 공감 — "불편하셨던 점 말씀해 주셔서 감사합니다."\n② 확인 — 사실관계를 되짚어 "제가 이해한 것이 맞나요?" 로 확인\n③ 해결 — 지금 할 수 있는 일과 안 되는 일을 나누어 안내 (할 수 없는 것은 확실히 말합니다)\n④ 재확인 — 처리 후 24시간 안에 다시 연락해 만족 여부를 확인합니다.\n※ 보상·금액 약속은 하지 않고 관리자에게 넘깁니다.' },
+  { k:'abuse', ico:'🛑', t:'폭언 · 성희롱 시 중단',
+    body:'1회 — "지금 그 말씀은 듣기 어렵습니다. 다른 말로 다시 말씀해 주세요."\n2회 — "계속 그러시면 통화를 마치겠습니다."\n3회 — "통화를 종료하겠습니다. 필요하시면 관리자를 통해 다시 연락드리겠습니다." 후 종료\n기록 — 일시·상황·발언을 사실만 앱에 남기고 관리자에게 즉시 보고합니다.\n노인학대 의심 시 — 사실만 기록하고 <b>노인보호전문기관 1577-1389</b>에 신고합니다.' },
+  { k:'bound', ico:'⚖️', t:'비의료 경계 (컨시어지 모드)',
+    body:'· 하지 않습니다: 진단·처방·약 성분 변경·투약량 판단·주사·수액·상처 처치\n· 합니다: 자가측정 확인·기록·관찰·복약 확인·생활 코칭·정서 지지·병원 연결·보호자 리포트\n· 안내 문장 — "저는 간호사이지만 지금은 비의료 컨시어지 역할이라 진단이나 처방은 할 수 없어요. 대신 의원·병원 연결을 바로 도와드릴게요."\n· 의료행위가 필요해 보이면 수행하지 않고 의원·119로 연결합니다.' }
+];
+var CARE_BANS = [
+  '진단·처방·약 성분이나 용량을 임의로 바꾸는 것',
+  '고객 사진·대화·건강정보를 개인 메신저나 외부로 보내는 것',
+  '현금·선물·사적 만남 등 유인으로 이어질 수 있는 행동',
+  '응급 상황에서 119보다 늦게 움직이는 것 (기록은 그다음)',
+  '기록 없이 구두로만 인계하고 끝내는 것'
+];
+var CARE_PHRASES = [
+  { k:'sleep', ico:'😴', t:'잠이 얕을 때', ko:'어젯밤 잠이 얕으셨다고 들었어요. 오늘은 낮잠을 20분 안으로 짧게, 저녁에는 카페인과 휴대폰 화면을 조금 줄여 보시면 좋아요. 제가 저녁에 다시 여쭤볼게요.', en:'I heard you slept lightly last night. Today, keep naps under 20 minutes and reduce caffeine and screens in the evening. I will check in again tonight.' },
+  { k:'mood',  ico:'🌧️', t:'마음이 가라앉을 때', ko:'오늘 마음이 무거우셨군요. 그런 날이 있는 건 자연스러운 일이에요. 잠깐이라도 이야기 나눠 주셔서 고마워요. 제가 곁에 있을게요.', en:'It sounds like today felt heavy. Having days like that is natural, and I am glad you told me. I am here with you.' },
+  { k:'meal',  ico:'🍚', t:'식사가 적을 때', ko:'오늘 식사량이 적었다고 들었어요. 한 번에 많이 드시기 어려우면 죽이나 부드러운 음식으로 조금씩 자주 드셔 보세요. 물은 한 컵씩 나눠 드시면 좋아요.', en:'I heard you ate little today. If a full meal is hard, try soft foods in small amounts more often, and sip water by the cup.' },
+  { k:'miss',  ico:'📭', t:'기록이 없을 때', ko:'오늘 마음·수면 기록이 아직 없어서 여쭤봐요. 지금 기분과 어젯밤 잠만 짧게 남겨 주셔도 제가 많이 도와드릴 수 있어요.', en:'I did not see today’s mood and sleep note yet. Even a short one helps me support you better.' },
+  { k:'visit', ico:'🏥', t:'병원 연결 안내', ko:'말씀하신 증상은 의원에서 확인하시는 편이 좋겠어요. 오늘 오후나 내일 오전 중 편한 시간으로 예약을 도와드릴게요. 동행이 필요하시면 함께 가겠습니다.', en:'It would be best to have this checked at the clinic. I can help book today afternoon or tomorrow morning, and I can accompany you.' },
+  { k:'emerg', ico:'🚨', t:'응급 신호일 때', ko:'지금 바로 119에 연락해 주세요. 주소와 지금 증상을 그대로 말씀하시면 됩니다. 제가 곧 전화드리고, 병원에 전달할 기록도 준비하겠습니다.', en:'Please call 119 right now and tell them your address and symptoms. I will call you shortly and prepare the handover record.' }
+];
+function carePhrase(k){ for (var i=0;i<CARE_PHRASES.length;i++) if (CARE_PHRASES[i].k === k) return CARE_PHRASES[i]; return null; }
+
+/* ---------- 재택 루틴 상태 ---------- */
+function careStore(){ if (!DB.care) DB.care = {}; return DB.care; }
+function careOf(cid, date){
+  var S = careStore();
+  if (!S[cid]) S[cid] = {};
+  var d = date || shift(0);
+  if (!S[cid][d]) S[cid][d] = { review:'', contact:'', triage:'', note:'', report:'', sbar:'' };
+  var x = S[cid][d];
+  if (x.review == null) x.review = '';
+  if (x.contact == null) x.contact = '';
+  if (x.triage == null) x.triage = '';
+  if (x.note == null) x.note = '';
+  if (x.report == null) x.report = '';
+  if (x.sbar == null) x.sbar = '';
+  return x;
+}
+function careLastSbar(cid){
+  var S = careStore(), best = null;
+  if (!S[cid]) return null;
+  for (var d in S[cid]){
+    if (!S[cid].hasOwnProperty(d)) continue;
+    var x = S[cid][d];
+    if (x && x.sbar && (!best || d > best.date)) best = { date:d, text:x.sbar, note:x.note || '' };
+  }
+  return best;
+}
+function careDaysSinceCheckin(cid){
+  var p = ptOf(cid), t = shift(0);
+  for (var d=0; d<=10; d++) if (p.checkins[addDays(t, -d)]) return d;
+  return 10;
+}
+function careHoursSince(stamp){
+  if (!stamp) return null;
+  var p = String(stamp).split(' ');
+  if (p.length < 2) return null;
+  var dp = p[0].split('-'), tp = p[1].split(':');
+  var dt = new Date(+dp[0], +dp[1]-1, +dp[2], +tp[0], +tp[1], 0, 0);
+  return Math.max(0, Math.round((Date.now() - dt.getTime()) / 3600000));
+}
+/* 오늘의 신호 — 수면·마음·마음기록·생활습관·자가측정·미기록·톡 대기 */
+function careSignals(cid){
+  var t = shift(0), p = ptOf(cid);
+  var ci = p.checkins[t] || null;
+  var last = ptLastCheckin(cid);
+  var lastCi = last ? last.ci : null;
+  var sleepH = ci ? ci.sleepH : (lastCi ? lastCi.sleepH : null);
+  var sleepQ = ci ? ci.sleepQ : (lastCi ? lastCi.sleepQ : '');
+  var moodK = ci ? ci.mood : (lastCi ? lastCi.mood : '');
+  var mood = moodK ? ptMood(moodK) : null;
+  var flags = [], score = 0, lv = 'ok', i;
+  var noCheckin = ci ? 0 : careDaysSinceCheckin(cid);
+  var waiting = ptWaitingMsgs(cid);
+  var diaryToday = [];
+  for (i=0;i<p.diary.length;i++) if (p.diary[i].date === t) diaryToday.push(p.diary[i]);
+  var L = lifeOf(cid, t), lifeHas = !!(L.meals.length || L.ex.length || num(L.water));
+  var sv = ptLastSelf(cid), svBad = null, svWarn = null;
+  if (sv && sv.date >= addDays(t, -1)){
+    var fl = vitalFlags(sv), wf = worstFlag(fl);
+    if (wf){ if (wf.lv === 'bad') svBad = wf; else svWarn = wf; }
+  }
+  var v = lastVisit(cid), vBad = null;
+  if (v && v.date >= addDays(t, -1)){
+    var vfl = vitalFlags(v), vwf = worstFlag(vfl);
+    if (vwf && vwf.lv === 'bad') vBad = vwf;
+  }
+  if (svBad || vBad){
+    lv = 'red';
+    flags.push({ ico:'🚨', t:((svBad || vBad).t), cls:'bad' });
+    score += 100;
+  }
+  if (sleepH != null && sleepH < 6){
+    flags.push({ ico:'😴', t:'수면 ' + sleepH.toFixed(1) + '시간 (부족)', cls: sleepH < 4.5 ? 'bad' : '' });
+    score += sleepH < 4.5 ? 40 : 26;
+  }
+  if (sleepQ === 'none'){ flags.push({ ico:'🌙', t:'거의 못 잤어요', cls:'' }); score += 16; }
+  else if (sleepQ === 'light'){ score += 6; }
+  if (mood && mood.tone === 'low'){ flags.push({ ico:mood.ico, t:'마음 "' + mood.t + '"', cls:'' }); score += 18; }
+  else if (mood && mood.tone === 'mid'){ flags.push({ ico:mood.ico, t:'마음 "' + mood.t + '"', cls:'' }); score += 8; }
+  if (diaryToday.length){ flags.push({ ico:'✍️', t:'오늘 마음기록 ' + diaryToday.length + '건', cls:'' }); score += 12; }
+  if (noCheckin){ flags.push({ ico:'📭', t:noCheckin >= 2 ? '체크인 ' + noCheckin + '일 미기록' : '오늘 체크인 미기록', cls:'' }); score += 14 + Math.min(20, noCheckin * 5); }
+  if (!lifeHas){ flags.push({ ico:'🍚', t:'생활습관 미기록', cls:'' }); score += 6; }
+  if (svWarn){ flags.push({ ico:'🩺', t:'자가측정 ' + svWarn.t.replace(/ —.*/, ''), cls:'' }); score += 10; }
+  if (waiting.length){ flags.push({ ico:'💬', t:'톡 답장 대기 ' + waiting.length + '건', cls:'' }); score += 14; }
+  if (lv !== 'red' && score >= 16) lv = 'watch';
+  return { lv:lv, score:score, flags:flags, mood:mood, sleepH:sleepH, sleepQ:sleepQ,
+    ci:ci, lastCi:last, checkedToday:!!ci, noCheckin:noCheckin, waiting:waiting.length,
+    diaryToday:diaryToday, lifeHas:lifeHas, self:sv, selfBad:svBad, selfWarn:svWarn, visit:v };
+}
+function careList(){
+  var out = [], i;
+  for (i=0;i<DB.clients.length;i++){
+    var c = DB.clients[i], sig = careSignals(c.id), st = careOf(c.id);
+    out.push({ cid:c.id, c:c, sig:sig, st:st, rank:(sig.lv === 'red' ? 300 : sig.lv === 'watch' ? 200 : 100) + sig.score });
+  }
+  out.sort(function(a,b){ return b.rank - a.rank; });
+  return out;
+}
+function careCounts(){
+  var list = careList(), r = { n:list.length, red:0, watch:0, ok:0, waiting:0, reviewed:0, triaged:0, report:0, sbar:0 };
+  for (var i=0;i<list.length;i++){
+    var x = list[i];
+    if (x.sig.lv === 'red') r.red++; else if (x.sig.lv === 'watch') r.watch++; else r.ok++;
+    r.waiting += x.sig.waiting;
+    if (x.st.review) r.reviewed++;
+    if (x.st.triage) r.triaged++;
+    if (x.st.report) r.report++;
+    if (x.st.sbar) r.sbar++;
+  }
+  return r;
+}
+function careLvBadge(lv){ return lv === 'red' ? badge('🚨 레드플래그','bad') : lv === 'watch' ? badge('주의 관찰','warn') : badge('정상 유지','good'); }
+function careTriageName(k){ return k === 'red' ? '레드플래그 · 119' : k === 'watch' ? '주의 관찰' : k === 'normal' ? '정상 유지' : '미판별'; }
+function careSleepLine(sig){
+  if (sig.sleepH == null) return '수면 기록 없음';
+  var q = ptSleepQ(sig.sleepQ);
+  return '어젯밤 ' + sig.sleepH.toFixed(1) + '시간' + (q ? ' · ' + q.t : '');
+}
+function careSelfLine(sig){
+  var s = sig.self;
+  if (!s) return '자가측정 없음';
+  var out = [];
+  if (s.bpS || s.bpD) out.push('혈압 ' + (s.bpS||'-') + '/' + (s.bpD||'-'));
+  if (s.glucose) out.push('혈당 ' + s.glucose);
+  return out.length ? out.join(' · ') : '자가측정 없음';
+}
+
+/* ---------- 재택 홈 본문 ---------- */
+function modeTabs(){
+  var cm = VIEW.cmode === 'visit' ? 'visit' : 'home';
+  var h = '<div class="modetabs">';
+  h += '<button class="' + (cm==='home'?'on':'') + '" data-act="care-mode" data-v="home"><span class="ic">🏠</span><b>재택 원격 루틴</b><small>평상시 80%</small></button>';
+  h += '<button class="' + (cm==='visit'?'on':'') + '" data-act="care-mode" data-v="visit"><span class="ic">🏥</span><b>병원 동행</b><small>방문·동행 시</small></button>';
+  return h + '</div>';
+}
+function careStepSum(c){
+  var cur = VIEW.cstep || 1;
+  var items = [
+    { n:1, nm:'살핍니다', ct:c.reviewed + '/' + c.n },
+    { n:2, nm:'연락합니다', ct:c.waiting ? c.waiting + '건' : '0' },
+    { n:3, nm:'판별·연결', ct:c.triaged + '/' + c.n },
+    { n:4, nm:'마감·SBAR', ct:c.sbar + '/' + c.n }
+  ];
+  var h = '<div class="stepsum">';
+  for (var i=0;i<items.length;i++){
+    var it = items[i];
+    h += '<button class="' + (cur===it.n?'on':'') + '" data-act="care-step" data-v="' + it.n + '"><span class="no">' + (i===0?'09:00':i===1?'~15:00':i===2?'수시':'18:00') + '</span><span class="nm">' + it.nm + '</span><span class="ct">' + it.ct + '</span></button>';
+  }
+  return h + '</div>';
+}
+function careHomeBody(){
+  var list = careList(), c = careCounts();
+  var h = '';
+  h += '<div class="nowcard"><div class="k">🏠 재택 원격 루틴 · 평상시 80%</div>';
+  h += '<h2 style="font-size:1.24rem">담당 ' + c.n + '명 <span style="font-size:0.8rem;color:#CBD4E6">/ 상한 ' + REMOTE_CAP + '명</span></h2>';
+  h += '<p>' + (c.red ? '🚨 레드플래그 ' + c.red + '명 즉시 연결 · ' : '') + '주의 관찰 ' + c.watch + '명 · 답장 대기 ' + c.waiting + '건</p>';
+  h += '<div class="btnrow"><button class="btn" data-act="care-step" data-v="1">① 09:00 살피기 시작 →</button><button class="btn ghostline" data-act="care-manual">📔 매뉴얼</button></div></div>';
+  h += careStepSum(c);
+  var step = VIEW.cstep || 1;
+  if (step === 1) h += careStep1(list);
+  else if (step === 2) h += careStep2(list);
+  else if (step === 3) h += careStep3(list);
+  else h += careStep4(list);
+  h += '<div class="safebox">🏠 재택 루틴은 환자 앱(🙋 3001)의 마음·수면 체크인, 생활습관 기록, 자가측정, 1:1 톡과 <b>같은 저장소</b>를 읽습니다. 기록이 없으면 SLA(24시간) 기준으로 정렬하고, 응급 판단은 119·의료기관이 합니다.</div>';
+  return h;
+}
+function careStep1(list){
+  var h = '<div class="card"><div class="card-h">① 09:00 살핍니다 <span class="r">' + list.length + '명 · 위험도 자동 정렬</span></div>';
+  h += '<div class="sub-t" style="margin:-4px 0 8px">어젯밤 수면·마음기록·생활습관·자가측정·미기록 SLA를 한 번에 봅니다. 수면 저하·정서 신호는 위쪽에 붙습니다.</div>';
+  for (var i=0;i<list.length;i++){
+    var x = list[i], sig = x.sig, c = x.c, st = x.st;
+    h += '<div class="csrow ' + (sig.lv) + '">';
+    h += '<div class="num">' + (sig.lv === 'red' ? '🚨' : (i+1)) + '</div>';
+    h += '<div class="who"><b>' + esc(dispName(c)) + ' <span class="tiny">' + c.age + '세</span> ' + (st.review ? badge('살폈음','good') : '') + '</b>';
+    h += '<small>' + esc(careSleepLine(sig)) + ' · ' + esc(sig.mood ? sig.mood.t : '마음 미기록') + ' · ' + esc(careSelfLine(sig)) + ' · ' + (sig.checkedToday ? '체크인 ' + esc(sig.ci.at) : '체크인 ' + sig.noCheckin + '일 미기록') + '</small>';
+    h += '<div class="flags">' + sig.flags.slice(0,4).map(function(f){ return '<span class="flag ' + (f.cls||'') + '">' + f.ico + ' ' + esc(f.t) + '</span>'; }).join('') + '</div></div>';
+    h += '<div class="right" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">' + careLvBadge(sig.lv);
+    h += '<button class="btn xs ' + (st.review ? 'soft' : 'ghost') + '" data-act="care-review" data-v="' + c.id + '">' + (st.review ? '✓' : '살폈음') + '</button></div>';
+    h += '</div>';
+    h += '<div class="btnrow" style="padding:0 0 4px"><button class="btn sm ' + (sig.waiting ? 'pri' : 'ghost') + '" data-act="care-talk" data-rid="' + c.id + '">💬 1:1 톡' + (sig.waiting ? ' (' + sig.waiting + ')' : '') + '</button><button class="btn sm ghost" data-act="care-open" data-rid="' + c.id + '">오늘 기록 자세히</button></div>';
+  }
+  h += '<div class="btnrow mt8"><button class="btn sm soft" data-act="care-review-all">전체 살폈음으로 표시</button></div></div>';
+  return h;
+}
+function careStep2(list){
+  var wait = [], i;
+  for (i=0;i<list.length;i++) if (list[i].sig.waiting) wait.push(list[i]);
+  var h = '<div class="card"><div class="card-h">② 연락합니다 <span class="r">대기 고객 ' + wait.length + '명 · 메시지 ' + careCounts().waiting + '건</span></div>';
+  h += '<div class="sub-t" style="margin:-4px 0 8px">환자 1:1 톡에 바로 답장하고, 상황에 맞는 표준 멘트를 원터치로 복사하거나 읽어 줍니다.</div>';
+  if (!wait.length) h += '<div class="empty">답장을 기다리는 메시지가 없습니다</div>';
+  for (i=0;i<wait.length;i++){
+    var wl = ptWaitingMsgs(wait[i].cid), x = wait[i], m = wl.length ? wl[wl.length-1] : null;
+    if (!m) continue;
+    var hrs = careHoursSince(m.date + ' ' + m.at);
+    h += '<div class="csrow ' + x.sig.lv + '" style="align-items:flex-start"><div class="num">💬</div>';
+    h += '<div class="who"><b>' + esc(dispName(x.c)) + ' <span class="tiny">' + esc(m.at) + (hrs != null ? ' · ' + hrs + '시간 전' : '') + '</span></b>';
+    h += '<small style="white-space:normal">“' + esc(m.text) + '”' + (wl.length > 1 ? ' <span class="tiny">외 ' + (wl.length-1) + '건</span>' : '') + '</small>';
+    h += '<div class="flags">' + x.sig.flags.slice(0,3).map(function(f){ return '<span class="flag ' + (f.cls||'') + '">' + f.ico + ' ' + esc(f.t) + '</span>'; }).join('') + '</div></div></div>';
+    h += '<div class="btnrow" style="padding:0 0 6px"><button class="btn sm pri" data-act="care-talk" data-rid="' + x.cid + '">바로 답장하기</button><button class="btn sm ghost" data-act="care-phrase" data-v="' + (x.sig.mood && x.sig.mood.tone === 'low' ? 'mood' : 'sleep') + '">표준 멘트</button></div>';
+  }
+  h += '<div class="divider"></div><div class="tiny" style="font-weight:700;margin-bottom:7px">표준 안부·심리 지지 멘트 (국문 / English)</div>';
+  for (i=0;i<CARE_PHRASES.length;i++){
+    var p = CARE_PHRASES[i];
+    h += '<div class="phrase"><div class="k">' + p.ico + ' ' + p.t + '</div><div class="tx" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + esc(p.ko) + '</div>';
+    h += '<div class="btns"><button data-act="care-phrase" data-v="' + p.k + '">펼치기</button><button data-act="care-phrase-copy" data-v="' + p.k + '">📋 복사</button><button data-act="care-phrase-speak" data-v="' + p.k + '">🔊 읽어주기</button></div></div>';
   }
   h += '</div>';
   return h;
+}
+function careStep3(list){
+  var h = '<div class="card"><div class="card-h">③ 판별 · 연결 <span class="r">' + careCounts().triaged + '/' + list.length + ' 판별</span></div>';
+  h += '<div class="sub-t" style="margin:-4px 0 8px">정상 유지 / 주의 관찰(의원 내원·왕진) / 5대 레드플래그(즉시 119·SBAR)로 나눕니다.</div>';
+  h += '<button class="btn sm ghost" data-act="care-red5" style="margin-bottom:8px">🚨 5대 레드플래그 보기</button>';
+  for (var i=0;i<list.length;i++){
+    var x = list[i], sig = x.sig, st = x.st;
+    h += '<div style="padding:11px 0;border-top:1px solid var(--line2)">';
+    h += '<div class="row" style="padding:0;border:0"><div class="av ' + (sig.lv === 'red' ? '' : '') + '" style="background:' + (sig.lv === 'red' ? '#F7D9D6' : sig.lv === 'watch' ? '#FBF1DC' : 'var(--pri-soft)') + '">' + (sig.lv === 'red' ? '🚨' : sig.lv === 'watch' ? '⚠️' : '🙂') + '</div>';
+    h += '<div class="who"><b>' + esc(dispName(x.c)) + '</b><small>' + esc(sig.flags.length ? sig.flags[0].t : '특이 신호 없음') + ' · ' + careTriageName(st.triage) + (st.triage ? ' (' + esc(st.contact || st.review || '') + ')' : '') + '</small></div>';
+    h += '<div class="right">' + careLvBadge(sig.lv) + '</div></div>';
+    h += '<div class="pillrow" style="margin-top:8px">';
+    h += '<button class="' + (st.triage === 'normal' ? 'on' : '') + '" data-act="care-triage" data-v="' + x.cid + '|normal"><span class="ic">🙂</span>정상 유지</button>';
+    h += '<button class="watch ' + (st.triage === 'watch' ? 'on' : '') + '" data-act="care-triage" data-v="' + x.cid + '|watch"><span class="ic">⚠️</span>주의 관찰</button>';
+    h += '<button class="red ' + (st.triage === 'red' ? 'on' : '') + '" data-act="care-triage" data-v="' + x.cid + '|red"><span class="ic">🚨</span>119·SBAR</button>';
+    h += '</div></div>';
+  }
+  h += '<div class="safebox">⚠️ 주의 관찰은 <b>의원 내원·왕진 연결</b>로 이어지고, 레드플래그는 <b>119 연계 매뉴얼</b>과 SBAR 브리핑을 바로 엽니다. 진단·처방은 의료기관이 합니다.</div></div>';
+  return h;
+}
+function careStep4(list){
+  var c = careCounts();
+  var h = '<div class="card"><div class="card-h">④ 18:00 마감 · SBAR 인계 <span class="r">리포트 ' + c.report + '/' + c.n + ' · SBAR ' + c.sbar + '/' + c.n + '</span></div>';
+  h += '<div class="sub-t" style="margin:-4px 0 8px">보호자 일일 안심 리포트를 보내고, 교대·휴무에 대비해 SBAR 인계 카드를 남깁니다. 손이 바뀌어도 1분이면 이어받습니다.</div>';
+  h += '<button class="btn sm pri" data-act="care-report-all" style="margin-bottom:8px">📨 전체 보호자 리포트 발송</button>';
+  for (var i=0;i<list.length;i++){
+    var x = list[i], st = x.st;
+    h += '<div style="padding:11px 0;border-top:1px solid var(--line2)">';
+    h += '<div class="row" style="padding:0;border:0"><div class="av">' + (x.c.nat !== 'KR' ? x.c.nat : '👤') + '</div>';
+    h += '<div class="who"><b>' + esc(dispName(x.c)) + '</b><small>' + (st.report ? '리포트 ' + esc(st.report) : '리포트 미발송') + ' · ' + (st.sbar ? 'SBAR 저장됨' : 'SBAR 미작성') + '</small></div>';
+    h += '<div class="right">' + (st.report && st.sbar ? badge('마감 완료','good') : badge('진행','')) + '</div></div>';
+    h += '<div class="btnrow" style="margin-top:7px"><button class="btn sm ' + (st.report ? 'soft' : 'ghost') + '" data-act="care-report" data-v="' + x.cid + '">' + (st.report ? '✓ 리포트' : '📨 리포트') + '</button><button class="btn sm ' + (st.sbar ? 'soft' : 'pri') + '" data-act="care-sbar-save" data-v="' + x.cid + '">' + (st.sbar ? '✓ SBAR' : '📋 SBAR 저장') + '</button><button class="btn sm ghost" data-act="care-sbar-view" data-v="' + x.cid + '">보기</button></div></div>';
+  }
+  h += '<div class="safebox">📋 SBAR 인계 카드는 관리자 재배정 화면과 새 담당자 인계팩에 그대로 붙습니다. 특이사항은 오늘 기록 화면에서 적어 두면 R(권고)에 반영됩니다.</div></div>';
+  return h;
+}
+function careManualModal(){
+  var b = '<div class="tiny" style="margin-bottom:9px">현장에서 바로 펼쳐 보는 재택 응대·일정변경·불만·폭언 중단·비의료 경계 표준 문구입니다.</div>';
+  for (var i=0;i<CARE_MANUAL.length;i++){
+    var m = CARE_MANUAL[i];
+    b += '<div class="manualsec"><b>' + m.ico + ' ' + m.t + '</b><p>' + m.body + '</p></div>';
+  }
+  b += '<div class="manualsec"><b>🚫 금지선 5선</b><ol class="banlist">' + CARE_BANS.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
+  modal('📔 현장 매뉴얼 · MOT/SOP 서랍', b, [{ label:'닫기', cls:'ghost' }, { label:'5대 레드플래그', cls:'pri', fn:function(){ closeModal(); careRed5Modal(); } }]);
+}
+function careRed5Modal(){
+  var b = '<div class="tiny" style="margin-bottom:8px">하나라도 해당하면 기록보다 <b>119 연락이 먼저</b>입니다.</div>';
+  for (var i=0;i<RED5.length;i++){
+    var r = RED5[i];
+    b += '<div class="redbox" style="margin-bottom:7px"><b>' + r.ico + ' ' + esc(r.t) + '</b><div class="tiny" style="color:#8E211A;margin-top:3px">' + esc(r.s) + '</div></div>';
+  }
+  b += '<div class="tiny">119 신고 → 담당자·관리자 알림 → SBAR 브리핑(의식·호흡·혈압·복용약·알레르기) 순서로 움직입니다.</div>';
+  modal('🚨 5대 레드플래그', b, [{ label:'닫기', cls:'ghost' }]);
+}
+function carePhraseModal(k){
+  var p = carePhrase(k);
+  if (!p) return;
+  var b = '<div class="tiny" style="font-weight:700;color:#8A6249;margin-bottom:4px">국문</div><div class="quote" style="white-space:pre-wrap">' + esc(p.ko) + '</div>';
+  b += '<div class="tiny" style="font-weight:700;color:#8A6249;margin:10px 0 4px">English</div><div class="quote" style="white-space:pre-wrap;border-left-color:#CD9D86">' + esc(p.en) + '</div>';
+  modal(p.ico + ' ' + p.t, b, [
+    { label:'📋 국문 복사', cls:'pri', fn:function(){ copyText(p.ko); } },
+    { label:'📋 영문 복사', cls:'ghost', fn:function(){ copyText(p.en); } },
+    { label:'🔊 국문 읽어주기', cls:'ghost', fn:function(){ speak(p.ko, 'ko'); } },
+    { label:'닫기', cls:'ghost' }
+  ]);
+}
+
+/* ---------- SBAR · 보호자 리포트 ---------- */
+function careSbar(cid){
+  var c = cl(cid), sig = careSignals(cid), st = careOf(cid);
+  var names = [], i;
+  for (i=0;i<c.meds.length;i++){ var m = med(c.meds[i]); if (m) names.push(m.ko); }
+  var v = lastVisit(cid);
+  var S = c.age + '세 ' + (c.sex === 'F' ? '여성' : '남성') + ' · ' + c.tier + (c.nat !== 'KR' ? ' · ' + c.nat : '') + ' · 재택 원격 · 담당 ' + ME.name;
+  var B = (c.conditions || []).join('·') + ' / 복용 ' + (names.join(', ') || '없음') + ' / 알레르기 ' + (c.allergy || '없음');
+  var life = lifeSummary(cid);
+  var A = '어젯밤 수면 ' + (sig.sleepH != null ? sig.sleepH.toFixed(1) + '시간' : '미기록') + (sig.sleepQ ? '(' + (ptSleepQ(sig.sleepQ) ? ptSleepQ(sig.sleepQ).t : '') + ')' : '')
+    + ' · 오늘 마음 ' + (sig.mood ? sig.mood.t : '미기록')
+    + ' · 마음기록 ' + sig.diaryToday.length + '건'
+    + ' · ' + careSelfLine(sig)
+    + (life.has ? ' · 식사 ' + (life.meal || '미기록') + ' · 수분 ' + money(life.water) + 'ml(' + life.pct + '%)' : ' · 생활습관 미기록')
+    + (v && v.date >= addDays(shift(0), -2) ? ' · 최근 간호사 측정 ' + v.bpS + '/' + v.bpD + '·혈당 ' + v.glucose : '');
+  var R = st.note ? st.note : ((st.contact ? '연락 ' + st.contact + ' 완료' : '안부 연락 예정') + ' · 저녁 자가측정 재확인 · 6시간 내 회신 없으면 의원 내원 연결 · 다음 일정 ' + (c.next || '미정'));
+  var text = '[SBAR 재택 인계 카드 · ' + md(shift(0)) + ' ' + nowHM() + ']\nS) ' + S + '\nB) ' + B + '\nA) ' + A + '\nR) ' + R;
+  return { S:S, B:B, A:A, R:R, text:text };
+}
+function careReportText(cid){
+  var c = cl(cid), sig = careSignals(cid), life = lifeSummary(cid);
+  var moodPart = sig.mood ? '오늘 마음은 ‘' + sig.mood.t + '’이라고 알려 주셨어요.' : '오늘 마음 기록은 아직 없어요.';
+  var sleepPart = sig.sleepH != null ? '어젯밤 잠은 ' + sig.sleepH.toFixed(1) + '시간이고 ' + (ptSleepQ(sig.sleepQ) ? ptSleepQ(sig.sleepQ).t : '') + '.' : '';
+  var lifePart = life.has ? ' 오늘 식사는 ' + (life.meal || '미기록') + ', 물은 ' + money(life.water) + 'ml(' + life.pct + '%) 드셨어요.' : '';
+  return '[티엘씨헬스케어 재택 안심 리포트 · ' + md(shift(0)) + ']\n' + clientName(c, false) + ' 님은 오늘 재택 원격 케어로 하루를 지켰습니다.\n' + sleepPart + ' ' + moodPart + lifePart + '\n담당 컨시어지 ' + ME.name + '가 오늘 안부를 확인했고, 불편한 점이 있으면 바로 연락드리겠습니다. 늘 곁에서 살피겠습니다.';
+}
+
+/* ---------- 재택 고객 상세 ---------- */
+function careTrendCard(cid, sig){
+  var list = ptCheckinList(cid, 7).reverse();
+  var h = '<div class="card"><div class="card-h">마음 · 수면 최근 7일 <span class="r">' + (sig.ci ? '오늘 ' + esc(sig.ci.at) + ' 기록' : '오늘 미기록') + '</span></div>';
+  if (sig.mood) h += '<div class="quiet" style="margin-bottom:8px">오늘 마음 ' + sig.mood.ico + ' <b>' + sig.mood.t + '</b> — ' + esc(sig.mood.line) + '</div>';
+  h += '<div class="minibar">';
+  for (var i=0;i<list.length;i++){
+    var ci = list[i].ci, hs = (ci && typeof ci.sleepH === 'number') ? ci.sleepH : 0;
+    var ht = Math.max(6, Math.min(100, Math.round(hs / 10 * 100)));
+    var m = ci ? ptMood(ci.mood) : null;
+    h += '<div class="c"><i style="height:' + ht + '%' + (hs && hs < 5 ? ';background:linear-gradient(180deg,#E7B9A0,#B47716)' : '') + '"></i><small>' + md(list[i].date) + '</small></div>';
+  }
+  h += '</div><div class="moodline">' + list.map(function(x){ var mm = x.ci ? ptMood(x.ci.mood) : null; return '<span>' + md(x.date) + ' ' + (mm ? mm.ico + ' ' + mm.t : '—') + '</span>'; }).join('') + '</div>';
+  h += '</div>';
+  return h;
+}
+function careDiaryCard(cid){
+  var list = ptDiary(cid);
+  var h = '<div class="card"><div class="card-h">✍️ 마음 일기 · 녹음 <span class="r">' + list.length + '건</span></div>';
+  if (!list.length) h += '<div class="empty">남겨진 마음 기록이 없습니다</div>';
+  h += '<div class="entrylist">';
+  for (var i=0;i<list.length && i<12;i++){
+    var e = list[i];
+    h += '<div class="entry"><div class="hd"><span>' + md(e.date) + '(' + wd(e.date) + ') ' + esc(e.at) + '</span><span>' + (e.text ? '✍️ 글' : '') + (e.sim ? ' 🎙️ ' + (e.dur||0) + '초' : (e.audio ? ' 🎙️ ' + (e.dur||0) + '초' : '')) + '</span></div>';
+    if (e.text) h += '<div class="tx">' + esc(e.text) + '</div>';
+    if (e.audio) h += '<audio controls preload="none" src="' + e.audio + '"></audio>';
+    if (e.sim) h += '<div class="tiny" style="margin-top:5px">기기 마이크를 쓸 수 없어 테스트 녹음으로 저장된 기록입니다</div>';
+    h += '</div>';
+  }
+  h += '</div><div class="tiny" style="margin-top:8px">마음 기록은 비의료 정서 지지 자료입니다. 진단·처방 판단에 쓰지 않습니다.</div></div>';
+  return h;
+}
+function careLifeCard(cid){
+  var L = lifeOf(cid), S = lifeSummary(cid);
+  var h = '<div class="card"><div class="card-h">🍚 오늘 생활습관 <span class="r">' + (L.at ? '마지막 ' + esc(L.at) : '미기록') + '</span></div>';
+  h += '<div class="kv"><span class="k">식사</span><span class="v" style="white-space:normal;text-align:right">' + esc(S.meal || '미기록') + '</span></div>';
+  h += '<div class="kv"><span class="k">수분</span><span class="v">' + money(S.water) + 'ml · ' + S.pct + '%</span></div>';
+  h += '<div style="margin-top:6px;background:#EDF2FA;border-radius:10px;height:10px;overflow:hidden"><div style="height:100%;width:' + S.pct + '%;background:linear-gradient(90deg,#8FB2DE,#0D1F4F)"></div></div>';
+  h += '<div class="kv" style="margin-top:6px"><span class="k">운동 · 활동</span><span class="v" style="white-space:normal;text-align:right">' + esc(S.ex || '미기록') + '</span></div>';
+  h += '<div class="tiny" style="margin-top:7px">환자 앱에서 직접 기록한 값과 같은 저장소입니다.</div></div>';
+  return h;
+}
+function viewCareClient(){
+  var cid = VIEW.careCid || (DB.clients[0] ? DB.clients[0].id : null);
+  var c = cl(cid);
+  if (!c) return careHomeBody();
+  var sig = careSignals(cid), st = careOf(cid);
+  var h = '<div class="wrap">' + topbar('재택 케어 · ' + dispName(c), careTriageName(st.triage) + ' · ' + careSleepLine(sig), 'go-back', '<button class="iconbtn" data-act="care-talk" data-rid="' + cid + '" aria-label="1:1 톡">💬</button>');
+  h += '<div class="flags" style="margin:0 0 8px">' + careLvBadge(sig.lv) + '<span class="flag">' + esc(c.tier) + '</span><span class="flag" style="background:#F1F3F9;color:#54607A">' + esc((c.conditions||[]).slice(0,2).join('·')) + '</span></div>';
+  if (sig.lv === 'red') h += '<div class="redbox" style="margin-bottom:10px">🚨 <b>레드플래그 신호</b> — ' + esc(sig.flags[0].t) + '. 119 연계와 SBAR 브리핑을 먼저 진행하세요.<div class="btnrow" style="margin-top:8px"><button class="btn sm danger" data-act="care-119" data-v="' + cid + '">119 연계 매뉴얼</button><button class="btn sm ghost" data-act="care-sbar-view" data-v="' + cid + '">SBAR 보기</button></div></div>';
+  if (sig.waiting){ var wl2 = ptWaitingMsgs(cid); h += '<div class="medwarn warn" style="margin-bottom:10px">💬 환자·보호자 톡 답장 대기 ' + sig.waiting + '건 — “' + esc(wl2[wl2.length-1].text) + '” <div style="margin-top:7px"><button class="btn sm pri" data-act="care-talk" data-rid="' + cid + '">바로 답장</button></div></div>'; }
+  h += careTrendCard(cid, sig);
+  h += '<div class="card"><div class="card-h">🩺 자가측정 · 간호사 측정 <span class="r">' + careSelfLine(sig) + '</span></div>';
+  var svs = ptSelfVitals(cid).slice(0, 4);
+  for (var i=0;i<svs.length;i++){
+    var s = svs[i], fl = vitalFlags(s), wf = worstFlag(fl);
+    h += '<div class="kv"><span class="k">자가 ' + md(s.date) + ' ' + esc(s.at) + '</span><span class="v">' + (s.bpS||'-') + '/' + (s.bpD||'-') + ' · ' + (s.glucose||'-') + ' mg/dL ' + (wf ? badge(wf.lv === 'bad' ? '확인 필요' : '지켜보기', wf.lv === 'bad' ? 'bad' : 'warn') : '') + '</span></div>';
+  }
+  var v = lastVisit(cid);
+  if (v) h += '<div class="kv"><span class="k">간호사 ' + md(v.date) + ' ' + esc(v.at||'') + '</span><span class="v">' + v.bpS + '/' + v.bpD + ' · ' + v.glucose + ' mg/dL · ' + v.temp + '℃ · SpO2 ' + v.spo2 + '%</span></div>';
+  h += '<div class="btnrow mt8"><button class="btn sm ghost" data-act="go-remote">원격 3단계 기록</button><button class="btn sm ghost" data-act="open-client" data-rid="' + cid + '">고객 상세</button></div></div>';
+  h += careDiaryCard(cid);
+  h += careLifeCard(cid);
+  h += '<div class="card"><div class="card-h">③ 판별 · 연결</div><div class="pillrow">';
+  h += '<button class="' + (st.triage === 'normal' ? 'on' : '') + '" data-act="care-triage" data-v="' + cid + '|normal"><span class="ic">🙂</span>정상 유지</button>';
+  h += '<button class="watch ' + (st.triage === 'watch' ? 'on' : '') + '" data-act="care-triage" data-v="' + cid + '|watch"><span class="ic">⚠️</span>주의 관찰</button>';
+  h += '<button class="red ' + (st.triage === 'red' ? 'on' : '') + '" data-act="care-triage" data-v="' + cid + '|red"><span class="ic">🚨</span>119·SBAR</button></div>';
+  h += '<div class="tiny" style="margin-top:7px">주의 관찰은 의원 내원·왕진 연결로 이어집니다. 연락 시각은 ' + (st.contact ? esc(st.contact) : '아직') + '.</div></div>';
+  h += '<div class="card"><div class="card-h">④ SBAR 인계 카드 <span class="r">' + (st.sbar ? '저장됨' : '미작성') + '</span></div>';
+  h += '<div class="quote" style="white-space:pre-wrap;font-size:0.765rem">' + esc(st.sbar || careSbar(cid).text) + '</div>';
+  h += '<label class="lbl mt12">특이사항 · 인계 메모 (R에 반영)</label>';
+  h += '<textarea class="inp" id="careNote" rows="3" placeholder="예) 저녁 19시 재측정 예정, 딸과 통화함, 내일 10시 내원 예약">' + esc(st.note || '') + '</textarea>';
+  h += '<div class="btnrow mt8"><button class="btn sm pri" data-act="care-sbar-save" data-v="' + cid + '">📋 SBAR 저장</button><button class="btn sm ghost" data-act="care-sbar-copy" data-v="' + cid + '">복사</button></div></div>';
+  h += '<div class="card"><div class="card-h">보호자 일일 안심 리포트</div>';
+  h += '<div class="quote" style="white-space:pre-wrap;font-size:0.79rem">' + esc(careReportText(cid)) + '</div>';
+  h += '<div class="btnrow mt8"><button class="btn sm ' + (st.report ? 'soft' : 'pri') + '" data-act="care-report" data-v="' + cid + '">' + (st.report ? '✓ ' + esc(st.report) + ' 발송' : '📨 발송 기록') + '</button><button class="btn sm ghost" data-act="care-report-sms" data-v="' + cid + '">문자 열기</button></div></div>';
+  h += '<div class="safebox">🔒 마음 일기·녹음은 환자가 담당 간호사에게 보이도록 남긴 기록입니다. 보호자에게는 수면·마음 날씨·생활 요약만 전달하고, 일기 원문은 전달하지 않습니다.</div>';
+  h += footer() + '</div>';
+  return h;
+}
+
+/* ---------- 1:1 톡 (간호사 화면) ---------- */
+function viewCareTalk(){
+  var cid = VIEW.careCid || (DB.clients[0] ? DB.clients[0].id : null);
+  var c = cl(cid);
+  if (!c) return careHomeBody();
+  var sig = careSignals(cid);
+  var h = '<div class="wrap">' + topbar('1:1 톡 · ' + dispName(c), careLvBadge(sig.lv).replace(/<[^>]+>/g,'') + ' · ' + (ptWaitingMsgs(cid).length ? '답장 대기' : '대화'), 'go-back');
+  h += '<div class="flags" style="margin:0 0 8px">' + careLvBadge(sig.lv) + '<span class="flag">' + esc(careSleepLine(sig)) + '</span>' + (sig.mood ? '<span class="flag gold">' + sig.mood.ico + ' ' + esc(sig.mood.t) + '</span>' : '') + '</div>';
+  h += '<div class="card"><div class="card-h">환자와의 대화 <span class="r">비의료 생활·정서 지지</span></div>';
+  h += ptChatBubbles(cid, 'cg');
+  h += '<div class="chatbar"><textarea id="careChatIn" rows="1" placeholder="환자에게 보낼 답장">' + esc(VIEW.careChatDraft || '') + '</textarea><button class="send" data-act="care-send" data-v="' + cid + '" aria-label="보내기">↑</button></div>';
+  h += '<div class="tiny" style="margin-top:8px">환자 앱 <b>간호사 톡</b>에 같은 대화가 보입니다. 진단·처방·약 조정은 하지 않고, 응급은 119를 먼저 안내합니다.</div></div>';
+  h += '<div class="card"><div class="card-h">표준 멘트 <span class="r">원터치 · 국/영문</span></div>';
+  for (var i=0;i<CARE_PHRASES.length;i++){
+    var p = CARE_PHRASES[i];
+    h += '<div class="phrase"><div class="k">' + p.ico + ' ' + p.t + '</div><div class="tx">' + esc(p.ko) + '</div>';
+    h += '<div class="btns"><button data-act="care-say" data-v="' + p.k + '">답장창에 넣기</button><button data-act="care-phrase-copy" data-v="' + p.k + '">📋 복사</button><button data-act="care-phrase-speak" data-v="' + p.k + '">🔊</button></div></div>';
+  }
+  h += '</div>';
+  h += '<div class="card"><div class="card-h">이 대화 다음 단계</div><div class="pillrow">';
+  var st = careOf(cid);
+  h += '<button class="' + (st.triage === 'normal' ? 'on' : '') + '" data-act="care-triage" data-v="' + cid + '|normal"><span class="ic">🙂</span>정상 유지</button>';
+  h += '<button class="watch ' + (st.triage === 'watch' ? 'on' : '') + '" data-act="care-triage" data-v="' + cid + '|watch"><span class="ic">⚠️</span>주의 관찰</button>';
+  h += '<button class="red ' + (st.triage === 'red' ? 'on' : '') + '" data-act="care-triage" data-v="' + cid + '|red"><span class="ic">🚨</span>119·SBAR</button></div>';
+  h += '<button class="btn sm ghost mt8" data-act="care-open" data-rid="' + cid + '">오늘 기록·SBAR 보기</button></div>';
+  h += footer() + '</div>';
+  return h;
+}
+
+/* ---------- 재택 루틴 동작 ---------- */
+function careActions(act, el, v){
+  var rid = el.getAttribute('data-rid') || '';
+  if (act === 'care-mode'){ VIEW.cmode = (v === 'visit' ? 'visit' : 'home'); render(); return true; }
+  if (act === 'care-step'){ VIEW.cstep = parseInt(v, 10) || 1; render(true); return true; }
+  if (act === 'care-manual'){ careManualModal(); return true; }
+  if (act === 'care-red5'){ careRed5Modal(); return true; }
+  if (act === 'care-phrase'){ carePhraseModal(v); return true; }
+  if (act === 'care-phrase-copy'){ var p1 = carePhrase(v); if (p1) copyText(p1.ko); return true; }
+  if (act === 'care-phrase-speak'){ var p2 = carePhrase(v); if (p2) speak(p2.ko, 'ko'); return true; }
+  if (act === 'care-say'){
+    var p3 = carePhrase(v); if (!p3) return true;
+    VIEW.careChatDraft = p3.ko;
+    render(true);
+    toast('답장창에 넣었어요 · 확인 후 보내기');
+    return true;
+  }
+  if (act === 'care-review'){
+    var st1 = careOf(v); st1.review = nowHM(); save(); render(true); toast(dispName(cl(v)) + ' · 살폈음 ' + st1.review); return true;
+  }
+  if (act === 'care-review-all'){
+    for (var i=0;i<DB.clients.length;i++){ var sx = careOf(DB.clients[i].id); if (!sx.review) sx.review = nowHM(); }
+    save(); render(true); toast('담당 고객 전체 살폈음으로 기록했어요'); return true;
+  }
+  if (act === 'care-open'){ VIEW.careCid = rid || v; jump('careClient'); render(); return true; }
+  if (act === 'care-talk'){ VIEW.careCid = rid || v; jump('careTalk'); render(); return true; }
+  if (act === 'care-triage'){
+    var pp = String(v).split('|'), cid = pp[0], kind = pp[1];
+    var stt = careOf(cid);
+    if (kind === 'red'){
+      var sig = careSignals(cid);
+      modal('🚨 레드플래그 — 즉시 연결', '<b>' + esc(dispName(cl(cid))) + '</b> 님을 레드플래그로 기록할까요?<div class="tiny" style="margin-top:8px">기록 후 <b>119 연계 매뉴얼</b>과 <b>SBAR 브리핑</b>을 바로 엽니다. 순서는 119 연락이 먼저입니다.</div>', [
+        { label:'기록하고 119 연계 열기', cls:'danger', fn:function(){ stt.triage = 'red'; stt.contact = nowHM(); save(); closeModal(); openER(cid, vitalFlags({ bpS:(sig.self&&sig.self.bpS)||0, bpD:(sig.self&&sig.self.bpD)||0, glucose:(sig.self&&sig.self.glucose)||0 }), null, true); } },
+        { label:'기록만', cls:'ghost', fn:function(){ stt.triage = 'red'; stt.contact = nowHM(); save(); closeModal(); render(true); toast('레드플래그로 기록했어요 · 119를 먼저 안내하세요'); } },
+        { label:'취소', cls:'ghost' }
+      ]);
+      return true;
+    }
+    if (kind === 'watch'){
+      modal('⚠️ 주의 관찰 — 연결 방법', '<b>' + esc(dispName(cl(cid))) + '</b> 님을 주의 관찰로 두고 연결합니다.<div class="tiny" style="margin-top:8px">의원 내원 예약 또는 왕진 요청 중 지금 상황에 맞는 쪽을 고르세요. 연락 시각이 함께 기록됩니다.</div>', [
+        { label:'🏥 의원 내원 연결', cls:'pri', fn:function(){ stt.triage = 'watch'; stt.contact = nowHM(); save(); closeModal(); VIEW.bcid = cid; VIEW.btab = 'search'; go('booking'); toast('내원 예약 화면으로 이동했어요'); } },
+        { label:'🚑 왕진 요청 기록', cls:'ghost', fn:function(){ stt.triage = 'watch'; stt.contact = nowHM(); save(); closeModal(); render(true); toast('왕진 요청을 기록했어요 · 협약의원에 전화로 확인하세요'); } },
+        { label:'취소', cls:'ghost' }
+      ]);
+      return true;
+    }
+    stt.triage = 'normal'; stt.contact = nowHM(); save(); render(true); toast('정상 유지로 기록했어요'); return true;
+  }
+  if (act === 'care-send'){
+    var el2 = document.getElementById('careChatIn');
+    var txt = (el2 ? el2.value : (VIEW.careChatDraft || '')).trim();
+    if (!txt){ toast('보낼 내용을 적어 주세요'); return true; }
+    VIEW.careChatDraft = '';
+    ptAddTalk(v, 'cg', txt);
+    var cs = careOf(v); cs.contact = nowHM();
+    save(); render();
+    toast('환자 앱으로 답장을 보냈어요');
+    return true;
+  }
+  if (act === 'care-note-save'){
+    var stn = careOf(v), ta = document.getElementById('careNote');
+    stn.note = ta ? ta.value : (stn.note || '');
+    save(); render(true); toast('인계 메모를 저장했어요'); return true;
+  }
+  if (act === 'care-sbar-save'){
+    var sts = careOf(v), ta2 = document.getElementById('careNote');
+    if (ta2) sts.note = ta2.value;
+    var pkb = careSbar(v);
+    sts.sbar = pkb.text; save();
+    render(true);
+    toast('📋 SBAR 인계 카드 저장 · 관리자 재배정·인계팩에 붙습니다');
+    return true;
+  }
+  if (act === 'care-sbar-copy'){ copyText(careSbar(v).text); return true; }
+  if (act === 'care-sbar-view'){
+    var stv = careOf(v), txt2 = stv.sbar || careSbar(v).text;
+    modal('📋 SBAR 인계 카드 · ' + dispName(cl(v)), '<div class="quote" style="white-space:pre-wrap">' + esc(txt2) + '</div>', [
+      { label:'복사', cls:'ghost', fn:function(){ copyText(txt2); } },
+      { label:'닫기', cls:'ghost' }
+    ]);
+    return true;
+  }
+  if (act === 'care-report'){
+    var stR = careOf(v);
+    stR.report = nowHM();
+    if (!stR.sbar){ stR.note = stR.note || ''; stR.sbar = careSbar(v).text; }
+    save(); render(true);
+    toast('보호자 안심 리포트 발송 기록 · ' + dispName(cl(v)));
+    return true;
+  }
+  if (act === 'care-report-sms'){
+    var cc = cl(v), body = careReportText(v);
+    modal('📱 보호자 문자로 보내기', '<div class="quote" style="white-space:pre-wrap;font-size:0.78rem">' + esc(body) + '</div><div class="tiny" style="margin-top:8px">보호자 ' + esc(cc.guardian) + ' · ' + esc(String(cc.guardianTel||'').replace(/[0-9]/g, function(ch, idx){ return idx < 3 ? ch : '•'; })) + '</div>', [
+      { label:'문자 앱 열기', cls:'pri', fn:function(){ window.location.href = smsHref(cc.guardianTel, body); } },
+      { label:'복사', cls:'ghost', fn:function(){ copyText(body); } },
+      { label:'닫기', cls:'ghost' }
+    ]);
+    return true;
+  }
+  if (act === 'care-report-all'){
+    var n = 0;
+    for (var j=0;j<DB.clients.length;j++){
+      var sj = careOf(DB.clients[j].id);
+      if (!sj.report){ sj.report = nowHM(); n++; }
+      if (!sj.sbar) sj.sbar = careSbar(DB.clients[j].id).text;
+    }
+    save(); render(true);
+    toast(n ? '보호자 리포트 ' + n + '건 발송 · SBAR 자동 저장' : '오늘 발송할 리포트가 모두 처리됐어요');
+    return true;
+  }
+  if (act === 'care-119'){
+    var sg = careSignals(v);
+    openER(v, sg.flags.length ? [{ lv:'bad', t:sg.flags[0].t }] : null, null, true);
+    return true;
+  }
+  if (act === 'go-careboard'){ careAdminModal(); return true; }
+  if (act === 'care-sbar-transfer'){
+    var csb = careLastSbar(v);
+    if (!csb){ toast('전달할 재택 SBAR 인계지가 없어요'); return true; }
+    var asg = assignOf(v);
+    DB.handoffs.push({ id:'hf' + Date.now(), cid:v, from:ME.id, to:(asg ? asg.c : ME.id), at:nowHM(), pack:csb.text, docs:docsReadyCount(v) + '/4', ack:false });
+    save();
+    toast('재택 SBAR 인계지를 인계함에 넣었어요 · 새 담당자가 확인합니다');
+    return true;
+  }
+  return false;
+}
+/* 관리자용 재택 현황 (읽기 전용) */
+function careAdminModal(){
+  var list = careList(), c = careCounts();
+  var b = '<div class="tiles" style="grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:9px">' +
+    '<div class="tile" style="background:' + (c.red ? '#FDECEC' : '#F6F8FC') + '"><div class="k">🚨 레드</div><div class="v">' + c.red + '</div></div>' +
+    '<div class="tile"><div class="k">⚠️ 주의</div><div class="v">' + c.watch + '</div></div>' +
+    '<div class="tile gold"><div class="k">💬 톡 대기</div><div class="v">' + c.waiting + '</div></div></div>';
+  for (var i=0;i<list.length;i++){
+    var x = list[i], sig = x.sig, st = x.st;
+    b += '<div class="kv"><span class="k">' + esc(dispName(x.c)) + '<br><span class="tiny">' + esc(careSleepLine(sig)) + '</span></span><span class="v">' + careTriageName(st.triage) + '<br><span class="tiny">' + (st.report ? '리포트 ' + esc(st.report) : '리포트 전') + ' · ' + (st.sbar ? 'SBAR 저장' : 'SBAR 전') + '</span></span></div>';
+  }
+  b += '<div class="tiny" style="margin-top:9px">관리자는 재택 기록을 읽기만 합니다. 판별·연결과 SBAR 작성은 담당 컨시어지가 수행합니다.</div>';
+  modal('🏠 재택 원격 케어 현황', b, [{ label:'닫기', cls:'ghost' }, { label:'긴급 재배정', cls:'pri', fn:function(){ closeModal(); go('reassign'); } }]);
 }
 
 /* ===== 렌더 ===== */
@@ -6122,7 +6839,6 @@ function render(keepScroll){
     case 'home': html = viewHome(); break;
     case 'loginField': html = pinScreen('field'); break;
     case 'loginAdmin': html = pinScreen('admin'); break;
-    case 'loginGuardian': html = codeScreen(); break;
     case 'routine': html = viewRoutine(); break;
     case 'pre': html = viewPre(); break;
     case 'onsite': html = viewOnsite(); break;
@@ -6160,9 +6876,10 @@ function render(keepScroll){
     case 'pharmPrint': html = viewPharmPrint(); break;
     case 'er': html = viewER(); break;
     case 'erPrint': html = viewERPrint(); break;
-    case 'report': html = viewReport(); break;
     case 'legal': html = viewLegal(); break;
     case 'adminClient': html = viewAdminClient(); break;
+    case 'careClient': html = viewCareClient(); break;
+    case 'careTalk': html = viewCareTalk(); break;
     default: html = viewHome();
   }
   if (NAV_VIEWS[name] && html.indexOf('class="nav"') < 0) html += nav(name);
@@ -6219,6 +6936,15 @@ function bindInputs(){
       nfInit()[k] = this.value;
     });
   }
+  /* v3.0 환자 앱 · 재택 톡 — 입력 중 재렌더 없이 모델만 갱신 (아이폰 한글 조합 보존) */
+  var pdt = document.getElementById('ptDiaryText');
+  if (pdt) pdt.addEventListener('input', function(){ VIEW.ptDraft = this.value; });
+  var pci = document.getElementById('ptChatIn');
+  if (pci) pci.addEventListener('input', function(){ VIEW.ptChatDraft = this.value; });
+  var cci = document.getElementById('careChatIn');
+  if (cci) cci.addEventListener('input', function(){ VIEW.careChatDraft = this.value; });
+  var cnote = document.getElementById('careNote');
+  if (cnote) cnote.addEventListener('input', function(){ var st9 = careOf(VIEW.careCid); st9.note = this.value; });
   var rt = document.getElementById('reportText');
   if (rt) rt.addEventListener('input', function(){ if (!FORM) return; FORM.report = this.value; saveDraft(); });
   var fi = document.getElementById('freeIn');
@@ -6448,14 +7174,12 @@ function retagText(){
 }
 /* ===== 액션 ===== */
 /* v2.4: 관리자 모드에서 현장(컨시어지) 화면 접근 차단 */
-var FIELD_ONLY = { home:1, routine:1, pre:1, onsite:1, med:1, escort:1, docs:1, docsShow:1, trans:1, brief:1, receipt:1, medguide:1, pharmPrint:1, post:1, close:1, done:1, clients:1, client:1, vip:1, booking:1, bookingNew:1, remote:1, er:1, erPrint:1, report:1 };
+var FIELD_ONLY = { home:1, routine:1, pre:1, onsite:1, med:1, escort:1, docs:1, docsShow:1, trans:1, brief:1, receipt:1, medguide:1, pharmPrint:1, post:1, close:1, done:1, clients:1, client:1, vip:1, booking:1, bookingNew:1, remote:1, er:1, erPrint:1 };
 /* v2.6 역할별 접근 잠금 — 화면 이름으로만 판정하며 URL 해시·로컬 상태로 우회할 수 없습니다. */
 var ADMIN_ONLY = { admin:1, adminWork:1, adminBookings:1, eval:1, reassign:1, assign:1, cgNew:1, legal:1, adminClient:1 };
-var GUARDIAN_OK = { report:1 };
-var PUBLIC_VIEW = { gate:1, loginField:1, loginAdmin:1, loginGuardian:1 };
+var PUBLIC_VIEW = { gate:1, loginField:1, loginAdmin:1 };
 function guardView(name){
   if (!SESS.role) return PUBLIC_VIEW[name] ? name : 'gate';
-  if (SESS.role === 'guardian') return GUARDIAN_OK[name] ? name : 'report';
   if (SESS.role === 'field' && ADMIN_ONLY[name]) return 'home';
   if (SESS.role === 'admin' && FIELD_ONLY[name]) return 'admin';
   return name;
@@ -6478,6 +7202,8 @@ function handleAction(act, el){
   /* v2.8 법적 준수: 모드·제안·위치 동의·국내 거주 잠금 + 법적 준수 화면 동작 */
   if (legalAction(act, el, v)) return;
   if (legalIntercept(act, el)) return;
+  /* v3.0 🏠 재택 루틴 */
+  if (careActions(act, el, v)) return;
   /* v2.9: 현장 사진 · 식단·수분·운동 기록 */
   if (photoAction(act, el, v)) return;
   if (lifeAction(act, el, v)) return;
@@ -6615,7 +7341,6 @@ function handleAction(act, el){
     case 'go-reassign': if (v) VIEW.req = v; VIEW.rtraits = null; go('reassign'); break;
     case 'go-staff-login': PINBUF=''; go('loginField'); break;
     case 'go-admin-login': PINBUF=''; go('loginAdmin'); break;
-    case 'go-guardian-login': CODEBUF=''; go('loginGuardian'); break;
     case 'go-med':
       VIEW.cid = el.getAttribute('data-rid') || VIEW.cid;
       var f0 = ensureForm(VIEW.cid);
@@ -6628,11 +7353,8 @@ function handleAction(act, el){
       GATEBUF += el.getAttribute('data-k'); paintDots(GATEBUF.length);
       if (GATEBUF.length >= 4){
         var gc = GATEBUF; GATEBUF = '';
-        var gfound = null;
-        for (i=0;i<DB.clients.length;i++) if (DB.clients[i].code===gc) gfound = DB.clients[i];
         if (gc === PIN_ADMIN){ SESS = { role:'admin', cid:null }; jump('admin'); render(); }
         else if (gc === PIN_FIELD){ SESS = { role:'field', cid:ME.id }; jump('home'); render(); }
-        else if (gfound){ SESS = { role:'guardian', cid:gfound.id }; VIEW.rlang = gfound.lang; jump('report'); render(); }
         else { LOCK.fails++; if (LOCK.fails>=5){ LOCK.until=Date.now()+30000; LOCK.fails=0; } render(); toast('코드가 맞지 않아요'); }
       }
       break;
@@ -6651,22 +7373,6 @@ function handleAction(act, el){
       break;
     case 'pin-del': PINBUF = PINBUF.slice(0,-1); paintDots(PINBUF.length); break;
     case 'pin-clear': PINBUF=''; paintDots(0); break;
-    case 'code':
-      if (LOCK.until > Date.now()){ toast('잠시 후 다시 시도해 주세요'); break; }
-      CODEBUF += el.getAttribute('data-k'); paintDots(CODEBUF.length);
-      if (CODEBUF.length >= 4){
-        var code = CODEBUF, found = null;
-        for (i=0;i<DB.clients.length;i++) if (DB.clients[i].code===code) found = DB.clients[i];
-        CODEBUF = '';
-        if (!found){ render(); toast('코드를 확인해 주세요'); break; }
-        SESS = { role:'guardian', cid:found.id }; jump('report');
-        if (found.lang !== 'ko') VIEW.rlang = found.lang;
-        render();
-      }
-      break;
-    case 'code-del': CODEBUF = CODEBUF.slice(0,-1); paintDots(CODEBUF.length); break;
-    case 'code-clear': CODEBUF=''; paintDots(0); break;
-
     case 'toggle-mask': {
       DB.settings.mask = !DB.settings.mask; save();
       render(true);
@@ -6751,9 +7457,7 @@ function handleAction(act, el){
         rtLog(VIEW.cid, 'vitals', '혈압 ' + f.bpS + '/' + f.bpD + ' · 혈당 ' + (f.glucose||'-') + ' · 체온 ' + (f.temp||'-') + ' · SpO2 ' + (f.spo2||'-') + '%');
       }
       if (sb===3){ if (!f.medOk){ toast('복약 확인을 완료해 주세요'); break; } rr.on.med = 1; rtAt(VIEW.cid, 'med', nowHM()); }
-      if (sb===4){ if (svcMode(VIEW.cid).mode !== 'homecare') f.cares = f.cares.filter(function(x){ return CARE_NURSING.indexOf(x) < 0 && !isTreat(x); });
-        else f.cares = f.cares.filter(function(x){ return !isTreat(x) || treatInOrder(VIEW.cid, x); });
-        if (!f.cares.length){ toast('수행한 돌봄을 골라 주세요'); break; } rr.on.care = 1; rtAt(VIEW.cid, 'care', nowHM()); rtLog(VIEW.cid, 'care', f.cares.join('·')); }
+      if (sb===4){ if (!f.cares.length){ toast('수행한 돌봄을 골라 주세요'); break; } rr.on.care = 1; rtAt(VIEW.cid, 'care', nowHM()); rtLog(VIEW.cid, 'care', f.cares.join('·')); }
       if (sb===5){ jump('post'); upsertVisit(); save(); render(); break; }
       saveDraft(); upsertVisit(); save();
       VIEW.sub = sb + 1; render(); break;
@@ -6784,12 +7488,6 @@ function handleAction(act, el){
     }
     case 'care': {
       var f2 = ensureForm(VIEW.cid), val = el.getAttribute('data-v'), ix2 = f2.cares.indexOf(val);
-      /* v2.9: 간호행위·방문간호 처치 잠금을 저장 단계에서 재검증 */
-      if (CARE_NURSING.indexOf(val) >= 0 && svcMode(VIEW.cid).mode !== 'homecare'){ toast('가정간호 모드(의사 지시서) 전용 항목입니다'); break; }
-      if (isTreat(val)){
-        if (svcMode(VIEW.cid).mode !== 'homecare'){ toast('방문간호 처치는 가정간호 모드 전용입니다'); break; }
-        if (!treatInOrder(VIEW.cid, val)){ toast('의사 지시서 범위 밖 처치입니다 · 지시서 등록 후 수행할 수 있어요'); break; }
-      }
       if (ix2 >= 0) f2.cares.splice(ix2,1); else f2.cares.push(val);
       rtOf(VIEW.cid).on.care = f2.cares.length ? 1 : 0;
       saveDraft(); render(true); break;
@@ -7318,25 +8016,6 @@ function handleAction(act, el){
       if (el2) el2.scrollIntoView({ behavior:'smooth', block:'start' });
       break;
     }
-    case 'rep-lang': VIEW.rlang = v; render(); break;
-    case 'rate-star': VIEW.rateStars = parseInt(el.getAttribute('data-v'), 10) || 0; render(true); break;
-    case 'rate-tag': {
-      var tg = el.getAttribute('data-v');
-      VIEW.rateTags = VIEW.rateTags || [];
-      var ix3 = VIEW.rateTags.indexOf(tg);
-      if (ix3 >= 0) VIEW.rateTags.splice(ix3, 1); else VIEW.rateTags.push(tg);
-      render(true); break;
-    }
-    case 'rate-send': {
-      if (!VIEW.rateStars){ toast('별점을 먼저 선택해 주세요'); break; }
-      var rcid = SESS.cid, rc = cl(rcid), rcg = cgOfClient(rcid);
-      satLog().push({ id:'rt' + Date.now(), cid:rcid, cg:rcg.id, stars:VIEW.rateStars, tags:(VIEW.rateTags || []).slice(), at:nowHM(), date:shift(0) });
-      VIEW.rateStars = 0; VIEW.rateTags = [];
-      save(); syncGradeRates(); render();
-      toast('평가 감사합니다 · ' + rcg.name + ' 컨시어지 등급·보수에 바로 반영됩니다');
-      break;
-    }
-
     case 'demo-request': {
       var dup = false;
       for (i=0;i<DB.requests.length;i++) if (DB.requests[i].cid==='p3' && DB.requests[i].status==='요청') dup = true;
@@ -7639,6 +8318,10 @@ legalStore();
 if (!DB.evals){ DB.evals = {}; }
 /* v2.9: 기존 저장분에도 식단·수분·운동 기록·사진 동의 추가 */
 if (!DB.life) DB.life = seedLife();
+/* v3.0: 환자 앱(마음·수면·생활·톡) + 재택 루틴 상태 */
+if (!DB.pt) DB.pt = seedPt();
+if (!DB.care) DB.care = seedCare();
+VIEW.cmode = VIEW.cmode || 'home'; VIEW.cstep = VIEW.cstep || 1;
 if (!DB.consents) DB.consents = seedConsents();
 if (!DB.ratings){ DB.ratings = seedRatings(); }
 if (!DB.concierges){ DB.concierges = []; }
@@ -7669,7 +8352,9 @@ render();
 /* v2.2: 업로드된 최신본을 캐시 없이 확인해 자동 반영 */
 setTimeout(function(){ checkVersion(true); }, 1000);
 setInterval(function(){ checkVersion(true); }, 300000);
-document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkVersion(true); });
+SYNCREV = storeRev();
+setInterval(syncTick, 8000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden){ checkVersion(true); syncTick(); } });
 window.addEventListener('focus', function(){ checkVersion(true); });
 
 })();
