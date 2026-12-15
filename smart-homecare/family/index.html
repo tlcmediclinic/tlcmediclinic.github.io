@@ -892,13 +892,26 @@ document.addEventListener('click', function(e){
   }
 });
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
-var ae0=document.activeElement;
+/* v2.2 방식: 업로드된 최신본을 캐시 없이 확인해 자동 반영 */
+function checkVer(){
+  fetch('index.html?ts=' + Date.now(), { cache:'no-store' }).then(function(r){ return r.text(); }).then(function(txt){
+    var m = txt.match(/APP_VERSION\s*=\s*['"]v?([0-9.]+)/);
+    if (!m || !m[1] || m[1] === VERSION) return;
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
+    if (document.querySelector('[data-overlay="1"]')) return;
+    var q = location.search.replace(/([?&])v=\d+/, '$1v=' + m[1].replace(/\./g, ''));
+    location.replace(location.pathname + (q || ('?v=' + m[1].replace(/\./g, ''))));
+  }).catch(function(){});
+}
 
 DB=load();
 try { var sm=localStorage.getItem(MODEKEY); if(sm==='gd') VIEW.mode='gd'; } catch(e){}
 SYNCREV=storeRev();
 render();
 setInterval(syncTick, 8000);
+setTimeout(checkVer, 1200);
+setInterval(checkVer, 300000);
 document.addEventListener('visibilitychange', function(){ if(!document.hidden) syncTick(); });
 window.addEventListener('focus', function(){ syncTick(); });
 })();
