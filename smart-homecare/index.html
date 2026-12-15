@@ -6441,8 +6441,7 @@ function careStep1(list){
     h += '<div class="who"><b>' + esc(dispName(c)) + ' <span class="tiny">' + c.age + '세</span> ' + (st.review ? badge('살폈음','good') : '') + '</b>';
     h += '<small>' + esc(careSleepLine(sig)) + ' · ' + esc(sig.mood ? sig.mood.t : '마음 미기록') + ' · ' + esc(careSelfLine(sig)) + ' · ' + (sig.checkedToday ? '체크인 ' + esc(sig.ci.at) : '체크인 ' + sig.noCheckin + '일 미기록') + '</small>';
     h += '<div class="flags">' + sig.flags.slice(0,4).map(function(f){ return '<span class="flag ' + (f.cls||'') + '">' + f.ico + ' ' + esc(f.t) + '</span>'; }).join('') + '</div></div>';
-    h += '<div class="right" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">' + careLvBadge(sig.lv);
-    h += '<button class="btn xs ' + (st.review ? 'soft' : 'ghost') + '" data-act="care-review" data-v="' + c.id + '">' + (st.review ? '✓' : '살폈음') + '</button></div>';
+    h += '<div class="right"><button class="btn xs ' + (st.review ? 'soft' : 'ghost') + '" data-act="care-review" data-v="' + c.id + '">' + (st.review ? '✓ 살폈음' : '살폈음') + '</button></div>';
     h += '</div>';
     h += '<div class="btnrow" style="padding:0 0 4px"><button class="btn sm ' + (sig.waiting ? 'pri' : 'ghost') + '" data-act="care-talk" data-rid="' + c.id + '">💬 1:1 톡' + (sig.waiting ? ' (' + sig.waiting + ')' : '') + '</button><button class="btn sm ghost" data-act="care-open" data-rid="' + c.id + '">오늘 기록 자세히</button></div>';
   }
