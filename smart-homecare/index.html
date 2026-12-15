@@ -3810,7 +3810,8 @@ function viewClient(){
   h += '<div class="kv"><span class="k">알레르기</span><span class="v">' + esc(c.allergy||'없음') + '</span></div>';
   h += '<div class="kv"><span class="k">특이사항</span><span class="v" style="font-weight:700">' + esc(c.note||'-') + '</span></div>';
   var pcs = photoConsentOf(cid);
-  h += '<div class="kv"><span class="k">현장 사진 동의</span><span class="v">' + (pcs ? '동의 완료 · ' + esc(pcs.at || '') : '미동의 (전자동의서에서 받기)') + '</span></div></div>';
+  h += '<div class="kv"><span class="k">현장 사진 동의</span><span class="v">' + (pcs ? '동의 완료 · ' + esc(pcs.at || '') : '미동의') + '</span></div></div>';
+  if (!pcs) h += '<button class="btn sm ghost mt8" data-act="photo-consent" data-rid="' + cid + '">🧾 전자동의서에서 현장 사진 동의 받기</button>';
 
   /* v2.8 서비스 모드·국내 거주 확인 (가정간호 ↔ 컨시어지) */
   h += modeCard(cid);
@@ -5818,6 +5819,8 @@ function photoGuideHtml(){
 function photoCard(cid, f, opts){
   opts = opts || {};
   var ps = photosOf(f), ok = photoConsentOk(cid), cs = photoConsentOf(cid);
+  /* 단계별 기본 태그 — 사용자가 고른 태그는 같은 단계 안에서 유지 */
+  if (opts.tag && VIEW.photoTagStep !== opts.tag){ VIEW.photoTag = opts.tag; VIEW.photoTagStep = opts.tag; }
   var tag = VIEW.photoTag || opts.tag || '안부';
   var h = '<div class="card" id="photoCard"><div class="card-h">📷 현장 사진 <span class="r">' + ps.length + ' / ' + PHOTO_MAX + '장 · 보호자 리포트 첨부</span></div>';
   h += photoGuideHtml();
