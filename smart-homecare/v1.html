@@ -3885,7 +3885,7 @@ function hospResultsHtml(){
     else list.sort(function(a,b){ return a.hs.name < b.hs.name ? -1 : 1; });
 
     h += '<div class="card"><div class="card-h">병원·의원 ' + list.length + '곳 <span class="r">' + (base?(cgeo?'고객 댁 기준 가까운 순':'가까운 순'):'이름 순') + '</span></div>';
-    if (!list.length) h += '<div class="empty">조건에 맞는 기관이 없습니다. 검색어나 규모 조건을 풀어 보세요.</div>';
+    if (!list.length) h += '<div class="empty">조건에 맞는 기관이 없습니다. 검색어나 규모 조건을 풀어 보세요.<div class="tiny" style="margin-top:7px;line-height:1.6;color:#67728C">이 앱에는 심평원 공개자료(2026-09-30)에서 고른 서울·경기 주요 89곳만 실려 있습니다. 목록에 없는 기관은 검색되지 않습니다.</div></div>';
     for (var o=0;o<list.length;o++){
       var hs2 = list[o].hs, km2 = list[o].km;
       h += '<div class="hosp">';
