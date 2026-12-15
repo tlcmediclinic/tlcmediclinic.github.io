@@ -677,8 +677,8 @@ function viewGdPhotos(){
     h+='<div class="empty">아직 전송된 사진이 없습니다</div>';
     h+='<div class="tiny">사진은 <b>안부·식사·약통 정리·원무 접수증</b>만 촬영하며, 환부·상처·다른 사람의 얼굴·주민번호가 보이는 서류는 촬영하지 않습니다.</div>';
   } else {
-    h+='<div class="tiles">';
-    for(var i=0;i<ph.length;i++){ var p=ph[i]; h+='<div class="photo"><img src="'+p.data+'" alt="'+esc(p.tag||'안부')+' 사진"><div class="cap">'+esc(p.tag||'안부')+' · '+esc(p.at||'')+'</div></div>'; }
+    h+='<div style="display:grid;gap:9px">';
+    for(var i=0;i<ph.length;i++){ var p=ph[i]; h+='<div class="photo"><img src="'+p.data+'" alt="'+esc(p.tag||'안부')+' 사진" style="height:210px"><div class="cap">'+esc(p.tag||'안부')+' · '+esc(p.at||'')+'</div></div>'; }
     h+='</div>';
     h+='<div class="tiny" style="margin-top:9px">촬영·전송은 전자동의서의 사진 동의 범위 안에서만 이루어집니다. 원하지 않으시면 담당 간호사에게 말씀해 주세요.</div>';
   }
