@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v3.0 · TLC Healthcare</title>
+<title>스마트 VIP 컨시어지 v3.1 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v3.0';</script>
+<script>window.APP_VERSION = 'v3.1';</script>
 <meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 위탁 파트너 가용·배정 관리 · 건강보험심사평가원 공개자료 기반 병원·의원 검색. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#0D1F4F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -707,7 +707,7 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '3.0';
+var VERSION = '3.1';
 var BUILD_DATE = '2026-12-16';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
@@ -1702,7 +1702,7 @@ function remoteOf(cid){
     var idx = 0;
     for (var i=0;i<DB.clients.length;i++) if (DB.clients[i].id === cid) idx = i;
     var days = [46, 31, 12, 64, 21, 8];
-    /* v2.5: 원격 케어 마지막 확인 시각 시드 — 대부분 오늘, 일부는 SLA(24h) 지연 상태로 시작 */
+    /* v2.5: 원격 케어 마지막 확인 시각 시드 — 대부분 오늘, 일부는 응답 지연(SLA, 24h) 상태로 시작 */
     var hrsAgo = [26, 3, 5, 30, 2, 6, 28][idx % 7];
     var dAgo = new Date(Date.now() - hrsAgo * 3600000);
     var stamp = ymd(dAgo) + ' ' + pad2(dAgo.getHours()) + ':' + pad2(dAgo.getMinutes());
@@ -4424,7 +4424,7 @@ function partnerBox(){ return '<div class="safebox" style="margin-top:9px">🤝 
 
 /* ===== v2.5 재택 원격 담당(다중 허용) · 긴급 배정 제외 ===== */
 var REMOTE_CAP = 15;                    /* 컨시어지 1인 적정 원격 담당 상한(명) */
-var REMOTE_SLA_H = 24;                  /* 원격 케어 SLA(시간) */
+var REMOTE_SLA_H = 24;                  /* 원격 케어 응답 지연(SLA) 기준 시간 */
 var FIELD_BUSY_RE = /이동 중|방문 중|현장 수행|동행 진행/;   /* 현장(대면) 중 = 긴급 배정 제외 */
 
 function ensureRassign(){
@@ -4477,7 +4477,7 @@ function remoteFlagHtml(cgId){
   var st = remoteStatsOf(cgId), h = '';
   h += '<span class="flag" style="background:#EEF1F8;color:#313D58">🫀 원격 ' + st.n + '명</span>';
   if (st.pend) h += '<span class="flag" style="background:#FBF1DC;color:#B47716">미처리 ' + st.pend + '</span>';
-  if (st.late) h += '<span class="flag bad">SLA 지연 ' + st.late + '</span>';
+  if (st.late) h += '<span class="flag bad">응답지연(SLA) ' + st.late + '</span>';
   if (st.over) h += '<span class="flag bad">상한 ' + st.cap + '명 초과</span>';
   return h;
 }
@@ -4584,7 +4584,7 @@ function adminAlerts(){
     var cg = CONCIERGES[i], a = attOf(cg), w = cgTodayWork(cg);
     var rst = remoteStatsOf(cg.id);
     if (rst.over) out.push({ ico:'🫀', t:cg.name + ' 원격 담당 상한 초과', s:'원격 ' + rst.n + '명 / 적정 상한 ' + rst.cap + '명 · 고객 분배 필요', cls:'bad', act:'adm-cg', v:cg.id });
-    else if (rst.late) out.push({ ico:'🫀', t:cg.name + ' 원격 응답 SLA 지연', s:'원격 ' + rst.n + '명 중 ' + rst.late + '명 응답 지연 · 연락 필요', cls:'bad', act:'adm-cg', v:cg.id });
+    else if (rst.late) out.push({ ico:'🫀', t:cg.name + ' 원격 응답 지연(SLA)', s:'원격 ' + rst.n + '명 중 ' + rst.late + '명 응답 지연 · 연락 필요', cls:'bad', act:'adm-cg', v:cg.id });
     else if (rst.pend) out.push({ ico:'🫀', t:cg.name + ' 원격 미처리 ' + rst.pend + '건', s:'오늘 살피기(REVIEW) 미완료 · 원격 ' + rst.n + '명 담당', cls:'warn', act:'adm-cg', v:cg.id });
     if (a.avail === '휴무') continue;
     for (var j=0;j<w.items.length;j++){
@@ -4658,9 +4658,9 @@ function viewAdmin(){
   }
   h += '<div class="tiny" style="margin-top:7px">행을 누르면 그 파트너의 오늘 동행 타임라인과 배정을 확인할 수 있습니다.</div>' + partnerBox() + '</div>';
 
-  /* v2.5 재택 원격 담당 보드 — 다중 동시 담당 허용 · 상한/SLA 관리 */
-  h += '<div class="card"><div class="card-h">🫀 재택 원격 담당 <span class="r">상한 ' + REMOTE_CAP + '명 · SLA ' + REMOTE_SLA_H + 'h</span></div>';
-  h += '<div class="sub-t" style="margin:0 0 8px">재택 원격관리는 <b>1명이 여러 고객을 동시에 담당</b>할 수 있습니다. 상한 초과·SLA 지연만 관리합니다.</div>';
+  /* v2.5 재택 원격 담당 보드 — 다중 동시 담당 허용 · 상한/응답 지연(SLA) 관리 */
+  h += '<div class="card"><div class="card-h">🫀 재택 원격 담당 <span class="r">상한 ' + REMOTE_CAP + '명 · 응답시간(SLA) ' + REMOTE_SLA_H + 'h</span></div>';
+  h += '<div class="sub-t" style="margin:0 0 8px">재택 원격관리는 <b>1명이 여러 고객을 동시에 담당</b>할 수 있습니다. 상한 초과·응답 지연(SLA)만 관리합니다.</div>';
   var anyRemote = false;
   for (var ri=0;ri<CONCIERGES.length;ri++){
     var rcg = CONCIERGES[ri], rs = remoteStatsOf(rcg.id);
@@ -4672,7 +4672,7 @@ function viewAdmin(){
          '<b>' + rcg.name + ' <span class="grade ' + cgGrade(rcg) + '">' + cgGrade(rcg) + '</span></b>' +
          '<small style="white-space:normal;overflow:visible;text-overflow:clip">원격 ' + rs.n + '명 / 상한 ' + rs.cap + '명' + (rs.pend?' · 미처리 ' + rs.pend + '건':'') + '</small>' +
          '<div style="height:6px;border-radius:99px;background:#EEF1F8;margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:' + pct + '%;background:' + barCol + '"></i></div>' +
-         '</div><div class="right">' + (rs.over?badge('상한 초과','bad'):(rs.late?badge('SLA 지연','warn'):badge('정상','good'))) + '</div></button>';
+         '</div><div class="right">' + (rs.over?badge('상한 초과','bad'):(rs.late?badge('지연(SLA)','warn'):badge('정상','good'))) + '</div></button>';
   }
   if (!anyRemote) h += '<div class="empty">원격 담당 고객이 없습니다</div>';
   h += '<div class="hintbox" style="margin-top:9px">🔒 현장(방문·동행) 배정은 <b>같은 시간대 중복 배정이 차단</b>되고, 긴급 재배정 후보에서는 <b>이동·방문·동행 중인 컨시어지가 자동 제외</b>됩니다.</div>';
@@ -6428,12 +6428,12 @@ function careHomeBody(){
   else if (step === 2) h += careStep2(list);
   else if (step === 3) h += careStep3(list);
   else h += careStep4(list);
-  h += '<div class="safebox">🏠 재택 루틴은 환자 앱(🙋 3001)의 마음·수면 체크인, 생활습관 기록, 자가측정, 1:1 톡과 <b>같은 저장소</b>를 읽습니다. 기록이 없으면 SLA(24시간) 기준으로 정렬하고, 응급 판단은 119·의료기관이 합니다.</div>';
+  h += '<div class="safebox">🏠 재택 루틴은 환자 앱(🙋 3001)의 마음·수면 체크인, 생활습관 기록, 자가측정, 1:1 톡과 <b>같은 저장소</b>를 읽습니다. 기록이 없으면 응답 지연(SLA, 24시간) 기준으로 정렬하고, 응급 판단은 119·의료기관이 합니다.</div>';
   return h;
 }
 function careStep1(list){
   var h = '<div class="card"><div class="card-h">① 09:00 살핍니다 <span class="r">' + list.length + '명 · 위험도 자동 정렬</span></div>';
-  h += '<div class="sub-t" style="margin:-4px 0 8px">어젯밤 수면·마음기록·생활습관·자가측정·미기록 SLA를 한 번에 봅니다. 수면 저하·정서 신호는 위쪽에 붙습니다.</div>';
+  h += '<div class="sub-t" style="margin:-4px 0 8px">어젯밤 수면·마음기록·생활습관·자가측정·미기록 응답지연(SLA)을 한 번에 봅니다. 수면 저하·정서 신호는 위쪽에 붙습니다.</div>';
   for (var i=0;i<list.length;i++){
     var x = list[i], sig = x.sig, c = x.c, st = x.st;
     h += '<div class="csrow ' + (sig.lv) + '">';
