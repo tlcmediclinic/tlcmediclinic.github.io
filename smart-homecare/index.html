@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v3.2 · TLC Healthcare</title>
+<title>스마트 VIP 컨시어지 v3.3 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v3.2';</script>
+<script>window.APP_VERSION = 'v3.3';</script>
 <meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 위탁 파트너 가용·배정 관리 · 건강보험심사평가원 공개자료 기반 병원·의원 검색. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#0D1F4F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -573,6 +573,39 @@ a{color:var(--pri)}
 .modetabs button.on .ic{color:#E9C9B7}
 .modetabs button .ic{font-size:1.06rem;line-height:1.2}
 
+/* v3.3 3트랙 선택기 — ① 재택 ② 병원 동행 ③ 외국인 VIP */
+.trks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:#fff;border-radius:16px;padding:5px;box-shadow:var(--shadow);margin:0 0 9px}
+.trks button{min-height:62px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:0.72rem;font-weight:700;line-height:1.18;color:var(--muted);background:#F7F8FB;padding:5px 4px;text-align:center;position:relative}
+.trks button .ic{font-size:1.02rem;line-height:1.15}
+.trks button b{display:block;font-size:0.755rem;font-weight:700;letter-spacing:-.015em}
+.trks button small{display:block;font-size:0.66rem;font-weight:600;color:var(--muted2);letter-spacing:-.01em}
+.trks button.on{background:var(--pri);color:#fff;box-shadow:0 4px 12px rgba(13,26,58,.18)}
+.trks button.on small{color:#D6DEEC}
+.trks button.on .ic{color:#E9C9B7}
+.trkhero{border-radius:18px;padding:15px 16px;margin:0 0 9px;background:linear-gradient(150deg,#0D1F4F 0%,#1B3068 62%,#28407F 100%);color:#fff;box-shadow:0 8px 20px rgba(13,26,58,.18)}
+.trkhero .k{font-size:0.72rem;font-weight:700;letter-spacing:.06em;color:#E9C9B7}
+.trkhero h2{margin:5px 0 3px;font-size:1.16rem;font-weight:700;line-height:1.35;color:#fff}
+.trkhero p{margin:0;font-size:0.795rem;font-weight:600;color:#CBD4E6;line-height:1.55}
+.trkhero.gold{background:linear-gradient(150deg,#5A3A22 0%,#8C6244 58%,#A97E5C 100%)}
+.trkhero.gold .k{color:#F6E2CF}
+.trkhero.gold p{color:#F1DED0}
+.trkhero .row2{display:flex;gap:6px;margin-top:10px}
+.trkhero .row2 .btn{flex:1;min-height:44px;font-size:0.88rem}
+.trkhero .btn{background:#fff;color:#0D1F4F;box-shadow:0 5px 14px rgba(0,0,0,.18)}
+.trkhero .btn.gold{background:linear-gradient(135deg,#F3E0D2,#DDBB9F);color:#3E2A20}
+.trkhero .btn.ghostline{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.42)}
+.trkhero.gold .btn{background:#FFF4EA;color:#5A3A22}
+.trkhero.gold .btn.ghostline{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.trkchip{display:inline-flex;align-items:center;gap:4px;font-size:0.68rem;font-weight:700;padding:3px 7px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;margin:6px 4px 0 0}
+.trkprinc{background:#F6F8FC;border:1px solid #DCE4F1;border-radius:14px;padding:12px 13px;margin:0 0 9px}
+.trkprinc .t{font-size:0.775rem;font-weight:700;color:#0D1F4F;margin-bottom:5px}
+.trkprinc ul{margin:0;padding-left:15px}
+.trkprinc li{font-size:0.755rem;font-weight:600;color:#3C4864;line-height:1.55;margin-bottom:3px}
+.trkprinc li:last-child{margin-bottom:0}
+.trkprinc.gold{background:#FBF3EC;border-color:#E8CDBF}
+.trkprinc.gold .t{color:#8C5A34}
+.trkprinc.gold li{color:#6B4A34}
+
 /* 환자 앱 — 따뜻한 샌드 톤 */
 .warmhero{background:linear-gradient(155deg,#FBF1E9 0%,#F6E4D8 58%,#EFD8C9 100%);border-radius:22px;padding:18px 18px 15px;margin-bottom:11px;box-shadow:0 8px 22px rgba(160,112,88,.14);position:relative;overflow:hidden}
 .warmhero:after{content:"";position:absolute;right:-26px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.42)}
@@ -707,7 +740,7 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '3.2';
+var VERSION = '3.3';
 var BUILD_DATE = '2026-12-16';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
@@ -2390,23 +2423,53 @@ function upsertVisit(){
 function draftKey(cid){ return 'rnhoya.vip.draft.' + cid; }
 function saveDraft(){ if (FORM) { try { localStorage.setItem(draftKey(FORM.cid), JSON.stringify(FORM)); } catch (e) {} } }
 
-/* ===== 홈 — v3.0: 재택(기본) ↔ 병원 동행 전환 ===== */
+/* ===== 홈 — v3.3: 3트랙(① 재택 · ② 병원 동행 · ③ 외국인 VIP) 분리 ===== */
 function viewHome(){
   if (SESS.role !== 'field') return viewVisitHome();
   var h = '<div class="wrap">';
   h += topbar('스마트 VIP 컨시어지', ME.name + ' · ' + md(shift(0)) + '(' + wd(shift(0)) + ') ' + nowHM(),
     '', '<button class="iconbtn" data-act="logout" aria-label="나가기">⏻</button>');
   h += '<div class="brandline"><img src="icon-192.png?v=30" alt="VIP 컨시어지 로고"><div><b>스마트 VIP 컨시어지</b><small>TLC Healthcare · v' + VERSION + ' · 시범·내부용</small></div></div>';
-  h += modeTabs();
-  if (VIEW.cmode === 'visit'){
-    h += protoNote();
-    h += visitHomeBody();
+  h += trackTabs();
+  var trk = curTrack();
+  if (trk === 'escort'){
+    h += escortTrackBody();
+  } else if (trk === 'intl'){
+    h += intlTrackBody();
   } else {
-    h += careHomeBody();
+    if (VIEW.cmode === 'visit'){
+      h += protoNote();
+      h += visitHomeBody();
+    } else {
+      h += careHomeBody();
+    }
   }
   h += footer() + '</div>';
   h += nav('home');
   return h;
+}
+/* v3.3 트랙 상태 — 화면마다 같은 트랙을 유지합니다 */
+function curTrack(){ return (VIEW.track === 'escort' || VIEW.track === 'intl') ? VIEW.track : 'care'; }
+function setTrack(k){
+  VIEW.track = (k === 'escort' || k === 'intl') ? k : 'care';
+  VIEW.cmode = (VIEW.track === 'care' && VIEW.cmode === 'visit') ? 'visit' : 'home';
+  if (!DB.settings) DB.settings = {};
+  DB.settings.track = VIEW.track;
+  save();
+}
+function trackTabs(){
+  var t = curTrack();
+  var rows = [
+    { k:'care',   ic:'🏠', b:'재택 루틴',     s:'15명 관제 · 80%' },
+    { k:'escort', ic:'🏥', b:'병원 동행',     s:'출발·도착 체크' },
+    { k:'intl',   ic:'🌐', b:'외국인 VIP',   s:'통역·체류확인' }
+  ];
+  var h = '<div class="trks" role="tablist" aria-label="업무 트랙 선택">';
+  for (var i=0;i<rows.length;i++){
+    var r = rows[i];
+    h += '<button class="' + (t===r.k?'on':'') + '" role="tab" aria-selected="' + (t===r.k?'true':'false') + '" data-act="track" data-v="' + r.k + '"><span class="ic">' + r.ic + '</span><b>' + r.b + '</b><small>' + r.s + '</small></button>';
+  }
+  return h + '</div>';
 }
 function visitHomeBody(){
   var a = myAssign();
@@ -2414,6 +2477,7 @@ function visitHomeBody(){
   for (var i=0;i<a.length;i++){ var s = stageOf(a[i].cid); if (s < 5){ next = a[i]; nextStage = s; break; } }
   var h = '';
   h += protoNote();
+  h += '<button class="btn sm ghost" data-act="care-mode" data-v="home" style="width:100%;margin-bottom:9px">← 🏠 재택 루틴으로 돌아가기</button>';
 
   /* 지금 할 일 */
   h += '<div class="nowcard">';
@@ -4628,6 +4692,16 @@ function viewAdmin(){
     '<button class="tile" data-act="go-adminwork" style="padding:9px 8px"><div class="k">② 수행·정산</div><div class="v" style="font-size:0.95rem">' + countPerfToday() + ' 건</div></button>' +
     '<button class="tile gold" data-act="go-eval" style="padding:9px 8px"><div class="k">③ 역량·등급</div><div class="v" style="font-size:0.95rem">' + CONCIERGES.length + ' 명</div></button></div>';
 
+  /* v3.3 3트랙 관제 요약 */
+  var _cc3 = careCounts(), _es3 = escortAssigns(), _ic3 = intlClients(), _icL = 0;
+  for (var _i3=0;_i3<_ic3.length;_i3++){ if (isForeignClient(_ic3[_i3]) && !residentOk(_ic3[_i3])) _icL++; }
+  h += '<div class="card"><div class="card-h">🧩 3트랙 관제 <span class="r">' + md(shift(0)) + '</span></div>' +
+    '<div class="trks" style="box-shadow:none;padding:0;background:transparent;margin:0">' +
+    '<button style="background:#F6F8FC" data-act="go-careboard"><span class="ic">🏠</span><b>재택 루틴</b><small>레드 ' + _cc3.red + ' · 주의 ' + _cc3.watch + '</small></button>' +
+    '<button style="background:#F6F8FC" data-act="go-booking"><span class="ic">🏥</span><b>병원 동행</b><small>오늘 ' + _es3.length + '건</small></button>' +
+    '<button style="background:#FBF3EC" data-act="go-vip"><span class="ic">🌐</span><b>외국인 VIP</b><small>의전 ' + _ic3.length + ' · 잠금 ' + _icL + '</small></button></div>' +
+    '<div class="tiny" style="margin-top:7px">트랙별로 로그인·고객 DB·SBAR 인계는 하나로 유지하고, 화면·매뉴얼만 3개로 나누어 운영합니다.</div></div>';
+
   /* v3.0 🏠 재택 케어 현황 — 환자 앱 기록과 연동 */
   var ccare = careCounts();
   h += '<button class="card" data-act="go-careboard" style="width:100%;text-align:left;display:block">' +
@@ -5471,9 +5545,20 @@ function viewAdminBookings(){
 /* ===== 하단 내비 ===== */
 function nav(active){
   /* v2.4: 관리자(1216)는 컨시어지가 행한 일만 관리 — 현장 메뉴를 노출하지 않는다 */
-  var items = SESS.role === 'admin'
-    ? [['admin','🎛','관제·배정','go-admin'],['adminWork','📋','수행·정산','go-adminwork'],['eval','🧮','컨시어지 관리','go-eval']]
-    : [['home','🏠','홈'],['routine','✅','루틴'],['calendar','📅','캘린더'],['booking','🏥','병원'],['revenue','💰','수익']];
+  var items;
+  if (SESS.role === 'admin'){
+    items = [['admin','🎛','관제·배정','go-admin'],['adminWork','📋','수행·정산','go-adminwork'],['eval','🧮','컨시어지 관리','go-eval']];
+  } else {
+    /* v3.3 트랙별 전용 메뉴 — 현재 트랙의 화면만 노출 */
+    var trk = curTrack();
+    if (trk === 'escort'){
+      items = [['home','🏥','동행 홈','go-home'],['booking','🚕','동행 일정','go-booking'],['handoff','📋','SBAR 인계','go-handoff'],['calendar','📅','캘린더','go-calendar'],['revenue','💰','수익','go-revenue']];
+    } else if (trk === 'intl'){
+      items = [['home','🌐','의전 홈','go-home'],['trans','🎙','즉시 통역','go-trans'],['vip','👑','VIP 상세','go-vip'],['booking','🏥','병원','go-booking'],['revenue','💰','수익','go-revenue']];
+    } else {
+      items = [['home','🏠','홈','go-home'],['routine','✅','루틴','go-routine'],['calendar','📅','캘린더','go-calendar'],['booking','🏥','병원','go-booking'],['revenue','💰','수익','go-revenue']];
+    }
+  }
   var h = '<div class="nav"><div class="nav-in">';
   for (var i=0;i<items.length;i++){
     var it = items[i];
@@ -6417,13 +6502,192 @@ function careSelfLine(sig){
 }
 
 /* ---------- 재택 홈 본문 ---------- */
-function modeTabs(){
-  var cm = VIEW.cmode === 'visit' ? 'visit' : 'home';
-  var h = '<div class="modetabs">';
-  h += '<button class="' + (cm==='home'?'on':'') + '" data-act="care-mode" data-v="home"><span class="ic">🏠</span><b>재택 원격 루틴</b><small>평상시 80%</small></button>';
-  h += '<button class="' + (cm==='visit'?'on':'') + '" data-act="care-mode" data-v="visit"><span class="ic">🏥</span><b>병원 동행</b><small>방문·동행 시</small></button>';
-  return h + '</div>';
+/* =================================================================
+   v3.3 ② 병원 동행 트랙 · ③ 외국인 VIP 의전 트랙 홈
+   ================================================================= */
+function escortVisitOf(cid){
+  var t = shift(0), all = visitsOf(cid);
+  for (var i=0;i<all.length;i++) if (all[i].date === t) return all[i];
+  return null;
 }
+function escortStateOf(cid){
+  var v = escortVisitOf(cid), e = (v && v.escort) || {}, trip = e.trip || {};
+  var sub = e.stage ? Math.min(5, e.stage) : 1;
+  if (trip.pickup && sub < 2) sub = 2;
+  if (trip.arrived && sub < 3) sub = 3;
+  if (trip.back) sub = 5;
+  return { v:v, e:e, trip:trip, sub:sub,
+    name: ['출발 준비','병원 도착·접수','대기','진료 중','귀가 완료'][sub-1],
+    docs: docsReadyCount(cid), rx: e.rx || '', transport: e.transport || '' };
+}
+function escortAssigns(){
+  var out = [], a = myAssign(), i;
+  for (i=0;i<a.length;i++) if (a[i].type === 'escort' || a[i].type === 'vip' || a[i].hospital) out.push(a[i]);
+  if (out.length) return out;
+  for (i=0;i<DB.bookings.length;i++){
+    var b = DB.bookings[i];
+    if (b.date >= shift(0) && b.companion) out.push({ cid:b.cid, c:null, time:b.time, type:'escort', hospital:hospName(b.hospital), dept:b.dept||'', booking:true });
+  }
+  out.sort(function(x,y){ return x.time < y.time ? -1 : 1; });
+  return out;
+}
+function escortTrackBody(){
+  var list = escortAssigns(), i;
+  var moved = 0, arrived = 0, done = 0;
+  for (i=0;i<list.length;i++){
+    var s0 = escortStateOf(list[i].cid);
+    if (s0.trip.pickup) moved++;
+    if (s0.trip.arrived) arrived++;
+    if (s0.sub >= 5) done++;
+  }
+  var h = '<div class="trkhero"><div class="k">② 병원 동행 트랙 · HOSPITAL ESCORT</div>';
+  h += '<h2>오늘 동행 ' + list.length + '건 · 출발 ' + moved + ' · 도착 ' + arrived + ' · 완료 ' + done + '</h2>';
+  h += '<p>' + (list.length ? '출발·도착 체크 → 원무 프리패스 서류함 → 진료·대기 타임라인 → 처방전·결과 공유 → SBAR 1분 인계' : '오늘 배정된 동행이 없습니다. 동행 일정을 확인하세요.') + '</p>';
+  h += '<div><span class="trkchip">출발·도착 체크</span><span class="trkchip">원무 프리패스</span><span class="trkchip">처방전·결과 공유</span><span class="trkchip">SBAR 1분 인계</span></div>';
+  h += '<div class="row2"><button class="btn gold" data-act="go-booking">🏥 동행 일정</button><button class="btn ghostline" data-act="sc-manual" data-v="escort">📔 동행 SOP</button></div></div>';
+
+  h += '<div class="trkprinc"><div class="t">🤝 동행 배정 원칙 — 손이 바뀌어도 품질은 같게</div><ul>' +
+    '<li><b>근거리·가용 풀 배정</b> — 재택 담당의 관제(15명)를 비우지 않도록 동행은 가까운 가용 컨시어지에게 제안합니다.</li>' +
+    '<li><b>전담 직접 동행</b> — 초기 라포 형성 1~2회, VVIP·통역 요청 건은 전담 컨시어지가 직접 동행합니다.</li>' +
+    '<li><b>교체 시 고객 사전 안내·컨펌 필수</b> — 담당이 바뀌면 고객(보호자) 안내 후 컨펌을 받고, SBAR 1분 인계로 이어받습니다.</li></ul></div>';
+
+  h += '<div class="card"><div class="card-h">오늘의 동행 <span class="r">' + md(shift(0)) + '(' + wd(shift(0)) + ')</span></div>';
+  if (!list.length) h += '<div class="empty">오늘 배정된 동행이 없습니다</div>';
+  for (i=0;i<list.length;i++){
+    var x = list[i], c = cl(x.cid), st = escortStateOf(x.cid);
+    if (!c) continue;
+    var isVip = c.tier.indexOf('VIP') === 0 || isForeignClient(c);
+    h += '<div style="padding:11px 0;border-top:' + (i ? '1px solid var(--line2)' : '0') + '">';
+    h += '<div class="row" style="padding:0;border:0"><div class="av ' + (isVip?'gold':'') + '">' + (x.type==='escort'?'🏥':isVip?c.nat:'👤') + '</div>' +
+      '<div class="who"><b>' + esc(dispName(c)) + ' <span class="tiny">' + x.time + '</span></b>' +
+      '<small>' + esc(x.hospital || '병원 미정') + (x.dept ? ' · ' + esc(x.dept) : '') + '</small>' +
+      '<div class="flags"><span class="flag ' + (st.sub>=5?'':(st.sub>=2?'gold':'')) + '">' + esc(st.name) + '</span><span class="flag">' + (st.docs===4?'서류 4/4':('서류 ' + st.docs + '/4')) + '</span>' + (isVip?'<span class="flag gold">🌐 외국인·VIP</span>':'') + '</div></div>' +
+      '<div class="right">' + badge(st.sub>=5?'완료':st.sub+'/5','') + '</div></div>';
+    h += '<div class="pillrow" style="margin-top:8px">' +
+      '<button class="' + (st.trip.pickup?'on':'') + '" data-act="esc-quick" data-rid="' + x.cid + '" data-v="pickup"><span class="ic">🚕</span>출발' + (st.trip.pickup?' ' + esc(st.trip.pickup):'') + '</button>' +
+      '<button class="' + (st.trip.arrived?'on':'') + '" data-act="esc-quick" data-rid="' + x.cid + '" data-v="arrived"><span class="ic">🏥</span>도착' + (st.trip.arrived?' ' + esc(st.trip.arrived):'') + '</button>' +
+      '<button class="' + (st.trip.back?'on':'') + '" data-act="esc-quick" data-rid="' + x.cid + '" data-v="back"><span class="ic">🏠</span>귀가' + (st.trip.back?' ' + esc(st.trip.back):'') + '</button></div>';
+    h += '<div class="btnrow" style="padding:0">' +
+      '<button class="btn sm pri" data-act="esc-open" data-rid="' + x.cid + '">동행 진행 →</button>' +
+      '<button class="btn sm ghost" data-act="esc-quick" data-rid="' + x.cid + '" data-v="docs">📁 서류함</button></div>';
+    h += '<div class="btnrow" style="padding:2px 0 0">' +
+      '<button class="btn sm ghost" data-act="esc-quick" data-rid="' + x.cid + '" data-v="timeline">🕒 타임라인</button>' +
+      '<button class="btn sm ghost" data-act="esc-quick" data-rid="' + x.cid + '" data-v="share">💊 처방전·결과 공유</button>' +
+      '<button class="btn sm ghost" data-act="esc-quick" data-rid="' + x.cid + '" data-v="sbar">📋 SBAR</button></div>';
+    h += '</div>';
+  }
+  h += '</div>';
+
+  h += '<div class="card"><div class="card-h">동행 도구</div><div class="tiles">';
+  h += '<button class="tile" data-act="go-booking"><div class="k">🏥 병원·의원</div><div class="v" style="font-size:0.9rem;font-weight:700">심평원 자료·길찾기</div></button>';
+  h += '<button class="tile" data-act="go-handoff"><div class="k">📋 SBAR 인계팩</div><div class="v" style="font-size:0.9rem;font-weight:700">1분 인계·인수</div></button>';
+  h += '<button class="tile" data-act="sc-manual" data-v="escort"><div class="k">📔 동행 SOP</div><div class="v" style="font-size:0.9rem;font-weight:700">7단계·금지선</div></button>';
+  h += '<button class="tile" data-act="er-manual" data-rid="' + (list.length ? list[0].cid : (DB.clients[0]?DB.clients[0].id:'')) + '" style="background:#FDECEC"><div class="k" style="color:#8E211A">🚨 119 연계 매뉴얼</div><div class="v" style="font-size:0.9rem;font-weight:700;color:#8E211A">자동 브리핑·신고</div></button>';
+  h += '</div></div>';
+
+  h += '<div class="safebox">🏥 동행 트랙은 <b>이동·원무·진료 동석</b>만 담당합니다. 진단·처방·투약 결정은 의료진 소관이며, 개인 자차 유상운송·환자 없는 처방전 대리수령은 하지 않습니다.</div>';
+  return h;
+}
+function intlClients(){
+  var out = [];
+  for (var i=0;i<DB.clients.length;i++){
+    var c = DB.clients[i];
+    if (c.tier.indexOf('VIP') === 0 || isForeignClient(c)) out.push(c);
+  }
+  return out;
+}
+function intlTrackBody(){
+  var vips = intlClients(), i;
+  var lang = VIEW.vlang || DB.settings.lang || 'en';
+  if (!VIEW.vlang && lang === 'ko') lang = 'en';
+  var locked = 0, ready = 0;
+  for (i=0;i<vips.length;i++){ if (isForeignClient(vips[i]) && !residentOk(vips[i])) locked++; else ready++; }
+  var h = '<div class="trkhero gold"><div class="k">③ 외국인 VIP 의전 트랙 · FOREIGN VIP PROTOCOL</div>';
+  h += '<h2>의전 고객 ' + vips.length + '명 · 체류 확인 ' + ready + ' · 잠금 ' + locked + '</h2>';
+  h += '<p>즉시 통역 → 국내 거주·체류 확인 → 영문 서류·진료 의전 → 외국인 전용 안내</p>';
+  h += '<div><span class="trkchip">' + langLabel(lang) + '</span><span class="trkchip">실명 마스킹 ' + (DB.settings.mask?'ON':'OFF') + '</span><span class="trkchip">여권·영문 서류</span></div>';
+  h += '<div class="row2"><button class="btn" data-act="go-trans">🎙️ 즉시 통역</button><button class="btn ghostline" data-act="sc-manual" data-v="intl">📔 의전 SOP</button></div></div>';
+
+  h += '<div class="card" style="background:' + (locked ? '#FFF8E6' : '#F4F8F9') + '"><div class="card-h" style="color:' + (locked ? '#8C6A25' : 'var(--pri)') + '">🔒 국내 거주·체류 확인 잠금 <span class="r">' + (locked ? locked + '명 잠금' : '전원 확인') + '</span></div>';
+  h += '<div class="sub-t" style="margin:-2px 0 8px">외국인등록·국민건강보험 가입이 확인되지 않은 방한 외국인 환자는 유치업자·유치의료기관 등록 전까지 <b>의원 연결·진료실 브리핑·영문 서류 발급</b>이 잠깁니다. (의료해외진출법 제6조)</div>';
+  for (i=0;i<vips.length;i++){
+    var c = vips[i], ok = (isForeignClient(c) && !residentOk(c)) ? false : true;
+    h += '<button class="row" data-act="open-client" data-rid="' + c.id + '" style="width:100%"><div class="av gold">' + esc(c.nat) + '</div>' +
+      '<div class="who"><b>' + esc(dispName(c)) + ' <span class="tiny">' + c.age + '세</span></b><small>' + esc(langLabel(c.lang)) + ' · ' + esc(c.tier) + ' · ' + (ok ? '거주·체류 확인됨' : '국내 거주 미확인') + '</small></div>' +
+      '<div class="right">' + (ok ? badge('열림','good') : badge('🔒 잠금','warn')) + '</div></button>';
+  }
+  h += '</div>';
+
+  h += '<div class="trkprinc gold"><div class="t">🌐 외국인 VIP 의전 원칙</div><ul>' +
+    '<li><b>즉시 통역</b> — 진료실·원무에서 바로 쓰는 양방향 통역(TTS)을 영어 기본, 中·日 즉시 전환.</li>' +
+    '<li><b>체류 확인 먼저</b> — 국내 거주·건보 확인 전에는 의원 연결·브리핑·영문 서류를 열지 않습니다.</li>' +
+    '<li><b>영문 서류·진료 의전</b> — 수행확인서·영수증·복약 안내를 고객 언어로 함께 제시합니다.</li></ul></div>';
+
+  h += '<div class="card"><div class="card-h">의전 도구</div><div class="tiles">';
+  h += '<button class="tile gold" data-act="go-trans"><div class="k">🎙️ 즉시 통역</div><div class="v" style="font-size:0.88rem">양방향 TTS · EN/中文/日本語</div></button>';
+  h += '<button class="tile" data-act="vip-brief"><div class="k">📋 동시 브리핑</div><div class="v" style="font-size:0.88rem">의사 + 고객</div></button>';
+  h += '<button class="tile" data-act="vip-receipt"><div class="k">🧾 영문 수행확인서</div><div class="v" style="font-size:0.88rem">인쇄·PDF</div></button>';
+  h += '<button class="tile" data-act="vip-docs"><div class="k">📁 여권·서류함</div><div class="v" style="font-size:0.88rem">마스킹 제시</div></button>';
+  h += '<button class="tile" data-act="sc-manual" data-v="intl"><div class="k">📔 외국인 전용 안내</div><div class="v" style="font-size:0.88rem">금지선·체류 확인</div></button>';
+  h += '<button class="tile" data-act="go-vip"><div class="k">👑 VIP 상세</div><div class="v" style="font-size:0.88rem">언어·마스킹 설정</div></button>';
+  h += '</div></div>';
+
+  var ph = PHRASES[0];
+  h += '<div class="card"><div class="card-h">고객에게 보여줄 인사말 <span class="r">' + langLabel(lang) + '</span></div>';
+  h += '<div class="duo"><div class="p ko"><div class="k">한국어</div><div class="t" style="font-size:0.88rem">' + esc(ph.ko) + '</div></div>';
+  h += '<div class="p fo"><div class="k">' + langLabel(lang) + '</div><div class="t" style="font-size:0.88rem">' + esc(trOf(ph, lang)) + '</div></div></div>';
+  h += '<button class="btn sm ghost mt8" data-act="speak-text" data-v="' + esc(trOf(ph, lang)).replace(/"/g,'') + '" data-l="' + lang + '">🔊 읽어주기</button></div>';
+
+  h += '<div class="safebox">🌐 외국인 VIP 트랙은 통역·의전·서류만 담당합니다. 의료 판단·유치·알선은 하지 않으며, 수수료 0원입니다.</div>';
+  return h;
+}
+/* 트랙별 SOP 요약(모달) — 실무 매뉴얼의 트랙 SOP와 같은 순서 */
+function trkSopModal(kind){
+  var data = {
+    escort: { t:'🏥 병원 동행 트랙 SOP (7단계)',
+      rows:[['1','사전 확인','동행 일정·서류함 4종·이동수단 합법 여부'],['2','출발 체크','픽업 시각 기록 · 승하차 보조 확인'],['3','도착·접수','원무 프리패스 서류함 제시 · 접수·수납'],['4','대기','진료실 브리핑 미리보기 · 통역 준비'],['5','진료','의사 브리핑 · 변경 처방 기록(판단 금지)'],['6','귀가','처방전·결과 공유 · 교통 실비 정리'],['7','인계','SBAR 1분 인계팩 저장 · 보호자 리포트']],
+      ban:['진단·처방·투약 결정 대신 판단','개인 자차 유상운송','환자 없이 처방전 대리수령','병원 추천·알선·수수료'] },
+    intl: { t:'🌐 외국인 VIP 의전 트랙 SOP',
+      rows:[['1','체류 확인','외국인등록·국민건강보험 확인 → 미확인 시 잠금'],['2','언어 설정','고객 언어(EN/中文/日本語) 선택 · 실명 마스킹'],['3','통역','즉시 통역(TTS)으로 원무·진료실 응대'],['4','브리핑','의사 한국어 / 고객 자국어 동시 브리핑'],['5','서류','영문 수행확인서·영수증·복약 안내 PDF'],['6','안내','외국인 전용 안내 · 응급 119 통역 지원 안내'],['7','인계','SBAR 인계팩 · 언어·체류 확인 상태 함께 인계']],
+      ban:['유치업자·유치의료기관 등록 전 의원 연결','여권·외국인등록번호 노출(마스킹 해제 남용)','의료 통역을 넘어선 진단·처방 설명','알선·수수료'] }
+  }[kind === 'intl' ? 'intl' : 'escort'];
+  var b = '<div class="tiny" style="margin-bottom:8px">실무 매뉴얼 트랙 SOP와 같은 순서입니다. 현장에서 이 순서만 보시면 됩니다.</div>';
+  for (var i=0;i<data.rows.length;i++){
+    b += '<div class="kv"><span class="k">' + data.rows[i][0] + '. ' + data.rows[i][1] + '</span><span class="v" style="font-weight:600;font-size:0.765rem;text-align:right;max-width:62%">' + data.rows[i][2] + '</span></div>';
+  }
+  b += '<div class="divider"></div><div class="tiny" style="font-weight:700;color:#8E211A;margin-bottom:4px">금지선</div>';
+  for (var j=0;j<data.ban.length;j++) b += '<div class="tiny" style="color:#8E211A;line-height:1.6">· ' + data.ban[j] + '</div>';
+  modal(data.t, b, [{ label:'닫기', cls:'ghost' }]);
+}
+/* 처방전·결과 공유(모달) */
+function escortShareModal(cid){
+  var c = cl(cid), st = escortStateOf(cid), v = st.v;
+  var lines = [];
+  lines.push('[' + dispName(c) + ' · ' + md(shift(0)) + ' 동행 결과]');
+  lines.push('· 방문: ' + ((assignOf(cid)||{}).hospital || '병원') + ' ' + ((assignOf(cid)||{}).dept || ''));
+  lines.push('· 처방·검사 메모: ' + (st.rx || '기록 없음'));
+  if (v && v.bpS) lines.push('· 측정: 혈압 ' + v.bpS + '/' + v.bpD + ' · 혈당 ' + v.glucose + ' · 체온 ' + v.temp + '℃');
+  lines.push('· 다음 내원: ' + (c.next || '미정'));
+  lines.push('· 보호자 안내: 처방전·영수증은 고객 보관, 궁금한 점은 담당 간호사에게 연락 주세요.');
+  var txt = lines.join('\n');
+  var b = '<div class="quote" style="white-space:pre-wrap;font-size:0.78rem">' + esc(txt) + '</div>' +
+    '<div class="tiny" style="margin-top:8px">처방·검사 결정은 의료진 소관입니다. 앱은 전달 문장만 정리합니다.</div>';
+  modal('💊 처방전·결과 공유', b, [
+    { label:'📋 복사', cls:'pri', fn:function(){ copyText(txt); closeModal(); toast('복사했어요 · 보호자 톡에 붙여넣기'); } },
+    { label:'🖨 인쇄·PDF', cls:'ghost', fn:function(){ closeModal(); VIEW.cid = cid; go('pharmPrint'); } },
+    { label:'닫기', cls:'ghost' }
+  ]);
+}
+function escortSbarModal(cid){
+  var pack = sbarPack(cid), st = escortStateOf(cid);
+  var txt = pack.text + '\n· 동행 단계: ' + st.name + ' · 서류함 ' + st.docs + '/4' + (st.rx ? '\n· 처방·검사: ' + st.rx : '');
+  modal('📋 SBAR 1분 인계', '<div class="quote" style="white-space:pre-wrap;font-size:0.78rem">' + esc(txt) + '</div>', [
+    { label:'📋 복사', cls:'pri', fn:function(){ copyText(txt); closeModal(); toast('SBAR 복사 · 인계에 붙여넣기'); } },
+    { label:'인계팩 보기', cls:'ghost', fn:function(){ closeModal(); go('handoff'); } },
+    { label:'닫기', cls:'ghost' }
+  ]);
+}
+function modeTabs(){ return trackTabs(); }
 function careStepSum(c){
   var cur = VIEW.cstep || 1;
   var items = [
@@ -6446,6 +6710,11 @@ function careHomeBody(){
   h += '<h2 style="font-size:1.24rem">담당 ' + c.n + '명 <span style="font-size:0.8rem;color:#CBD4E6">/ 상한 ' + REMOTE_CAP + '명</span></h2>';
   h += '<p>' + (c.red ? '🚨 레드플래그 ' + c.red + '명 즉시 연결 · ' : '') + '주의 관찰 ' + c.watch + '명 · 답장 대기 ' + c.waiting + '건</p>';
   h += '<div class="btnrow"><button class="btn" data-act="care-step" data-v="1">① 09:00 살피기 시작 →</button><button class="btn ghostline" data-act="care-manual">📔 매뉴얼</button></div></div>';
+  h += '<div class="trkprinc" style="margin-top:-2px"><div class="t">🏠 재택 트랙 원칙 — 담당 전담 유지</div><ul>' +
+    '<li><b>1인 15명 관제</b> — 레드플래그·응답 지연(SLA)만 경보로 올립니다.</li>' +
+    '<li><b>담당 전담 유지</b> — 특별한 고객 요청이 없으면 같은 담당이 계속 살킵니다.</li>' +
+    '<li><b>동행 시에만 백업 인계</b> — 전담이 동행을 나가면 직전 SBAR 인계지로 백업이 이어받습니다.</li></ul>' +
+    '<button class="btn sm ghost mt8" data-act="care-mode" data-v="visit" style="width:100%">📋 방문·동행 현장 루틴 보드 열기</button></div>';
   h += careStepSum(c);
   var step = VIEW.cstep || 1;
   if (step === 1) h += careStep1(list);
@@ -6703,7 +6972,35 @@ function viewCareTalk(){
 /* ---------- 재택 루틴 동작 ---------- */
 function careActions(act, el, v){
   var rid = el.getAttribute('data-rid') || '';
-  if (act === 'care-mode'){ VIEW.cmode = (v === 'visit' ? 'visit' : 'home'); render(); return true; }
+  /* v3.3 3트랙 전환 */
+  if (act === 'track'){ setTrack(v); render(); return true; }
+  if (act === 'sc-manual'){ trkSopModal(v); return true; }
+  if (act === 'esc-open'){
+    VIEW.cid = rid || v; var fx = ensureForm(VIEW.cid); VIEW.esc = (fx.escort && fx.escort.stage) ? Math.min(5, fx.escort.stage) : 1;
+    jump('escort'); render(); return true;
+  }
+  if (act === 'esc-quick'){
+    var qk = el.getAttribute('data-v'), qcid = rid || VIEW.cid;
+    VIEW.cid = qcid;
+    if (qk === 'docs'){ jump('docs'); render(); return true; }
+    if (qk === 'timeline'){ modal('🕒 ' + dispName(cl(qcid)) + ' 동행 타임라인', tripTimeline(qcid), [{ label:'닫기', cls:'ghost' }]); return true; }
+    if (qk === 'share'){ escortShareModal(qcid); return true; }
+    if (qk === 'sbar'){ escortSbarModal(qcid); return true; }
+    var fq = ensureForm(qcid);
+    if (!fq.escort.trip) fq.escort.trip = {};
+    if (qk === 'pickup' && !fq.escort.transport){
+      VIEW.esc = 1; jump('escort'); render();
+      toast('이동수단을 먼저 고른 뒤 출발을 기록합니다');
+      return true;
+    }
+    fq.escort.trip[qk] = nowHM();
+    if (qk === 'arrived') fq.escort.stage = Math.max(fq.escort.stage || 0, 2);
+    if (qk === 'back'){ fq.escort.stage = 5; rtOf(qcid).on.escort = 1; }
+    saveDraft(); upsertVisit(); save(); render(true);
+    toast(qk === 'pickup' ? '출발 기록 · ' + fq.escort.trip[qk] : qk === 'arrived' ? '병원 도착 기록 · ' + fq.escort.trip[qk] : '귀가 완료 기록 · ' + fq.escort.trip[qk]);
+    return true;
+  }
+  if (act === 'care-mode'){ setTrack('care'); VIEW.cmode = (v === 'visit' ? 'visit' : 'home'); render(); return true; }
   if (act === 'care-step'){ VIEW.cstep = parseInt(v, 10) || 1; render(true); return true; }
   if (act === 'care-manual'){ careManualModal(); return true; }
   if (act === 'care-red5'){ careRed5Modal(); return true; }
@@ -7342,7 +7639,7 @@ function handleAction(act, el){
     case 'r-track': VIEW.rtrack = v; render(true); break;
     case 'assign-track': VIEW.atrack = v; render(true); break;
     case 'go-adminbookings': case 'go-adminBookings': go('adminBookings'); break;
-    case 'go-vip': go('vip'); break;
+    case 'go-vip': VIEW.track = 'intl'; if (DB.settings) DB.settings.track = 'intl'; go('vip'); break;
     case 'go-trans':
       if (el.getAttribute('data-rid')) VIEW.cid = el.getAttribute('data-rid');
       VIEW.tlang = VIEW.tlang || (VIEW.cid ? cl(VIEW.cid).lang : DB.settings.lang); if (VIEW.tlang==='ko') VIEW.tlang='en';
@@ -8351,6 +8648,9 @@ if (!DB.life) DB.life = seedLife();
 if (!DB.pt) DB.pt = seedPt();
 if (!DB.care) DB.care = seedCare();
 VIEW.cmode = VIEW.cmode || 'home'; VIEW.cstep = VIEW.cstep || 1;
+/* v3.3 3트랙 — 마지막으로 쓰던 트랙을 이어서 엽니다 */
+VIEW.track = VIEW.track || (DB.settings && DB.settings.track) || 'care';
+if (VIEW.track !== 'care' && VIEW.track !== 'escort' && VIEW.track !== 'intl') VIEW.track = 'care';
 if (!DB.consents) DB.consents = seedConsents();
 if (!DB.ratings){ DB.ratings = seedRatings(); }
 if (!DB.concierges){ DB.concierges = []; }

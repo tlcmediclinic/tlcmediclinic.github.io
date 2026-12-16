@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>마음 케어 v3.2 · 환자·보호자 앱 · TLC Healthcare</title>
+<title>마음 케어 v3.3 · 환자·보호자 앱 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v3.2';</script>
+<script>window.APP_VERSION = 'v3.3';</script>
 <meta name="description" content="티엘씨헬스케어 환자·보호자용 마음 케어 앱 — 마음 날씨·수면 체크인, 활력징후 확인, 식단·운동·수분 기록, 마음 일기·녹음, 담당 간호사 1:1 톡, 보호자 일일 안심 리포트.">
 <meta name="theme-color" content="#3E2A20">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -39,6 +39,7 @@ input,textarea{font:inherit;color:inherit}
 .iconbtn{width:44px;height:44px;border-radius:13px;background:#fff;box-shadow:var(--shadow);font-size:1.06rem;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .vbadge{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#3E2A20,#241610);color:#F3DDD0;font-size:0.765rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid #CD9D86;white-space:nowrap;flex:0 0 auto}
 .vbadge i{width:5px;height:5px;border-radius:50%;background:#7BD8A8;display:block}
+.langbtn{width:44px;height:44px;border-radius:13px;background:#fff;box-shadow:var(--shadow);font-size:0.8rem;font-weight:700;color:#3E2A20;display:flex;align-items:center;justify-content:center;flex:0 0 auto;letter-spacing:.02em}
 .modebar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border-radius:16px;padding:5px;box-shadow:var(--shadow);margin:2px 0 11px}
 .modebar button{min-height:56px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:0.8rem;font-weight:700;color:var(--muted);background:transparent;padding:4px}
 .modebar button .ic{font-size:1.06rem}
@@ -190,10 +191,72 @@ input,textarea{font:inherit;color:inherit}
 (function(){
 'use strict';
 var KEY = 'rnhoya.vip-concierge.v2';      /* 업무용 앱(smart-homecare/)과 같은 저장소 — 같은 오리진 */
-var VERSION = '3.2';
+var VERSION = '3.3';
 var BUILD_DATE = '2026-12-16';
 var MODEKEY = 'rnhoya.family.mode';
 var ME = { name:'김하늘', role:'TLC 컨시어지 간호사', spec:'내과·노인간호' };
+/* v3.3 한·영 언어 전환 — 외국인 VIP 고객·보호자용 최소 보완(핵심 라벨 중심) */
+var LANGKEY = 'rnhoya.family.lang';
+var LANG = (function(){ try { return localStorage.getItem(LANGKEY)==='en' ? 'en' : 'ko'; } catch(e){ return 'ko'; } })();
+var ENMAP = {
+  '본인(환자)':'Patient', '마음·수면·기록':'Mood · Sleep', '보호자':'Guardian', '안심 리포트·톡':'Report · Chat',
+  '마음 케어':'Mind Care', '보호자 안심':'Guardian Care',
+  '오늘':'Today', '마음':'Mind', '내 기록':'My Records', '간호사 톡':'Chat', '안심 리포트':'Report', '현장 사진':'Photos',
+  '가족 코드':'Family Code', '발급받은 4자리 코드를 입력하세요':'Enter your 4-digit family code', '전체 삭제':'Clear',
+  '오늘 마음 & 수면':'Today Mood & Sleep', '아직 기록 전':'Not saved yet', '기록됨':'saved',
+  '정답은 없어요. 지금 느껴지는 그대로 눌러 주세요.':'No right answer. Just tap how you feel now.',
+  '오늘 마음 날씨':'Today’s mood', '어젯밤 잠은 어떠셨어요?':'How did you sleep last night?',
+  '오늘 마음 남기기':'Save today’s mood', '오늘 기록 다시 저장':'Save again',
+  '맑음':'Sunny', '평온':'Calm', '흐림':'Cloudy', '지침':'Tired', '비':'Rainy', '불안':'Anxious',
+  '푹 잤어요':'Slept well', '자주 깼어요':'Woke often', '거의 못 잤어요':'Hardly slept',
+  '오늘 한눈에':'Today at a glance', '어젯밤 수면':'Sleep last night', '마음 날씨':'Mood',
+  '자가 혈압':'Blood pressure', '수분 섭취':'Water', '아직':'Not yet', '시간':'h',
+  '오늘도 천천히 시작해요.':'Take it slow today.',
+  '늦은 시간까지 깨어 계시네요. 편안히 쉬어요.':'You are up late. Rest well.',
+  '좋은 아침이에요. 오늘도 천천히 시작해요.':'Good morning. Take today slowly.',
+  '점심 드시고 잠깐 쉬어 가요.':'Have lunch and take a short rest.',
+  '오후에도 편안한 하루 보내고 계세요?':'How is your afternoon going?',
+  '저녁이에요. 오늘 하루 어땠는지 들려주세요.':'Good evening. Tell me about your day.',
+  '오늘 하루도 수고 많으셨어요. 마음을 내려놓고 쉬어요.':'You did well today. Rest your mind.',
+  '간호사가 남긴 말':'Message from your nurse', '답장 남기기 · 1:1 톡':'Reply · 1:1 chat',
+  '오늘 해 볼 수 있는 것':'Things you can do today', '💗 마음 일기':'💗 Mind diary', '오늘 마음 적기':'Write your mind',
+  '🎙️ 마음 녹음':'🎙️ Voice note', '목소리로 남기기':'Leave a voice note', '📈 내 기록':'📈 My records',
+  '혈압·수면·생활':'BP · sleep · daily', '💬 간호사 1:1 톡':'💬 1:1 chat', '편하게 말 걸기':'Say hello anytime',
+  '오늘의 생활 기록':'Today’s daily record', '천천히 남겨요':'Take your time',
+  '① 아침 식사':'① Breakfast', '① 점심 식사':'① Lunch', '① 저녁 식사':'① Meal',
+  '잘 먹었어요':'Ate well', '반만 먹었어요':'Half', '거의 못 먹었어요':'Barely ate',
+  '💧 한 컵 마셨어요':'💧 One glass', '③ 오늘 움직임':'③ Activity',
+  '오늘 측정값 남기기':'Save today’s reading', '자가측정 남기기':'Add a reading',
+  '최근 혈압':'Recent BP', '최근 7일 수면':'Sleep · last 7 days',
+  '대화':'Conversation', '마음 남기기':'Save my mind',
+  '📋 오늘의 안심 리포트':'📋 Today’s care report', '🌙 수면 · 마음 요약':'🌙 Sleep & mood',
+  '🍚 오늘 생활':'🍚 Today living', '식사':'Meals', '수분':'Water', '활동':'Activity',
+  '⭐ 오늘 서비스 평가':'⭐ Rate today’s service', '평가 보내기':'Send rating',
+  '📞 담당 간호사':'📞 Your nurse', '담당':'Nurse', '다음 일정':'Next visit',
+  '📷 현장 전송 사진':'📷 Photos from the visit', '아직 전송된 사진이 없습니다':'No photos yet',
+  '현장 사진':'Photos', '보호자 · 간호사 톡':'Guardian · nurse chat', '간호사 1:1 톡':'1:1 nurse chat'
+};
+function T(s){ return LANG==='en' ? (ENMAP[s] || s) : s; }
+function translateDom(){
+  if (LANG !== 'en') return;
+  var root = document.getElementById('app');
+  if (!root || !document.createTreeWalker) return;
+  var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+  while ((n = w.nextNode())) list.push(n);
+  for (var i=0;i<list.length;i++){
+    var raw = list[i].nodeValue, t = raw.trim();
+    if (!t) continue;
+    if (Object.prototype.hasOwnProperty.call(ENMAP, t)) list[i].nodeValue = raw.replace(t, ENMAP[t]);
+  }
+  var ins = root.querySelectorAll('[placeholder]');
+  for (var j=0;j<ins.length;j++){
+    var ph = ins[j].getAttribute('placeholder');
+    if (Object.prototype.hasOwnProperty.call(ENMAP, ph)) ins[j].setAttribute('placeholder', ENMAP[ph]);
+  }
+}
+function langBtn(){
+  return '<button class="langbtn" data-act="lang" aria-label="언어 전환 / Language">' + (LANG==='en' ? '한' : 'EN') + '</button>';
+}
 var VIEW = { name:'gate', tab:'home', mode:'pt', cid:null, mood:'', sleepH:null, sleepQ:'', draft:'', chatDraft:'', mealSlot:'', stars:0, tags:[] };
 var DB = null, SESS = { cid:null }, BUF = '', LOCK = { fails:0, until:0 }, SYNCREV = '';
 var PTREC = { mr:null, chunks:[], t0:0, timer:null };
@@ -398,7 +461,7 @@ function topbar(title, sub, right){
     '<span class="vbadge"><i></i>v'+VERSION+'</span>'+(right||'')+'</div>';
 }
 function footer(){
-  return '<div class="footer"><span class="fver">마음 케어 v'+VERSION+'</span><br>운영 <b>티엘씨 메디컬그룹 · 티엘씨헬스케어</b><br>아이디어·기획 김효숙 · RN Hoya · 최종배포 '+BUILD_DATE+'<br>환자·보호자용 · 시범 프로토타입<br>기록은 이 기기의 브라우저 저장소에만 보관됩니다.<br>ⓒ 티엘씨 메디컬그룹 · 아이디어·기획 김효숙</div>';
+  return '<div class="footer"><span class="fver">마음 케어 v'+VERSION+'</span><br>운영 <b>티엘씨 메디컬그룹 · 티엘씨헬스케어</b><br>아이디어·기획 김효숙 · RN Hoya · 최종배포 '+BUILD_DATE+'<br>환자·보호자용 · 시범 프로토타입<br>기록은 이 기기의 브라우저 저장소에만 보관됩니다.<br>'+(LANG==='en'?'English mode: key labels only (prototype).<br>':'')+'ⓒ 티엘씨 메디컬그룹 · 아이디어·기획 김효숙</div>';
 }
 function modeBar(){
   var m=VIEW.mode;
@@ -420,7 +483,7 @@ function nav(active){
 function head(){
   var c=cl(SESS.cid);
   return topbar(VIEW.mode==='gd'?'보호자 안심':'마음 케어', (c?c.name:'고객')+' 님 · '+md(shift(0))+'('+wd(shift(0))+') '+nowHM(),
-    '<button class="iconbtn" data-act="logout" aria-label="나가기">⏻</button>') + modeBar();
+    langBtn()+'<button class="iconbtn" data-act="logout" aria-label="나가기">⏻</button>') + modeBar();
 }
 
 /* ===== 입장 ===== */
@@ -744,6 +807,7 @@ function draftText(){ var el=document.getElementById('diaryText'); if(el) VIEW.d
 function act(a, el, v){
   var cid=SESS.cid;
   if (a==='mode'){ VIEW.mode=v; try{ localStorage.setItem(MODEKEY, v); }catch(e){} VIEW.tab = v==='gd'?'gdReport':'home'; render(); return; }
+  if (a==='lang'){ LANG = (LANG==='en' ? 'ko' : 'en'); try{ localStorage.setItem(LANGKEY, LANG); }catch(e){} render(true); toast(LANG==='en' ? 'English mode · key labels' : '한국어 모드'); return; }
   if (a==='tab'){ VIEW.tab=v; render(); return; }
   if (a==='mood'){ VIEW.mood=v; render(true); return; }
   if (a==='sleep-h'){
@@ -879,6 +943,7 @@ function render(keep){
   var y=window.pageYOffset||0;
   app.innerHTML=h;
   if (keep) window.scrollTo(0,y); else window.scrollTo(0,0);
+  try { translateDom(); } catch(e){}
   var dt=document.getElementById('diaryText');
   if (dt) dt.addEventListener('input', function(){ VIEW.draft=this.value; });
   var ci=document.getElementById('chatIn');
