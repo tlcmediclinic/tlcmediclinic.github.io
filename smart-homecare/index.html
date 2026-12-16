@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v3.1 · TLC Healthcare</title>
+<title>스마트 VIP 컨시어지 v3.2 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v3.1';</script>
+<script>window.APP_VERSION = 'v3.2';</script>
 <meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 위탁 파트너 가용·배정 관리 · 건강보험심사평가원 공개자료 기반 병원·의원 검색. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#0D1F4F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -707,7 +707,7 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '3.1';
+var VERSION = '3.2';
 var BUILD_DATE = '2026-12-16';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
@@ -4675,7 +4675,7 @@ function viewAdmin(){
          '</div><div class="right">' + (rs.over?badge('상한 초과','bad'):(rs.late?badge('지연(SLA)','warn'):badge('정상','good'))) + '</div></button>';
   }
   if (!anyRemote) h += '<div class="empty">원격 담당 고객이 없습니다</div>';
-  h += '<div class="hintbox" style="margin-top:9px">🔒 현장(방문·동행) 배정은 <b>같은 시간대 중복 배정이 차단</b>되고, 긴급 재배정 후보에서는 <b>이동·방문·동행 중인 컨시어지가 자동 제외</b>됩니다.</div>';
+  h += '<div class="hintbox" style="margin-top:9px">🔒 현장(방문·동행) 배정은 <b>같은 시간대 중복 배정이 차단</b>되고, 긴급 재배정 후보에서는 <b>이동·방문·동행 중인 컨시어지가 자동 제외</b>됩니다.<br>👥 전담 매칭은 <b>특별한 고객 요청이 없으면 유지</b>하고, 교체는 고객 요청·수행 불가 시에만 <b>고객(보호자) 사전 안내·컨펌 후</b> 확정합니다.</div>';
   h += '</div>';
 
   /* 오늘 예약 관제 (담당·상태·수행내용) */
@@ -4779,10 +4779,14 @@ function viewReassign(){
   }
   var c = cl(req.cid), fg = concierge(req.from), a = assignOf(req.cid);
   VIEW.reqCid = req.cid;
+  /* v3.2: 고객 사전 안내·컨펌은 요청(고객) 건별로 따로 받습니다 — 다른 건으로 넘어가면 다시 확인 */
+  if (VIEW.custFor !== req.id){ VIEW.custFor = req.id; VIEW.custOk = false; VIEW.custAt = ''; }
+  var custOk = !!VIEW.custOk;
   if (req.status === '완료'){
     var toC = concierge(req.to);
     h += '<div class="card" style="background:#F6FAFD"><div class="card-h" style="color:#1D7A5C">✅ 재배정 완료 <span class="r">' + (req.doneAt||'') + '</span></div>';
     h += '<div class="sub-t" style="color:#1D7A5C">' + esc(dispName(c)) + ' 고객을 <b>' + (toC?toC.name:req.to) + '</b> 컨시어지에게 재배정했습니다. SBAR 인계팩과 동행 서류함 ' + docsReadyCount(req.cid) + '/4도 함께 이관됐습니다.</div>';
+    if (req.custOk) h += '<div class="tiny" style="color:#1D7A5C;margin-top:6px">☎️ 고객(보호자) 사전 안내·컨펌 완료 · ' + esc(req.custOk) + '</div>';
     h += '<div class="btnrow"><button class="btn sm pri" data-act="go-handoff">인계팩 보기</button><button class="btn sm ghost" data-act="go-admin">관제탑으로</button></div></div>';
     h += footer() + '</div>';
     return h;
@@ -4793,6 +4797,18 @@ function viewReassign(){
   h += '<div class="kv" style="border-color:#F0C9C5"><span class="k" style="color:#8E211A">일정</span><span class="v" style="color:#8E211A">' + (a?a.time+' '+typeInfo(a.type).name:'') + (a&&a.hospital?' · '+a.hospital:'') + '</span></div>';
   if (req.memo) h += '<div class="kv" style="border-color:#F0C9C5"><span class="k" style="color:#8E211A">메모</span><span class="v" style="color:#8E211A">' + esc(req.memo) + '</span></div>';
   h += '</div>';
+
+  /* v3.2 전담 매칭 유지 원칙 — 특별한 고객 요청이 없으면 같은 전담 컨시어지가 계속 담당 */
+  h += '<div class="card" style="background:#F4F7FC"><div class="card-h">👥 전담 매칭 유지 원칙 <span class="r">기본</span></div>';
+  h += '<div class="sub-t" style="color:#33415C;white-space:normal;overflow:visible;text-overflow:clip">한 번 매칭된 고객은 <b>특별한 고객 요청이 없으면 같은 전담 컨시어지가 계속</b> 담당합니다. 교체는 <b>① 고객의 교체 요청</b> 또는 <b>② 담당 컨시어지의 수행 불가(질병·부득이한 일정 등)</b>일 때만 진행합니다.</div>';
+  h += '<div class="flags" style="margin-top:8px"><span class="flag" style="background:#fff;color:#33415C">① 사유 확인</span><span class="flag" style="background:#fff;color:#33415C">② 고객·보호자 안내</span><span class="flag" style="background:#FFF3D6;color:#8A5A00">③ 컨펌</span><span class="flag" style="background:#fff;color:#33415C">④ 긴급배정</span><span class="flag" style="background:#fff;color:#33415C">⑤ SBAR 1분 인계</span></div>';
+  h += '<div class="tiny" style="margin-top:7px">컨펌 없이 대체 인력을 임의 배정하지 않습니다. 교체 후에도 SBAR 1분 인계로 같은 서비스를 이어 갑니다.</div></div>';
+
+  /* v3.2 고객(보호자) 사전 안내·컨펌 — 완료 전에는 긴급배정 확정 잠금 */
+  h += '<div class="card" style="background:' + (custOk?'#F2F9F4':'#FDF7EA') + '"><div class="card-h" style="color:' + (custOk?'#1D7A5C':'#8A5A00') + '">☎️ 고객(보호자) 사전 안내·컨펌 <span class="r">' + (custOk?('완료 '+VIEW.custAt):'필수') + '</span></div>';
+  h += '<div class="sub-t" style="color:#33415C;white-space:normal;overflow:visible;text-overflow:clip">대체 인력을 배정하기 전에 고객(또는 보호자)에게 <b>교체 사유와 대체 가능 인력</b>을 안내하고 <b>동의</b>를 받습니다. 이 확인 전에는 아래 <b>긴급배정 확정이 잠깁니다.</b></div>';
+  h += '<div class="switchrow" style="box-shadow:none;padding:8px 0 0;margin:4px 0 0;border-top:1px solid var(--line2)"><div class="tx"><b>고객(보호자) 사전 안내 및 컨펌 완료</b><small>' + (custOk?'안내·동의 확인 완료 · '+VIEW.custAt:'체크해야 긴급배정을 확정할 수 있습니다') + '</small></div><button class="sw ' + (custOk?'on':'') + '" data-act="r-cust-confirm" aria-pressed="' + (custOk?'true':'false') + '"><i></i></button></div>';
+  h += '<div class="btnrow mt8"><button class="btn sm ghost" data-act="r-cust-say">📋 안내 멘트 복사</button></div></div>';
 
   var pack = sbarPack(req.cid);
   var careS = careLastSbar(req.cid);
@@ -4833,6 +4849,7 @@ function viewReassign(){
     elig.push(o0);
   }
   h += '<div class="card"><div class="card-h">재배정 가능 <span class="r">가능 ' + elig.length + '명 · 현장 제외 ' + excl.length + '명</span></div>';
+  if (!custOk) h += '<div class="hintbox" style="margin:0 0 9px">🔒 고객(보호자) 사전 안내·컨펌을 완료하면 배정 버튼이 열립니다. 컨펌 전에는 확정할 수 없습니다.</div>';
   if (!elig.length) h += '<div class="empty">지금 배정할 수 있는 컨시어지가 없습니다. 이동·방문·동행이 끝난 뒤 다시 시도하세요.</div>';
   for (var k=0;k<elig.length;k++){
     var o = elig[k], cg = o.cg, first = (k === 0);
@@ -4843,9 +4860,10 @@ function viewReassign(){
     h += '<div class="flags" style="margin-top:7px">' + remoteFlagHtml(cg.id) + '<span class="flag" style="background:#E4F2EB;color:#1D7A5C">현장 미출동 · 배정 가능</span></div>';
     h += traitSatLines(cg, rm.traits);
     h += '<div class="flags" style="margin-top:7px">' + cg.langs.map(function(x){ return '<span class="flag" style="background:' + (x==="KO"?'#F1F3F9':'#FBEFE8') + ';color:' + (x==="KO"?'#54607A':'#0D1F4F') + '">' + x + '</span>'; }).join('') + (langOk?'<span class="flag" style="background:#E4F2EB;color:#1D7A5C">고객 언어 가능</span>':'') + '</div>';
-    h += '<button class="btn sm ' + (first?'gold':'pri') + ' mt8" data-act="do-reassign" data-v="' + cg.id + '" data-r="' + req.id + '">' + (first?'1순위로 재배정':'이 컨시어지에게 재배정') + '</button></div>';
-  }
-  if (excl.length){
+    h += (custOk
+      ? '<button class="btn sm ' + (first?'gold':'pri') + ' mt8" data-act="do-reassign" data-v="' + cg.id + '" data-r="' + req.id + '">' + (first?'1순위로 재배정':'이 컨시어지에게 재배정') + '</button>'
+      : '<button class="btn sm ghost mt8" disabled>🔒 고객 컨펌 후 재배정 가능</button>') + '</div>';
+  }  if (excl.length){
     h += '<div class="lbl mt12">긴급 배정 제외</div>';
     for (var x1=0;x1<excl.length;x1++){
       var eo = excl[x1], ecg = eo.o.cg;
@@ -4866,6 +4884,11 @@ function doReassign(reqId, toId){
   for (i=0;i<DB.requests.length;i++) if (DB.requests[i].id===reqId) req = DB.requests[i];
   if (!req) return;
   var c = cl(req.cid), to = concierge(toId);
+  /* v3.2 필수 절차 가드 — 고객(보호자) 사전 안내·컨펌 없이는 긴급배정을 확정하지 않습니다 */
+  if (!VIEW.custOk){
+    modal('고객 컨펌이 먼저입니다', '긴급배정 전에 <b>고객(또는 보호자)에게 교체 사유와 대체 가능 인력</b>을 안내하고 동의를 받아야 합니다.<br><br>재배정 화면의 <b>「고객(보호자) 사전 안내 및 컨펌 완료」</b>를 체크한 뒤 다시 시도하세요.', [ { label:'확인', cls:'pri' } ]);
+    return;
+  }
   /* v2.8 위탁계약·자격·보험 미비 시 긴급 재배정 차단 */
   if (!cgEligible(to).ok){
     modal('재배정할 수 없습니다', '<b>' + esc(to.name) + '</b> 컨시어지: ' + esc(cgEligible(to).blocks.join(' · ')) + '<br><br>법적 준수 현황에서 갱신 기록 후 재배정하세요.', [ { label:'법적 준수 현황', cls:'pri', fn:function(){ closeModal(); go('legal'); } }, { label:'닫기', cls:'ghost' } ]);
@@ -4883,12 +4906,13 @@ function doReassign(reqId, toId){
     return;
   }
   for (var a=0;a<DB.assign.length;a++) if (DB.assign[a].cid===req.cid){ DB.assign[a].c = toId; DB.assign[a].offer = { status:'제안', at:nowHM(), from:'관리자' }; }
-  req.status = '완료'; req.to = toId; req.doneAt = nowHM();
+  req.status = '완료'; req.to = toId; req.doneAt = nowHM(); req.custOk = VIEW.custAt || nowHM();
   var pack = sbarPack(req.cid);
   var careLast = careLastSbar(req.cid);
   if (careLast && careLast.text) pack.text = pack.text + '\n\n[재택 원격 SBAR 인계지 · ' + md(careLast.date) + ']\n' + careLast.text.replace(/^\[SBAR 재택 인계 카드[^\]]*\]\n?/, '');
-  DB.handoffs.push({ id:'hf'+Date.now(), cid:req.cid, from:req.from, to:toId, at:nowHM(), pack:pack.text, docs:docsReadyCount(req.cid)+'/4', ack:false });
+  DB.handoffs.push({ id:'hf'+Date.now(), cid:req.cid, from:req.from, to:toId, at:nowHM(), pack:pack.text, docs:docsReadyCount(req.cid)+'/4', ack:false, custOk:req.custOk });
   save();
+  render(true);
   closeModal();
   modal('✅ 재배정 완료', '<b>' + esc(dispName(c)) + '</b> 고객을 <b>' + to.name + '</b> 컨시어지에게 재배정했습니다.<br><br>SBAR 인계팩과 동행 서류함 <b>' + docsReadyCount(req.cid) + '/4</b>이 자동 이관됐습니다.<div class="tiny" style="margin-top:8px">📩 새 담당자에게 <b>배정 제안</b>으로 전달했습니다. 수락하면 확정되고, 거절해도 불이익이 없습니다.</div><div class="quote" style="white-space:pre-wrap;font-size:0.765rem;margin-top:10px">' + esc(pack.text) + '</div>', [
     { label:'인계팩 확인', cls:'pri', fn:function(){ closeModal(); go('handoff'); } },
@@ -8013,9 +8037,23 @@ function handleAction(act, el){
       if (!dup) DB.requests.push({ id:'rq'+Date.now(), cid:'p3', from:'c2', reason:'갑작스러운 건강 문제', memo:'오전 발열로 방문이 어렵습니다. 욕창 처치 동행 일정입니다.', at:nowHM(), status:'요청' });
       save(); jump('admin'); render(); toast('데모 재배정 요청을 불러왔어요'); break;
     }
+    case 'r-cust-confirm': {
+      VIEW.custOk = !VIEW.custOk; VIEW.custAt = VIEW.custOk ? nowHM() : '';
+      render(true);
+      toast(VIEW.custOk ? '☎️ 고객(보호자) 사전 안내·컨펌 완료로 기록했습니다' : '컨펌 체크를 해제했습니다 — 긴급배정이 잠깁니다');
+      break;
+    }
+    case 'r-cust-say': {
+      copyText('고객님, 담당 선생님께서 오늘 방문이 어려워졌습니다. 대신 ○○○ 선생님이 이어서 방문드릴 수 있습니다. 그대로 진행해도 괜찮으실까요? 지금까지 확인한 내용과 약속은 모두 전달해 두었으니 다시 설명하시지 않아도 됩니다.');
+      break;
+    }
     case 'do-reassign': {
       var toId = v, reqId = el.getAttribute('data-r'), toC = concierge(toId);
-      modal('재배정 확인', '<b>' + toC.name + '</b> 컨시어지에게 재배정할까요?<br><br>SBAR 인계팩과 동행 서류함이 함께 이관됩니다.', [
+      if (!VIEW.custOk){
+        modal('고객 컨펌이 먼저입니다', '<b>' + esc(toC.name) + '</b> 컨시어지에게 배정하기 전에, <b>고객(또는 보호자)에게 교체 사유와 대체 가능 인력</b>을 안내하고 동의를 받아야 합니다.<br><br>「고객(보호자) 사전 안내 및 컨펌 완료」를 체크한 뒤 다시 시도하세요.', [ { label:'확인', cls:'pri' } ]);
+        break;
+      }
+      modal('재배정 확인', '<b>' + toC.name + '</b> 컨시어지에게 재배정할까요?<br><br>SBAR 인계팩과 동행 서류함이 함께 이관됩니다.<div class="tiny" style="margin-top:8px">☎️ 고객(보호자) 안내·컨펌 완료 ' + (VIEW.custAt||'') + '</div>', [
         { label:'재배정 실행', cls:'pri', fn:function(){ doReassign(reqId, toId); } },
         { label:'취소', cls:'ghost' }
       ]); break;
