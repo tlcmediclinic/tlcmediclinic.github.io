@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>마음 케어 v3.3 · 환자·보호자 앱 · TLC Healthcare</title>
+<title>마음 케어 v3.4 · 환자·보호자 앱 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v3.3';</script>
-<meta name="description" content="티엘씨헬스케어 환자·보호자용 마음 케어 앱 — 마음 날씨·수면 체크인, 활력징후 확인, 식단·운동·수분 기록, 마음 일기·녹음, 담당 간호사 1:1 톡, 보호자 일일 안심 리포트.">
+<script>window.APP_VERSION = 'v3.4';</script>
+<meta name="description" content="티엘씨헬스케어 환자·보호자용 마음 케어 앱 — 마음 날씨·수면 체크인, 활력징후 확인, 식단 사진 칼로리 정리·운동·수분 기록, 마음 일기·녹음, 담당 간호사 1:1 톡, 보호자 일일 안심 리포트.">
 <meta name="theme-color" content="#3E2A20">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=30">
-<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=30">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=34">
+<link rel="manifest" href="site.webmanifest?v=34">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=34">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=34">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png?v=34">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="마음 케어">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -180,6 +183,23 @@ input,textarea{font:inherit;color:inherit}
 .redbox{background:#FDECEC;border-radius:14px;padding:11px 13px;font-size:0.8rem;font-weight:700;color:#8E211A;line-height:1.55}
 .empty{text-align:center;color:var(--muted2);font-size:0.84rem;font-weight:700;padding:18px 6px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:120;background:rgba(20,14,10,.9);color:#fff;font-size:0.8rem;font-weight:700;padding:10px 16px;border-radius:999px;max-width:88%;text-align:center;line-height:1.4}
+.dietprev{background:#FBF6F2;border-radius:16px;overflow:hidden;margin:2px 0 10px;box-shadow:inset 0 0 0 1px #EEDFD4}
+.dietprev img{width:100%;height:168px;object-fit:cover;display:block}
+.dietprev .ph{height:120px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;background:linear-gradient(150deg,#FBF1E9,#F1E1D6)}
+.dietprev .cap{padding:7px 11px;font-size:0.765rem;font-weight:700;color:#7A5A48;line-height:1.4}
+.ditem{display:flex;align-items:center;gap:8px;background:#FAF7F4;border-radius:13px;padding:9px 11px;margin-bottom:6px}
+.ditem .nm{flex:1;min-width:0;font-size:0.86rem;font-weight:700;color:#3E2A20;line-height:1.35}
+.ditem .nm small{display:block;font-size:0.72rem;font-weight:600;color:#A98D7B;margin-top:2px;line-height:1.4}
+.ditem .kc{font-size:0.9rem;font-weight:800;color:#3E2A20;white-space:nowrap;flex:0 0 auto}
+.ditem .kc small{font-size:0.7rem;font-weight:700;color:#8A6249}
+.ditem input{flex:0 0 84px;width:84px;border:2px solid var(--line);border-radius:11px;padding:7px 8px;font-size:0.92rem;font-weight:800;text-align:right;outline:none;background:#fff;color:#3E2A20}
+.ditem input:focus{border-color:var(--gold)}
+.dtot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0 2px}
+.dtot>div{background:var(--pri-soft);border-radius:12px;padding:8px 5px;text-align:center;min-width:0}
+.dtot .k{font-size:0.68rem;font-weight:700;color:#5A6A88;white-space:nowrap}
+.dtot .v{font-size:0.92rem;font-weight:800;color:#0D1F4F;white-space:nowrap;margin-top:1px}
+.dtot .v small{font-size:0.64rem;font-weight:700}
+.dwarn{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 [hidden]{display:none!important}
 @media print{.nav,.footer,.topbar{display:none!important}}
 </style>
@@ -191,7 +211,7 @@ input,textarea{font:inherit;color:inherit}
 (function(){
 'use strict';
 var KEY = 'rnhoya.vip-concierge.v2';      /* 업무용 앱(smart-homecare/)과 같은 저장소 — 같은 오리진 */
-var VERSION = '3.3';
+var VERSION = '3.4';
 var BUILD_DATE = '2026-12-16';
 var MODEKEY = 'rnhoya.family.mode';
 var ME = { name:'김하늘', role:'TLC 컨시어지 간호사', spec:'내과·노인간호' };
@@ -223,6 +243,7 @@ var ENMAP = {
   '🎙️ 마음 녹음':'🎙️ Voice note', '목소리로 남기기':'Leave a voice note', '📈 내 기록':'📈 My records',
   '혈압·수면·생활':'BP · sleep · daily', '💬 간호사 1:1 톡':'💬 1:1 chat', '편하게 말 걸기':'Say hello anytime',
   '오늘의 생활 기록':'Today’s daily record', '천천히 남겨요':'Take your time',
+  '📷 식단 사진으로 칼로리 정리':'📷 Meal photo · calories', '📷 사진 선택·촬영':'📷 Photo',
   '① 아침 식사':'① Breakfast', '① 점심 식사':'① Lunch', '① 저녁 식사':'① Meal',
   '잘 먹었어요':'Ate well', '반만 먹었어요':'Half', '거의 못 먹었어요':'Barely ate',
   '💧 한 컵 마셨어요':'💧 One glass', '③ 오늘 움직임':'③ Activity',
@@ -257,7 +278,7 @@ function translateDom(){
 function langBtn(){
   return '<button class="langbtn" data-act="lang" aria-label="언어 전환 / Language">' + (LANG==='en' ? '한' : 'EN') + '</button>';
 }
-var VIEW = { name:'gate', tab:'home', mode:'pt', cid:null, mood:'', sleepH:null, sleepQ:'', draft:'', chatDraft:'', mealSlot:'', stars:0, tags:[] };
+var VIEW = { name:'gate', tab:'home', mode:'pt', cid:null, mood:'', sleepH:null, sleepQ:'', draft:'', chatDraft:'', mealSlot:'', stars:0, tags:[], diet:null, dietBusy:false, dietEdit:false, favEdit:false };
 var DB = null, SESS = { cid:null }, BUF = '', LOCK = { fails:0, until:0 }, SYNCREV = '';
 var PTREC = { mr:null, chunks:[], t0:0, timer:null };
 var LIFE_WATER_GOAL = 1200;
@@ -329,7 +350,8 @@ function save(){
     localStorage.setItem(KEY, JSON.stringify(DB));
     localStorage.setItem(KEY+'.rev', String(Date.now())+'.'+Math.random().toString(36).slice(2,7));
     SYNCREV = localStorage.getItem(KEY+'.rev') || '';
-  } catch(e){ toast('저장 공간이 부족해요'); }
+    return true;
+  } catch(e){ toast('저장 공간이 부족해요'); return false; }
 }
 function storeRev(){ try { return localStorage.getItem(KEY+'.rev') || ''; } catch(e){ return ''; } }
 function syncTick(){
@@ -421,7 +443,11 @@ function lifeOf(cid,date){
 function mealTxt(L){ if(!L||!L.meals||!L.meals.length) return ''; var out=[]; for(var s=0;s<PT_SLOTS.length;s++) for(var i=0;i<L.meals.length;i++) if(L.meals[i].slot===PT_SLOTS[s]) out.push(PT_SLOTS[s]+' '+L.meals[i].lv); return out.join(' · '); }
 function exTxt(L){ if(!L||!L.ex||!L.ex.length) return ''; return L.ex.map(function(x){ return x.type+' '+x.min+'분'; }).join(' · '); }
 function waterPct(w){ return Math.max(0, Math.min(100, Math.round((num(w)/LIFE_WATER_GOAL)*100))); }
-function lifeSummary(cid,date){ var L=lifeOf(cid,date), w=num(L.water); return { L:L, meal:mealTxt(L), ex:exTxt(L), water:w, pct:waterPct(w), has:!!(L.meals.length||L.ex.length||w) }; }
+function lifeSummary(cid,date){
+  var L=lifeOf(cid,date), w=num(L.water), D=dietOf(L);
+  return { L:L, meal:mealTxt(L), ex:exTxt(L), water:w, pct:waterPct(w), diet:D, kcal:(D?num(D.kcal):0), dietLine:(D?dietTxt(D):''),
+    has:!!(L.meals.length||L.ex.length||w||D) };
+}
 function defMealSlot(){ var hh=new Date().getHours(); if(hh<11) return '아침'; if(hh<16) return '점심'; if(hh<21) return '저녁'; return '점심'; }
 function lastVisit(cid){ var best=null; if(!DB.visits) return null; for(var i=0;i<DB.visits.length;i++){ var v=DB.visits[i]; if(v.cid!==cid) continue; if(!best || v.date>best.date) best=v; } return best; }
 function vitalFlags(v){
@@ -489,7 +515,7 @@ function head(){
 /* ===== 입장 ===== */
 function viewGate(){
   var h='<div class="wrap">';
-  h+='<div class="gate"><img class="gate-logo" src="../icon-192.png?v=30" alt="마음 케어"><div class="gate-t">마음 케어</div><div class="gate-s">환자 · 보호자 앱 · TLC Healthcare · v'+VERSION+'</div></div>';
+  h+='<div class="gate"><img class="gate-logo" src="icon-192.png?v=34" alt="마음 케어"><div class="gate-t">마음 케어</div><div class="gate-s">환자 · 보호자 앱 · TLC Healthcare · v'+VERSION+'</div></div>';
   h+='<div class="pinbox"><h2>가족 코드</h2><p>발급받은 4자리 코드를 입력하세요</p>';
   h+='<div class="dots">'+[0,1,2,3].map(function(i){ return '<div class="d" data-dot="'+i+'"></div>'; }).join('')+'</div>';
   h+='<div class="keypad">';
@@ -531,6 +557,9 @@ function todayTiles(cid){
   h+='<div class="pttile"><div class="k">마음 날씨</div><div class="v">'+(mood?mood.ico+' '+mood.t:'아직')+'</div></div>';
   h+='<div class="pttile"><div class="k">자가 혈압</div><div class="v">'+bp+' <small>mmHg</small></div></div>';
   h+='<div class="pttile"><div class="k">수분 섭취</div><div class="v">'+money(num(L.water))+' <small>ml</small></div></div>';
+  var Dt=dietOf(L);
+  h+='<div class="pttile"><div class="k">오늘 칼로리</div><div class="v">'+(Dt?money(num(Dt.kcal))+' <small>kcal</small>':'—')+'</div></div>';
+  h+='<button class="pttile" data-act="tab" data-v="rec" style="text-align:left"><div class="k">📷 식단 사진</div><div class="v" style="font-size:0.9rem">'+(Dt?'다시 정리':'칼로리 정리')+'</div></button>';
   h+='</div></div>';
   return h;
 }
@@ -548,6 +577,7 @@ function viewHome(){
   h+='<button class="pttile" data-act="tab" data-v="mind" style="text-align:left"><div class="k">🎙️ 마음 녹음</div><div class="v" style="font-size:0.9rem">목소리로 남기기</div></button>';
   h+='<button class="pttile" data-act="tab" data-v="rec" style="text-align:left"><div class="k">📈 내 기록</div><div class="v" style="font-size:0.9rem">혈압·수면·생활</div></button>';
   h+='<button class="pttile" data-act="tab" data-v="talk" style="text-align:left"><div class="k">💬 간호사 1:1 톡</div><div class="v" style="font-size:0.9rem">편하게 말 걸기</div></button>';
+  h+='<button class="pttile" data-act="tab" data-v="rec" style="text-align:left"><div class="k">📷 식단 사진·칼로리</div><div class="v" style="font-size:0.9rem">사진으로 정리</div></button>';
   h+='</div></div>';
   h+='<div class="quiet">💛 이 화면은 <b>생활·정서 지지를 위한 기록</b>입니다. 진단·처방·약 조정은 하지 않으며, 몸이 갑자기 아프면 <b>119</b>에 먼저 연락해 주세요.</div>';
   h+=footer()+'</div>'+nav('home');
@@ -576,6 +606,370 @@ function lifeCard(cid){
   h+='<div class="tiny" style="margin-top:8px">수분 목표 1,200ml은 예시예요. 물을 제한하시는 질환이 있으면 의사 선생님 지시를 따라 주세요.</div></div>';
   return h;
 }
+/* ===== v3.4 식단 사진 · AI 칼로리 정리 (시범 추정 · 기기 안에서만 분석) ===== */
+var DIET_SLOTS = ['아침','점심','저녁','간식'];
+var DIET_PORTIONS = [ { k:'소', t:'소', m:0.7 }, { k:'보통', t:'보통', m:1.0 }, { k:'많이', t:'많이', m:1.3 } ];
+/* 1인분(보통) 기준 영양 추정값 — n 이름, u 분량, k kcal, c 탄수, p 단백질, f 지방, na 나트륨mg, sg 당g */
+var FOOD_RICE = [
+  { n:'흰쌀밥', u:'1공기 210g', k:300, c:65, p:5.5, f:1, na:2, sg:1 },
+  { n:'현미밥', u:'1공기 210g', k:210, c:45, p:4.5, f:1.5, na:2, sg:1 },
+  { n:'잡곡밥', u:'1공기 210g', k:250, c:52, p:5, f:1.5, na:3, sg:1 },
+  { n:'야채죽', u:'1그릇 300g', k:230, c:45, p:6, f:4, na:600, sg:3 },
+  { n:'전복죽', u:'1그릇 300g', k:280, c:50, p:9, f:5, na:650, sg:2 },
+  { n:'보리밥', u:'1공기 200g', k:240, c:50, p:5, f:1, na:3, sg:1 }
+];
+var FOOD_SOUP_RED = [
+  { n:'김치찌개', u:'1인분 300g', k:180, c:8, p:12, f:11, na:1400, sg:4 },
+  { n:'순두부찌개', u:'1인분 300g', k:150, c:7, p:11, f:9, na:1100, sg:4 },
+  { n:'육개장', u:'1인분 300g', k:190, c:9, p:14, f:11, na:1300, sg:3 },
+  { n:'된장찌개', u:'1인분 300g', k:120, c:9, p:7, f:6, na:1000, sg:4 }
+];
+var FOOD_SOUP_CLEAR = [
+  { n:'미역국', u:'1인분 300g', k:60, c:4, p:3, f:3, na:850, sg:1 },
+  { n:'콩나물국', u:'1인분 300g', k:40, c:4, p:3, f:1.5, na:700, sg:1 },
+  { n:'북엇국', u:'1인분 300g', k:70, c:3, p:7, f:3, na:900, sg:1 },
+  { n:'계란국', u:'1인분 300g', k:70, c:3, p:6, f:4, na:650, sg:1 }
+];
+var FOOD_EGG = [
+  { n:'계란찜', u:'1인분 150g', k:90, c:2, p:8, f:6, na:320, sg:1 },
+  { n:'계란후라이', u:'1개', k:110, c:0.5, p:7, f:9, na:200, sg:0.3 },
+  { n:'삶은계란', u:'1개', k:70, c:0.6, p:6.5, f:5, na:60, sg:0.3 },
+  { n:'계란말이', u:'1인분 100g', k:130, c:3, p:9, f:9, na:300, sg:1 }
+];
+var FOOD_MEAT = [
+  { n:'고등어구이', u:'1토막 100g', k:200, c:0, p:22, f:12, na:420, sg:0 },
+  { n:'소불고기', u:'1인분 100g', k:260, c:8, p:20, f:16, na:680, sg:5 },
+  { n:'닭가슴살', u:'1조각 100g', k:130, c:0, p:26, f:3, na:60, sg:0 },
+  { n:'돼지불고기', u:'1인분 100g', k:280, c:9, p:19, f:18, na:700, sg:6 },
+  { n:'조기구이', u:'1토막 80g', k:150, c:0, p:20, f:7, na:380, sg:0 }
+];
+var FOOD_TOFU = [
+  { n:'두부조림', u:'1인분 100g', k:130, c:6, p:9, f:7, na:520, sg:2 },
+  { n:'두부부침', u:'1인분 100g', k:120, c:5, p:8, f:7, na:300, sg:1 },
+  { n:'콩자반', u:'1접시 40g', k:90, c:11, p:5, f:2, na:380, sg:4 }
+];
+var FOOD_VEG = [
+  { n:'시금치나물', u:'1접시 70g', k:45, c:4, p:3, f:2, na:300, sg:1 },
+  { n:'콩나물무침', u:'1접시 70g', k:40, c:5, p:3, f:1, na:280, sg:1 },
+  { n:'김', u:'1장', k:15, c:1, p:2, f:0.5, na:180, sg:0 },
+  { n:'김치', u:'1접시 50g', k:15, c:2, p:1, f:0.2, na:490, sg:0.5 },
+  { n:'샐러드', u:'1그릇 120g', k:70, c:8, p:3, f:2, na:150, sg:3 },
+  { n:'나물무침', u:'1접시 70g', k:50, c:4, p:2, f:2, na:320, sg:1 }
+];
+var FOOD_FRUIT = [
+  { n:'사과(반 쪽)', u:'1/2개 100g', k:45, c:12, p:0.2, f:0.2, na:1, sg:9 },
+  { n:'바나나', u:'1개', k:90, c:23, p:1, f:0.3, na:1, sg:12 },
+  { n:'귤', u:'1개', k:40, c:10, p:0.5, f:0.1, na:1, sg:8 },
+  { n:'요구르트', u:'1개 150g', k:80, c:12, p:4, f:1.5, na:50, sg:10 },
+  { n:'우유', u:'1컵 200ml', k:130, c:10, p:7, f:7, na:100, sg:9 }
+];
+var FOOD_ALL = FOOD_RICE.concat(FOOD_SOUP_RED, FOOD_SOUP_CLEAR, FOOD_EGG, FOOD_MEAT, FOOD_TOFU, FOOD_VEG, FOOD_FRUIT);
+var DIET_SAMPLES = [
+  { k:'죽·계란·사과', ico:'🥣', slot:'아침', foods:['야채죽','계란찜','사과(반 쪽)'] },
+  { k:'된장국·밥·생선', ico:'🍚', slot:'점심', foods:['흰쌀밥','된장찌개','고등어구이','시금치나물'] },
+  { k:'김치찌개·밥', ico:'🍲', slot:'저녁', foods:['흰쌀밥','김치찌개','두부조림','김치'] }
+];
+var FAV_SEED = [
+  { id:'fav1', name:'아침 죽·계란·사과', slot:'아침', foods:['야채죽','계란찜','사과(반 쪽)'] },
+  { id:'fav2', name:'점심 된장국·밥·생선', slot:'점심', foods:['흰쌀밥','된장찌개','고등어구이','시금치나물'] }
+];
+function foodByName(n){ for (var i=0;i<FOOD_ALL.length;i++) if (FOOD_ALL[i].n===n) return FOOD_ALL[i]; return null; }
+function portionMul(k){ for (var i=0;i<DIET_PORTIONS.length;i++) if (DIET_PORTIONS[i].k===k) return DIET_PORTIONS[i].m; return 1; }
+function r1(v){ return Math.round(v*10)/10; }
+function dietItem(f, m){
+  m = m || 1;
+  return { n:f.n, u:f.u||'', bk:f.k, bc:f.c, bp:f.p, bf:f.f, bna:f.na, bsg:f.sg,
+    k:Math.round(f.k*m), c:r1(f.c*m), p:r1(f.p*m), f:r1(f.f*m), na:Math.round(f.na*m), sg:r1(f.sg*m) };
+}
+function dietItemFromBase(x){
+  return { n:x.n, u:x.u||'', bk:x.bk!=null?x.bk:x.k, bc:x.bc!=null?x.bc:x.c, bp:x.bp!=null?x.bp:x.p, bf:x.bf!=null?x.bf:x.f,
+    bna:x.bna!=null?x.bna:x.na, bsg:x.bsg!=null?x.bsg:x.sg, k:x.k, c:x.c, p:x.p, f:x.f, na:x.na, sg:x.sg };
+}
+function dietApplyPortion(d, k){
+  var m = portionMul(k);
+  d.portion = k;
+  for (var i=0;i<d.items.length;i++){
+    var x = d.items[i];
+    x.k = Math.round(x.bk*m); x.c = r1(x.bc*m); x.p = r1(x.bp*m); x.f = r1(x.bf*m); x.na = Math.round(x.bna*m); x.sg = r1(x.bsg*m);
+  }
+}
+function dietSetKcal(d, i, val){
+  var x = d.items[i]; if (!x) return;
+  val = Math.max(0, Math.min(3000, parseInt(val,10)||0));
+  var m = portionMul(d.portion), old = x.k || 1, ratio = val / old;
+  x.bk = Math.round(x.bk*ratio); x.bc = r1(x.bc*ratio); x.bp = r1(x.bp*ratio); x.bf = r1(x.bf*ratio);
+  x.bna = Math.round(x.bna*ratio); x.bsg = r1(x.bsg*ratio);
+  x.k = val; x.c = r1(x.bc*m); x.p = r1(x.bp*m); x.f = r1(x.bf*m); x.na = Math.round(x.bna*m); x.sg = r1(x.bsg*m);
+}
+function dietTotals(items){
+  var t = { kcal:0, carb:0, protein:0, fat:0, na:0, sg:0 };
+  for (var i=0;i<(items||[]).length;i++){
+    var x = items[i];
+    t.kcal += num(x.k); t.carb += Number(x.c)||0; t.protein += Number(x.p)||0; t.fat += Number(x.f)||0;
+    t.na += num(x.na); t.sg += Number(x.sg)||0;
+  }
+  t.carb = r1(t.carb); t.protein = r1(t.protein); t.fat = r1(t.fat); t.sg = r1(t.sg);
+  return t;
+}
+function dietCoach(t){
+  var out = [];
+  if (t.na >= 1500) out.push('국물·찌개는 건더기 위주로, 국물은 반만 드세요.');
+  if (t.sg >= 20) out.push('단맛이 많은 편이에요. 간식은 사과 반 쪽으로 바꿔 보세요.');
+  if (t.protein < 15) out.push('단백질이 적어요. 저녁에 두부·계란·생선 중 하나를 더해 보세요.');
+  if (t.kcal < 350) out.push('한 끼가 가벼워요. 밥이나 반찬을 조금 더 드셔도 좋아요.');
+  if (t.kcal > 900) out.push('한 끼 양이 많았어요. 다음 끼니는 가볍게 드세요.');
+  if (!out.length) out.push('균형이 좋아요. 물 한 컵을 곁들여 드시면 더 좋아요.');
+  return out.slice(0,2).join(' ');
+}
+function dietOf(L){ return (L && L.diet && L.diet.items && L.diet.items.length) ? L.diet : null; }
+function dietTxt(d){
+  if (!d || !d.items || !d.items.length) return '';
+  var names = [];
+  for (var i=0;i<d.items.length && i<4;i++) names.push(d.items[i].n);
+  return (d.slot ? d.slot+' ' : '') + names.join('·') + ' ' + money(num(d.kcal)) + 'kcal';
+}
+/* --- 사진 분석(시범): 기기 안에서 색·구도만 보고 음식 후보를 정리합니다 --- */
+function profileOf(img){
+  var W = 64, H = 64, cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var cx = cv.getContext('2d');
+  cx.drawImage(img, 0, 0, W, H);
+  var d = cx.getImageData(0, 0, W, H).data;
+  var cnt = { white:0, brown:0, green:0, red:0, yellow:0, dark:0 }, n = W*H, hash = 2166136261;
+  for (var i=0;i<n;i++){
+    var r = d[i*4], g = d[i*4+1], b = d[i*4+2];
+    hash ^= (r*3 + g*5 + b*7) >>> 0; hash = (hash * 16777619) >>> 0;
+    var mx = Math.max(r,g,b), mn = Math.min(r,g,b), sat = mx ? (mx-mn)/mx : 0, br = mx/255;
+    if (br < 0.26){ cnt.dark++; continue; }
+    if (sat < 0.18 && br > 0.78) cnt.white++;
+    else if (g > r*1.06 && g > b*1.06) cnt.green++;
+    else if (r > 105 && g < 115 && b < 115 && sat > 0.32) cnt.red++;
+    else if (r > 150 && g > 125 && b < 125) cnt.yellow++;
+    else if (r >= g && g >= b) cnt.brown++;
+    else cnt.white++;
+  }
+  var p = { hash:hash >>> 0, w:img.naturalWidth||img.width, h:img.naturalHeight||img.height };
+  for (var k in cnt) p[k] = Math.round(cnt[k]/n*100);
+  return p;
+}
+function thumbOf(img){
+  var max = 320, w = img.naturalWidth||img.width, h = img.naturalHeight||img.height;
+  if (!w || !h) return null;
+  var sc = Math.min(1, max/Math.max(w,h));
+  var cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(w*sc)); cv.height = Math.max(1, Math.round(h*sc));
+  cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+  var out = cv.toDataURL('image/jpeg', 0.55);
+  return out.length < 60000 ? out : null;
+}
+function pickFood(arr, seed, salt){ return arr[Math.abs((seed + salt*2654435761) >>> 0) % arr.length]; }
+function guessFoods(p){
+  var s = p.hash || 98765, out = [], i;
+  var add = function(f){ if (!f) return; for (var q=0;q<out.length;q++) if (out[q].n===f.n) return; out.push(f); };
+  if (p.white >= 26) add(pickFood(FOOD_RICE, s, 7));
+  else if (p.white + p.brown >= 22) add(pickFood(FOOD_RICE, s, 3));
+  if (p.red >= 8) add(pickFood(FOOD_SOUP_RED, s, 11));
+  else if (p.white >= 12 && p.brown >= 9) add(pickFood(FOOD_SOUP_CLEAR, s, 5));
+  if (p.yellow >= 10) add(pickFood(FOOD_EGG, s, 2));
+  else if (p.brown >= 14) add(pickFood(FOOD_MEAT, s, 9));
+  else if (p.green >= 9) add(pickFood(FOOD_TOFU, s, 13));
+  if (p.green >= 13 || out.length < 2) add(pickFood(FOOD_VEG, s, 4));
+  if (p.yellow >= 18 && out.length < 4) add(pickFood(FOOD_FRUIT, s, 6));
+  if (!out.length) return fallbackFoods();
+  var items = [];
+  for (i=0;i<out.length && i<4;i++) items.push(dietItem(out[i], 1));
+  return items;
+}
+function fallbackFoods(){
+  return [dietItem(foodByName('흰쌀밥'),1), dietItem(foodByName('된장찌개'),1), dietItem(foodByName('시금치나물'),1)];
+}
+function dietAnalyzeFile(f){
+  VIEW.dietBusy = true; VIEW.diet = null; render(true);
+  var fr = new FileReader();
+  fr.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var prof = null, thumb = null;
+      try { prof = profileOf(img); } catch(e){}
+      try { thumb = thumbOf(img); } catch(e){}
+      finishAnalysis(prof, thumb);
+    };
+    img.onerror = function(){ finishAnalysis(null, null); };
+    img.src = String(fr.result);
+  };
+  fr.onerror = function(){ finishAnalysis(null, null); };
+  try { fr.readAsDataURL(f); } catch(e){ finishAnalysis(null, null); }
+}
+function finishAnalysis(prof, thumb){
+  var items = prof ? guessFoods(prof) : fallbackFoods();
+  VIEW.diet = { src:'photo', slot:(VIEW.mealSlot||defMealSlot()), portion:'보통', items:items, thumb:thumb||null, at:nowHM() };
+  VIEW.dietBusy = false; VIEW.dietEdit = false;
+  render(true);
+  toast(prof ? '사진에서 음식 후보를 정리했어요 · 수치를 고칠 수 있어요' : '사진을 읽지 못해 기본 후보로 정리했어요 · 수치를 고쳐 주세요');
+}
+function dietSample(i){
+  var sm = DIET_SAMPLES[i] || DIET_SAMPLES[0], items = [];
+  for (var k=0;k<sm.foods.length;k++){ var f = foodByName(sm.foods[k]); if (f) items.push(dietItem(f,1)); }
+  VIEW.diet = { src:'sample', slot:sm.slot, portion:'보통', items:items, thumb:null, at:nowHM() };
+  VIEW.dietBusy = false; VIEW.dietEdit = false;
+  render(true);
+  toast('🥣 '+sm.k+' 샘플로 정리했어요');
+}
+/* --- 자주 먹는 식단 --- */
+function favStore(){
+  if (!DB.favMeals){
+    DB.favMeals = [];
+    for (var i=0;i<FAV_SEED.length;i++){
+      var f = FAV_SEED[i], items = [];
+      for (var k=0;k<f.foods.length;k++){ var fo = foodByName(f.foods[k]); if (fo) items.push(dietItem(fo,1)); }
+      DB.favMeals.push({ id:f.id, name:f.name, slot:f.slot, items:items, kcal:dietTotals(items).kcal, at:'', date:'' });
+    }
+  }
+  return DB.favMeals;
+}
+function favList(){ return favStore(); }
+function favSave(){
+  var d = VIEW.diet; if (!d || !d.items.length){ toast('먼저 사진이나 샘플을 골라 주세요'); return; }
+  var t = dietTotals(d.items), names = [];
+  for (var i=0;i<d.items.length && i<3;i++) names.push(d.items[i].n);
+  var name = d.slot + ' ' + names.join('·');
+  var list = favStore();
+  for (var j=0;j<list.length;j++){
+    if (list[j].name === name){ list[j].items = d.items.map(dietItemFromBase); list[j].kcal = t.kcal; list[j].slot = d.slot; save(); render(true); toast('⭐ '+name+' 을 새 내용으로 바꿨어요'); return; }
+  }
+  list.push({ id:'fm'+Date.now(), name:name, slot:d.slot, items:d.items.map(dietItemFromBase), kcal:t.kcal, at:nowHM(), date:shift(0) });
+  if (list.length > 8) list.shift();
+  save(); render(true);
+  toast('⭐ 자주 먹는 식단에 담았어요 · 1탭으로 불러올 수 있어요');
+}
+function favLoad(id){
+  var list = favStore(), f = null;
+  for (var i=0;i<list.length;i++) if (list[i].id===id) f = list[i];
+  if (!f) return;
+  var items = [];
+  for (var k=0;k<f.items.length;k++) items.push(dietItemFromBase(f.items[k]));
+  VIEW.diet = { src:'fav', slot:f.slot||defMealSlot(), portion:'보통', items:items, thumb:null, at:nowHM() };
+  VIEW.dietBusy = false; VIEW.dietEdit = false;
+  render();
+  toast('⭐ '+f.name+' 불러왔어요 · 수치를 고친 뒤 저장하세요');
+}
+function favDel(id){
+  var list = favStore();
+  for (var i=0;i<list.length;i++) if (list[i].id===id){ var nm = list[i].name; list.splice(i,1); save(); render(true); toast(nm+' 을 지웠어요'); return; }
+}
+function dietSave(){
+  var cid = SESS.cid, d = VIEW.diet;
+  if (!d || !d.items.length){ toast('먼저 사진이나 샘플을 골라 주세요'); return; }
+  var L = lifeOf(cid), t = dietTotals(d.items), items = [];
+  for (var i=0;i<d.items.length;i++){
+    var x = d.items[i];
+    items.push({ n:x.n, k:x.k, c:x.c, p:x.p, f:x.f, na:x.na, sg:x.sg });
+  }
+  L.diet = { slot:d.slot, items:items, portion:d.portion, kcal:t.kcal, carb:t.carb, protein:t.protein, fat:t.fat,
+    na:t.na, sg:t.sg, coach:dietCoach(t), src:d.src, at:nowHM(), by:'pt', note:'시범 AI 추정' };
+  L.at = nowHM();
+  if (save()){
+    VIEW.diet = null; VIEW.dietBusy = false; VIEW.dietEdit = false;
+    render();
+    toast('🍽 ' + d.slot + ' ' + money(t.kcal) + 'kcal 저장 · 보호자 리포트와 간호사 앱에 반영돼요');
+  }
+}
+function dietDelSaved(){
+  var L = lifeOf(SESS.cid);
+  if (!dietOf(L)) return;
+  delete L.diet; L.at = nowHM(); save(); render();
+  toast('오늘 저장한 식단을 지웠어요');
+}
+function savedDietHTML(d){
+  var h = '<div class="tiny" style="font-weight:700;color:#1D7A5C;margin:2px 0 6px">✅ 오늘 저장한 식단 · '+esc(d.slot||'')+' '+esc(d.at||'')+'</div>';
+  h += '<div class="ditem" style="background:#E9F4EF"><div class="nm">'+esc(dietItemNames(d))+'<small>'+esc(d.portion||'보통')+' · 탄'+d.carb+'g 단'+d.protein+'g 지'+d.fat+'g</small></div><div class="kc">'+money(d.kcal)+' <small>kcal</small></div></div>';
+  h += '<div class="dwarn"><span class="flag '+(num(d.na)>=1500?'':'good')+'">나트륨 '+money(d.na)+'mg</span><span class="flag '+(num(d.sg)>=20?'':'good')+'">당 '+d.sg+'g</span><span class="flag gold">시범 AI 추정</span></div>';
+  if (d.coach) h += '<div class="quiet" style="margin-top:7px">🤖 '+esc(d.coach)+'</div>';
+  h += '<button class="btn sm ghost mt8" data-act="diet-del-saved">오늘 저장한 식단 지우기</button>';
+  return h;
+}
+function dietItemNames(d){
+  if (!d || !d.items) return '';
+  var a = [];
+  for (var i=0;i<d.items.length;i++) a.push(d.items[i].n);
+  return a.join('·');
+}
+function dietResultHTML(d){
+  var t = dietTotals(d.items), i;
+  var h = '<div class="dietprev">';
+  if (d.thumb) h += '<img src="'+d.thumb+'" alt="식사 사진">';
+  else h += '<div class="ph">'+(d.src==='fav'?'⭐':(d.src==='sample'?'🥣':'🍽'))+'</div>';
+  h += '<div class="cap">'+(d.src==='photo'?'📷 올린 사진 · 시범 분석':(d.src==='fav'?'⭐ 자주 먹는 식단':'🥣 시범 샘플 식단'))+' · 사진 파일은 저장하지 않아요</div></div>';
+  h += '<div class="tiny" style="font-weight:700;color:#8A6249;margin:2px 0 6px">① 끼니</div><div class="chips">';
+  for (i=0;i<DIET_SLOTS.length;i++) h += '<button class="chip sm '+(d.slot===DIET_SLOTS[i]?'on':'')+'" data-act="diet-slot" data-v="'+DIET_SLOTS[i]+'">'+DIET_SLOTS[i]+'</button>';
+  h += '</div>';
+  h += '<div class="tiny" style="font-weight:700;color:#8A6249;margin:11px 0 6px">② 분량</div><div class="chips">';
+  for (i=0;i<DIET_PORTIONS.length;i++){ var pp = DIET_PORTIONS[i]; h += '<button class="chip '+(d.portion===pp.k?'on':'')+'" data-act="diet-portion" data-v="'+pp.k+'">'+pp.t+'</button>'; }
+  h += '</div>';
+  h += '<div class="tiny" style="font-weight:700;color:#8A6249;margin:11px 0 6px">③ 음식별 추정 <span style="color:#A98D7B">— 수치는 참고용</span></div>';
+  for (i=0;i<d.items.length;i++){
+    var x = d.items[i], wn = [];
+    if (num(x.na) >= 700) wn.push('나트륨 주의');
+    if (Number(x.sg) >= 10) wn.push('당 주의');
+    h += '<div class="ditem"><div class="nm">'+esc(x.n)+'<small>'+esc(x.u||'')+' · 탄'+x.c+' 단'+x.p+' 지'+x.f+(wn.length?' · <b style="color:#B47716">'+wn.join('·')+'</b>':'')+'</small></div>';
+    if (VIEW.dietEdit) h += '<input id="dk'+i+'" data-dk="'+i+'" inputmode="numeric" value="'+x.k+'" aria-label="'+esc(x.n)+' 칼로리"><span class="kc"><small>kcal</small></span>';
+    else h += '<div class="kc">'+money(x.k)+' <small>kcal</small></div>';
+    h += '</div>';
+  }
+  h += '<div class="dtot"><div><div class="k">총 칼로리</div><div class="v" id="dietKcalV">'+money(t.kcal)+'<small> kcal</small></div></div>';
+  h += '<div><div class="k">탄수화물</div><div class="v">'+t.carb+'<small>g</small></div></div>';
+  h += '<div><div class="k">단백질</div><div class="v">'+t.protein+'<small>g</small></div></div>';
+  h += '<div><div class="k">지방</div><div class="v">'+t.fat+'<small>g</small></div></div></div>';
+  h += '<div class="dwarn"><span class="flag '+(t.na>=1500?'':'good')+'">나트륨 '+money(t.na)+'mg '+(t.na>=1500?'주의':'적정')+'</span><span class="flag '+(t.sg>=20?'':'good')+'">당 '+t.sg+'g '+(t.sg>=20?'주의':'적정')+'</span></div>';
+  h += '<div class="quiet" style="margin-top:8px">🤖 한 줄 코칭 · '+esc(dietCoach(t))+'</div>';
+  h += '<div class="btnrow mt12"><button class="btn ghost" data-act="diet-edit">'+(VIEW.dietEdit?'✔ 수치 수정 끝':'✏️ 수치 직접 수정')+'</button><button class="btn ghost" data-act="diet-reset">🔄 다시 고르기</button></div>';
+  h += '<button class="btn pri mt8" data-act="diet-save">💾 오늘 식단으로 저장</button>';
+  h += '<button class="btn sm ghost mt8" data-act="diet-fav-save">⭐ 자주 먹는 식단에 담기</button>';
+  return h;
+}
+function dietCard(cid){
+  var L = lifeOf(cid), d = VIEW.diet, saved = dietOf(L), favs = favList(), i;
+  var h = '<div class="ptcard" id="dietCard"><div class="ptcard-h">'+T('📷 식단 사진으로 칼로리 정리')+' <span class="r">시범 AI 추정</span></div>';
+  h += '<p class="ptcard-s">밥·반찬 사진 한 장이면 음식 이름과 칼로리, 탄수화물·단백질·지방, 나트륨·당 주의까지 정리해 드려요.</p>';
+  if (saved){
+    h += savedDietHTML(saved);
+    h += '<div class="divider"></div>';
+  }
+  if (favs.length){
+    h += '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px">';
+    h += '<div class="tiny" style="font-weight:700;color:#8A6249">⭐ 자주 먹는 식단 · 1탭 불러오기</div>';
+    h += '<button class="tiny" style="font-weight:700;color:#8A6249;text-decoration:underline" data-act="diet-fav-edit">'+(VIEW.favEdit?'완료':'관리')+'</button></div>';
+    h += '<div class="chips">';
+    for (i=0;i<favs.length;i++){
+      var f = favs[i];
+      h += '<button class="chip sm" data-act="diet-fav-load" data-v="'+f.id+'">'+esc(f.name)+' <b style="color:#8A6249">'+money(f.kcal)+'</b></button>';
+    }
+    h += '</div>';
+    if (VIEW.favEdit){
+      h += '<div class="chips" style="margin-top:6px">';
+      for (i=0;i<favs.length;i++) h += '<button class="chip sm" style="color:#B3261E" data-act="diet-fav-del" data-v="'+favs[i].id+'">✕ '+esc(favs[i].name)+'</button>';
+      h += '</div>';
+    }
+    h += '<div class="divider"></div>';
+  }
+  h += '<div class="btnrow"><button class="btn pri" data-act="diet-pick">📷 사진 선택·촬영</button></div>';
+  h += '<input type="file" id="dietFile" accept="image/*" hidden>';
+  h += '<div class="tiny" style="font-weight:700;color:#8A6249;margin:9px 0 5px">또는 사진 없이 샘플 식단으로 먼저 해 보기</div><div class="chips">';
+  for (i=0;i<DIET_SAMPLES.length;i++) h += '<button class="chip sm" data-act="diet-sample" data-v="'+i+'">'+DIET_SAMPLES[i].ico+' '+DIET_SAMPLES[i].k+'</button>';
+  h += '</div>';
+  if (VIEW.dietBusy){
+    h += '<div class="quiet" style="margin-top:10px">⏳ 사진에서 음식을 살펴보는 중이에요…</div>';
+  } else if (d){
+    h += '<div class="divider"></div>';
+    h += dietResultHTML(d);
+  } else if (!saved){
+    h += '<div class="quiet" style="margin-top:10px">📷 사진을 고르면 음식 후보와 칼로리를 정리해 드려요. 마음에 안 드는 항목은 <b>수치 직접 수정</b>으로 고칠 수 있어요.</div>';
+  }
+  h += '<div class="tiny" style="margin-top:9px">🤖 <b>시범 AI 추정</b> — 지금은 서버·비전 AI 없이 이 기기 안에서 사진의 색·구도만 보고 음식 후보를 추정합니다. 실운영 시 비전 AI 서버(사진 인식)와 연동하면 실제 음식명·양을 인식합니다. 칼로리·나트륨 수치는 참고용이고 진단·처방이 아니에요.</div>';
+  h += '</div>';
+  return h;
+}
+
 function viewMind(){
   var cid=SESS.cid, list=ptDiary(cid);
   var h='<div class="wrap">'+head();
@@ -629,6 +1023,7 @@ function viewRec(){
   h+='<div class="ptcard"><div class="ptcard-h">최근 7일 수면</div><div class="chart">';
   for(var k=0;k<list.length;k++){ var ci=list[k].ci, hs=(ci&&typeof ci.sleepH==='number')?ci.sleepH:0, ht2=Math.max(6,Math.min(100,Math.round(hs/10*100))); h+='<div class="bar"><i style="height:'+ht2+'%'+(hs&&hs<5?';background:linear-gradient(180deg,#E7B9A0,#B47716)':'')+'"></i><small>'+md(list[k].date)+'</small></div>'; }
   h+='</div></div>';
+  h+=dietCard(cid);
   h+=lifeCard(cid);
   h+='<div class="quiet">💛 이 기록은 자가측정과 간호사 방문 측정을 함께 보여 드립니다. 공식 진단·처방은 의료기관 기록을 따릅니다.</div>';
   h+=footer()+'</div>'+nav('rec');
@@ -680,6 +1075,7 @@ function reportText(cid){
   lines.push(clientName(c)+' 님은 오늘도 재택 케어와 함께 하루를 보내고 계십니다.');
   lines.push(sleep+(mood?(' 오늘 마음은 ‘'+mood.t+'’이라고 알려 주셨어요.'):' 오늘 마음 기록은 아직이에요.'));
   if (L.has) lines.push('오늘 식사는 '+(L.meal||'미기록')+', 물은 '+money(L.water)+'ml('+L.pct+'%) 드셨어요.');
+  if (L.diet) lines.push('오늘 식단은 사진으로 '+dietItemNames(L.diet)+' 약 '+money(L.kcal)+'kcal(탄수화물 '+L.diet.carb+'g·단백질 '+L.diet.protein+'g·지방 '+L.diet.fat+'g)로 정리됐어요.'+(L.diet.coach?' '+L.diet.coach:''));
   lines.push('담당 컨시어지 '+ME.name+'가 안부를 확인했고, 불편한 점이 있으면 바로 연락드리겠습니다.');
   return lines.join('\n');
 }
@@ -704,6 +1100,10 @@ function viewGdReport(){
   h+='<div class="card"><div class="card-h">🍚 오늘 생활 <span class="r">'+(L.has?'기록 있음':'아직')+'</span></div>';
   h+='<div class="kv"><span class="k">식사</span><span class="v" style="white-space:normal;text-align:right">'+esc(L.meal||'미기록')+'</span></div>';
   h+='<div class="kv"><span class="k">수분</span><span class="v">'+money(L.water)+'ml · '+L.pct+'%</span></div>';
+  h+='<div class="kv"><span class="k">칼로리</span><span class="v">'+(L.diet?money(L.kcal)+' kcal · 탄'+L.diet.carb+' 단'+L.diet.protein+' 지'+L.diet.fat:'미기록')+'</span></div>';
+  if (L.diet) h+='<div class="kv"><span class="k">식단 (사진 정리)</span><span class="v" style="white-space:normal;text-align:right">'+esc(dietItemNames(L.diet))+(num(L.diet.na)>=1500?'<br><span class="badge warn">나트륨 주의</span>':'')+(Number(L.diet.sg)>=20?' <span class="badge warn">당 주의</span>':'')+'</span></div>';
+  if (L.diet && L.diet.coach) h+='<div class="quiet" style="margin-top:7px">🤖 '+esc(L.diet.coach)+'</div>';
+  if (L.diet) h+='<div class="tiny" style="margin-top:6px">식단·칼로리는 사진으로 정리한 시범 AI 추정값이며 공식 영양 처방이 아닙니다.</div>';
   h+='<div class="kv"><span class="k">활동</span><span class="v" style="white-space:normal;text-align:right">'+esc(L.ex||'미기록')+'</span></div>';
   if (v) h+='<div class="kv"><span class="k">최근 방문 측정</span><span class="v">'+md(v.date)+' 혈압 '+v.bpS+'/'+v.bpD+' · 혈당 '+v.glucose+'</span></div>';
   h+='</div>';
@@ -862,6 +1262,22 @@ function act(a, el, v){
     var Le=lifeOf(cid); Le.ex.push({ type:pa.k, min:pa.min, at:nowHM() }); Le.at=nowHM();
     save(); render(true); toast(pa.k+' '+pa.min+'분 기록 · 잘하셨어요'); return;
   }
+  if (a==='diet-pick'){
+    var din=document.getElementById('dietFile');
+    if (din){ try{ din.value=''; }catch(e){} din.click(); } else toast('사진을 고를 수 없어요');
+    return;
+  }
+  if (a==='diet-sample'){ dietSample(parseInt(v,10)||0); return; }
+  if (a==='diet-slot'){ if(VIEW.diet){ VIEW.diet.slot=v; render(true); } return; }
+  if (a==='diet-portion'){ if(VIEW.diet){ dietApplyPortion(VIEW.diet, v); render(true); } return; }
+  if (a==='diet-edit'){ VIEW.dietEdit=!VIEW.dietEdit; render(true); return; }
+  if (a==='diet-reset'){ VIEW.diet=null; VIEW.dietBusy=false; VIEW.dietEdit=false; render(true); return; }
+  if (a==='diet-save'){ dietSave(); return; }
+  if (a==='diet-fav-save'){ favSave(); return; }
+  if (a==='diet-fav-load'){ favLoad(v); return; }
+  if (a==='diet-fav-del'){ favDel(v); return; }
+  if (a==='diet-fav-edit'){ VIEW.favEdit=!VIEW.favEdit; render(true); return; }
+  if (a==='diet-del-saved'){ dietDelSaved(); return; }
   if (a==='vital-save'){
     var bs=document.getElementById('bpS'), bd=document.getElementById('bpD'), gl=document.getElementById('glucose');
     var s=bs?num(bs.value):0, d2=bd?num(bd.value):0, g=gl?num(gl.value):0;
@@ -948,6 +1364,13 @@ function render(keep){
   if (dt) dt.addEventListener('input', function(){ VIEW.draft=this.value; });
   var ci=document.getElementById('chatIn');
   if (ci) ci.addEventListener('input', function(){ VIEW.chatDraft=this.value; });
+  var df=document.getElementById('dietFile');
+  if (df) df.addEventListener('change', function(){ var f=this.files && this.files[0]; if (f) dietAnalyzeFile(f); });
+  var dks=document.querySelectorAll('[data-dk]');
+  for (var q=0;q<dks.length;q++) dks[q].addEventListener('change', function(){
+    var ix=parseInt(this.getAttribute('data-dk'),10);
+    if (VIEW.diet && !isNaN(ix)){ dietSetKcal(VIEW.diet, ix, this.value); render(true); }
+  });
 }
 document.addEventListener('click', function(e){
   var el=e.target;

@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스마트 VIP 컨시어지 v3.3 · TLC Healthcare</title>
+<title>스마트 VIP 컨시어지 v3.4 · TLC Healthcare</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<script>window.APP_VERSION = 'v3.3';</script>
+<script>window.APP_VERSION = 'v3.4';</script>
 <meta name="description" content="티엘씨헬스케어 TLC 컨시어지 간호사의 데일리 표준 루틴 · 병원 동행 · 약전 · 외국인 VIP 다국어 · 위탁 파트너 가용·배정 관리 · 건강보험심사평가원 공개자료 기반 병원·의원 검색. 티엘씨 메디컬그룹 · 티엘씨헬스케어 시범·내부용 프로토타입.">
 <meta name="theme-color" content="#0D1F4F">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=30">
-<link rel="manifest" href="site.webmanifest?v=30">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=34">
+<link rel="manifest" href="site.webmanifest?v=34">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="VIP 컨시어지">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=30">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=30">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=30">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=34">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=34">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=34">
 <style>
 :root{
   --bg:#F5F7FB; --card:#FFFFFF; --ink:#0F1D3A; --muted:#67728C; --muted2:#8A94AC;
@@ -740,7 +740,7 @@ window.addEventListener('error', function(e){ window.__errs.push(String(e.messag
 window.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + String(e.reason)); });
 /* ===== 상수 ===== */
 var KEY = 'rnhoya.vip-concierge.v2';
-var VERSION = '3.3';
+var VERSION = '3.4';
 var BUILD_DATE = '2026-12-16';
 var PIN_FIELD = '1111';
 var PIN_ADMIN = '1216';
@@ -1900,7 +1900,8 @@ function save(){
     localStorage.setItem(KEY, JSON.stringify(DB));
     localStorage.setItem(KEY + '.rev', String(Date.now()) + '.' + Math.random().toString(36).slice(2, 7));
     SYNCREV = localStorage.getItem(KEY + '.rev') || '';
-  } catch (e) { toast('저장 공간이 부족해요'); }
+    return true;
+  } catch (e) { toast('저장 공간이 부족해요'); return false; }
 }
 /* v3.0 가족 앱(family/)과 같은 저장소를 쓰므로, 바뀐 내용을 주기적으로 다시 읽어 화면에 반영합니다. */
 var SYNCREV = '';
@@ -2429,7 +2430,7 @@ function viewHome(){
   var h = '<div class="wrap">';
   h += topbar('스마트 VIP 컨시어지', ME.name + ' · ' + md(shift(0)) + '(' + wd(shift(0)) + ') ' + nowHM(),
     '', '<button class="iconbtn" data-act="logout" aria-label="나가기">⏻</button>');
-  h += '<div class="brandline"><img src="icon-192.png?v=30" alt="VIP 컨시어지 로고"><div><b>스마트 VIP 컨시어지</b><small>TLC Healthcare · v' + VERSION + ' · 시범·내부용</small></div></div>';
+  h += '<div class="brandline"><img src="icon-192.png?v=34" alt="VIP 컨시어지 로고"><div><b>스마트 VIP 컨시어지</b><small>TLC Healthcare · v' + VERSION + ' · 시범·내부용</small></div></div>';
   h += trackTabs();
   var trk = curTrack();
   if (trk === 'escort'){
@@ -2573,7 +2574,7 @@ function pinScreen(kind){
 /* ===== 개인 입장 코드(단일 게이트) ===== */
 function viewGate(){
   var h = '<div class="wrap">';
-  h += '<div class="gate"><img class="gate-logo" src="icon-192.png?v=30" alt="스마트 VIP 컨시어지"><div class="gate-t">스마트 VIP 컨시어지</div><div class="gate-s">TLC Healthcare · v' + VERSION + '</div></div>';
+  h += '<div class="gate"><img class="gate-logo" src="icon-192.png?v=34" alt="스마트 VIP 컨시어지"><div class="gate-t">스마트 VIP 컨시어지</div><div class="gate-s">TLC Healthcare · v' + VERSION + '</div></div>';
   h += '<div class="pinbox" style="padding-top:14px">';
   h += '<h2>개인 입장 코드</h2><p>발급받은 4자리 코드를 입력하세요</p>';
   h += '<div class="dots">' + [0,1,2,3].map(function(i){ return '<div class="d" data-dot="' + i + '"></div>'; }).join('') + '</div>';
@@ -2753,6 +2754,7 @@ function viewOnsite(){
       h += '<div class="kv"><span class="k">복약 확인</span><span class="v">' + (f.medOk?'완료':'미확인') + '</span></div>';
       h += '<div class="kv"><span class="k">생활 돌봄</span><span class="v">' + (f.cares.length?f.cares.join('·'):'미선택') + '</span></div>';
       h += '<div class="kv"><span class="k">식단·수분·운동</span><span class="v">' + (lifeSummary(cid).has ? (lifeSummary(cid).meal || '식사 미기록') + ' · ' + lifeSummary(cid).water + 'ml · ' + (lifeSummary(cid).ex || '운동 미기록') : '미기록') + '</span></div>';
+      if (lifeSummary(cid).diet) h += '<div class="kv"><span class="k">사진 식단·칼로리</span><span class="v" style="white-space:normal;text-align:right">' + esc(dietItemNames(lifeSummary(cid).diet)) + ' · ' + money(lifeSummary(cid).kcal) + 'kcal</span></div>';
       h += '<div class="kv"><span class="k">현장 사진</span><span class="v">' + photosOf(f).length + '장 / ' + PHOTO_MAX + '장</span></div></div>';
     }
     h += '<div class="safebox">다음은 3단계 — 보호자 30초 안심 리포트입니다.</div>';
@@ -6036,18 +6038,34 @@ function mealTxt(L){
 }
 function exTxt(L){ if (!L || !L.ex || !L.ex.length) return ''; return L.ex.map(function(x){ return x.type + ' ' + x.min + '분'; }).join(' · '); }
 function waterPct(w){ return Math.max(0, Math.min(100, Math.round((num(w) / LIFE_WATER_GOAL) * 100))); }
+/* v3.4 가족 앱에서 사진으로 정리한 식단·칼로리 읽기 (같은 localStorage) */
+function dietOf(L){ return (L && L.diet && L.diet.items && L.diet.items.length) ? L.diet : null; }
+function dietItemNames(d){
+  if (!d || !d.items) return '';
+  var a = [];
+  for (var i=0;i<d.items.length;i++) a.push(d.items[i].n);
+  return a.join('·');
+}
+function dietTxtB(d){
+  if (!d || !d.items || !d.items.length) return '';
+  return (d.slot ? d.slot + ' ' : '') + dietItemNames(d) + ' ' + money(num(d.kcal)) + 'kcal';
+}
 function lifeSummary(cid, date){
-  var L = lifeOf(cid, date), w = num(L.water);
-  return { L:L, meal:mealTxt(L), ex:exTxt(L), water:w, pct:waterPct(w), has:!!(L.meals.length || L.ex.length || w) };
+  var L = lifeOf(cid, date), w = num(L.water), D = dietOf(L);
+  return { L:L, meal:mealTxt(L), ex:exTxt(L), water:w, pct:waterPct(w), diet:D, kcal:(D ? num(D.kcal) : 0), dietLine:(D ? dietTxtB(D) : ''),
+    has:!!(L.meals.length || L.ex.length || w || D) };
 }
 function lifeSentence(cid, date, lang){
   var S = lifeSummary(cid, date);
   if (!S.has) return '';
   var meal = S.meal || '미기록', ex = S.ex || '미기록';
-  if (lang === 'en') return ' Today: meals ' + meal + ', water ' + S.water + 'ml (' + S.pct + '% of 1,200ml goal), activity ' + ex + '.';
-  if (lang === 'zh') return ' 今日饮食：' + meal + '，饮水 ' + S.water + 'ml（目标 1,200ml 的 ' + S.pct + '%），活动：' + ex + '。';
-  if (lang === 'ja') return ' 本日のお食事：' + meal + '、水分 ' + S.water + 'ml（目標 1,200ml の ' + S.pct + '%）、活動：' + ex + '。';
-  return ' 오늘 식사는 ' + meal + ', 수분 ' + S.water + 'ml(목표 ' + money(LIFE_WATER_GOAL) + 'ml의 ' + S.pct + '%), 활동은 ' + ex + ' 하셨습니다.';
+  var dietEn = S.diet ? (', meal photo estimate ' + money(S.kcal) + 'kcal (' + dietItemNames(S.diet) + ')') : '';
+  var dietCn = S.diet ? ('，照片饮食估算 ' + money(S.kcal) + 'kcal（' + dietItemNames(S.diet) + '）') : '';
+  var dietKo = S.diet ? (' 사진으로 정리한 식단은 ' + dietItemNames(S.diet) + ' 약 ' + money(S.kcal) + 'kcal입니다.') : '';
+  if (lang === 'en') return ' Today: meals ' + meal + ', water ' + S.water + 'ml (' + S.pct + '% of 1,200ml goal), activity ' + ex + dietEn + '.';
+  if (lang === 'zh') return ' 今日饮食：' + meal + '，饮水 ' + S.water + 'ml（目标 1,200ml 的 ' + S.pct + '%），活动：' + ex + dietCn + '。';
+  if (lang === 'ja') return ' 本日のお食事：' + meal + '、水分 ' + S.water + 'ml（目標 1,200ml の ' + S.pct + '%）、活動：' + ex + dietCn + '。';
+  return ' 오늘 식사는 ' + meal + ', 수분 ' + S.water + 'ml(목표 ' + money(LIFE_WATER_GOAL) + 'ml의 ' + S.pct + '%), 활동은 ' + ex + ' 하셨습니다.' + dietKo;
 }
 function defMealSlot(){
   var hh = new Date().getHours();
@@ -6106,6 +6124,13 @@ function lifeCard(cid, opts){
     h += '</div>';
   }
 
+  var DF = dietOf(L);
+  if (DF){
+    h += '<div class="divider"></div><div class="tiny" style="font-weight:700">📷 가족 앱 사진 식단 · 칼로리 <span style="color:#67728C">— 환자가 직접 정리한 참고 기록</span></div>';
+    h += '<div class="kv"><span class="k">' + esc(DF.slot || '') + ' ' + esc(DF.at || '') + '</span><span class="v" style="white-space:normal;text-align:right">' + esc(dietItemNames(DF)) + '<br><b>' + money(num(DF.kcal)) + 'kcal</b> · 탄' + DF.carb + ' 단' + DF.protein + ' 지' + DF.fat + '</span></div>';
+    h += '<div class="kv"><span class="k">나트륨 · 당</span><span class="v">' + money(num(DF.na)) + 'mg' + (num(DF.na) >= 1500 ? ' <span class="badge warn">주의</span>' : '') + ' · ' + DF.sg + 'g' + (Number(DF.sg) >= 20 ? ' <span class="badge warn">주의</span>' : '') + '</span></div>';
+    if (DF.coach) h += '<div class="quiet" style="margin-top:6px">🤖 ' + esc(DF.coach) + '<span class="tiny"> · 가족 앱 시범 AI 추정</span></div>';
+  }
   h += '<div class="safebox">📌 기록한 식단·수분·운동은 <b>3단계 보호자 안심 리포트</b>에 자동으로 들어갑니다. 수분 목표 1,200ml은 예시이며, 신장·심장 질환 등 수분 제한이 있는 고객은 의사 지시를 따릅니다.</div>';
   return h + '</div>';
 }
@@ -6119,7 +6144,8 @@ function lifeHistoryCard(cid, n){
     var meal = mealTxt(row.L), ex = exTxt(row.L), w = num(row.L.water);
     if (!meal && !ex && !w) continue;
     cnt++;
-    h += '<div class="kv"><span class="k">' + md(row.date) + '(' + wd(row.date) + ')</span><span class="v" style="white-space:normal;text-align:right">' + (meal ? '🍚 ' + esc(meal) : '🍚 미기록') + '<br>💧 ' + money(w) + 'ml (' + waterPct(w) + '%)' + (ex ? ' · 🚶 ' + esc(ex) : '') + '</span></div>';
+    var drow = dietOf(row.L);
+    h += '<div class="kv"><span class="k">' + md(row.date) + '(' + wd(row.date) + ')</span><span class="v" style="white-space:normal;text-align:right">' + (meal ? '🍚 ' + esc(meal) : '🍚 미기록') + (drow ? ' · 📷 ' + money(num(drow.kcal)) + 'kcal' : '') + '<br>💧 ' + money(w) + 'ml (' + waterPct(w) + '%)' + (ex ? ' · 🚶 ' + esc(ex) : '') + (drow ? '<br>🍽 ' + esc(dietItemNames(drow)) : '') + '</span></div>';
   }
   if (!cnt) h += '<div class="empty">기록이 없습니다 · 아래 버튼으로 바로 기록하세요</div>';
   return h + '</div>';
@@ -6846,6 +6872,7 @@ function careSbar(cid){
     + ' · 마음기록 ' + sig.diaryToday.length + '건'
     + ' · ' + careSelfLine(sig)
     + (life.has ? ' · 식사 ' + (life.meal || '미기록') + ' · 수분 ' + money(life.water) + 'ml(' + life.pct + '%)' : ' · 생활습관 미기록')
+    + (life.diet ? ' · 사진식단 ' + dietItemNames(life.diet) + ' 약 ' + money(life.kcal) + 'kcal(나트륨 ' + money(num(life.diet.na)) + 'mg·당 ' + life.diet.sg + 'g)' : '')
     + (v && v.date >= addDays(shift(0), -2) ? ' · 최근 간호사 측정 ' + v.bpS + '/' + v.bpD + '·혈당 ' + v.glucose : '');
   var R = st.note ? st.note : ((st.contact ? '연락 ' + st.contact + ' 완료' : '안부 연락 예정') + ' · 저녁 자가측정 재확인 · 6시간 내 회신 없으면 의원 내원 연결 · 다음 일정 ' + (c.next || '미정'));
   var text = '[SBAR 재택 인계 카드 · ' + md(shift(0)) + ' ' + nowHM() + ']\nS) ' + S + '\nB) ' + B + '\nA) ' + A + '\nR) ' + R;
@@ -6856,6 +6883,7 @@ function careReportText(cid){
   var moodPart = sig.mood ? '오늘 마음은 ‘' + sig.mood.t + '’이라고 알려 주셨어요.' : '오늘 마음 기록은 아직 없어요.';
   var sleepPart = sig.sleepH != null ? '어젯밤 잠은 ' + sig.sleepH.toFixed(1) + '시간이고 ' + (ptSleepQ(sig.sleepQ) ? ptSleepQ(sig.sleepQ).t : '') + '.' : '';
   var lifePart = life.has ? ' 오늘 식사는 ' + (life.meal || '미기록') + ', 물은 ' + money(life.water) + 'ml(' + life.pct + '%) 드셨어요.' : '';
+  if (life.diet) lifePart += ' 사진으로 정리한 식단은 ' + dietItemNames(life.diet) + ' 약 ' + money(life.kcal) + 'kcal(탄수화물 ' + life.diet.carb + 'g·단백질 ' + life.diet.protein + 'g·지방 ' + life.diet.fat + 'g)이에요.' + (life.diet.coach ? ' ' + life.diet.coach : '');
   return '[티엘씨헬스케어 재택 안심 리포트 · ' + md(shift(0)) + ']\n' + clientName(c, false) + ' 님은 오늘도 재택 원격 케어와 함께 하루를 보내고 계십니다.\n' + sleepPart + ' ' + moodPart + lifePart + '\n담당 컨시어지 ' + ME.name + '가 오늘 안부를 확인했고, 불편한 점이 있으면 바로 연락드리겠습니다. 늘 곁에서 살피겠습니다.';
 }
 
@@ -6895,6 +6923,11 @@ function careLifeCard(cid){
   var L = lifeOf(cid), S = lifeSummary(cid);
   var h = '<div class="card"><div class="card-h">🍚 오늘 생활습관 <span class="r">' + (L.at ? '마지막 ' + esc(L.at) : '미기록') + '</span></div>';
   h += '<div class="kv"><span class="k">식사</span><span class="v" style="white-space:normal;text-align:right">' + esc(S.meal || '미기록') + '</span></div>';
+  if (S.diet){
+    h += '<div class="kv"><span class="k">📷 사진 식단</span><span class="v" style="white-space:normal;text-align:right">' + esc(dietItemNames(S.diet)) + '<br><b>' + money(S.kcal) + 'kcal</b> · 탄' + S.diet.carb + ' 단' + S.diet.protein + ' 지' + S.diet.fat + '</span></div>';
+    h += '<div class="kv"><span class="k">나트륨 · 당</span><span class="v">' + money(num(S.diet.na)) + 'mg' + (num(S.diet.na) >= 1500 ? ' <span class="badge warn">주의</span>' : '') + ' · ' + S.diet.sg + 'g' + (Number(S.diet.sg) >= 20 ? ' <span class="badge warn">주의</span>' : '') + '</span></div>';
+    if (S.diet.coach) h += '<div class="quiet" style="margin-top:7px">🤖 ' + esc(S.diet.coach) + '<span class="tiny"> · 가족 앱 시범 AI 추정</span></div>';
+  }
   h += '<div class="kv"><span class="k">수분</span><span class="v">' + money(S.water) + 'ml · ' + S.pct + '%</span></div>';
   h += '<div style="margin-top:6px;background:#EDF2FA;border-radius:10px;height:10px;overflow:hidden"><div style="height:100%;width:' + S.pct + '%;background:linear-gradient(90deg,#8FB2DE,#0D1F4F)"></div></div>';
   h += '<div class="kv" style="margin-top:6px"><span class="k">운동 · 활동</span><span class="v" style="white-space:normal;text-align:right">' + esc(S.ex || '미기록') + '</span></div>';
