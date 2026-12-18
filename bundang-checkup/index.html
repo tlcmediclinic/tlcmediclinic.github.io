@@ -1,0 +1,1847 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B7A75">
+<title>티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.0</title>
+<meta name="apple-mobile-web-app-title" content="분당 검진결과">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="티엘씨분당의원 전용 국가건강검진 결과처리 시범 웹앱 v1.0 — 판정 가져오기 · 원장님 소견함 · 맞춤 결과지 · 재검·CRM. 내부·개인적 사용 전용 · 시범 프로토타입(기기 localStorage 저장).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.0">
+<meta property="og:description" content="티엘씨분당의원 전용 · 국가건강검진 판정 가져오기 → 원장님 승인 → 맞춤 결과지 → 재검·CRM">
+<meta property="og:image" content="https://tlcmediclinic.github.io/bundang-checkup/icon-512.png">
+<meta property="og:url" content="https://tlcmediclinic.github.io/bundang-checkup/">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1">
+<link rel="manifest" href="./site.webmanifest?v=1">
+<style>
+:root{
+  --pri:#0B7A75; --pri-d:#075B57; --pri-l:#E3F5F2; --pri-l2:#F0FAF8;
+  --ink:#14272C; --ink2:#4B6169; --ink3:#7C9097;
+  --bg:#F1F7F6; --card:#FFFFFF; --line:#DCEAE8;
+  --good:#178C58; --good-l:#E7F7EF; --good-b:#BFE7D1;
+  --warn:#C46E0D; --warn-l:#FFF4E3; --warn-b:#F1D4A5;
+  --bad:#C82F45; --bad-l:#FDEBEE; --bad-b:#F3C2CA;
+  --info:#2464C6; --info-l:#E9F1FE; --info-b:#BAD3F6;
+  --violet:#5848B8; --violet-l:#EFECFB;
+  --sh:0 4px 16px rgba(14,56,52,.07); --sh2:0 14px 34px rgba(14,56,52,.15);
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:anywhere}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+h1,h2,h3{margin:0;line-height:1.3;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.hide{display:none!important}
+.muted{color:var(--ink3)}
+.nowrap{white-space:nowrap}
+
+/* ================= PIN ================= */
+.pinwrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px 16px calc(20px + env(safe-area-inset-bottom));
+  background:radial-gradient(1200px 600px at 50% -10%,#D5EFEB 0%,#F1F7F6 55%,#EDF4F5 100%)}
+.pincard{width:100%;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:26px;
+  box-shadow:var(--sh2);padding:26px 20px 20px;text-align:center}
+.pinmark{width:56px;height:56px;margin:0 auto 10px}
+.pinmark svg{width:100%;height:100%;display:block}
+.pinbranch{display:inline-block;font-size:11px;font-weight:800;color:var(--pri-d);background:var(--pri-l);
+  border-radius:999px;padding:4px 10px;letter-spacing:.01em}
+.pincard h1{font-size:22px;font-weight:900;margin-top:10px;letter-spacing:-.04em}
+.pinsub{font-size:12px;font-weight:800;color:var(--ink3);margin-top:3px;display:flex;align-items:center;justify-content:center;gap:6px}
+.pinnote{font-size:10.5px;font-weight:700;color:var(--ink3);margin-top:8px;line-height:1.5;
+  background:#F6FAFA;border:1px dashed var(--line);border-radius:10px;padding:6px 8px}
+.pindots{display:flex;justify-content:center;gap:14px;margin:20px 0 4px}
+.pindots i{width:14px;height:14px;border-radius:50%;border:2px solid #B9CFCC;background:#fff;transition:.12s}
+.pindots i.on{background:var(--pri);border-color:var(--pri);transform:scale(1.08)}
+.pinerr{min-height:20px;font-size:12px;font-weight:800;color:var(--bad);margin:4px 0 6px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:2px}
+.key{height:56px;border-radius:16px;background:#F5FAF9;border:1.5px solid var(--line);
+  font-size:23px;font-weight:800;color:var(--ink);transition:.1s}
+.key:active{transform:scale(.95);background:var(--pri-l)}
+.key.soft{font-size:16px;color:var(--ink2)}
+.pinrole{font-size:11px;font-weight:700;color:var(--ink3);margin-top:12px}
+.pinfoot{font-size:10.5px;font-weight:700;color:var(--ink3);text-align:center;line-height:1.8;margin-top:16px}
+.pincard.shake{animation:shake .34s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* ================= TOP ================= */
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:8px;min-height:58px;padding-top:8px;padding-bottom:6px}
+.mark{flex:0 0 auto;width:36px;height:36px}
+.mark svg{width:100%;height:100%;display:block}
+.brand{flex:1;min-width:0;line-height:1.22}
+.brand .k{display:block;font-size:10.5px;font-weight:800;color:var(--pri-d);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand b{display:block;font-size:16px;font-weight:900;letter-spacing:-.04em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbadge{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 10px;font-size:12.5px;font-weight:800;color:var(--pri-d);text-decoration:none;box-shadow:var(--sh)}
+.vbadge .dot{width:6px;height:6px;border-radius:50%;background:var(--pri)}
+.iconbtn{flex:0 0 auto;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;
+  font-size:16px;display:inline-flex;align-items:center;justify-content:center;box-shadow:var(--sh)}
+.iconbtn:active{transform:scale(.94)}
+.top-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:5px 0 7px;border-top:1px dashed var(--line);
+  font-size:10.5px;font-weight:700;color:var(--ink3);line-height:1.45}
+.top-sub .role{margin-left:auto;flex:0 0 auto;background:var(--pri-l);color:var(--pri-d);border-radius:999px;
+  padding:2px 8px;font-size:10.5px;font-weight:800}
+.top-sub .role.nurse{background:var(--info-l);color:var(--info)}
+
+/* ================= BASE ================= */
+.main{padding-top:12px;padding-bottom:96px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-top:12px;box-shadow:var(--sh)}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.card-h .r{font-size:11px;font-weight:700;color:var(--ink3);flex:0 0 auto}
+.sub{font-size:12.5px;color:var(--ink3);font-weight:600;line-height:1.55}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 14px;
+  border-radius:13px;font-weight:800;font-size:14px;border:1.5px solid transparent;background:#fff;color:var(--ink);
+  transition:transform .1s,opacity .15s;text-align:center;line-height:1.25}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--pri);color:#fff;box-shadow:0 4px 12px rgba(11,122,117,.26)}
+.btn.primary:active{background:var(--pri-d)}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.soft{background:var(--pri-l);color:var(--pri-d);border-color:#C4E7E1}
+.btn.danger{background:#fff;border-color:#F1C6CE;color:var(--bad)}
+.btn.big{width:100%;min-height:52px;font-size:16px}
+.btn.sm{min-height:36px;padding:0 10px;font-size:12px;border-radius:10px}
+.btn:disabled{opacity:.48;filter:grayscale(.2);box-shadow:none;cursor:not-allowed}
+.btn.busy{opacity:.85}
+.btn .spin{display:inline-block;animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns .grow{flex:1 1 150px}
+
+/* hero */
+.hero{margin-top:2px;background:linear-gradient(148deg,#0B7A75 0%,#0D6A82 100%);border-radius:22px;
+  padding:18px 17px 15px;color:#fff;box-shadow:var(--sh2);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-46px;top:-52px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.11)}
+.hero .k{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:rgba(255,255,255,.8)}
+.hero h1{font-size:24px;font-weight:900;margin-top:4px;letter-spacing:-.045em}
+.hero .d{margin-top:5px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.5;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:13px;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);border-radius:13px;padding:8px 4px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:900;line-height:1.15}
+.stat span{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.86);margin-top:2px;line-height:1.25}
+.stat.alert b{color:#FFD9A6}
+.stat.alert span{color:#FFE9CF}
+
+/* alerts */
+.alert{margin-top:10px;border-radius:14px;padding:10px 12px;border:1.5px solid;font-size:12.5px;line-height:1.55}
+.alert b{font-weight:800}
+.alert.ok{background:var(--good-l);border-color:var(--good-b);color:#136643}
+.alert.warn{background:var(--warn-l);border-color:var(--warn-b);color:#8E5106}
+.alert.bad{background:var(--bad-l);border-color:var(--bad-b);color:#9E1F33}
+.alert .a-title{font-size:13.5px;font-weight:900;margin-bottom:3px}
+.alert .a-list{font-weight:700}
+.alert .a-sub{font-size:11px;opacity:.85;margin-top:3px;font-weight:600}
+.alert .a-row{display:flex;flex-direction:column;gap:6px}
+
+/* upload */
+.upload-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.filebtn{width:100%;position:relative}
+.filebtn input{position:absolute;inset:0;opacity:0;pointer-events:none}
+.samplebtn{width:100%;margin-top:8px;background:linear-gradient(135deg,#E3F5F2,#EAF3FF);border:1.5px dashed #8CCBC4;color:var(--pri-d);
+  min-height:56px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:800;font-size:14.5px}
+.samplebtn small{font-size:10.5px;font-weight:700;color:var(--ink3)}
+.samplebtn:active{transform:scale(.98)}
+.tinyrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;align-items:center}
+.tinybtn{font-size:12px;font-weight:800;color:var(--pri-d);background:var(--pri-l);border-radius:999px;padding:7px 11px;min-height:34px}
+.tinybtn:active{transform:scale(.96)}
+.tinybtn.gray{background:#F1F4F5;color:var(--ink2)}
+.guide{margin-top:9px;font-size:11.5px;color:var(--ink2);font-weight:600;line-height:1.6}
+.guide summary{cursor:pointer;font-weight:800;color:var(--pri-d);padding:5px 0;list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:before{content:"▸ ";display:inline-block;transition:.15s}
+.guide[open] summary:before{transform:rotate(90deg)}
+.guide p{margin-top:4px;background:#F7FAFA;border-radius:10px;padding:7px 9px}
+
+/* people list */
+.listhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.listhead .cnt{font-size:11.5px;font-weight:800;color:var(--ink3)}
+.sample-note{margin-top:2px;font-size:10.5px;font-weight:700;color:var(--violet);background:var(--violet-l);border-radius:8px;padding:4px 8px;display:inline-block}
+.prow{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;
+  padding:11px 12px;margin-top:8px;box-shadow:0 2px 8px rgba(14,56,52,.04);transition:transform .1s,border-color .12s}
+.prow:active{transform:scale(.985);border-color:#9BD3CD}
+.prow-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px}
+.pname{font-size:16.5px;font-weight:900;letter-spacing:-.03em}
+.pmeta{font-size:11.5px;font-weight:700;color:var(--ink3)}
+.prow-top .jbadge{margin-left:auto}
+.prow-mid{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:5px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.prow-stat{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.jbadge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;line-height:1.45;white-space:nowrap}
+.jA{background:var(--good-l);color:#136643}
+.jB{background:var(--info-l);color:#1F55AC}
+.jR1{background:var(--warn-l);color:#8E5106}
+.jR2{background:var(--bad-l);color:#9E1F33}
+.jD{background:var(--violet-l);color:#45368F}
+.dday{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;
+  background:#EEF3F4;color:var(--ink2);white-space:nowrap}
+.dday.urgent{background:var(--warn-l);color:#8E5106;box-shadow:inset 0 0 0 1px var(--warn-b)}
+.dday.late{background:var(--bad-l);color:#9E1F33;box-shadow:inset 0 0 0 1px var(--bad-b)}
+.spill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;line-height:1.5}
+.spill:before{content:"";width:5px;height:5px;border-radius:50%;margin-right:4px;background:currentColor;opacity:.7}
+.spill.off{background:#F1F4F5;color:#87979C}
+.spill.mid{background:var(--info-l);color:#1F55AC}
+.spill.on{background:var(--good-l);color:#136643}
+
+/* selects */
+.selrow{display:flex;align-items:center;gap:8px}
+.pselect{flex:1;min-width:0;width:100%;height:48px;border-radius:13px;border:1.5px solid var(--line);background:#fff;
+  padding:0 10px;font-size:14px;font-weight:800;color:var(--ink);appearance:none;-webkit-appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 21px,calc(100% - 11px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+.stepbtn{flex:0 0 auto;width:44px;height:48px;border-radius:13px;border:1.5px solid var(--line);background:#fff;
+  font-size:22px;font-weight:800;color:var(--ink2);display:inline-flex;align-items:center;justify-content:center}
+.stepbtn:active{transform:scale(.95);background:var(--pri-l)}
+
+/* person head */
+.ph-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px}
+.ph-top h2{font-size:20px;font-weight:900;letter-spacing:-.04em}
+.ph-top h2 small{font-size:12px;font-weight:700;color:var(--ink3);margin-left:4px;letter-spacing:0}
+.ph-top .jbadge{margin-left:auto}
+.ph-meta{display:flex;flex-wrap:wrap;gap:3px 10px;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.ph-status{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tally span{border-radius:999px;padding:3px 9px;font-size:11px;font-weight:800}
+.tally .t-good{background:var(--good-l);color:#136643}
+.tally .t-warn{background:var(--warn-l);color:#8E5106}
+.tally .t-bad{background:var(--bad-l);color:#9E1F33}
+.tally .t-na{background:#EEF3F4;color:var(--ink3)}
+
+/* signal grid */
+.sig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+@media (min-width:560px){.sig-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:720px){.sig-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sig{border-radius:13px;padding:9px 9px 8px;border:1.5px solid;min-width:0}
+.sig.lv-good{background:#F3FBF7;border-color:var(--good-b)}
+.sig.lv-warn{background:#FFFAF1;border-color:var(--warn-b)}
+.sig.lv-bad{background:#FEF3F5;border-color:var(--bad-b)}
+.sig.lv-na{background:#F6F8F9;border-color:#E3E9EB}
+.sig-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.sig-name{font-size:11.5px;font-weight:800;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sig-lv{font-size:10px;font-weight:800;flex:0 0 auto;display:inline-flex;align-items:center;gap:3px}
+.sig-lv:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.lv-good .sig-lv{color:var(--good)}
+.lv-warn .sig-lv{color:var(--warn)}
+.lv-bad .sig-lv{color:var(--bad)}
+.lv-na .sig-lv{color:var(--ink3)}
+.sig-val{font-size:17px;font-weight:900;letter-spacing:-.02em;margin-top:3px;line-height:1.25;word-break:keep-all;overflow-wrap:anywhere}
+.sig-val small{font-size:10px;font-weight:700;color:var(--ink3);margin-left:2px;letter-spacing:0}
+.sig.lv-na .sig-val{color:var(--ink3)}
+.sig-ref{font-size:10px;font-weight:600;color:var(--ink3);margin-top:2px;line-height:1.35}
+
+/* drafts */
+.ai-note{font-size:10.5px;font-weight:700;color:var(--ink3);background:#F6FAFA;border-radius:9px;padding:6px 8px;line-height:1.5;margin-bottom:8px}
+.draft-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+.dcol{min-width:0;display:flex;flex-direction:column}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:5px;min-height:32px;align-content:flex-end}
+.dh b{font-size:11.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.tag{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;border-radius:999px;padding:2px 6px;background:var(--pri-l);color:var(--pri-d);white-space:nowrap;line-height:1.4}
+.tag.warm{background:var(--warn-l);color:#8E5106}
+.tag.info{background:var(--info-l);color:#1F55AC}
+.dta{width:100%;min-width:0;height:340px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;padding:9px 8px;
+  font-size:12.5px;line-height:1.58;background:#FBFDFD;color:var(--ink);font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.dta:focus{outline:none;border-color:#7FBFB8;background:#fff;box-shadow:0 0 0 3px rgba(11,122,117,.12)}
+.dta[readonly]{background:#F3F6F6;color:var(--ink2)}
+.dmeta{font-size:10px;color:var(--ink3);font-weight:600;margin-top:4px;line-height:1.4}
+
+/* gate */
+.gate{margin-top:12px;border:1.5px solid;border-radius:16px;padding:11px 12px;font-size:12.5px;line-height:1.55}
+.gate b{display:block;font-size:13.5px;font-weight:900;margin-bottom:2px}
+.gate span{display:block;font-weight:600}
+.gate em{display:block;font-style:normal;font-weight:700;margin-top:5px;font-size:11.5px;opacity:.9}
+.gate.lock{background:var(--warn-l);border-color:var(--warn-b);color:#7E4805}
+.gate.ok{background:var(--good-l);border-color:var(--good-b);color:#12603F}
+.gate.edited{background:var(--bad-l);border-color:var(--bad-b);color:#94202F}
+.actionbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actionbar .btn{flex:1 1 160px}
+.legal{margin-top:12px;background:#F7FAFA;border:1px dashed #C9DFDC;border-radius:14px;padding:10px 12px;font-size:11.5px;line-height:1.65;color:var(--ink2);font-weight:600}
+.legal b{display:block;font-size:12.5px;color:var(--ink);margin-bottom:3px}
+.legal li{margin:2px 0}
+.legal ul{margin:0;padding-left:16px}
+
+/* report */
+.report-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}
+@media (min-width:720px){.report-grid{grid-template-columns:minmax(0,370px) minmax(0,1fr);align-items:start}}
+.phone{background:#fff;border:1.5px solid #D3E3E5;border-radius:26px;box-shadow:var(--sh2);overflow:hidden;max-width:400px;margin:0 auto;width:100%}
+.phone-top{height:22px;background:#0E6A7A;display:flex;align-items:center;justify-content:center}
+.phone-top i{width:62px;height:6px;border-radius:999px;background:rgba(255,255,255,.35)}
+.rep-head{background:linear-gradient(150deg,#0B7A75,#0D6A82);color:#fff;padding:14px 15px 14px}
+.rep-clinic{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:rgba(255,255,255,.82)}
+.rep-title{font-size:19px;font-weight:900;margin-top:2px;letter-spacing:-.04em}
+.rep-to{font-size:12px;font-weight:700;color:rgba(255,255,255,.92);margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rep-to .jbadge{background:#fff;color:var(--pri-d)}
+.rep-sec{padding:13px 14px 4px}
+.rep-sec h3{font-size:12.5px;font-weight:900;color:var(--ink);display:flex;align-items:center;gap:5px;margin-bottom:7px}
+.rep-sum{white-space:pre-wrap;font-size:12.5px;line-height:1.68;font-weight:600;color:var(--ink2);background:#F6FAFA;border-radius:12px;padding:10px 11px}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.tcard{border-radius:11px;padding:7px 8px;border:1.5px solid;min-width:0}
+.tcard.tb-good{background:#F3FBF7;border-color:var(--good-b)}
+.tcard.tb-warn{background:#FFFAF1;border-color:var(--warn-b)}
+.tcard.tb-bad{background:#FEF3F5;border-color:var(--bad-b)}
+.tcard.tb-na{background:#F6F8F9;border-color:#E3E9EB}
+.tcard .tn{font-size:10.5px;font-weight:800;color:var(--ink2);display:flex;align-items:center;justify-content:space-between;gap:3px}
+.tcard .tn i{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--ink3)}
+.tcard.tb-good .tn i{background:var(--good)}
+.tcard.tb-warn .tn i{background:var(--warn)}
+.tcard.tb-bad .tn i{background:var(--bad)}
+.tcard .tv{font-size:14px;font-weight:900;margin-top:2px;line-height:1.3;word-break:keep-all}
+.tcard .tv small{font-size:9.5px;font-weight:700;color:var(--ink3);margin-left:2px}
+.tcard .tl{font-size:10px;font-weight:800;margin-top:1px}
+.tcard.tb-good .tl{color:var(--good)} .tcard.tb-warn .tl{color:var(--warn)} .tcard.tb-bad .tl{color:var(--bad)} .tcard.tb-na .tl{color:var(--ink3)}
+.life-item{display:flex;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+.life-item:first-child{border-top:0;padding-top:0}
+.life-ic{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--pri-l);display:flex;align-items:center;justify-content:center;font-size:14px}
+.life-body{min-width:0;flex:1}
+.life-body b{display:block;font-size:11px;font-weight:900;color:var(--ink2);margin-bottom:1px}
+.life-body p{font-size:12px;font-weight:600;line-height:1.6;color:var(--ink)}
+.recheck-box{margin:11px 14px 0;background:linear-gradient(135deg,#E3F5F2,#EAF3FF);border:1.5px solid #B9DFDA;border-radius:14px;padding:11px 12px}
+.recheck-box .rk{font-size:10.5px;font-weight:800;color:var(--pri-d);letter-spacing:.02em}
+.recheck-box .rd{font-size:18px;font-weight:900;letter-spacing:-.03em;color:var(--ink);margin-top:2px}
+.recheck-box .rs{font-size:11px;font-weight:700;color:var(--ink2);margin-top:1px;line-height:1.45}
+.rep-foot{padding:12px 14px 14px;margin-top:11px;border-top:1px solid var(--line);font-size:9.5px;font-weight:600;color:var(--ink3);line-height:1.6;text-align:center}
+
+.sendbox{margin-top:0}
+.lockpanel{background:var(--warn-l);border:1.5px solid var(--warn-b);border-radius:18px;padding:14px;color:#7E4805}
+.lockpanel b{display:block;font-size:15px;font-weight:900;margin-bottom:3px}
+.lockpanel p{font-size:12px;font-weight:600;line-height:1.55;margin-bottom:10px}
+.sendpanel{background:#fff;border:1.5px solid var(--good-b);border-radius:18px;padding:14px;box-shadow:var(--sh)}
+.sendhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:9px}
+.sendhead b{font-size:15px;font-weight:900;color:#12603F}
+.sendhead span{font-size:11px;font-weight:700;color:var(--ink3)}
+.msgtop{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+.msgtop b{font-size:12.5px;font-weight:900}
+.msgbox{width:100%;min-height:230px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:#FBFDFD;
+  font-size:12px;line-height:1.62;font-weight:600;color:var(--ink);resize:vertical;word-break:keep-all;overflow-wrap:anywhere}
+.msgbox:focus{outline:none;border-color:#7FBFB8}
+.chanrow{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.chanchip{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:11.5px;font-weight:800;min-height:34px}
+.chanchip.on{background:var(--pri-l);border-color:#9BD3CD;color:var(--pri-d)}
+.sendbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.sendbtns .btn{flex:1 1 140px}
+.sentdone{flex:1 1 100%;background:var(--good-l);border:1.5px solid var(--good-b);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:900;color:#12603F;text-align:center}
+.info-note{margin-top:9px;font-size:10.5px;font-weight:600;color:var(--ink3);line-height:1.55;background:#F7FAFA;border-radius:9px;padding:7px 9px}
+
+/* crm */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;font-size:12px;font-weight:800;color:var(--ink2)}
+.chip b{font-size:11px;font-weight:900;background:#EEF3F4;color:var(--ink2);border-radius:999px;padding:1px 6px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 3px 10px rgba(11,122,117,.24)}
+.chip.on b{background:rgba(255,255,255,.22);color:#fff}
+.chip:active{transform:scale(.96)}
+.crm-card{background:#fff;border:1.5px solid var(--line);border-radius:17px;padding:12px;margin-top:9px;box-shadow:var(--sh)}
+.crm-card.overdue{border-color:var(--bad-b);background:#FFF9FA}
+.crm-top{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px}
+.crm-name b{font-size:17px;font-weight:900;letter-spacing:-.03em}
+.crm-name span{font-size:11.5px;font-weight:700;color:var(--ink3);margin-left:4px}
+.crm-top .jbadge{margin-left:auto}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ctag{display:inline-flex;align-items:center;border-radius:8px;padding:3px 7px;font-size:10.5px;font-weight:800;background:#EEF3F4;color:var(--ink2)}
+.ctag.r2{background:var(--bad-l);color:#9E1F33}
+.ctag.r1{background:var(--warn-l);color:#8E5106}
+.ctag.m{background:var(--info-l);color:#1F55AC}
+.crm-info{font-size:11.5px;font-weight:700;color:var(--ink2);margin-top:6px;line-height:1.5}
+.crm-info b{color:var(--ink);font-weight:900}
+.crm-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:8px}
+.cf{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cf span{font-size:10.5px;font-weight:800;color:var(--ink3)}
+.cf input,.cf select{width:100%;min-width:0;max-width:100%;height:42px;border-radius:11px;border:1.5px solid var(--line);
+  background:#fff;padding:0 8px;font-size:12.5px;font-weight:800;color:var(--ink)}
+.cf input:focus,.cf select:focus{outline:none;border-color:#7FBFB8}
+.crm-flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.flag{font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 8px;background:#F1F4F5;color:var(--ink3)}
+.flag.late{background:var(--bad-l);color:#9E1F33}
+.flag.ok{background:var(--good-l);color:#136643}
+.crm-open{margin-top:9px;width:100%;min-height:40px;font-size:12.5px}
+
+.empty{padding:26px 12px;text-align:center;color:var(--ink3);font-size:13px;font-weight:700;line-height:1.6}
+.empty .big{font-size:30px;display:block;margin-bottom:6px}
+
+/* bottom nav */
+.bnav{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:760px;z-index:60;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 20px rgba(14,56,52,.07)}
+.bnav-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px 6px 7px}
+.bnav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border-radius:14px;
+  font-size:10.5px;font-weight:800;color:var(--ink3);padding:4px 2px;line-height:1.2;position:relative}
+.bnav-btn .bi{font-size:18px;line-height:1.1}
+.bnav-btn.on{color:var(--pri-d);background:var(--pri-l)}
+.bnav-btn:active{transform:scale(.96)}
+.bnav-btn .nb{position:absolute;top:4px;right:calc(50% - 26px);min-width:16px;height:16px;border-radius:999px;background:var(--bad);
+  color:#fff;font-size:9.5px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1}
+
+/* footer */
+.footer{margin:20px 0 0;padding:14px 0 6px;text-align:center;color:var(--ink3);font-size:10.5px;line-height:1.8;font-weight:700}
+.footer .fver{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:var(--pri-l);color:var(--pri-d);font-weight:800}
+.footer .cred{color:var(--ink2)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(10px);z-index:120;max-width:calc(100vw - 28px);
+  background:rgba(16,36,40,.95);color:#fff;padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:800;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;text-align:center;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (min-width:720px){
+  .wrap{padding:0 20px}
+  .stats .stat{padding:10px 6px}
+  .stat b{font-size:22px}
+  .dta{font-size:13px;height:360px}
+  .main{padding-bottom:104px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* =========================================================
+   티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.0
+   아이디어·기획 김효숙 · RN Hoya
+   내부·개인적 사용 전용 시범 프로토타입 — 기기 localStorage 저장
+   ========================================================= */
+var VERSION='1.0', BUILD_DATE='2026-12-18';
+var STORE_KEY='tlc_bundang_checkup_v1', SESS_KEY='tlc_bundang_checkup_session';
+var PIN_ADMIN='1316', PIN_NURSE='1111';
+var DEADLINE_DAYS=15;
+var CRM_STATUSES=['연락 전','연락 완료','예약 확정','재검 완료','보류'];
+var S={role:null,tab:'import',people:[],scribeId:null,reportId:null,crmFilter:'all',pinBuf:'',pinFails:0,lockUntil:0};
+
+/* ---------- tiny utils ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pad(n){return (n<10?'0':'')+n;}
+function genId(){return 'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);}
+function byId(id){for(var i=0;i<S.people.length;i++) if(S.people[i].id===id) return S.people[i]; return null;}
+
+/* ---------- date helpers (YYYY-MM-DD, timezone-safe) ---------- */
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseYMD(s){
+  if(s==null||s==='') return null;
+  s=String(s).trim();
+  if(/^\d{5}(\.\d+)?$/.test(s)){
+    var n=parseFloat(s);
+    if(n>20000&&n<80000){var dt=new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000);return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()};}
+  }
+  var m=s.match(/^(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
+  if(m) return {y:+m[1],m:+m[2],d:+m[3]};
+  m=s.match(/^(\d{4})(\d{2})(\d{2})/);
+  if(m) return {y:+m[1],m:+m[2],d:+m[3]};
+  return null;
+}
+function ymdStr(o){return o?(o.y+'-'+pad(o.m)+'-'+pad(o.d)):'';}
+function normDate(s){var o=parseYMD(s);return o?ymdStr(o):'';}
+function dayNum(s){var o=parseYMD(s);return o?Math.floor(Date.UTC(o.y,o.m-1,o.d)/86400000):null;}
+function addDays(s,n){var o=parseYMD(s);if(!o)return '';var dt=new Date(Date.UTC(o.y,o.m-1,o.d)+n*86400000);return dt.getUTCFullYear()+'-'+pad(dt.getUTCMonth()+1)+'-'+pad(dt.getUTCDate());}
+function addMonths(s,m){var o=parseYMD(s);if(!o)return '';var y=o.y,mo=o.m-1+m,d=o.d;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;var last=new Date(Date.UTC(y,mo+1,0)).getUTCDate();d=Math.min(d,last);return y+'-'+pad(mo+1)+'-'+pad(d);}
+function daysUntil(s){var a=dayNum(s);return a==null?null:a-dayNum(todayStr());}
+function fmtDateKR(s){var o=parseYMD(s);return o?(o.y+'.'+pad(o.m)+'.'+pad(o.d)):'-';}
+function fmtDateDash(s){var o=parseYMD(s);return o?(o.y+'-'+pad(o.m)+'-'+pad(o.d)):'-';}
+function ageOf(birth){var o=parseYMD(birth);if(!o)return null;var t=parseYMD(todayStr());var a=t.y-o.y;if(t.m<o.m||(t.m===o.m&&t.d<o.d))a--;return a>=0&&a<130?a:null;}
+function fmtDT(iso){var d=new Date(iso);if(isNaN(d.getTime()))return '';return d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+
+/* ---------- judgments ---------- */
+var J={
+  A:{label:'정상A',full:'정상A(정상)',cls:'jA'},
+  B:{label:'정상B',full:'정상B(경계)',cls:'jB'},
+  R1:{label:'질환의심 R1',full:'질환의심(R1)',cls:'jR1'},
+  R2:{label:'고혈압·당뇨 의심 R2',full:'고혈압·당뇨 의심(R2)',cls:'jR2'},
+  D:{label:'유질환 D',full:'유질환(D)',cls:'jD'}
+};
+function parseJudgment(s){
+  var t=String(s==null?'':s).replace(/\s+/g,'').toUpperCase();
+  if(!t) return null;
+  if(t.indexOf('R2')>=0||t.indexOf('고혈압')>=0||(t.indexOf('당뇨')>=0&&t.indexOf('의심')>=0)) return 'R2';
+  if(t.indexOf('R1')>=0||t.indexOf('질환의심')>=0) return 'R1';
+  if(t.indexOf('유질환')>=0||t==='D'||t.indexOf('(D)')>=0) return 'D';
+  if(t.indexOf('정상A')>=0||t==='A') return 'A';
+  if(t.indexOf('정상B')>=0||t==='B') return 'B';
+  return null;
+}
+
+/* ---------- metric evaluation (signal lights) ---------- */
+function numOrNull(v){if(v==null||v==='')return null;var n=Number(v);return isFinite(n)?n:null;}
+function fnum(v){return v==null?'-':String(v);}
+
+function buildAll(p){
+  var v=p.values||{};
+  var sex=(p.sex==='F')?'F':'M';
+  var metrics=[], findings=[];
+  function addM(key,name,valueText,unit,ref,level){
+    metrics.push({key:key,name:name,valueText:(valueText==null?'-':String(valueText)),unit:unit||'',ref:ref||'',level:level||'na',
+      label:level==='good'?'정상':level==='warn'?'경계':level==='bad'?'이상':'미입력'});
+  }
+  function addF(key,level,doc,pt){findings.push({key:key,level:level,doc:doc,pt:pt});}
+
+  /* 혈압 */
+  if(v.bpSys!=null&&v.bpDia!=null){
+    var s=+v.bpSys,d=+v.bpDia;
+    var lv=(s>=140||d>=90)?'bad':((s>=120||d>=80)?'warn':'good');
+    addM('bp','혈압',s+'/'+d,'mmHg','120/80 미만',lv);
+    if(lv==='bad') addF('bp','bad',
+      '[혈압] 수축기 '+s+' / 이완기 '+d+' mmHg로 고혈압 범주(수축기 140 또는 이완기 90 이상)에 해당합니다. 2차 확진을 위해 1~2주 내 외래 재측정(가정혈압 또는 24시간 활동혈압)을 권고하며 심혈관 위험인자를 함께 평가합니다.',
+      '혈압이 '+s+'/'+d+' mmHg로 높게 나왔어요. 한 번의 측정만으로 고혈압을 확정하지는 않지만, 가까운 내과에서 1~2주 안에 다시 재어 확인해 보시고 짜게 먹는 음식과 국물을 줄여 주세요.');
+    else if(lv==='warn') addF('bp','warn',
+      '[혈압] '+s+'/'+d+' mmHg로 고혈압 전단계(120~139/80~89) 범위입니다. 나트륨 섭취 제한·규칙적 운동·체중 관리 후 3개월 내 재측정을 권고합니다.',
+      '혈압이 '+s+'/'+d+' mmHg로 정상보다 조금 높은 편이에요. 국물·가공식품을 줄이고 가볍게 걷기 시작하시면 좋아질 수 있어요. 3개월 안에 다시 확인해 보세요.');
+  } else addM('bp','혈압',null,'mmHg','120/80 미만','na');
+
+  /* 공복혈당 */
+  if(v.glucose!=null){
+    var g=+v.glucose;var lg=g>=126?'bad':(g>=100?'warn':'good');
+    addM('glucose','공복혈당',g,'mg/dL','100 미만',lg);
+    if(lg==='bad') addF('glucose','bad',
+      '[공복혈당] '+g+' mg/dL로 당뇨병 의심 기준(126 이상)을 넘었습니다. HbA1c 재확인과 내과 진료를 통한 확진을 권고합니다.',
+      '공복혈당이 '+g+' mg/dL로 높게 나왔어요. 한 번의 수치로 당뇨병을 정하지는 않지만, 가까운 내과에서 다시 확인하시고 단 음료와 흰쌀밥·빵을 줄여 주세요.');
+    else if(lg==='warn') addF('glucose','warn',
+      '[공복혈당] '+g+' mg/dL로 공복혈당장애(100~125) 범위입니다. 체중의 5~10% 감량과 정제 탄수화물·당분 제한 후 6개월 내 재검을 권고합니다.',
+      '공복혈당이 '+g+' mg/dL로 경계 범위예요. 음료·빵·흰쌀밥을 줄이고 저녁 식사 후 20분 정도 걸어 보세요. 6개월 안에 다시 검사해 보시면 좋아요.');
+  } else addM('glucose','공복혈당',null,'mg/dL','100 미만','na');
+
+  /* HbA1c */
+  if(v.hba1c!=null){
+    var a=+v.hba1c;var la=a>=6.5?'bad':(a>=5.7?'warn':'good');
+    addM('hba1c','HbA1c',a,'%','5.7 미만',la);
+    if(la==='bad') addF('hba1c','bad',
+      '[당화혈색소] HbA1c '+a+'%로 당뇨병 진단 기준(6.5% 이상)에 해당할 가능성이 있습니다. 공복혈당 재측정과 내과 진료를 통한 확진을 권고합니다.',
+      '3개월 평균 혈당을 보여 주는 당화혈색소가 '+a+'%로 높게 나왔어요. 내과에서 한 번 더 확인해 보시고 단 음식과 탄산음료를 줄여 주세요.');
+    else if(la==='warn') addF('hba1c','warn',
+      '[당화혈색소] HbA1c '+a+'%로 당뇨병 전단계(5.7~6.4%)입니다. 식사조절·운동·체중 관리 후 6개월 내 재검을 권고합니다.',
+      '당화혈색소가 '+a+'%로 당뇨병 전 단계예요. 규칙적으로 식사하고 운동을 늘리면 되돌릴 수 있으니 6개월 안에 다시 확인해 보세요.');
+  } else addM('hba1c','HbA1c',null,'%','5.7 미만','na');
+
+  /* 지질 (총콜레스테롤 · LDL · 중성지방) */
+  var ltc=v.tc!=null?(+v.tc>=240?'bad':(+v.tc>=200?'warn':'good')):'na';
+  var lldl=v.ldl!=null?(+v.ldl>=160?'bad':(+v.ldl>=130?'warn':'good')):'na';
+  var ltg=v.tg!=null?(+v.tg>=200?'bad':(+v.tg>=150?'warn':'good')):'na';
+  addM('tc','총콜레스테롤',v.tc,'mg/dL','200 미만',ltc);
+  addM('ldl','LDL',v.ldl,'mg/dL','130 미만',lldl);
+  addM('tg','중성지방',v.tg,'mg/dL','150 미만',ltg);
+  var lipBad=(ltc==='bad'||lldl==='bad'||ltg==='bad');
+  var lipWarn=(ltc==='warn'||lldl==='warn'||ltg==='warn');
+  if(lipBad||lipWarn){
+    var lipVals=[];if(v.tc!=null)lipVals.push('총콜레스테롤 '+fnum(v.tc));if(v.ldl!=null)lipVals.push('LDL '+fnum(v.ldl));if(v.tg!=null)lipVals.push('중성지방 '+fnum(v.tg));
+    var lipTxt=lipVals.join(', ')+' mg/dL';
+    if(lipBad) addF('lipids','bad',
+      '[지질] '+lipTxt+'로 이상지질혈증 소견입니다. 포화지방 섭취 제한과 규칙적 유산소 운동 후 3개월 내 재검, 심혈관 위험도에 따라 약물치료를 고려합니다.',
+      '혈액검사에서 콜레스테롤 수치가 높게 나왔어요. 삼겹살·튀김 같은 기름진 음식을 줄이고 등푸른생선과 채소를 늘린 뒤 3개월 안에 다시 검사해 보세요.');
+    else addF('lipids','warn',
+      '[지질] '+lipTxt+'로 경계 범위입니다. 식습관 교정과 규칙적 운동 후 6~12개월 내 재검을 권고합니다.',
+      '콜레스테롤 수치가 경계 범위예요. 기름진 음식과 단 음식을 줄이고 매일 30분 이상 걸어 보세요. 6개월~1년 안에 다시 확인해 보시면 좋아요.');
+  }
+
+  /* 간기능 */
+  var last=v.ast!=null?(+v.ast>=80?'bad':(+v.ast>40?'warn':'good')):'na';
+  var lalt=v.alt!=null?(+v.alt>=80?'bad':(+v.alt>40?'warn':'good')):'na';
+  addM('ast','AST',v.ast,'U/L','40 이하',last);
+  addM('alt','ALT',v.alt,'U/L','40 이하',lalt);
+  var liverBad=(last==='bad'||lalt==='bad');
+  var liverWarn=(last==='warn'||lalt==='warn');
+  if(liverBad) addF('liver','bad',
+    '[간기능] AST '+fnum(v.ast)+' / ALT '+fnum(v.alt)+' U/L로 뚜렷한 상승 소견입니다. 음주력·약물(건강기능식품 포함) 복용력을 확인하고 3~6개월 내 재검과 원인에 따른 진료를 권고합니다.',
+    '간 수치(AST '+fnum(v.ast)+', ALT '+fnum(v.alt)+')가 높게 나왔어요. 술을 끊고 건강기능식품·약 복용을 의사와 확인하시며, 3~6개월 안에 다시 검사해 보세요.');
+  else if(liverWarn) addF('liver','warn',
+    '[간기능] AST '+fnum(v.ast)+' / ALT '+fnum(v.alt)+' U/L로 경도의 상승 소견입니다. 음주를 줄이고 간에 부담되는 약물·건강기능식품을 확인한 뒤 3~6개월 내 재검을 권고합니다.',
+    '간 수치(AST '+fnum(v.ast)+', ALT '+fnum(v.alt)+')가 조금 높아요. 술을 줄이고 기름진 음식과 건강기능식품을 줄인 뒤 3~6개월 안에 다시 확인해 보세요.');
+
+  /* 신장 */
+  var crUpper=(sex==='F')?1.1:1.2;
+  var lcr=v.cr!=null?((+v.cr>1.5)?'bad':(+v.cr>crUpper?'warn':'good')):'na';
+  var legfr=v.egfr!=null?((+v.egfr<45)?'bad':(+v.egfr<60?'warn':'good')):'na';
+  addM('cr','크레아티닌',v.cr,'mg/dL',crUpper+' 이하',lcr);
+  addM('egfr','eGFR',v.egfr,'mL/min/1.73㎡','60 이상',legfr);
+  var kidBad=(lcr==='bad'||legfr==='bad');
+  var kidWarn=(lcr==='warn'||legfr==='warn');
+  if(kidBad||kidWarn){
+    var kv=[];if(v.cr!=null)kv.push('크레아티닌 '+v.cr+' mg/dL');if(v.egfr!=null)kv.push('eGFR '+v.egfr+' mL/min/1.73㎡');
+    var kTxt=kv.join(', ');
+    if(kidBad) addF('kidney','bad',
+      '[신장] '+kTxt+'로 신기능 저하 소견입니다. 혈압·혈당 관리와 함께 신장내과 진료 및 3개월 내 재검을 권고합니다.',
+      '신장 기능을 보여 주는 수치('+kTxt+')가 낮게 나왔어요. 물을 충분히 마시고 진통제를 오래 드시지 않도록 하며, 신장내과에서 한 번 확인해 보세요.');
+    else addF('kidney','warn',
+      '[신장] '+kTxt+'로 경도 감소 소견입니다. 충분한 수분 섭취, 진통제(NSAIDs) 장기 복용 주의, 혈압·혈당 관리 후 6개월 내 재검을 권고합니다.',
+      '신장 기능 수치('+kTxt+')가 경계 범위예요. 물을 자주 마시고 진통제를 오래 복용하지 않도록 하며, 6개월 안에 다시 검사해 보세요.');
+  }
+
+  /* 혈색소 */
+  if(v.hb!=null){
+    var h=+v.hb;var badT=(sex==='F')?11.0:12.0, warnT=(sex==='F')?12.0:13.0;
+    var lh=h<badT?'bad':(h<warnT?'warn':'good');
+    addM('hb','혈색소',h,'g/dL',(sex==='F'?'12.0':'13.0')+' 이상',lh);
+    if(lh==='bad') addF('hb','bad',
+      '[혈색소] Hb '+h+' g/dL로 빈혈 소견입니다. 철분결핍 등 원인 감별을 위한 추가 검사와 필요 시 치료를 권고합니다.',
+      '혈색소가 '+h+' g/dL로 낮아 빈혈이 의심돼요. 붉은 고기·시금치·콩류 같은 철분이 많은 음식을 드시고, 원인을 확인하는 추가 검사를 받아 보세요.');
+    else if(lh==='warn') addF('hb','warn',
+      '[혈색소] Hb '+h+' g/dL로 경계 범위입니다. 철분이 풍부한 식품 섭취와 3~6개월 내 재검을 권고합니다.',
+      '혈색소가 '+h+' g/dL로 경계예요. 철분이 많은 음식을 꾸준히 드시고 3~6개월 안에 다시 확인해 보세요.');
+  } else addM('hb','혈색소',null,'g/dL',(sex==='F'?'12.0':'13.0')+' 이상','na');
+
+  /* 흉부X선 */
+  if(v.cxr!=null&&String(v.cxr).trim()!==''){
+    var c=String(v.cxr).trim();
+    var cxBad=/의심|결절|종괴|음영|폐렴|기흉|염증|이상/.test(c)&&!/없음|이상\s*없/.test(c);
+    var cxCaution=/경계|추적|관찰/.test(c);
+    var lcx=cxBad?'bad':(cxCaution?'warn':'good');
+    addM('cxr','흉부X선',c,'','정상',lcx);
+    if(lcx==='bad') addF('cxr','bad',
+      "[흉부X선] '"+c+"' 소견이 있습니다. 호흡기내과 진료와 추적 촬영(필요 시 흉부 CT)을 권고합니다.",
+      "가슴 엑스레이에서 '"+c+"' 소견이 보여요. 걱정하지 마시고 호흡기내과에서 한 번 더 확인하고, 안내에 따라 추적 촬영을 받으세요.");
+    else if(lcx==='warn') addF('cxr','warn',
+      "[흉부X선] '"+c+"' 소견으로 추적 관찰이 필요합니다. 호흡기내과에서 판독 결과를 확인하시기 바랍니다.",
+      "가슴 엑스레이에서 '"+c+"' 소견이 있어요. 호흡기내과에서 결과를 확인받고 추적 촬영 안내를 받아 보세요.");
+  } else addM('cxr','흉부X선',null,'','정상','na');
+
+  var counts={good:0,warn:0,bad:0,na:0};
+  metrics.forEach(function(m){counts[m.level]++;});
+  return {metrics:metrics,findings:findings,counts:counts};
+}
+
+/* ---------- lifestyle 3 ---------- */
+function buildLifestyle(findings){
+  var has=function(k){for(var i=0;i<findings.length;i++){if(findings[i].key===k)return true;}return false;};
+  var diet=[],ex=[],life=[];
+  if(has('bp')){
+    diet.push('국물·가공식품을 줄여 하루 나트륨 2,000mg 미만으로 드세요.');
+    ex.push('빠르게 걷기 같은 유산소 운동을 주 5회, 30분 이상 하세요.');
+    life.push('가정혈압을 아침·저녁 하루 2번 기록하고 금연·절주하세요.');
+  }
+  if(has('glucose')||has('hba1c')){
+    diet.push('흰쌀밥·빵·음료 같은 정제 탄수화물과 당분을 줄이고 채소·단백질을 먼저 드세요.');
+    ex.push('식사 후 20분 걷기를 주 5회 하고 근력운동은 주 2회 하세요.');
+    life.push('체중을 5~10% 줄이는 것을 목표로 하고 발 상태를 확인하세요.');
+  }
+  if(has('lipids')){
+    diet.push('삼겹살·튀김 등 포화지방을 줄이고 등푸른생선·채소·통곡물을 늘려 드세요.');
+    ex.push('중강도 유산소 운동을 주 150분 이상 하세요.');
+    life.push('금연하고 허리둘레와 체중을 관리하세요.');
+  }
+  if(has('liver')){
+    diet.push('술을 끊고 간에 부담되는 건강기능식품과 기름진 음식은 줄이세요.');
+    ex.push('주 3회 이상 빠르게 걷기나 자전거를 타세요.');
+    life.push('충분한 수면과 적정 체중을 유지하고 약 복용 전 의사와 상담하세요.');
+  }
+  if(has('kidney')){
+    diet.push('짜게 먹지 말고 단백질 과다 섭취는 피하세요.');
+    ex.push('무리한 고강도 운동은 피하고 규칙적으로 걸으세요.');
+    life.push('물을 충분히 마시고 진통제(NSAIDs) 장기 복용은 피하세요.');
+  }
+  if(has('hb')){
+    diet.push('붉은 고기·시금치·콩류 등 철분이 많은 음식을 비타민C와 함께 드세요.');
+    ex.push('어지러우면 무리하지 말고 가벼운 산책부터 하세요.');
+    life.push('추가 검사로 원인을 확인하고 생리량이 많으면 산부인과 상담을 받으세요.');
+  }
+  if(has('cxr')){
+    diet.push('균형 잡힌 식사를 하고 금연하세요.');
+    ex.push('호흡기 증상이 있으면 무리한 운동은 피하세요.');
+    life.push('호흡기내과 진료와 추적 촬영 안내를 꼭 지키세요.');
+  }
+  var D='채소·과일·통곡물을 충분히 먹고 한 끼를 골고루 균형 있게 드세요.';
+  var E='주 3회 이상, 30분 이상 땀이 날 정도의 중강도 운동을 하세요.';
+  var L='금연·절주, 하루 7시간 이상 수면, 1년마다 정기 검진을 받으세요.';
+  var cap=function(a,def){return a.length?a.slice(0,2).join(' '):def;};
+  return {diet:cap(diet,D),exercise:cap(ex,E),life:cap(life,L)};
+}
+
+/* ---------- recheck / CRM ---------- */
+function recheckFor(p,findings){
+  var bad=false;
+  for(var i=0;i<findings.length;i++) if(findings[i].level==='bad') bad=true;
+  var months=null,kind='',cats=[];
+  if(p.judgment==='R2'){months=3;kind='고혈압·당뇨 2차 확진 후 3개월 재평가';cats=['R2'];}
+  else if(p.judgment==='R1'){months=bad?3:6;kind='질환의심 · '+months+'개월 후 재검';cats=['R1'];}
+  else if(p.judgment==='D'){months=6;kind='유질환 · 6개월 추적';cats=[];}
+  else if(p.judgment==='B'){months=12;kind='경계 · 12개월 추적';cats=[];}
+  else return {months:null,date:null,kind:'정상A · 재검 대상 아님',cats:[],bad:bad};
+  return {months:months,date:addMonths(p.examDate,months),kind:kind,cats:cats,bad:bad};
+}
+function recheckOf(p){var all=buildAll(p);return recheckFor(p,all.findings);}
+
+function summaryLine(p,re,findings){
+  if(!findings.length){
+    if(p.judgment==='A') return null;
+    return '공단 판정은 '+J[p.judgment].full+'입니다. 입력된 주요 수치는 모두 정상 범위이나 판정에 맞는 생활습관 관리와 '+(re.months||6)+'개월 후 추적 검사를 권고합니다.';
+  }
+  if(p.judgment==='R2') return '고혈압·당뇨병 2차 확진검사가 필요한 단계입니다. 위 항목에 대한 2차 확진 후 '+re.months+'개월 내 재평가와 지속적인 생활습관 관리를 권고합니다.';
+  if(p.judgment==='R1') return '질환의심(R1) 판정으로 해당 항목에 대한 외래 진료와 재검이 필요합니다. 재검 권고일은 '+fmtDateKR(re.date)+'('+re.months+'개월 후)입니다.';
+  if(p.judgment==='D') return '유질환(D)으로 기존 질환 치료를 유지하면서 '+re.months+'개월 후 추적 검사를 권고합니다.';
+  return '정상B(경계) 범위로 생활습관 교정과 '+re.months+'개월 후 추적 검사를 권고합니다.';
+}
+
+function buildDrafts(p){
+  var all=buildAll(p);
+  var findings=all.findings, metrics=all.metrics;
+  var re=recheckFor(p,findings);
+  var life=buildLifestyle(findings);
+  var lines=['[종합 판정] '+J[p.judgment].full,''];
+  if(!findings.length){
+    var sl=summaryLine(p,re,findings);
+    if(p.judgment==='A') lines.push('[종합 소견] 이번 국가건강검진 항목은 모두 정상 범위입니다. 현재 생활습관을 유지하시고, 증상이나 가족력이 있으면 정기 검진을 받으시기 바랍니다.');
+    else lines.push('[종합 소견] '+sl);
+  } else {
+    findings.forEach(function(f){ lines.push(f.doc); lines.push(''); });
+    lines.push('[종합 소견] '+summaryLine(p,re,findings));
+  }
+  if(re.months){
+    lines.push('');
+    lines.push('[재검 안내] 재검 권고일 '+fmtDateKR(re.date)+' ('+re.months+'개월 후) · '+re.kind);
+  }
+  lines.push('');
+  lines.push('※ 본 소견은 건강검진 결과를 바탕으로 작성된 참고의견이며, 최종 진단·치료는 대면 진료를 통해 결정됩니다.');
+
+  var pts=[];
+  if(!findings.length){
+    if(p.judgment==='A') pts.push('이번 건강검진 결과는 모두 정상 범위예요. 지금 생활습관을 그대로 유지해 주세요.');
+    else pts.push('이번 건강검진은 '+J[p.judgment].full+' 판정이에요. 생활습관을 조금만 더 신경 쓰시면 충분히 관리할 수 있어요.');
+  } else {
+    findings.forEach(function(f){ pts.push(f.pt); });
+  }
+  var tail=re.months
+    ? '재검 권고일은 '+fmtDateKR(re.date)+'('+re.months+'개월 후)이고, 그 전에 불편한 증상이 생기면 바로 진료를 받아 주세요.'
+    : '내년 정기 건강검진을 잊지 마세요.';
+  var patient=p.name+' 님, '+fmtDateKR(p.examDate)+' 국가건강검진 결과를 정리해 드렸어요.\n\n'+pts.join(' ')+'\n\n'+tail+'\n궁금한 점은 티엘씨분당의원으로 문의해 주세요.';
+
+  return {doctor:lines.join('\n'),patient:patient,findings:findings,metrics:metrics,recheck:re,lifestyle:life};
+}
+
+function buildMessage(p){
+  var all=buildAll(p);
+  var findings=all.findings;
+  var re=recheckFor(p,findings);
+  var life=buildLifestyle(findings);
+  var abn=all.metrics.filter(function(m){return m.level==='bad'||m.level==='warn';});
+  abn.sort(function(x,y){return (x.level==='bad'?0:1)-(y.level==='bad'?0:1);});
+  var main=abn.length?(abn.slice(0,4).map(function(m){return m.name+' '+m.valueText+'('+m.label+')';}).join(' · ')+(abn.length>4?' 등':'')):'모두 정상 범위';
+  var out=[];
+  out.push('[티엘씨분당의원] 국가건강검진 결과 안내');
+  out.push('');
+  out.push(p.name+' 님, '+fmtDateKR(p.examDate)+'에 실시한 국가건강검진 결과를 안내드립니다.');
+  out.push('');
+  out.push('▣ 종합 판정: '+J[p.judgment].full);
+  out.push('▣ 주요 소견: '+main);
+  out.push('▣ 생활 관리');
+  out.push('· 식단: '+life.diet);
+  out.push('· 운동: '+life.exercise);
+  out.push('· 생활: '+life.life);
+  out.push('▣ 재검 권고일: '+(re.date?(fmtDateKR(re.date)+' ('+re.months+'개월 후)'):'해당 없음'));
+  if(p.patientNote){ out.push(''); out.push('▣ 안내 말씀'); out.push(p.patientNote); }
+  out.push('');
+  out.push('궁금하신 점은 티엘씨분당의원으로 문의해 주세요.');
+  out.push('※ 본 안내는 건강검진 결과 정보 제공 목적의 정보성 안내이며 진단·처방을 대신하지 않습니다.');
+  return out.join('\n');
+}
+
+/* ---------- status helpers ---------- */
+function isApproved(p){
+  return !!(p.approvedAt&&p.approvedSnapshot&&p.approvedSnapshot.doctor===p.doctorNote&&p.approvedSnapshot.patient===p.patientNote);
+}
+function statusPills(p){
+  var ap=isApproved(p);
+  var reviewTxt=ap?'검토완료':(p.reviewed?'검토중':'검토 전');
+  var reviewCls=ap?'on':(p.reviewed?'mid':'off');
+  return '<span class="spill '+reviewCls+'">'+reviewTxt+'</span>'+
+         '<span class="spill '+(ap?'on':'off')+'">'+(ap?'승인':'승인 전')+'</span>'+
+         '<span class="spill '+(p.sentAt?'on':'off')+'">'+(p.sentAt?'발송완료':'발송 전')+'</span>';
+}
+function deadlineInfo(p){
+  var dl=addDays(p.examDate,DEADLINE_DAYS);
+  var left=daysUntil(dl);
+  var state='ok',label='D-'+left;
+  if(left<0){state='late';label=(-left)+'일 지연';}
+  else if(left===0){state='urgent';label='D-Day';}
+  else if(left<=3){state='urgent';label='D-'+left;}
+  return {deadline:dl,left:left,state:state,label:label};
+}
+function defaultContactDate(p){
+  var base=(dayNum(p.examDate)>dayNum(todayStr()))?p.examDate:todayStr();
+  var add=p.judgment==='R2'?1:(p.judgment==='R1'?2:7);
+  return addDays(base,add);
+}
+function contactDateOf(p){return (p.crm&&p.crm.contactDate)?p.crm.contactDate:defaultContactDate(p);}
+function crmStatusOf(p){return (p.crm&&p.crm.status&&CRM_STATUSES.indexOf(p.crm.status)>=0)?p.crm.status:'연락 전';}
+
+/* ---------- person helpers / storage ---------- */
+function makePerson(o){
+  var v=o.values||{};
+  return {
+    id:genId(), name:String(o.name||'').trim(), birth:normDate(o.birth)||'', sex:(String(o.sex||'').toUpperCase().indexOf('F')>=0||String(o.sex||'').indexOf('여')>=0)?'F':'M',
+    examDate:normDate(o.examDate)||todayStr(), judgment:J[o.judgment]?o.judgment:'B',
+    values:{bpSys:numOrNull(v.bpSys),bpDia:numOrNull(v.bpDia),glucose:numOrNull(v.glucose),hba1c:numOrNull(v.hba1c),
+      tc:numOrNull(v.tc),ldl:numOrNull(v.ldl),tg:numOrNull(v.tg),ast:numOrNull(v.ast),alt:numOrNull(v.alt),
+      cr:numOrNull(v.cr),egfr:numOrNull(v.egfr),hb:numOrNull(v.hb),cxr:(v.cxr==null||String(v.cxr).trim()==='')?null:String(v.cxr).trim()},
+    doctorNote:null, patientNote:null, reviewed:false,
+    approvedAt:null, approvedBy:null, approvedSnapshot:null,
+    sentAt:null, sentChannel:null, channel:'카톡',
+    crm:{contactDate:null,status:'연락 전'}, sample:!!o.sample
+  };
+}
+function sanitizePerson(p){
+  if(!p||typeof p!=='object'||!p.name) return null;
+  var q=makePerson(p);
+  q.id=p.id||q.id;
+  q.doctorNote=(typeof p.doctorNote==='string')?p.doctorNote:null;
+  q.patientNote=(typeof p.patientNote==='string')?p.patientNote:null;
+  q.reviewed=!!p.reviewed;
+  q.approvedAt=p.approvedAt||null; q.approvedBy=p.approvedBy||null;
+  q.approvedSnapshot=(p.approvedSnapshot&&typeof p.approvedSnapshot==='object')?{doctor:String(p.approvedSnapshot.doctor||''),patient:String(p.approvedSnapshot.patient||'')}:null;
+  q.sentAt=p.sentAt||null; q.sentChannel=p.sentChannel||null;
+  q.channel=(p.channel==='문자')?'문자':'카톡';
+  q.crm={contactDate:(p.crm&&p.crm.contactDate)?normDate(p.crm.contactDate):null,status:(p.crm&&CRM_STATUSES.indexOf(p.crm.status)>=0)?p.crm.status:'연락 전'};
+  q.sample=!!p.sample;
+  return q;
+}
+var saveTimer=null;
+function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(saveNow,250);}
+function saveNow(){
+  clearTimeout(saveTimer);saveTimer=null;
+  try{localStorage.setItem(STORE_KEY,JSON.stringify({v:1,savedAt:new Date().toISOString(),people:S.people}));}catch(e){}
+}
+function loadData(){
+  try{
+    var raw=localStorage.getItem(STORE_KEY);
+    if(!raw){S.people=[];return;}
+    var o=JSON.parse(raw);
+    if(o&&Array.isArray(o.people)){
+      S.people=o.people.map(sanitizePerson).filter(function(x){return !!x;});
+    }else S.people=[];
+  }catch(e){S.people=[];}
+}
+function ensureSelection(){
+  if(!S.people.length){S.scribeId=null;S.reportId=null;return;}
+  if(!byId(S.scribeId)) S.scribeId=S.people[0].id;
+  if(!byId(S.reportId)) S.reportId=S.people[0].id;
+}
+function ensureDrafts(p){
+  if(p.doctorNote==null||p.patientNote==null){
+    var d=buildDrafts(p);
+    if(p.doctorNote==null) p.doctorNote=d.doctor;
+    if(p.patientNote==null) p.patientNote=d.patient;
+    scheduleSave();
+  }
+}
+function replacePeople(people){
+  S.people=people;
+  S.scribeId=people.length?people[0].id:null;
+  S.reportId=people.length?people[0].id:null;
+  S.crmFilter='all';
+  saveNow();
+}
+
+/* ---------- sample & template ---------- */
+function samplePeople(){
+  var td=todayStr();
+  var raw=[
+    {name:'김순자',birth:'1958-04-12',sex:'F',judgment:'A',values:{bpSys:118,bpDia:76,glucose:92,hba1c:5.4,tc:184,ldl:102,tg:96,ast:24,alt:21,cr:0.78,egfr:72,hb:12.8,cxr:'정상'}},
+    {name:'이영수',birth:'1962-09-03',sex:'M',judgment:'A',values:{bpSys:118,bpDia:74,glucose:96,hba1c:5.5,tc:192,ldl:118,tg:112,ast:28,alt:31,cr:0.95,egfr:80,hb:14.6,cxr:'정상'}},
+    {name:'박정희',birth:'1971-01-22',sex:'F',judgment:'B',values:{bpSys:132,bpDia:84,glucose:104,hba1c:5.9,tc:214,ldl:138,tg:168,ast:26,alt:24,cr:0.72,egfr:86,hb:12.9,cxr:'정상'}},
+    {name:'최민수',birth:'1985-11-15',sex:'M',judgment:'B',values:{bpSys:128,bpDia:82,glucose:98,hba1c:5.5,tc:228,ldl:150,tg:188,ast:33,alt:37,cr:0.92,egfr:96,hb:15.2,cxr:'정상'}},
+    {name:'정수연',birth:'1979-06-30',sex:'F',judgment:'R1',values:{bpSys:118,bpDia:74,glucose:95,hba1c:5.4,tc:190,ldl:112,tg:110,ast:58,alt:76,cr:0.70,egfr:92,hb:10.6,cxr:'정상'}},
+    {name:'강현석',birth:'1968-02-08',sex:'M',judgment:'R1',values:{bpSys:126,bpDia:80,glucose:102,hba1c:5.8,tc:252,ldl:168,tg:224,ast:30,alt:34,cr:1.00,egfr:82,hb:14.8,cxr:'좌상엽 결절 의심'}},
+    {name:'윤미라',birth:'1963-12-02',sex:'F',judgment:'R2',values:{bpSys:152,bpDia:94,glucose:133,hba1c:7.1,tc:212,ldl:132,tg:162,ast:25,alt:22,cr:0.80,egfr:74,hb:12.6,cxr:'정상'}},
+    {name:'한동규',birth:'1957-07-19',sex:'M',judgment:'D',values:{bpSys:138,bpDia:86,glucose:122,hba1c:6.8,tc:176,ldl:98,tg:132,ast:30,alt:29,cr:1.08,egfr:68,hb:13.8,cxr:'정상'}}
+  ];
+  return raw.map(function(o){o.examDate=td;o.sample=true;return makePerson(o);});
+}
+function templateCSV(){
+  var t=todayStr();
+  var head='성명,생년월일,성별,검진일,판정,수축기,이완기,공복혈당,HbA1c,총콜레스테롤,LDL,중성지방,AST,ALT,크레아티닌,eGFR,혈색소,흉부X선';
+  var rows=[
+    ['김예시','1965-03-10','여',t,'정상B','132','84','104','5.9','214','138','168','26','24','0.72','86','12.9','정상'],
+    ['박예시','1972-08-22','남',addDays(t,-12),'질환의심 R1','126','80','102','5.8','252','168','224','30','34','1.0','82','14.8','좌상엽 결절 의심'],
+    ['이예시','1958-11-05','남',addDays(t,-17),'고혈압·당뇨 의심 R2','150','92','131','7.0','210','130','160','25','22','0.8','74','12.6','정상']
+  ].map(function(r){return r.map(function(c){return /[",\n]/.test(String(c))?'"'+String(c).replace(/"/g,'""')+'"':c;}).join(',');});
+  return '\uFEFF'+head+'\n'+rows.join('\n')+'\n';
+}
+
+/* ---------- import parsing ---------- */
+var HEADER_MAP={
+  '성명':'name','이름':'name','성함':'name','수검자':'name','수검자명':'name','수검자성명':'name','name':'name',
+  '생년월일':'birth','생일':'birth','출생일':'birth','출생년월일':'birth','birth':'birth',
+  '성별':'sex','sex':'sex','gender':'sex',
+  '검진일':'examDate','검진일자':'examDate','검진일시':'examDate','검진날짜':'examDate','수검일':'examDate','수검일자':'examDate','examdate':'examDate',
+  '판정':'judgment','판정결과':'judgment','공단판정':'judgment','종합판정':'judgment','결과판정':'judgment','판정등급':'judgment','판정구분':'judgment','judgment':'judgment',
+  '수축기':'bpSys','수축기혈압':'bpSys','최고혈압':'bpSys','sbp':'bpSys','bpsys':'bpSys',
+  '이완기':'bpDia','이완기혈압':'bpDia','최저혈압':'bpDia','dbp':'bpDia','bpdia':'bpDia',
+  '혈압':'bp','bloodpressure':'bp','bp':'bp',
+  '공복혈당':'glucose','혈당':'glucose','식전혈당':'glucose','공복시혈당':'glucose','fbs':'glucose','glucose':'glucose',
+  'hba1c':'hba1c','당화혈색소':'hba1c',
+  '총콜레스테롤':'tc','콜레스테롤':'tc','총콜':'tc','tc':'tc','tchol':'tc','cholesterol':'tc',
+  'ldl':'ldl','ldl콜레스테롤':'ldl','저밀도':'ldl','저밀도콜레스테롤':'ldl','ldlcholesterol':'ldl',
+  '중성지방':'tg','tg':'tg','트리글리세라이드':'tg','중성지질':'tg',
+  'ast':'ast','sgot':'ast','astsgot':'ast','astgpt':'ast',
+  'alt':'alt','sgpt':'alt','altsgpt':'alt','altet':'alt',
+  '크레아티닌':'cr','혈청크레아티닌':'cr','cr':'cr','creatinine':'cr',
+  'egfr':'egfr','사구체여과율':'egfr','gfr':'egfr','egfrckdepi':'egfr',
+  '혈색소':'hb','헤모글로빈':'hb','hb':'hb','hemoglobin':'hb',
+  '흉부x선':'cxr','흉부엑스선':'cxr','흉부xray':'cxr','흉부방사선':'cxr','흉부촬영':'cxr','cxr':'cxr','chestxray':'cxr','chestxr':'cxr'
+};
+function normHeader(s){return String(s==null?'':s).replace(/\s+/g,'').replace(/[\[\]\(\)\/_.·\-]/g,'').toLowerCase();}
+function mapHeader(s){var n=normHeader(s);return HEADER_MAP[n]||null;}
+
+function toNum(s){
+  if(s==null) return null;
+  var t=String(s).replace(/,/g,function(m,off,str){return m;});
+  t=String(s).trim();
+  if(/^-?\d+,\d{1,2}$/.test(t)) t=t.replace(',','.');
+  else t=t.replace(/,/g,'');
+  var m=t.match(/-?\d+(?:\.\d+)?/);
+  if(!m) return null;
+  var n=parseFloat(m[0]);
+  return isFinite(n)?n:null;
+}
+function toIntStr(s){
+  var n=toNum(s);
+  if(n==null) return null;
+  return String(n);
+}
+function parseCSVText(text){
+  text=String(text||'').replace(/^\uFEFF/,'');
+  var firstLine=(text.split(/\r?\n/)[0]||'');
+  var commas=(firstLine.match(/,/g)||[]).length, tabs=(firstLine.match(/\t/g)||[]).length, semis=(firstLine.match(/;/g)||[]).length;
+  var delim=',';
+  if(tabs>commas&&tabs>=semis) delim='\t';
+  else if(semis>commas&&semis>tabs) delim=';';
+  var rows=[],row=[],field='',inQ=false,i,c;
+  for(i=0;i<text.length;i++){
+    c=text[i];
+    if(inQ){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else inQ=false; } else field+=c;
+    }else{
+      if(c==='"') inQ=true;
+      else if(c===delim){row.push(field);field='';}
+      else if(c==='\r'){/* skip */}
+      else if(c==='\n'){row.push(field);rows.push(row);row=[];field='';}
+      else field+=c;
+    }
+  }
+  if(field.length||row.length){row.push(field);rows.push(row);}
+  return rows.filter(function(r){return r.some(function(x){return String(x).trim()!=='';});});
+}
+
+/* minimal XLSX reader (ZIP + sharedStrings + first sheet), uses built-in DecompressionStream */
+function readZipEntries(u8){
+  var dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+  var eocd=-1,i;
+  for(i=u8.length-22;i>=Math.max(0,u8.length-22-65535);i--){ if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;} }
+  if(eocd<0) throw new Error('엑셀(.xlsx) 파일 형식이 아닙니다.');
+  var count=dv.getUint16(eocd+10,true);
+  var off=dv.getUint32(eocd+16,true);
+  var entries={},dec=new TextDecoder('utf-8');
+  for(var n=0;n<count;n++){
+    if(dv.getUint32(off,true)!==0x02014b50) break;
+    var method=dv.getUint16(off+10,true);
+    var csize=dv.getUint32(off+20,true);
+    var nlen=dv.getUint16(off+28,true);
+    var elen=dv.getUint16(off+30,true);
+    var clen=dv.getUint16(off+32,true);
+    var loff=dv.getUint32(off+42,true);
+    var name=dec.decode(u8.subarray(off+46,off+46+nlen));
+    entries[name]={method:method,csize:csize,loff:loff};
+    off+=46+nlen+elen+clen;
+  }
+  return entries;
+}
+async function zipReadText(u8,entries,name){
+  var e=entries[name];if(!e)return null;
+  var dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+  if(dv.getUint32(e.loff,true)!==0x04034b50) throw new Error('엑셀 압축 구조를 읽지 못했습니다.');
+  var nlen=dv.getUint16(e.loff+26,true),elen=dv.getUint16(e.loff+28,true);
+  var start=e.loff+30+nlen+elen;
+  var data=u8.subarray(start,start+e.csize);
+  if(e.method===0) return new TextDecoder('utf-8').decode(data);
+  if(typeof DecompressionStream==='undefined') throw new Error('이 브라우저에서는 .xlsx를 읽을 수 없습니다. Excel에서 「CSV」로 저장 후 올려 주세요.');
+  var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  var ab=await new Response(stream).arrayBuffer();
+  return new TextDecoder('utf-8').decode(ab);
+}
+function xmlUnesc(s){
+  return s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+    .replace(/&#x([0-9a-f]+);/gi,function(m,h){return String.fromCodePoint(parseInt(h,16));})
+    .replace(/&#(\d+);/g,function(m,d){return String.fromCodePoint(+d);})
+    .replace(/&amp;/g,'&');
+}
+function parseSharedStrings(xml){
+  var out=[],siRe=/<si\b[^>]*>([\s\S]*?)<\/si>/g,m;
+  while((m=siRe.exec(xml))){
+    var t='',tRe=/<t\b[^>]*>([\s\S]*?)<\/t>/g,n;
+    while((n=tRe.exec(m[1]))) t+=n[1];
+    out.push(xmlUnesc(t));
+  }
+  return out;
+}
+function colIdx(ref){
+  var m=/^([A-Z]+)/i.exec(ref||'');if(!m)return -1;
+  var s=m[1].toUpperCase(),n=0;
+  for(var i=0;i<s.length;i++) n=n*26+(s.charCodeAt(i)-64);
+  return n-1;
+}
+function parseSheetXml(xml,shared){
+  var rows=[],rowRe=/<row\b[^>]*>([\s\S]*?)<\/row>/g,rm;
+  while((rm=rowRe.exec(xml))){
+    var cells=[],cRe=/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,cm,auto=0;
+    while((cm=cRe.exec(rm[1]))){
+      var attrs=cm[1]||'',body=cm[2]||'';
+      var rM=/\br="([^"]+)"/.exec(attrs);
+      var idx=rM?colIdx(rM[1]):auto;auto=idx+1;
+      var tM=/\bt="([^"]+)"/.exec(attrs);var type=tM?tM[1]:'';
+      var val='';
+      if(type==='inlineStr'){
+        var tRe=/<t\b[^>]*>([\s\S]*?)<\/t>/g,tm;
+        while((tm=tRe.exec(body))) val+=tm[1];
+        val=xmlUnesc(val);
+      }else{
+        var vM=/<v\b[^>]*>([\s\S]*?)<\/v>/.exec(body);
+        var raw=vM?xmlUnesc(vM[1]):'';
+        if(type==='s') val=(shared[parseInt(raw,10)]!=null?shared[parseInt(raw,10)]:'');
+        else val=raw;
+      }
+      if(idx>=0) cells[idx]=val;
+    }
+    for(var i=0;i<cells.length;i++) if(cells[i]===undefined) cells[i]='';
+    if(cells.some(function(c){return String(c).trim()!=='';})) rows.push(cells);
+  }
+  return rows;
+}
+async function rowsFromXlsx(file){
+  var buf=await file.arrayBuffer();
+  var u8=new Uint8Array(buf);
+  var entries=readZipEntries(u8);
+  var shared=[];
+  if(entries['xl/sharedStrings.xml']){
+    var sx=await zipReadText(u8,entries,'xl/sharedStrings.xml');
+    if(sx) shared=parseSharedStrings(sx);
+  }
+  var sheetName=null,keys=Object.keys(entries);
+  if(entries['xl/worksheets/sheet1.xml']) sheetName='xl/worksheets/sheet1.xml';
+  else{ for(var i=0;i<keys.length;i++){ if(/^xl\/worksheets\/sheet\d+\.xml$/.test(keys[i])){sheetName=keys[i];break;} } }
+  if(!sheetName) throw new Error('엑셀에서 시트를 찾지 못했습니다.');
+  var xml=await zipReadText(u8,entries,sheetName);
+  return parseSheetXml(xml||'',shared);
+}
+function rowsToPeople(rows){
+  if(!rows||!rows.length) throw new Error('파일이 비어 있습니다.');
+  var hi=-1,i;
+  for(i=0;i<Math.min(rows.length,10);i++){
+    var mapped=false;
+    for(var c=0;c<rows[i].length;c++){ if(mapHeader(rows[i][c])==='name'){mapped=true;break;} }
+    if(mapped){hi=i;break;}
+  }
+  if(hi<0) hi=0;
+  var fields={};
+  rows[hi].forEach(function(cell,idx){var f=mapHeader(cell);if(f&&fields[f]===undefined)fields[f]=idx;});
+  if(fields.name===undefined) throw new Error('「성명」 열을 찾지 못했습니다. 양식(성명·생년월일·검진일·판정…)을 확인해 주세요.');
+  var people=[];
+  for(var r=hi+1;r<rows.length;r++){
+    var row=rows[r];
+    var get=function(f){return fields[f]!==undefined?String(row[fields[f]]==null?'':row[fields[f]]).trim():'';};
+    var name=get('name');
+    if(!name) continue;
+    var sexRaw=get('sex');
+    var sex=(/여|female|^f$/i.test(sexRaw))?'F':'M';
+    var examDate=normDate(get('examDate'))||todayStr();
+    var j=parseJudgment(get('judgment'))||'B';
+    var sys=toNum(get('bpSys')),dia=toNum(get('bpDia'));
+    if((sys==null||dia==null)&&get('bp')){
+      var bm=get('bp').match(/(\d{2,3})\s*[\/~\-]\s*(\d{2,3})/);
+      if(bm){sys=parseFloat(bm[1]);dia=parseFloat(bm[2]);}
+    }
+    var vals={
+      bpSys:sys,bpDia:dia,glucose:toNum(get('glucose')),hba1c:toNum(get('hba1c')),
+      tc:toNum(get('tc')),ldl:toNum(get('ldl')),tg:toNum(get('tg')),ast:toNum(get('ast')),alt:toNum(get('alt')),
+      cr:toNum(get('cr')),egfr:toNum(get('egfr')),hb:toNum(get('hb')),cxr:get('cxr')||null
+    };
+    people.push(makePerson({name:name,birth:get('birth'),sex:sex,examDate:examDate,judgment:j,values:vals,sample:false}));
+  }
+  if(!people.length) throw new Error('수검자 행이 없습니다. 첫 줄은 열 이름(성명·검진일·판정…), 다음 줄부터 수검자입니다.');
+  return {people:people};
+}
+
+/* ---------- toast / busy ---------- */
+var toastTimer=null;
+function toast(msg,ms){
+  var t=$('toast');
+  if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t);}
+  t.textContent=msg;t.className='toast show';
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.className='toast';},ms||2600);
+}
+function withBusy(btn,fn,delay){
+  if(!btn||btn.dataset.busy==='1') return;
+  btn.dataset.busy='1';
+  var old=btn.innerHTML;
+  btn.classList.add('busy');btn.disabled=true;
+  btn.innerHTML='<span class="spin">⏳</span> 처리 중...';
+  setTimeout(function(){
+    btn.dataset.busy='';btn.classList.remove('busy');btn.disabled=false;
+    try{fn();}catch(err){toast('처리 중 문제가 생겼습니다: '+(err&&err.message?err.message:err));render();return;}
+    if(document.body.contains(btn)){btn.innerHTML=old;}
+  },delay||350);
+}
+
+/* =========================================================
+   VIEWS
+   ========================================================= */
+var LOGOMARK='<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#0B7A75"/><rect x="14" y="10" width="20" height="27" rx="4" fill="#fff"/><rect x="18.5" y="6.5" width="11" height="6" rx="2.5" fill="#BDE9E4"/><path d="M18.5 25.5l4.2 4.2 7.4-8.6" fill="none" stroke="#0B7A75" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 34.5h11" stroke="#9FD9D3" stroke-width="2.4" stroke-linecap="round"/></svg>';
+
+function pinDotsHtml(){
+  var h='';
+  for(var i=0;i<4;i++) h+='<i'+(i<S.pinBuf.length?' class="on"':'')+'></i>';
+  return h;
+}
+function renderPin(){
+  var err='';
+  if(S.lockUntil>Date.now()) err='5회 실패 — 잠시 후 다시 시도해 주세요';
+  else if(S.pinFails>0) err='PIN이 일치하지 않습니다';
+  var keys='';
+  for(var k=1;k<=9;k++) keys+='<button class="key" data-act="pin-key" data-k="'+k+'">'+k+'</button>';
+  keys+='<button class="key soft" data-act="pin-clear">지움</button>';
+  keys+='<button class="key" data-act="pin-key" data-k="0">0</button>';
+  keys+='<button class="key soft" data-act="pin-del">⌫</button>';
+  return '<div class="pinwrap" id="pinScreen"><div class="pincard" id="pincard">'+
+    '<div class="pinmark">'+LOGOMARK+'</div>'+
+    '<div class="pinbranch">티엘씨분당의원 전용 · 청담의원과 분리</div>'+
+    '<h1>국가검진 결과처리</h1>'+
+    '<div class="pinsub">TLC Checkup AI <span class="vbadge"><span class="dot"></span>v'+VERSION+'</span></div>'+
+    '<div class="pinnote">내부·개인적 사용 전용 · 시범 프로토타입(기기 localStorage 저장)</div>'+
+    '<div class="pindots" id="pinDots">'+pinDotsHtml()+'</div>'+
+    '<div class="pinerr" id="pinErr">'+esc(err)+'</div>'+
+    '<div class="keypad">'+keys+'</div>'+
+    '<div class="pinrole">원장·관리자 / 간호팀 전용 4자리 PIN</div>'+
+    '</div>'+
+    '<div class="pinfoot">아이디어·기획 김효숙 · RN Hoya · v'+VERSION+'<br>ⓒ 티엘씨분당의원 · 내부·개인적 사용 전용 · 무단 배포 금지</div>'+
+    '</div>';
+}
+function paintPin(){
+  var d=$('pinDots'); if(d) d.innerHTML=pinDotsHtml();
+  var e=$('pinErr'); if(e) e.textContent=(S.lockUntil>Date.now()?'5회 실패 — 잠시 후 다시 시도해 주세요':(S.pinFails>0?'PIN이 일치하지 않습니다':''));
+}
+
+function topHtml(){
+  var roleTxt=S.role==='admin'?'원장·관리자':'간호팀';
+  return '<header class="top">'+
+    '<div class="wrap top-row">'+
+      '<div class="mark">'+LOGOMARK+'</div>'+
+      '<div class="brand"><span class="k">티엘씨분당의원 · TLC Checkup AI</span><b>국가검진 결과처리</b></div>'+
+      '<span class="vbadge" title="현재 버전 v'+VERSION+'"><span class="dot"></span>v'+VERSION+'</span>'+
+      '<button class="iconbtn" data-act="lock" aria-label="잠금" title="잠금">🔒</button>'+
+    '</div>'+
+    '<div class="wrap top-sub"><span>티엘씨분당의원 전용 · 청담의원과 분리 · 내부·개인적 사용 전용 · 시범 프로토타입(기기 localStorage 저장)</span>'+
+      '<span class="role'+(S.role==='nurse'?' nurse':'')+'">'+roleTxt+'</span></div>'+
+  '</header>';
+}
+function footerHtml(){
+  return '<div class="footer">'+
+    '<span class="fver">v'+VERSION+'</span>'+
+    '<div>티엘씨분당의원 전용 · 청담의원과 분리</div>'+
+    '<div>내부·개인적 사용 전용 · 시범 프로토타입(기기 localStorage 저장)</div>'+
+    '<div class="cred">아이디어·기획 김효숙 · RN Hoya · 최종배포 '+BUILD_DATE+'</div>'+
+    '<div>ⓒ 티엘씨분당의원 · 무단 배포 금지</div>'+
+  '</div>';
+}
+function navHtml(){
+  var tabs=[
+    {id:'import',ic:'📥',lb:'판정 가져오기'},
+    {id:'scribe',ic:'✍️',lb:'소견함'},
+    {id:'report',ic:'📱',lb:'맞춤 결과지'},
+    {id:'crm',ic:'🔁',lb:'재검·CRM'}
+  ];
+  var pending=0;
+  S.people.forEach(function(p){ if(!isApproved(p)&&!p.sentAt) pending++; });
+  var h='<nav class="bnav" aria-label="주요 메뉴"><div class="bnav-in">';
+  tabs.forEach(function(t){
+    var badge='';
+    if(t.id==='scribe'&&pending>0) badge='<span class="nb">'+pending+'</span>';
+    h+='<button class="bnav-btn'+(S.tab===t.id?' on':'')+'" data-act="tab" data-tab="'+t.id+'"'+(S.tab===t.id?' aria-current="page"':'')+'><span class="bi">'+t.ic+'</span><span class="bl">'+t.lb+'</span>'+badge+'</button>';
+  });
+  h+='</div></nav>';
+  return h;
+}
+
+/* ---------- TAB 1 : 가져오기 ---------- */
+function viewImport(){
+  var people=S.people;
+  var total=people.length, approved=0, sent=0, late=[], urgent=[];
+  people.forEach(function(p){
+    var ap=isApproved(p); if(ap) approved++; if(p.sentAt) sent++;
+    if(!p.sentAt){ var d=deadlineInfo(p); if(d.left<0) late.push([p,d]); else if(d.left<=3) urgent.push([p,d]); }
+  });
+  var alertN=late.length+urgent.length;
+  var y=window.scrollY;
+
+  var h='<div id="view-import">';
+  h+='<section class="hero"><div class="k">티엘씨분당의원 · 일일 15인 미만 국가건강검진</div><h1>📥 판정 가져오기</h1>'+
+     '<div class="d">기존 국가검진 판정 프로그램의 CSV·엑셀을 올리면 15일 통보 기한과 소견 초안이 자동으로 준비됩니다.</div>'+
+     '<div class="stats"><div class="stat"><b id="statTotal">'+total+'</b><span>수검자</span></div>'+
+     '<div class="stat"><b>'+approved+'</b><span>원장 승인</span></div>'+
+     '<div class="stat"><b>'+sent+'</b><span>발송 완료</span></div>'+
+     '<div class="stat'+(alertN>0?' alert':'')+'"><b>'+alertN+'</b><span>기한 임박·지연</span></div></div></section>';
+
+  if(total>0){
+    if(alertN>0){
+      var items=[];
+      late.concat(urgent).slice(0,6).forEach(function(x){
+        var p=x[0],d=x[1];
+        items.push('<div>· '+esc(p.name)+' — <b>'+(d.state==='late'?('기한 '+(-d.left)+'일 지남'):('통보기한 '+d.label+' (3일 이내 임박)'))+'</b> · 기한일 '+fmtDateKR(d.deadline)+'</div>');
+      });
+      h+='<div class="alert '+(late.length?'bad':'warn')+'" id="deadlineAlert"><div class="a-title">⏰ 공단 결과 통보 15일 기한 경보 — '+
+        (late.length?'지연 '+late.length+'명 ':'')+(urgent.length?'· 3일 이내 임박 '+urgent.length+'명':'')+'</div><div class="a-row">'+items.join('')+'</div>'+
+        '<div class="a-sub">검진일 + 15일 기준 · 미발송 수검자 기준입니다.</div></div>';
+    }else{
+      h+='<div class="alert ok" id="deadlineAlert"><b>✅ 통보 기한 여유</b> — 미발송 수검자 중 기한 지연·3일 이내 임박이 없습니다. <span class="a-sub">(검진일 + 15일 기준)</span></div>';
+    }
+  }
+
+  h+='<div class="card"><div class="card-h">① 판정 프로그램 파일 가져오기<span class="r">CSV · 엑셀(.xlsx)</span></div>'+
+     '<div class="upload-grid">'+
+       '<label class="btn soft filebtn" for="fileCsv">📄 CSV 업로드</label>'+
+       '<label class="btn soft filebtn" for="fileXlsx">📊 엑셀(.xlsx) 업로드</label>'+
+       '<input id="fileCsv" type="file" hidden data-file="csv" accept=".csv,text/csv,text/plain">'+
+       '<input id="fileXlsx" type="file" hidden data-file="xlsx" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">'+
+     '</div>'+
+     '<button class="samplebtn" id="btnSample" data-act="load-sample"><span>✨ 시범 샘플 8명 불러오기</span><small>오늘 검진 · 가상 데이터 (정상A 2 · 정상B 2 · R1 2 · R2 1 · 유질환 D 1)</small></button>'+
+     '<div class="tinyrow"><button class="tinybtn" data-act="download-template">⬇️ 업로드 양식 CSV 내려받기</button><button class="tinybtn gray" data-act="reset-data">기기 저장 데이터 초기화</button></div>'+
+     '<div id="importMsg"></div>'+
+     '<details class="guide"><summary>📋 업로드 양식 · 열 이름 안내</summary>'+
+       '<p><b>필수 열</b> 성명, 검진일, 판정<br><b>권장 열</b> 생년월일, 성별, 수축기, 이완기, 공복혈당, HbA1c, 총콜레스테롤, LDL, 중성지방, AST, ALT, 크레아티닌, eGFR, 혈색소, 흉부X선</p>'+
+       '<p>판정 표기: 정상A · 정상B · 질환의심(R1) · 고혈압·당뇨의심(R2) · 유질환(D) — 띄어쓰기·괄호가 달라도 자동으로 인식합니다. 혈압을 「130/85」처럼 한 칸에 적어도 됩니다.</p>'+
+       '<p>지원 형식: .csv / .xlsx (엑셀). 구형 .xls는 Excel에서 「다른 이름으로 저장 → CSV」 후 올려 주세요. 파일은 서버로 전송되지 않고 이 기기에서만 읽습니다.</p>'+
+     '</details></div>';
+
+  /* list */
+  var sorted=people.slice().sort(function(a,b){
+    var da=dayNum(addDays(a.examDate,DEADLINE_DAYS)), db=dayNum(addDays(b.examDate,DEADLINE_DAYS));
+    if(da!==db) return da-db;
+    return people.indexOf(a)-people.indexOf(b);
+  });
+  var hasSample=people.some(function(p){return p.sample;});
+  h+='<div class="card" id="listCard"><div class="card-h">수검자 목록 <span class="r">'+people.length+'명 · 통보기한 빠른 순</span></div>';
+  if(hasSample) h+='<div class="sample-note">시범용 가상 샘플입니다 — 실제 수검자 정보가 아닙니다.</div>';
+  if(!people.length){
+    h+='<div class="empty" id="peopleList"><span class="big">📥</span>아직 불러온 수검자가 없습니다.<br>판정 프로그램 CSV·엑셀을 올리거나<br>「시범 샘플 8명 불러오기」를 눌러 보세요.</div>';
+  }else{
+    h+='<div id="peopleList">';
+    sorted.forEach(function(p){
+      var age=ageOf(p.birth); var d=deadlineInfo(p); var ap=isApproved(p);
+      var sentTxt=p.sentAt?'발송완료':(ap?'발송 가능':'발송 잠금');
+      h+='<button class="prow" data-act="open-scribe" data-id="'+p.id+'">'+
+        '<div class="prow-top"><span class="pname">'+esc(p.name)+'</span><span class="pmeta">'+(p.sex==='F'?'여':'남')+(age!=null?' · 만 '+age+'세':'')+'</span>'+
+          '<span class="jbadge '+J[p.judgment].cls+'">'+J[p.judgment].label+'</span></div>'+
+        '<div class="prow-mid"><span>생년월일 '+(p.birth?fmtDateKR(p.birth):'-')+'</span><span>검진일 '+fmtDateKR(p.examDate)+'</span>'+
+          '<span class="dday '+d.state+'">'+(d.state==='late'?'⏰ ':'')+'통보기한 '+d.label+'</span></div>'+
+        '<div class="prow-stat">'+statusPills(p)+'<span class="spill '+(p.sentAt?'on':(ap?'mid':'off'))+'">'+sentTxt+'</span></div>'+
+      '</button>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="sub" style="margin-top:10px">행을 누르면 소견함이 열립니다. 상태 배지: 검토 전 → 검토중 → 검토완료 · 승인 전 → 승인 · 발송 전 → 발송완료</div></div>';
+  h+='</div>';
+  return h;
+}
+
+/* ---------- TAB 2 : 소견함 ---------- */
+function gateBannerHtml(p){
+  var ap=isApproved(p);
+  if(ap) return '<b>✅ 원장님 최종 승인 완료</b><span>'+fmtDT(p.approvedAt)+' · '+esc(p.approvedBy||'원장·관리자')+' 승인 · 결과지 발송이 열렸습니다.</span>';
+  if(p.approvedAt) return '<b>⚠️ 소견이 수정되어 재승인이 필요합니다</b><span>이전 승인 '+fmtDT(p.approvedAt)+' — 수정된 소견을 다시 확인하고 최종 승인해 주세요. 발송은 잠겨 있습니다.</span>';
+  var extra=(S.role!=='admin')?'<em>간호팀 모드: 소견 초안을 준비·수정할 수 있으며, 최종 승인은 원장·관리자 로그인에서만 가능합니다.</em>':'';
+  return '<b>🔒 발송 잠금 — 원장님 최종 승인이 필요합니다</b><span>원장님이 「✅ 원장님 최종 승인」을 눌러야만 결과지 발송 버튼이 열립니다.</span>'+extra;
+}
+function viewScribe(){
+  if(!S.people.length){
+    return '<div id="view-scribe"><div class="card"><div class="empty"><span class="big">✍️</span>소견을 작성할 수검자가 없습니다.<br>판정 가져오기에서 CSV를 올리거나 샘플을 불러와 주세요.<div style="margin-top:12px"><button class="btn primary" data-act="tab" data-tab="import">📥 판정 가져오기로 가기</button></div></div></div></div>';
+  }
+  var p=byId(S.scribeId)||S.people[0];
+  if(!p.reviewed){p.reviewed=true;scheduleSave();}
+  ensureDrafts(p);
+  var all=buildAll(p); var ms=all.metrics; var c=all.counts;
+  var ap=isApproved(p); var d=deadlineInfo(p); var age=ageOf(p.birth);
+  var opts='';
+  S.people.forEach(function(x){
+    var mark=isApproved(x)?' · 승인':(x.sentAt?' · 발송완료':'');
+    opts+='<option value="'+x.id+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.name)+' · '+J[x.judgment].label+mark+'</option>';
+  });
+  var h='<div id="view-scribe">';
+  h+='<div class="card"><div class="selrow">'+
+     '<button class="stepbtn" data-act="step" data-where="scribe" data-dir="-1" aria-label="이전 수검자">‹</button>'+
+     '<select class="pselect" id="scribeSelect" data-pick="scribe" aria-label="수검자 선택">'+opts+'</select>'+
+     '<button class="stepbtn" data-act="step" data-where="scribe" data-dir="1" aria-label="다음 수검자">›</button></div></div>';
+
+  h+='<div class="card personhead">'+
+     '<div class="ph-top"><h2>'+esc(p.name)+' <small>'+(p.sex==='F'?'여':'남')+(age!=null?' · 만 '+age+'세':'')+'</small></h2><span class="jbadge '+J[p.judgment].cls+'">'+J[p.judgment].label+'</span></div>'+
+     '<div class="ph-meta"><span>생년월일 '+(p.birth?fmtDateKR(p.birth):'-')+'</span><span>검진일 '+fmtDateKR(p.examDate)+'</span>'+
+       '<span class="dday '+d.state+'">'+(d.state==='late'?'⏰ ':'')+'통보기한 '+d.label+'</span></div>'+
+     '<div class="ph-status" id="statusPills">'+statusPills(p)+'</div></div>';
+
+  h+='<div class="card"><div class="card-h">🚦 주요 검진 수치 신호등<span class="r">정상 초록 · 경계 주황 · 이상 빨강</span></div>'+
+     '<div class="tally"><span class="t-bad">● 이상 '+c.bad+'</span><span class="t-warn">● 경계 '+c.warn+'</span><span class="t-good">● 정상 '+c.good+'</span>'+(c.na?'<span class="t-na">미입력 '+c.na+'</span>':'')+'</div>'+
+     '<div class="sig-grid" id="sigGrid" style="margin-top:9px">';
+  ms.forEach(function(m){
+    h+='<div class="sig lv-'+m.level+'"><div class="sig-top"><span class="sig-name">'+esc(m.name)+'</span><span class="sig-lv">'+m.label+'</span></div>'+
+       '<div class="sig-val">'+esc(m.valueText)+(m.unit?'<small>'+esc(m.unit)+'</small>':'')+'</div>'+
+       '<div class="sig-ref">참고 '+(m.ref?esc(m.ref):'-')+'</div></div>';
+  });
+  h+='</div><div class="sub" style="margin-top:8px">수치는 판정 프로그램 파일에서 읽은 값이며 참고 범위는 일반 성인 기준입니다. 최종 해석은 원장님이 합니다.</div></div>';
+
+  /* drafts */
+  h+='<div class="card"><div class="card-h">✍️ AI 소견 초안 <span class="r">확인·수정 후 원장님 최종 승인</span></div>'+
+     '<div class="ai-note">시범 AI 초안 — 기기 안에서 검진 수치 규칙으로 자동 작성합니다(실운영 시 의학 LLM 연동). 원장님이 직접 수정할 수 있으며, 최종 책임은 검진의사에게 있습니다.</div>'+
+     '<div class="draft-grid">'+
+       '<div class="dcol"><div class="dh"><b>① 원장님용 의학 소견 초안</b><span class="tag">의학 소견</span></div>'+
+         '<textarea id="taDoctor" class="dta" data-edit="doctor" data-id="'+p.id+'" spellcheck="false" aria-label="원장님용 의학 소견 초안"'+(p.sentAt?' readonly':'')+'>'+esc(p.doctorNote)+'</textarea>'+
+         '<div class="dmeta">승인 시 이 내용이 최종 의학 소견으로 기록됩니다.</div></div>'+
+       '<div class="dcol"><div class="dh"><b>② 수검자용 쉬운 설명 초안</b><span class="tag info">쉬운 설명</span></div>'+
+         '<textarea id="taPatient" class="dta" data-edit="patient" data-id="'+p.id+'" spellcheck="false" aria-label="수검자용 쉬운 설명 초안"'+(p.sentAt?' readonly':'')+'>'+esc(p.patientNote)+'</textarea>'+
+         '<div class="dmeta">맞춤 결과지의 요약과 카톡·문자 문구에 들어갑니다.</div></div>'+
+     '</div>';
+  if(p.sentAt) h+='<div class="sub" style="margin-top:8px;color:var(--warn)">📤 발송 완료된 결과지입니다 — 소견 수정이 잠겼습니다. 수정하려면 맞춤 결과지에서 「발송 되돌리기」를 먼저 눌러 주세요.</div>';
+  h+='<div class="btns" style="margin-top:10px">'+
+     '<button class="btn ghost grow" id="btnRegen" data-act="regen"'+(p.sentAt?' disabled':'')+'>🔄 AI 초안 다시 생성</button>'+
+     '<button class="btn ghost grow" id="btnGoReport" data-act="go-report" data-id="'+p.id+'">📱 맞춤 결과지 미리보기 →</button>'+
+     '</div></div>';
+
+  /* gate + approve */
+  var gateCls=ap?'ok':(p.approvedAt?'edited':'lock');
+  h+='<div class="card gate '+gateCls+'" id="gateCard"><div id="gateBanner">'+gateBannerHtml(p)+'</div>'+
+     '<div id="gateBannerFoot" class="dmeta" style="margin-top:6px">신원 확인: '+(p.sentAt?'발송 완료 '+fmtDT(p.sentAt):(ap?'승인됨':'미승인'))+'</div></div>';
+  var approveDisabled=(ap||S.role!=='admin'||!!p.sentAt);
+  h+='<div class="actionbar">'+
+     '<button class="btn primary big" id="btnApprove" data-act="approve" data-id="'+p.id+'"'+((approveDisabled)?' disabled':'')+'>'+(ap?'✅ 최종 승인 완료':'✅ 원장님 최종 승인')+'</button>'+
+     ((p.approvedAt&&!p.sentAt)?'<button class="btn danger" data-act="unapprove" data-id="'+p.id+'">승인 취소</button>':'')+
+     '</div>';
+  if(S.role!=='admin'&&!ap){
+    h+='<div class="sub" style="margin-top:8px;color:var(--info)">ℹ️ 간호팀 모드입니다 — 최종 승인 버튼은 원장·관리자 로그인에서만 열립니다.</div>';
+  }
+
+  h+='<div class="legal"><b>⚖️ 법적 안전장치</b><ul>'+
+     '<li>AI 초안은 보조 자료입니다. <b style="display:inline">원장님 최종 승인 전에는 결과지 발송이 잠깁니다.</b></li>'+
+     '<li>승인자·승인 시각·승인 당시 소견 내용이 기기에 기록됩니다.</li>'+
+     '<li>승인 후 소견을 수정하면 승인이 자동으로 해제되어 다시 승인해야 발송됩니다.</li>'+
+     '<li>발송 문구는 검진 결과·재검 안내만 담은 정보성 문구이며 광고성 비급여 안내를 넣지 않습니다.</li>'+
+     '<li>성명·생년월일로 본인 확인 후 발송하고, 이 기기(localStorage) 밖으로 데이터를 내보내지 않습니다.</li>'+
+     '</ul></div>';
+  h+='</div>';
+  return h;
+}
+
+/* ---------- TAB 3 : 맞춤 결과지 ---------- */
+function viewReport(){
+  if(!S.people.length){
+    return '<div id="view-report"><div class="card"><div class="empty"><span class="big">📱</span>미리 볼 결과지가 없습니다.<br>판정 가져오기에서 수검자를 먼저 불러와 주세요.<div style="margin-top:12px"><button class="btn primary" data-act="tab" data-tab="import">📥 판정 가져오기로 가기</button></div></div></div></div>';
+  }
+  var p=byId(S.reportId)||S.people[0];
+  ensureDrafts(p);
+  var all=buildAll(p);
+  var re=recheckFor(p,all.findings);
+  var life=buildLifestyle(all.findings);
+  var ap=isApproved(p);
+  var msg=buildMessage(p);
+  var age=ageOf(p.birth);
+  var opts='';
+  S.people.forEach(function(x){
+    var mark=isApproved(x)?' · 승인':(x.sentAt?' · 발송완료':'');
+    opts+='<option value="'+x.id+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.name)+' · '+J[x.judgment].label+mark+'</option>';
+  });
+
+  var h='<div id="view-report">';
+  h+='<div class="card"><div class="selrow">'+
+     '<button class="stepbtn" data-act="step" data-where="report" data-dir="-1" aria-label="이전 수검자">‹</button>'+
+     '<select class="pselect" id="reportSelect" data-pick="report" aria-label="수검자 선택">'+opts+'</select>'+
+     '<button class="stepbtn" data-act="step" data-where="report" data-dir="1" aria-label="다음 수검자">›</button></div>'+
+     '<div class="sub" style="margin-top:8px">수검자 휴대폰으로 보내는 맞춤 결과지 미리보기와 카톡·문자용 문구입니다.</div></div>';
+
+  h+='<div class="report-grid">';
+  /* phone preview */
+  h+='<div class="phone" id="phonePreview"><div class="phone-top"><i></i></div>'+
+     '<div class="rep-head"><div class="rep-clinic">티엘씨분당의원 · 국가건강검진</div><div class="rep-title">'+esc(p.name)+' 님의 검진 결과 안내</div>'+
+       '<div class="rep-to">'+fmtDateKR(p.examDate)+' 검진 · 공단 판정 <span class="jbadge '+J[p.judgment].cls+'">'+J[p.judgment].label+'</span></div></div>'+
+     '<div class="rep-sec"><h3>💬 쉬운 말 요약</h3><div class="rep-sum" id="repSummary">'+esc(p.patientNote)+'</div></div>'+
+     '<div class="rep-sec"><h3>🚦 검진 결과 신호등</h3><div class="tgrid">';
+  all.metrics.forEach(function(m){
+    var lv=m.level==='good'?'tb-good':m.level==='warn'?'tb-warn':m.level==='bad'?'tb-bad':'tb-na';
+    h+='<div class="tcard '+lv+'"><div class="tn"><span>'+esc(m.name)+'</span><i></i></div>'+
+       '<div class="tv">'+esc(m.valueText)+(m.unit?'<small>'+esc(m.unit)+'</small>':'')+'</div><div class="tl">'+m.label+'</div></div>';
+  });
+  h+='</div></div>'+
+     '<div class="rep-sec"><h3>🌿 생활 관리 3가지</h3>'+
+       '<div class="life-item"><div class="life-ic">🥗</div><div class="life-body"><b>식단</b><p>'+esc(life.diet)+'</p></div></div>'+
+       '<div class="life-item"><div class="life-ic">🚶</div><div class="life-body"><b>운동</b><p>'+esc(life.exercise)+'</p></div></div>'+
+       '<div class="life-item"><div class="life-ic">🛌</div><div class="life-body"><b>생활 관리</b><p>'+esc(life.life)+'</p></div></div>'+
+     '</div>'+
+     '<div class="recheck-box"><div class="rk">📅 재검 권고일</div>'+
+       (re.date?('<div class="rd">'+fmtDateKR(re.date)+' <small style="font-size:12px;font-weight:800;color:var(--ink2)">('+re.months+'개월 후)</small></div><div class="rs">'+esc(re.kind)+'</div>')
+               :('<div class="rd">별도 재검 없음</div><div class="rs">'+esc(re.kind)+' · 1년 후 정기 건강검진을 받아 주세요.</div>'))+
+     '</div>'+
+     '<div class="rep-foot">티엘씨분당의원 · 경기도 성남시 분당구 정자일로 197<br>본 안내는 건강검진 결과에 대한 정보 제공용이며 진단·처방을 대신하지 않습니다.<br>'+((ap)?'✓ 원장님 최종 승인 '+fmtDT(p.approvedAt)+' 결과지':'원장님 최종 승인 전 미리보기')+'</div>'+
+     '</div>';
+
+  /* send panel */
+  h+='<div id="sendPanel">';
+  if(!ap){
+    h+='<div class="lockpanel" id="sendLocked"><b>🔒 발송 잠금 — 원장님 최종 승인 필요</b>'+
+       '<p>원장님 최종 승인 전에는 결과지 발송과 카톡·문자 문구 복사가 잠깁니다.'+(p.approvedAt?' (소견이 수정되어 승인이 해제되었습니다.)':'')+'</p>'+
+       '<button class="btn primary big" id="btnSendLocked" disabled>🔒 원장님 최종 승인 후 발송 가능</button>'+
+       '<div style="height:8px"></div><button class="btn ghost big" id="btnGoApprove" data-act="go-approve" data-id="'+p.id+'">✍️ 소견함에서 승인하러 가기</button>'+
+       '<div class="info-note">발송 문구는 정보성(검진 결과·재검 안내)만 사용합니다.</div></div>';
+  }else{
+    h+='<div class="sendpanel" id="sendPanelReady">'+
+       '<div class="sendhead"><b>🔓 발송 가능</b><span>원장님 최종 승인 완료 · '+fmtDT(p.approvedAt)+'</span></div>'+
+       '<div class="msgtop"><b>💬 카톡·문자 복붙용 안내 문구</b><span class="tag info">정보성 결과 안내</span></div>'+
+       '<textarea id="msgBox" class="msgbox" readonly aria-label="카톡·문자용 안내 문구">'+esc(msg)+'</textarea>'+
+       '<div class="chanrow">발송 채널 '+
+         '<button class="chanchip'+((p.channel!=='문자')?' on':'')+'" data-act="channel" data-id="'+p.id+'" data-ch="카톡"'+((p.sentAt)?' disabled':'')+'>💬 카톡</button>'+
+         '<button class="chanchip'+((p.channel==='문자')?' on':'')+'" data-act="channel" data-id="'+p.id+'" data-ch="문자"'+((p.sentAt)?' disabled':'')+'>📱 문자</button>'+
+       '</div>'+
+       '<div class="sendbtns">';
+    if(p.sentAt){
+      h+='<div class="sentdone" id="sentDone">✅ 발송 완료 · '+fmtDT(p.sentAt)+' · '+esc(p.sentChannel||p.channel||'카톡')+'</div>'+
+         '<button class="btn ghost sm" data-act="send-revert" data-id="'+p.id+'">↩️ 발송 되돌리기</button>';
+    }else{
+      h+='<button class="btn ghost" id="btnCopy" data-act="copy-msg" data-id="'+p.id+'">📋 문구 복사</button>'+
+         '<button class="btn primary big" id="btnSend" data-act="send-complete" data-id="'+p.id+'">📤 발송 완료 체크</button>';
+    }
+    h+='</div>'+
+       '<div class="info-note">광고·비급여 안내 없이 검진 결과와 재검 안내만 담은 정보성 문구입니다. 성명·생년월일로 본인 확인 후 발송해 주세요. 같은 내용이 수검자 맞춤 결과지 미리보기에 들어갑니다.</div>'+
+       '</div>';
+  }
+  h+='</div></div></div>';
+  return h;
+}
+
+/* ---------- TAB 4 : 재검·CRM ---------- */
+function crmTargets(){
+  return S.people.filter(function(p){return p.judgment!=='A';});
+}
+function crmMatch(p,f){
+  if(f==='all') return true;
+  if(f==='R2') return p.judgment==='R2';
+  if(f==='R1') return p.judgment==='R1';
+  return recheckOf(p).months===Number(f);
+}
+function viewCrm(){
+  var targets=crmTargets();
+  var counts={all:targets.length,R2:0,R1:0,'3':0,'6':0,'12':0};
+  targets.forEach(function(p){
+    if(p.judgment==='R2') counts.R2++;
+    if(p.judgment==='R1') counts.R1++;
+    var m=recheckOf(p).months; if(m===3)counts['3']++; if(m===6)counts['6']++; if(m===12)counts['12']++;
+  });
+  var f=S.crmFilter;
+  if(f!=='all'&&f!=='R2'&&f!=='R1'&&f!=='3'&&f!=='6'&&f!=='12'){f='all';S.crmFilter='all';}
+  var list=targets.filter(function(p){return crmMatch(p,f);}).sort(function(a,b){
+    var ca=dayNum(contactDateOf(a)),cb=dayNum(contactDateOf(b));
+    if(ca!==cb) return ca-cb;
+    return S.people.indexOf(a)-S.people.indexOf(b);
+  });
+  var chips=[
+    {k:'all',t:'전체 대상',n:counts.all},
+    {k:'R2',t:'R2 2차 확진',n:counts.R2},
+    {k:'R1',t:'R1 질환의심',n:counts.R1},
+    {k:'3',t:'3개월',n:counts['3']},
+    {k:'6',t:'6개월',n:counts['6']},
+    {k:'12',t:'12개월',n:counts['12']}
+  ];
+  var h='<div id="view-crm">';
+  h+='<section class="hero" style="margin-top:2px"><div class="k">티엘씨분당의원 · 재검·내원 연계</div><h1>🔁 재검·CRM</h1>'+
+     '<div class="d">R2(고혈압·당뇨 2차 확진)·R1(질환의심)·추적 재검(3·6·12개월) 대상자만 자동으로 모아 연락 예정일과 예약 상태를 관리합니다.</div>'+
+     '<div class="stats"><div class="stat"><b>'+counts.all+'</b><span>재검 대상</span></div>'+
+     '<div class="stat"><b>'+counts.R2+'</b><span>R2 2차 확진</span></div>'+
+     '<div class="stat"><b>'+counts.R1+'</b><span>R1 질환의심</span></div>'+
+     '<div class="stat"><b>'+(counts['3']+counts['6']+counts['12'])+'</b><span>추적 재검</span></div></div></section>';
+
+  h+='<div class="card"><div class="card-h">대상자 필터 <span class="r">정상A 자동 제외</span></div><div class="chips" id="crmChips">';
+  chips.forEach(function(c){
+    h+='<button class="chip'+(f===c.k?' on':'')+'" data-act="crm-filter" data-f="'+c.k+'">'+c.t+' <b>'+c.n+'</b></button>';
+  });
+  h+='</div><div class="sub" style="margin-top:8px">정상A(정상) 수검자는 관리 대상에서 자동으로 빠집니다. 연락 예정일과 예약 상태는 이 기기에 저장됩니다.</div></div>';
+
+  h+='<div id="crmList">';
+  if(!S.people.length){
+    h+='<div class="card"><div class="empty"><span class="big">🔁</span>아직 수검자가 없습니다.<br>판정 가져오기에서 파일을 올리거나 샘플을 불러와 주세요.</div></div>';
+  }else if(!targets.length){
+    h+='<div class="card"><div class="empty"><span class="big">✅</span>현재 수검자 중 재검·CRM 대상자가 없습니다.<br>정상A(정상)는 관리 대상에서 자동 제외됩니다.</div></div>';
+  }else if(!list.length){
+    h+='<div class="card"><div class="empty"><span class="big">🔎</span>이 필터에 해당하는 대상자가 없습니다.<br>다른 필터를 눌러 보세요.</div></div>';
+  }else{
+    list.forEach(function(p){
+      var re=recheckOf(p); var age=ageOf(p.birth);
+      var contact=contactDateOf(p); var status=crmStatusOf(p);
+      var overdue=(status==='연락 전'&&daysUntil(contact)<0);
+      var so='';
+      CRM_STATUSES.forEach(function(s){so+='<option value="'+s+'"'+(s===status?' selected':'')+'>'+s+'</option>';});
+      h+='<div class="crm-card'+(overdue?' overdue':'')+'">'+
+        '<div class="crm-top"><div class="crm-name"><b>'+esc(p.name)+'</b><span>'+(p.sex==='F'?'여':'남')+(age!=null?' · 만 '+age+'세':'')+'</span></div><span class="jbadge '+J[p.judgment].cls+'">'+J[p.judgment].label+'</span></div>'+
+        '<div class="ctags">'+
+          (p.judgment==='R2'?'<span class="ctag r2">R2 2차 확진</span>':'')+
+          (p.judgment==='R1'?'<span class="ctag r1">R1 질환의심</span>':'')+
+          '<span class="ctag m">추적 '+(re.months||'-')+'개월</span>'+
+          (p.judgment==='D'?'<span class="ctag">유질환</span>':'')+
+          (p.judgment==='B'?'<span class="ctag">정상B 경계</span>':'')+
+        '</div>'+
+        '<div class="crm-info">검진일 '+fmtDateKR(p.examDate)+' · 재검 권고일 <b>'+fmtDateKR(re.date)+'</b> ('+esc(re.kind)+')</div>'+
+        '<div class="crm-controls">'+
+          '<label class="cf"><span>연락 예정일</span><input type="date" data-crm-date data-id="'+p.id+'" value="'+contact+'"></label>'+
+          '<label class="cf"><span>예약 상태</span><select data-crm-status data-id="'+p.id+'">'+so+'</select></label>'+
+        '</div>'+
+        '<div class="crm-flags">'+
+          (overdue?('<span class="flag late">⏰ 연락 예정일 '+(-daysUntil(contact))+'일 지남</span>'):'')+
+          (p.sentAt?('<span class="flag ok">결과지 발송완료 '+fmtDT(p.sentAt)+'</span>'):'<span class="flag">결과지 미발송</span>')+
+          (isApproved(p)?'<span class="flag ok">원장님 승인</span>':'<span class="flag">승인 전</span>')+
+        '</div>'+
+        '<button class="btn ghost crm-open" data-act="open-scribe" data-id="'+p.id+'">소견·결과지 열기 →</button>'+
+      '</div>';
+    });
+  }
+  h+='</div></div>';
+  return h;
+}
+
+/* ---------- render / app shell ---------- */
+function ensureTabSelection(){ensureSelection();}
+function render(opts){
+  opts=opts||{};
+  var app=$('app');
+  var y=window.scrollY;
+  if(!S.role){
+    app.innerHTML=renderPin();
+    return;
+  }
+  ensureSelection();
+  var body;
+  if(S.tab==='scribe') body=viewScribe();
+  else if(S.tab==='report') body=viewReport();
+  else if(S.tab==='crm') body=viewCrm();
+  else {S.tab='import';body=viewImport();}
+  app.innerHTML=topHtml()+'<main class="wrap main" id="main">'+body+'</main>'+footerHtml()+navHtml();
+  window.scrollTo(0,opts.top?0:y);
+}
+function patchGate(p){
+  var ap=isApproved(p);
+  var gb=$('gateBanner');
+  if(gb){
+    gb.innerHTML=gateBannerHtml(p);
+    var gc=$('gateCard'); if(gc) gc.className='card gate '+(ap?'ok':(p.approvedAt?'edited':'lock'));
+    var gf=$('gateBannerFoot'); if(gf) gf.textContent='신원 확인: '+(p.sentAt?'발송 완료 '+fmtDT(p.sentAt):(ap?'승인됨':'미승인'));
+  }
+  var bp=$('btnApprove');
+  if(bp){
+    bp.disabled=(ap||S.role!=='admin'||!!p.sentAt);
+    bp.textContent=ap?'✅ 최종 승인 완료':'✅ 원장님 최종 승인';
+  }
+  var sp=$('statusPills');
+  if(sp) sp.innerHTML=statusPills(p);
+}
+function lockApp(){
+  try{sessionStorage.removeItem(SESS_KEY);}catch(e){}
+  saveNow();
+  S.role=null;S.pinBuf='';S.pinFails=0;S.lockUntil=0;
+  render();
+  window.scrollTo(0,0);
+}
+
+/* ---------- import actions ---------- */
+function setImportMsg(html,cls){
+  var el=$('importMsg'); if(!el) return;
+  if(!html){el.innerHTML='';return;}
+  el.innerHTML='<div class="alert '+(cls||'bad')+'" style="margin-top:10px">'+html+'</div>';
+}
+async function handleFile(file,kind){
+  setImportMsg('');
+  toast('⏳ 파일을 읽는 중...',1500);
+  try{
+    var rows;
+    if(kind==='xlsx'||/\.xlsx$/i.test(file.name)) rows=await rowsFromXlsx(file);
+    else if(/\.xls$/i.test(file.name)) throw new Error('구형 .xls 파일은 지원하지 않습니다. Excel에서 「다른 이름으로 저장 → CSV」 후 올려 주세요.');
+    else {var text=await file.text();rows=parseCSVText(text);}
+    var res=rowsToPeople(rows);
+    if(S.people.length&&!confirm('기존 목록 '+S.people.length+'명을 새로 불러온 '+res.people.length+'명으로 교체할까요?')) return;
+    replacePeople(res.people);
+    S.tab='import';
+    render({top:true});
+    toast(res.people.length+'명을 불러왔습니다 ('+file.name+')');
+  }catch(err){
+    var m=err&&err.message?err.message:String(err);
+    setImportMsg('<b>❌ 파일을 읽지 못했습니다</b><br>'+esc(m),'bad');
+    toast('❌ '+m);
+  }
+}
+function downloadTemplate(){
+  try{
+    var blob=new Blob([templateCSV()],{type:'text/csv;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download='TLC-bundang-checkup-upload-template.csv';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    toast('업로드 양식 CSV를 내려받았습니다');
+  }catch(e){toast('양식 내려받기를 지원하지 않는 브라우저입니다');}
+}
+
+/* ---------- PIN ---------- */
+function pressPinKey(k){
+  if(Date.now()<S.lockUntil){paintPin();return;}
+  if(S.pinBuf.length>=4) return;
+  S.pinBuf+=k;
+  paintPin();
+  if(S.pinBuf.length===4){
+    var buf=S.pinBuf;
+    setTimeout(function(){
+      if(buf===PIN_ADMIN||buf===PIN_NURSE){
+        S.role=(buf===PIN_ADMIN)?'admin':'nurse';
+        S.pinBuf='';S.pinFails=0;
+        try{sessionStorage.setItem(SESS_KEY,JSON.stringify({role:S.role}));}catch(e){}
+        loadData();
+        ensureSelection();
+        render();
+        window.scrollTo(0,0);
+        toast(S.role==='admin'?'🔓 원장·관리자 모드로 열었습니다':'🔓 간호팀 모드로 열었습니다');
+      }else{
+        S.pinBuf='';S.pinFails++;
+        if(S.pinFails>=5){S.lockUntil=Date.now()+30000;S.pinFails=0;toast('PIN 5회 실패 — 30초 후 다시 시도해 주세요');}
+        else toast('PIN이 일치하지 않습니다');
+        paintPin();
+        var card=$('pincard');
+        if(card){card.classList.add('shake');setTimeout(function(){card.classList.remove('shake');},380);}
+      }
+    },160);
+  }
+}
+
+/* ---------- event delegation ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest?e.target.closest('[data-act]'):null;
+  if(!el) return;
+  var act=el.getAttribute('data-act');
+  if(el.disabled) return;
+
+  if(act==='pin-key'){pressPinKey(el.getAttribute('data-k'));return;}
+  if(act==='pin-del'){if(Date.now()<S.lockUntil)return;S.pinBuf=S.pinBuf.slice(0,-1);paintPin();return;}
+  if(act==='pin-clear'){S.pinBuf='';paintPin();return;}
+  if(act==='lock'){lockApp();return;}
+
+  if(act==='tab'){
+    var tb=el.getAttribute('data-tab');
+    if(tb==='scribe'||tb==='report'||tb==='crm'||tb==='import'){
+      S.tab=tb;render({top:true});
+    }
+    return;
+  }
+  if(act==='load-sample'){
+    if(S.people.length&&!confirm('기존 목록 '+S.people.length+'명을 시범 샘플 8명으로 교체할까요?')) return;
+    withBusy(el,function(){
+      replacePeople(samplePeople());
+      S.tab='import';
+      render({top:true});
+      toast('시범 샘플 8명(오늘 검진·가상 데이터)을 불러왔습니다');
+    },420);
+    return;
+  }
+  if(act==='download-template'){downloadTemplate();return;}
+  if(act==='reset-data'){
+    if(!confirm('기기 저장 데이터(수검자·소견·승인·발송 기록)를 모두 지울까요?')) return;
+    withBusy(el,function(){
+      S.people=[];S.scribeId=null;S.reportId=null;S.crmFilter='all';
+      try{localStorage.removeItem(STORE_KEY);}catch(e){}
+      render({top:true});
+      toast('기기 저장 데이터를 초기화했습니다');
+    },300);
+    return;
+  }
+  if(act==='open-scribe'){
+    var oid=el.getAttribute('data-id');var op=byId(oid);
+    if(!op) return;
+    S.scribeId=oid;S.reportId=oid;S.tab='scribe';
+    render({top:true});
+    return;
+  }
+  if(act==='step'){
+    var where=el.getAttribute('data-where');var dir=+el.getAttribute('data-dir');
+    var key=(where==='report')?'reportId':'scribeId';
+    var cur=byId(S[key])||S.people[0];if(!cur)return;
+    var idx=S.people.indexOf(cur);
+    var ni=(idx+dir+S.people.length)%S.people.length;
+    S[key]=S.people[ni].id;
+    if(where==='report') S.reportId=S[key];
+    render({keepScroll:true});
+    return;
+  }
+  if(act==='regen'){
+    var rp=byId(S.scribeId);if(!rp)return;
+    if(rp.sentAt){toast('발송 완료된 결과지는 초안을 다시 만들 수 없습니다');return;}
+    withBusy(el,function(){
+      var d=buildDrafts(rp);
+      rp.doctorNote=d.doctor;rp.patientNote=d.patient;rp.reviewed=true;
+      saveNow();
+      render({keepScroll:true});
+      toast(rp.approvedAt?'AI 초안을 다시 생성했습니다 — 수정된 내용을 다시 최종 승인해 주세요':'AI 초안을 다시 생성했습니다');
+    },380);
+    return;
+  }
+  if(act==='approve'){
+    var ap=byId(el.getAttribute('data-id'));if(!ap)return;
+    if(S.role!=='admin'){toast('최종 승인은 원장·관리자 로그인에서만 가능합니다');return;}
+    if(ap.sentAt){toast('이미 발송 완료된 결과지입니다');return;}
+    if(isApproved(ap)) return;
+    withBusy(el,function(){
+      ensureDrafts(ap);
+      ap.approvedAt=new Date().toISOString();
+      ap.approvedBy=(S.role==='admin'?'원장·관리자':'간호팀');
+      ap.approvedSnapshot={doctor:ap.doctorNote||'',patient:ap.patientNote||''};
+      ap.reviewed=true;
+      saveNow();
+      render({keepScroll:true});
+      toast('✅ 원장님 최종 승인이 완료되었습니다 — 결과지 발송이 열렸습니다');
+    },420);
+    return;
+  }
+  if(act==='unapprove'){
+    var up=byId(el.getAttribute('data-id'));if(!up)return;
+    if(up.sentAt){toast('발송 완료된 결과지는 승인을 취소할 수 없습니다');return;}
+    withBusy(el,function(){
+      up.approvedAt=null;up.approvedBy=null;up.approvedSnapshot=null;
+      saveNow();render({keepScroll:true});
+      toast('승인을 취소했습니다 — 발송이 잠깁니다');
+    },300);
+    return;
+  }
+  if(act==='go-report'){
+    var gid=el.getAttribute('data-id');if(gid) S.reportId=gid;
+    S.tab='report';render({top:true});return;
+  }
+  if(act==='go-approve'){
+    var aid=el.getAttribute('data-id');if(aid) S.scribeId=aid;
+    S.tab='scribe';render({top:true});return;
+  }
+  if(act==='channel'){
+    var cp=byId(el.getAttribute('data-id'));if(!cp||cp.sentAt)return;
+    cp.channel=(el.getAttribute('data-ch')==='문자')?'문자':'카톡';
+    saveNow();render({keepScroll:true});
+    return;
+  }
+  if(act==='copy-msg'){
+    var cp2=byId(el.getAttribute('data-id'));if(!cp2)return;
+    if(!isApproved(cp2)){toast('🔒 원장님 최종 승인 후 복사할 수 있습니다');return;}
+    var text=buildMessage(cp2);
+    withBusy(el,function(){
+      var done=function(ok){toast(ok?'📋 문구를 복사했습니다 — 카톡·문자에 붙여넣으세요':'직접 복사해 주세요 — 문구 상자를 길게 눌러 선택하세요');};
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);});
+      }else done(false);
+    },260);
+    return;
+  }
+  if(act==='send-complete'){
+    var sp2=byId(el.getAttribute('data-id'));if(!sp2)return;
+    if(!isApproved(sp2)){toast('🔒 원장님 최종 승인 전에는 발송할 수 없습니다');return;}
+    if(sp2.sentAt){toast('이미 발송 완료로 체크된 결과지입니다');return;}
+    withBusy(el,function(){
+      sp2.sentAt=new Date().toISOString();
+      sp2.sentChannel=sp2.channel||'카톡';
+      saveNow();
+      render({keepScroll:true});
+      toast('📤 발송 완료로 체크했습니다 — 재검·CRM에 반영됩니다');
+    },450);
+    return;
+  }
+  if(act==='send-revert'){
+    var rv=byId(el.getAttribute('data-id'));if(!rv)return;
+    if(!confirm('발송 완료 체크를 되돌릴까요? 결과지 수정 후 다시 승인해야 발송할 수 있습니다.')) return;
+    withBusy(el,function(){
+      rv.sentAt=null;rv.sentChannel=null;
+      saveNow();render({keepScroll:true});
+      toast('발송 완료를 되돌렸습니다 — 소견을 수정하면 다시 승인이 필요합니다');
+    },320);
+    return;
+  }
+  if(act==='crm-filter'){
+    S.crmFilter=el.getAttribute('data-f')||'all';
+    render({keepScroll:true});
+    return;
+  }
+});
+
+/* input: never re-render (Korean IME safe) */
+document.addEventListener('input',function(e){
+  var t=e.target;
+  if(t&&t.matches&&t.matches('textarea[data-edit]')){
+    if(t.dataset.composing==='1') return;
+    var p=byId(t.getAttribute('data-id'));if(!p)return;
+    if(t.getAttribute('data-edit')==='doctor') p.doctorNote=t.value; else p.patientNote=t.value;
+    scheduleSave();
+    if(p.approvedAt) patchGate(p);
+  }
+});
+document.addEventListener('compositionstart',function(e){
+  var t=e.target;if(t&&t.dataset) t.dataset.composing='1';
+});
+document.addEventListener('compositionend',function(e){
+  var t=e.target;
+  if(t&&t.dataset&&t.matches&&t.matches('textarea[data-edit]')){
+    t.dataset.composing='';
+    var p=byId(t.getAttribute('data-id'));if(!p)return;
+    if(t.getAttribute('data-edit')==='doctor') p.doctorNote=t.value; else p.patientNote=t.value;
+    scheduleSave();
+    if(p.approvedAt) patchGate(p);
+  }
+});
+
+/* change: selects, dates, files */
+document.addEventListener('change',function(e){
+  var t=e.target;if(!t||!t.matches)return;
+  if(t.matches('input[type=file][data-file]')){
+    var f=t.files&&t.files[0];t.value='';
+    if(f) handleFile(f,t.getAttribute('data-file'));
+    return;
+  }
+  if(t.matches('select[data-pick]')){
+    var where=t.getAttribute('data-pick');
+    if(where==='scribe'){S.scribeId=t.value;S.tab='scribe';render({keepScroll:true});}
+    else{S.reportId=t.value;S.tab='report';render({keepScroll:true});}
+    return;
+  }
+  if(t.matches('select[data-crm-status]')){
+    var p=byId(t.getAttribute('data-id'));if(!p)return;
+    p.crm=p.crm||{};p.crm.status=t.value;
+    saveNow();
+    render({keepScroll:true});
+    toast(p.name+' 님 예약 상태: '+t.value);
+    return;
+  }
+  if(t.matches('input[data-crm-date]')){
+    var p2=byId(t.getAttribute('data-id'));if(!p2)return;
+    p2.crm=p2.crm||{};
+    p2.crm.contactDate=t.value?normDate(t.value):null;
+    saveNow();
+    render({keepScroll:true});
+    toast(p2.name+' 님 연락 예정일을 저장했습니다');
+    return;
+  }
+  if(t.matches('textarea[data-edit]')){
+    var p3=byId(t.getAttribute('data-id'));if(!p3)return;
+    if(t.getAttribute('data-edit')==='doctor') p3.doctorNote=t.value; else p3.patientNote=t.value;
+    saveNow();
+    if(p3.approvedAt) patchGate(p3);
+  }
+});
+
+window.addEventListener('beforeunload',saveNow);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden') saveNow();});
+
+/* ---------- boot ---------- */
+(function boot(){
+  try{
+    var ss=sessionStorage.getItem(SESS_KEY);
+    if(ss){var o=JSON.parse(ss);if(o&&(o.role==='admin'||o.role==='nurse')) S.role=o.role;}
+  }catch(e){}
+  if(S.role) loadData();
+  ensureSelection();
+  render();
+})();
+</script>
+</body>
+</html>
