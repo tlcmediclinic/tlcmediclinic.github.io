@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B7A75">
-<title>티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.0</title>
+<title>티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.1</title>
 <meta name="apple-mobile-web-app-title" content="분당 검진결과">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="description" content="티엘씨분당의원 전용 국가건강검진 결과처리 시범 웹앱 v1.0 — 판정 가져오기 · 원장님 소견함 · 맞춤 결과지 · 재검·CRM. 내부·개인적 사용 전용 · 시범 프로토타입(기기 localStorage 저장).">
+<meta name="description" content="티엘씨분당의원 전용 국가건강검진 결과처리 시범 웹앱 v1.1 — 판정 가져오기 · 원장님 소견함 · 맞춤 결과지 · 재검·CRM. 내부·개인적 사용 전용 · 시범 프로토타입(기기 localStorage 저장).">
 <meta property="og:type" content="website">
-<meta property="og:title" content="티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.0">
+<meta property="og:title" content="티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.1">
 <meta property="og:description" content="티엘씨분당의원 전용 · 국가건강검진 판정 가져오기 → 원장님 승인 → 맞춤 결과지 → 재검·CRM">
 <meta property="og:image" content="https://tlcmediclinic.github.io/bundang-checkup/icon-512.png">
 <meta property="og:url" content="https://tlcmediclinic.github.io/bundang-checkup/">
@@ -397,6 +397,20 @@ a{color:inherit}
   .dta{font-size:13px;height:360px}
   .main{padding-bottom:104px}
 }
+
+/* v1.1 */
+.consentrow{display:flex;gap:10px;align-items:flex-start;margin:4px 0 10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--warn-b);background:var(--warn-l);font-size:12.5px;line-height:1.55;color:#8E5106;cursor:pointer}
+.consentrow.on{border-color:var(--good-b);background:var(--good-l);color:#136643}
+.consentrow input{width:20px;height:20px;margin-top:1px;flex:0 0 auto}
+.consentrow b{font-weight:900}
+.setupform{display:flex;flex-direction:column;gap:10px;margin-top:14px;text-align:left}
+.setupform label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:800;color:var(--ink2)}
+.setupform input{font-size:20px;letter-spacing:.4em;text-align:center;padding:10px;border-radius:12px;border:1.5px solid #D9E0E3;background:#fff}
+.setupform input::placeholder{letter-spacing:0;font-size:14px;color:#9AA7AD}
+.mtbl{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.mtbl th,.mtbl td{padding:7px 6px;border-bottom:1px solid #E6ECEE;text-align:center}
+.mtbl th{font-size:11.5px;color:var(--ink3);font-weight:800}
+.mtbl td.ok{color:#136643;font-weight:900}.mtbl td.warn{color:#8E5106;font-weight:900}.mtbl td.bad{color:#9E1F33;font-weight:900}
 </style>
 </head>
 <body>
@@ -404,16 +418,55 @@ a{color:inherit}
 <script>
 'use strict';
 /* =========================================================
-   티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.0
+   티엘씨분당 국가검진 결과처리 (TLC Checkup AI) v1.1
    아이디어·기획 김효숙 · RN Hoya
    내부·개인적 사용 전용 시범 프로토타입 — 기기 localStorage 저장
+   v1.1 (2026-12-19) 보완: PIN 소스코드 제거(기기별 설정·해시 저장) · 외부 AI 미연동 명시
+        · 결과 안내 수신 동의 확인 후 발송 · 백업 내려받기/불러오기 · 월별 일평균 15명 미만 집계
    ========================================================= */
-var VERSION='1.0', BUILD_DATE='2026-12-18';
+var VERSION='1.1', BUILD_DATE='2026-12-19';
 var STORE_KEY='tlc_bundang_checkup_v1', SESS_KEY='tlc_bundang_checkup_session';
-var PIN_ADMIN='1316', PIN_NURSE='1111';
+var PIN_KEY='tlc_bundang_checkup_pins';
 var DEADLINE_DAYS=15;
 var CRM_STATUSES=['연락 전','연락 완료','예약 확정','재검 완료','보류'];
-var S={role:null,tab:'import',people:[],scribeId:null,reportId:null,crmFilter:'all',pinBuf:'',pinFails:0,lockUntil:0};
+var S={changingPin:false,role:null,tab:'import',people:[],scribeId:null,reportId:null,crmFilter:'all',pinBuf:'',pinFails:0,lockUntil:0};
+
+
+/* ---------- SHA-256 (PIN 해시 · 기기 안에서만 계산) ---------- */
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var mp=Math.pow,mw=mp(2,32),i,j,result='',words=[],bl=ascii.length*8;
+  var hash=[],k=[],pc=0,isC={};
+  for(var c=2;pc<64;c++){if(!isC[c]){for(i=0;i<313;i+=c){isC[i]=c;}hash[pc]=(mp(c,.5)*mw)|0;k[pc++]=(mp(c,1/3)*mw)|0;}}
+  ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+  for(i=0;i<ascii.length;i++){j=ascii.charCodeAt(i);if(j>>8)return '';words[i>>2]|=j<<((3-i)%4)*8;}
+  words[words.length]=((bl/mw)|0);words[words.length]=(bl);
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16),old=hash;hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]+(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;
+    }
+    for(i=0;i<8;i++){hash[i]=(hash[i]+old[i])|0;}
+  }
+  for(i=0;i<8;i++){for(j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;result+=((b<16)?0:'')+b.toString(16);}}
+  return result;
+}
+function getPins(){
+  try{var o=JSON.parse(localStorage.getItem(PIN_KEY)||'null');if(o&&o.salt&&o.admin&&o.nurse) return o;}catch(e){}
+  return null;
+}
+function pinHash(pin,salt){return sha256(String(salt)+':'+String(pin));}
+function sessSig(role,pins){return (pins&&pins.salt&&(role==='admin'||role==='nurse'))?pinHash('sess:'+role,pins.salt):'';}
+function newSalt(){
+  var a='';
+  try{var u=new Uint8Array(16);crypto.getRandomValues(u);for(var i=0;i<u.length;i++)a+=(u[i]<16?'0':'')+u[i].toString(16);}
+  catch(e){a=Date.now().toString(16)+Math.random().toString(16).slice(2);}
+  return a;
+}
+function weakPin(p){return /^(\d)\1{3}$/.test(p)||p==='1234'||p==='4321'||p==='0123'||p==='1316';}
 
 /* ---------- tiny utils ---------- */
 function $(id){return document.getElementById(id);}
@@ -785,7 +838,7 @@ function makePerson(o){
 function sanitizePerson(p){
   if(!p||typeof p!=='object'||!p.name) return null;
   var q=makePerson(p);
-  q.id=p.id||q.id;
+  q.id=(typeof p.id==='string'&&/^[A-Za-z0-9_-]{1,64}$/.test(p.id))?p.id:q.id;
   q.doctorNote=(typeof p.doctorNote==='string')?p.doctorNote:null;
   q.patientNote=(typeof p.patientNote==='string')?p.patientNote:null;
   q.reviewed=!!p.reviewed;
@@ -795,6 +848,7 @@ function sanitizePerson(p){
   q.channel=(p.channel==='문자')?'문자':'카톡';
   q.crm={contactDate:(p.crm&&p.crm.contactDate)?normDate(p.crm.contactDate):null,status:(p.crm&&CRM_STATUSES.indexOf(p.crm.status)>=0)?p.crm.status:'연락 전'};
   q.sample=!!p.sample;
+  q.consent=!!p.consent; q.consentAt=p.consentAt||null;
   return q;
 }
 var saveTimer=null;
@@ -1118,6 +1172,24 @@ function renderPin(){
     '<div class="pinfoot">아이디어·기획 김효숙 · RN Hoya · v'+VERSION+'<br>ⓒ 티엘씨분당의원 · 내부·개인적 사용 전용 · 무단 배포 금지</div>'+
     '</div>';
 }
+
+function renderPinSetup(changing){
+  return '<div class="pinwrap" id="pinSetup"><div class="pincard" id="pincard">'+
+    '<div class="pinmark">'+LOGOMARK+'</div>'+
+    '<div class="pinbranch">티엘씨분당의원 전용 · 청담의원과 분리</div>'+
+    '<h1>'+(changing?'PIN 변경':'처음 사용 · PIN 설정')+'</h1>'+
+    '<div class="pinsub">이 기기에서만 쓰는 4자리 PIN을 정해 주세요</div>'+
+    '<div class="setupform">'+
+      '<label>원장·관리자 PIN<input id="setupAdmin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 4자리"></label>'+
+      '<label>원장·관리자 PIN 한 번 더<input id="setupAdmin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 4자리"></label>'+
+      '<label>간호팀 PIN<input id="setupNurse" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 4자리"></label>'+
+      '<div class="pinerr" id="setupErr"></div>'+
+      '<button class="btn primary big" data-act="pin-setup-save">🔑 PIN 저장</button>'+
+      (changing?'<div style="height:8px"></div><button class="btn ghost big" data-act="pin-setup-cancel">취소</button>':'')+
+    '</div>'+
+    '<div class="pinnote">PIN은 소스코드에 넣지 않고 이 기기에 해시(암호화된 값)로만 저장됩니다.<br>같은 숫자 4개·1234 같은 쉬운 PIN은 쓸 수 없습니다.</div>'+
+    '</div></div>';
+}
 function paintPin(){
   var d=$('pinDots'); if(d) d.innerHTML=pinDotsHtml();
   var e=$('pinErr'); if(e) e.textContent=(S.lockUntil>Date.now()?'5회 실패 — 잠시 후 다시 시도해 주세요':(S.pinFails>0?'PIN이 일치하지 않습니다':''));
@@ -1198,6 +1270,7 @@ function viewImport(){
     }
   }
 
+  h+=monthlyStatsHtml();
   h+='<div class="card"><div class="card-h">① 판정 프로그램 파일 가져오기<span class="r">CSV · 엑셀(.xlsx)</span></div>'+
      '<div class="upload-grid">'+
        '<label class="btn soft filebtn" for="fileCsv">📄 CSV 업로드</label>'+
@@ -1206,7 +1279,12 @@ function viewImport(){
        '<input id="fileXlsx" type="file" hidden data-file="xlsx" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">'+
      '</div>'+
      '<button class="samplebtn" id="btnSample" data-act="load-sample"><span>✨ 시범 샘플 8명 불러오기</span><small>오늘 검진 · 가상 데이터 (정상A 2 · 정상B 2 · R1 2 · R2 1 · 유질환 D 1)</small></button>'+
-     '<div class="tinyrow"><button class="tinybtn" data-act="download-template">⬇️ 업로드 양식 CSV 내려받기</button><button class="tinybtn gray" data-act="reset-data">기기 저장 데이터 초기화</button></div>'+
+     '<div class="tinyrow"><button class="tinybtn" data-act="download-template">⬇️ 업로드 양식 CSV 내려받기</button>'+
+       '<button class="tinybtn" data-act="backup-export">💾 백업 내려받기</button>'+
+       (S.role==='admin'?'<label class="tinybtn" for="fileBackup" style="cursor:pointer">📂 백업 불러오기</label><input id="fileBackup" type="file" hidden data-file="backup" accept=".json,application/json">':'')+
+       (S.role==='admin'?'<button class="tinybtn" data-act="pin-change">🔑 PIN 변경</button>':'')+
+       '<button class="tinybtn gray" data-act="reset-data">기기 저장 데이터 초기화</button></div>'+
+     '<div class="sub" style="margin-top:6px">백업 파일에는 수검자 건강정보와 원장님 승인 기록이 들어 있습니다. 검진 전용 PC에만 보관하고 메신저·메일로 보내지 마세요.</div>'+
      '<div id="importMsg"></div>'+
      '<details class="guide"><summary>📋 업로드 양식 · 열 이름 안내</summary>'+
        '<p><b>필수 열</b> 성명, 검진일, 판정<br><b>권장 열</b> 생년월일, 성별, 수축기, 이완기, 공복혈당, HbA1c, 총콜레스테롤, LDL, 중성지방, AST, ALT, 크레아티닌, eGFR, 혈색소, 흉부X선</p>'+
@@ -1291,7 +1369,7 @@ function viewScribe(){
 
   /* drafts */
   h+='<div class="card"><div class="card-h">✍️ AI 소견 초안 <span class="r">확인·수정 후 원장님 최종 승인</span></div>'+
-     '<div class="ai-note">시범 AI 초안 — 기기 안에서 검진 수치 규칙으로 자동 작성합니다(실운영 시 의학 LLM 연동). 원장님이 직접 수정할 수 있으며, 최종 책임은 검진의사에게 있습니다.</div>'+
+     '<div class="ai-note">규칙 기반 초안 — 기기 안에서 검진 수치 규칙으로만 작성하며 외부 AI로 데이터를 보내지 않습니다(외부 AI 연동은 국내 서버·학습 차단 조건을 갖춘 경우에만 검토). 원장님이 직접 수정할 수 있으며, 최종 판정과 책임은 검진의사에게 있습니다.</div>'+
      '<div class="draft-grid">'+
        '<div class="dcol"><div class="dh"><b>① 원장님용 의학 소견 초안</b><span class="tag">의학 소견</span></div>'+
          '<textarea id="taDoctor" class="dta" data-edit="doctor" data-id="'+p.id+'" spellcheck="false" aria-label="원장님용 의학 소견 초안"'+(p.sentAt?' readonly':'')+'>'+esc(p.doctorNote)+'</textarea>'+
@@ -1392,6 +1470,8 @@ function viewReport(){
   }else{
     h+='<div class="sendpanel" id="sendPanelReady">'+
        '<div class="sendhead"><b>🔓 발송 가능</b><span>원장님 최종 승인 완료 · '+fmtDT(p.approvedAt)+'</span></div>'+
+       '<label class="consentrow'+(p.consent?' on':'')+'"><input type="checkbox" data-consent data-id="'+p.id+'"'+(p.consent?' checked':'')+(p.sentAt?' disabled':'')+'><span><b>결과 안내 수신 동의 확인</b> — 접수 때 받은 「검진 결과 카톡·문자 안내 동의서」를 확인했습니다.'+(p.consentAt?' <small>(확인 '+fmtDT(p.consentAt)+')</small>':'')+'</span></label>'+
+       (!p.consent&&!p.sentAt?'<div class="alert warn" style="margin-top:8px"><b>🔒 수신 동의 확인 전 — 문구 복사·발송 잠금</b><br>동의서가 없는 수검자는 카톡·문자로 보내지 말고 공단 결과통보서(우편)로만 안내하세요.</div>':'')+
        '<div class="msgtop"><b>💬 카톡·문자 복붙용 안내 문구</b><span class="tag info">정보성 결과 안내</span></div>'+
        '<textarea id="msgBox" class="msgbox" readonly aria-label="카톡·문자용 안내 문구">'+esc(msg)+'</textarea>'+
        '<div class="chanrow">발송 채널 '+
@@ -1403,8 +1483,8 @@ function viewReport(){
       h+='<div class="sentdone" id="sentDone">✅ 발송 완료 · '+fmtDT(p.sentAt)+' · '+esc(p.sentChannel||p.channel||'카톡')+'</div>'+
          '<button class="btn ghost sm" data-act="send-revert" data-id="'+p.id+'">↩️ 발송 되돌리기</button>';
     }else{
-      h+='<button class="btn ghost" id="btnCopy" data-act="copy-msg" data-id="'+p.id+'">📋 문구 복사</button>'+
-         '<button class="btn primary big" id="btnSend" data-act="send-complete" data-id="'+p.id+'">📤 발송 완료 체크</button>';
+      h+='<button class="btn ghost" id="btnCopy" data-act="copy-msg" data-id="'+p.id+'"'+(p.consent?'':' disabled')+'>📋 문구 복사</button>'+
+         '<button class="btn primary big" id="btnSend" data-act="send-complete" data-id="'+p.id+'"'+(p.consent?'':' disabled')+'>📤 발송 완료 체크</button>';
     }
     h+='</div>'+
        '<div class="info-note">광고·비급여 안내 없이 검진 결과와 재검 안내만 담은 정보성 문구입니다. 성명·생년월일로 본인 확인 후 발송해 주세요. 같은 내용이 수검자 맞춤 결과지 미리보기에 들어갑니다.</div>'+
@@ -1508,8 +1588,13 @@ function render(opts){
   opts=opts||{};
   var app=$('app');
   var y=window.scrollY;
+  if(S.changingPin&&S.role==='admin'){
+    app.innerHTML=renderPinSetup(true);
+    window.scrollTo(0,0);
+    return;
+  }
   if(!S.role){
-    app.innerHTML=renderPin();
+    app.innerHTML=getPins()?renderPin():renderPinSetup(false);
     return;
   }
   ensureSelection();
@@ -1582,6 +1667,72 @@ function downloadTemplate(){
   }catch(e){toast('양식 내려받기를 지원하지 않는 브라우저입니다');}
 }
 
+
+/* ---------- 백업 (원내 PC 파일) ---------- */
+function exportBackup(){
+  try{
+    saveNow();
+    var d=new Date(), stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes());
+    var data={app:'tlc_bundang_checkup',version:VERSION,exportedAt:d.toISOString(),exportedBy:(S.role==='admin'?'원장·관리자':'간호팀'),people:S.people};
+    var blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download='TLC-bundang-checkup-backup-'+stamp+'.json';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+    toast('💾 백업을 내려받았습니다 — 검진 전용 PC에만 보관하세요',3600);
+  }catch(e){toast('백업 내려받기를 지원하지 않는 브라우저입니다');}
+}
+function importBackup(file){
+  if(S.role!=='admin'){toast('백업 불러오기는 원장·관리자 로그인에서만 가능합니다');return;}
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var o=JSON.parse(String(r.result||''));
+      if(!o||o.app!=='tlc_bundang_checkup'||!Array.isArray(o.people)) throw new Error('분당 검진 백업 파일이 아닙니다');
+      var people=o.people.map(sanitizePerson).filter(function(x){return !!x;});
+      if(!confirm('백업('+(o.exportedAt?fmtDT(o.exportedAt):'날짜 없음')+', '+people.length+'명)으로 현재 기기 데이터 '+S.people.length+'명을 바꿀까요?')) return;
+      S.people=people;S.scribeId=null;S.reportId=null;
+      ensureSelection();saveNow();render({top:true});
+      toast('📂 백업 '+people.length+'명을 불러왔습니다');
+    }catch(e){toast('백업을 읽지 못했습니다: '+(e&&e.message?e.message:e),3600);}
+  };
+  r.onerror=function(){toast('파일을 읽지 못했습니다');};
+  r.readAsText(file,'utf-8');
+}
+
+/* ---------- 월별 일일 평균 검진인원 (15명 미만 관리) ---------- */
+function workDaysOfMonth(y,m,uptoDay){
+  var n=new Date(y,m,0).getDate(),c=0,last=uptoDay?Math.min(uptoDay,n):n;
+  for(var d=1;d<=last;d++){if(new Date(y,m-1,d).getDay()!==0)c++;}
+  return c;
+}
+function monthlyStatsHtml(){
+  var real=S.people.filter(function(p){return !p.sample&&p.examDate;});
+  if(!real.length) return '';
+  var by={};
+  real.forEach(function(p){var k=String(normDate(p.examDate)||'').slice(0,7);if(k.length===7)by[k]=(by[k]||0)+1;});
+  var keys=Object.keys(by).sort();
+  var t=todayStr(), ty=+t.slice(0,4), tm=+t.slice(5,7), td=+t.slice(8,10);
+  var yr={};
+  var rows='';
+  var cls=function(v){return v>=15?'bad':(v>=12?'warn':'ok');};
+  keys.forEach(function(k){
+    var y=+k.slice(0,4), m=+k.slice(5,7);
+    var wd=(y===ty&&m===tm)?workDaysOfMonth(y,m,td):workDaysOfMonth(y,m);
+    if(wd<1) wd=1;
+    var avg=by[k]/wd;
+    yr[y]=yr[y]||{n:0,wd:0};yr[y].n+=by[k];yr[y].wd+=wd;
+    rows+='<tr><td>'+y+'년 '+m+'월</td><td>'+by[k]+'명</td><td>'+wd+'일</td><td class="'+cls(avg)+'">'+avg.toFixed(1)+'명</td></tr>';
+  });
+  var yrs=Object.keys(yr).sort(), cur=yr[yrs[yrs.length-1]], yAvg=cur.n/Math.max(1,cur.wd);
+  var st=cls(yAvg);
+  return '<div class="card"><div class="card-h">📊 일일 평균 검진인원 · 15명 미만 관리<span class="r">시범 샘플 제외</span></div>'+
+    '<div class="alert '+st+'"><b>'+yrs[yrs.length-1]+'년 누적 일평균 '+yAvg.toFixed(1)+'명</b> — '+
+      (st==='ok'?'15명 미만 기준 여유':(st==='warn'?'내부 관리선(12명) 초과 · 예약 조절 필요':'15명 이상 · 방사선사·임상병리사 기준 적용 대상'))+
+      '<div class="a-sub">연간 검진인원 ÷ 실진료일수 기준 · 진료일수는 일요일만 뺀 추정치(공휴일 미반영)라 실제 진료일수로 다시 확인하세요.</div></div>'+
+    '<table class="mtbl"><thead><tr><th>월</th><th>검진 인원</th><th>진료일수</th><th>일평균</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+
 /* ---------- PIN ---------- */
 function pressPinKey(k){
   if(Date.now()<S.lockUntil){paintPin();return;}
@@ -1591,10 +1742,11 @@ function pressPinKey(k){
   if(S.pinBuf.length===4){
     var buf=S.pinBuf;
     setTimeout(function(){
-      if(buf===PIN_ADMIN||buf===PIN_NURSE){
-        S.role=(buf===PIN_ADMIN)?'admin':'nurse';
+      var pins=getPins(), ph=pins?pinHash(buf,pins.salt):null;
+      if(pins&&(ph===pins.admin||ph===pins.nurse)){
+        S.role=(ph===pins.admin)?'admin':'nurse';
         S.pinBuf='';S.pinFails=0;
-        try{sessionStorage.setItem(SESS_KEY,JSON.stringify({role:S.role}));}catch(e){}
+        try{sessionStorage.setItem(SESS_KEY,JSON.stringify({role:S.role,sig:sessSig(S.role,pins)}));}catch(e){}
         loadData();
         ensureSelection();
         render();
@@ -1642,6 +1794,32 @@ document.addEventListener('click',function(e){
     return;
   }
   if(act==='download-template'){downloadTemplate();return;}
+  if(act==='backup-export'){exportBackup();return;}
+  if(act==='pin-change'){
+    if(S.role!=='admin'){toast('PIN 변경은 원장·관리자 로그인에서만 가능합니다');return;}
+    S.changingPin=true;render({top:true});return;
+  }
+  if(act==='pin-setup-cancel'){S.changingPin=false;render({top:true});return;}
+  if(act==='pin-setup-save'){
+    var a1=($('setupAdmin')||{}).value||'', a2=($('setupAdmin2')||{}).value||'', n1=($('setupNurse')||{}).value||'';
+    var er=$('setupErr');
+    var fail=function(m){if(er)er.textContent=m;var c=$('pincard');if(c){c.classList.add('shake');setTimeout(function(){c.classList.remove('shake');},380);}};
+    if(!/^\d{4}$/.test(a1)||!/^\d{4}$/.test(n1)){fail('PIN은 숫자 4자리로 입력해 주세요');return;}
+    if(a1!==a2){fail('원장·관리자 PIN이 서로 다릅니다');return;}
+    if(a1===n1){fail('원장·관리자와 간호팀 PIN은 달라야 합니다');return;}
+    if(weakPin(a1)||weakPin(n1)){fail('쉬운 PIN(같은 숫자 4개, 1234 등)은 쓸 수 없습니다');return;}
+    var salt=newSalt();
+    try{localStorage.setItem(PIN_KEY,JSON.stringify({salt:salt,admin:pinHash(a1,salt),nurse:pinHash(n1,salt),setAt:new Date().toISOString()}));}
+    catch(e2){fail('이 브라우저에 PIN을 저장하지 못했습니다');return;}
+    var wasChanging=S.changingPin;
+    S.changingPin=false;
+    if(wasChanging){
+      if(S.role){try{sessionStorage.setItem(SESS_KEY,JSON.stringify({role:S.role,sig:pinHash('sess:'+S.role,salt)}));}catch(e3){}}
+      render({top:true});toast('🔑 PIN을 바꿨습니다 — 다음 잠금 해제부터 새 PIN을 쓰세요');
+    }
+    else{S.role=null;S.pinBuf='';render();toast('🔑 PIN 설정 완료 — 새 PIN으로 들어가세요');}
+    return;
+  }
   if(act==='reset-data'){
     if(!confirm('기기 저장 데이터(수검자·소견·승인·발송 기록)를 모두 지울까요?')) return;
     withBusy(el,function(){
@@ -1726,6 +1904,7 @@ document.addEventListener('click',function(e){
   if(act==='copy-msg'){
     var cp2=byId(el.getAttribute('data-id'));if(!cp2)return;
     if(!isApproved(cp2)){toast('🔒 원장님 최종 승인 후 복사할 수 있습니다');return;}
+    if(!cp2.consent){toast('🔒 결과 안내 수신 동의를 먼저 확인해 주세요');return;}
     var text=buildMessage(cp2);
     withBusy(el,function(){
       var done=function(ok){toast(ok?'📋 문구를 복사했습니다 — 카톡·문자에 붙여넣으세요':'직접 복사해 주세요 — 문구 상자를 길게 눌러 선택하세요');};
@@ -1738,6 +1917,7 @@ document.addEventListener('click',function(e){
   if(act==='send-complete'){
     var sp2=byId(el.getAttribute('data-id'));if(!sp2)return;
     if(!isApproved(sp2)){toast('🔒 원장님 최종 승인 전에는 발송할 수 없습니다');return;}
+    if(!sp2.consent){toast('🔒 결과 안내 수신 동의를 먼저 확인해 주세요');return;}
     if(sp2.sentAt){toast('이미 발송 완료로 체크된 결과지입니다');return;}
     withBusy(el,function(){
       sp2.sentAt=new Date().toISOString();
@@ -1795,7 +1975,15 @@ document.addEventListener('change',function(e){
   var t=e.target;if(!t||!t.matches)return;
   if(t.matches('input[type=file][data-file]')){
     var f=t.files&&t.files[0];t.value='';
-    if(f) handleFile(f,t.getAttribute('data-file'));
+    if(f){ if(t.getAttribute('data-file')==='backup') importBackup(f); else handleFile(f,t.getAttribute('data-file')); }
+    return;
+  }
+  if(t.matches('input[data-consent]')){
+    var pc=byId(t.getAttribute('data-id'));if(!pc||pc.sentAt)return;
+    pc.consent=!!t.checked; pc.consentAt=pc.consent?new Date().toISOString():null;
+    saveNow();
+    render({keepScroll:true});
+    toast(pc.consent?'✅ '+pc.name+' 님 수신 동의를 확인했습니다':pc.name+' 님 수신 동의 확인을 해제했습니다 — 발송이 잠깁니다');
     return;
   }
   if(t.matches('select[data-pick]')){
@@ -1835,8 +2023,9 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 /* ---------- boot ---------- */
 (function boot(){
   try{
-    var ss=sessionStorage.getItem(SESS_KEY);
-    if(ss){var o=JSON.parse(ss);if(o&&(o.role==='admin'||o.role==='nurse')) S.role=o.role;}
+    var ss=sessionStorage.getItem(SESS_KEY), pins=getPins();
+    if(ss&&pins){var o=JSON.parse(ss);if(o&&(o.role==='admin'||o.role==='nurse')&&o.sig===sessSig(o.role,pins)) S.role=o.role; else sessionStorage.removeItem(SESS_KEY);}
+    else if(ss){sessionStorage.removeItem(SESS_KEY);}
   }catch(e){}
   if(S.role) loadData();
   ensureSelection();

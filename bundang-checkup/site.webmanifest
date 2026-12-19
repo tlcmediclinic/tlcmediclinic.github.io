@@ -1,8 +1,8 @@
 {
   "name": "티엘씨분당 국가검진 결과처리 (TLC Checkup AI)",
   "short_name": "분당 검진결과",
-  "description": "티엘씨분당의원 전용 국가건강검진 결과처리 시범 웹앱 v1.0 — 판정 가져오기 · 원장님 소견함 · 맞춤 결과지 · 재검·CRM (내부·개인적 사용 전용)",
-  "start_url": "./index.html?v=1",
+  "description": "티엘씨분당의원 전용 국가건강검진 결과처리 시범 웹앱 v1.1 — 판정 가져오기 · 원장님 소견함 · 맞춤 결과지 · 재검·CRM (내부·개인적 사용 전용)",
+  "start_url": "./index.html?v=1.1",
   "display": "standalone",
   "background_color": "#F1F7F6",
   "theme_color": "#0B7A75",
